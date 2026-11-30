@@ -108,7 +108,8 @@ def check_hygiene(report: Report) -> None:
         ("data/raw", "data/raw 原始数据"),
         ("data/interim", "data/interim 中间数据"),
     ]:
-        found = tracked_files(prefix)
+        # .gitkeep 是占位文件，本来就该被跟踪，不算违规
+        found = [f for f in tracked_files(prefix) if not f.endswith(".gitkeep")]
         report.check(f"{label}未被跟踪", not found, hard=False)
         if found:
             report.warn(f"  被跟踪的路径：{', '.join(found[:5])}")

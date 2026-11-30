@@ -33,9 +33,11 @@ jobs:
 
       - name: 禁止提交原始数据
         run: |
-          if git ls-files | grep -qE '^(data/raw/|data/interim/)'; then
+          # .gitkeep 是占位文件，必须排除，否则这条检查永远失败
+          stray=$(git ls-files | grep -E '^(data/raw/|data/interim/)' | grep -v '\.gitkeep$' || true)
+          if [ -n "$stray" ]; then
             echo "::error::data/raw 或 data/interim 被提交了。原始数据不入库，请用脚本重建。"
-            git ls-files | grep -E '^(data/raw/|data/interim/)' | head -20
+            echo "$stray" | head -20
             exit 1
           fi
 

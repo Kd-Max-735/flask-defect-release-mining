@@ -15,5 +15,11 @@ extend-exclude = ["data", "figures"]
 select = ["E4", "E7", "E9", "F", "W"]
 ignore = ["E501"]  # 长行不强制断行（中文注释硬断反而难读）
 
+# 每个脚本都要先做 sys.path 引导再 import 本地包（这样 `python -m scripts.x`
+# 和 `python scripts/x.py` 两种跑法都能用），因此 E402 是刻意为之，按目录豁免。
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["E402"]
+"analysis/*.py" = ["E402"]
+
 [tool.ruff.format]
 quote-style = "double"

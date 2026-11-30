@@ -114,7 +114,7 @@ def main() -> int:
 
     figure, ax = plt.subplots(figsize=(9, 5))
     colors = {"major": PALETTE[1], "minor": PALETTE[0], "patch": PALETTE[2]}
-    for offset, (kind, group) in enumerate(windows.groupby("kind")):
+    for kind, group in windows.groupby("kind"):
         if kind not in colors:
             continue
         agg = group.groupby("week_offset")["ratio"].agg(["mean", "count", "std"]).reset_index()
