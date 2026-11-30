@@ -47,7 +47,6 @@ def detect_changepoints(monthly: pd.DataFrame, pen: float) -> list[pd.Timestamp]
     报告里必须写明取值并做敏感性分析（例如 pen=5/10/20 各跑一次）。
     """
     try:
-        import numpy as np
         import ruptures as rpt
     except ImportError:
         print("[提示] 未安装 ruptures，跳过变点检测：pip install ruptures")

@@ -14,8 +14,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+if __package__ in (None, ""):
+    # 支持 `python scripts/build_dataset.py` 直接运行，而不只是 `python -m ...`
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pandas as pd
 

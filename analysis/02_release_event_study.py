@@ -69,9 +69,6 @@ def build_windows(issues: pd.DataFrame, releases: pd.DataFrame) -> pd.DataFrame:
     for _, release in releases.iterrows():
         anchor = release["release_date"]
         lower = anchor - pd.Timedelta(weeks=BASELINE_WEEKS)
-        in_window = (created >= anchor - pd.Timedelta(weeks=WINDOW_WEEKS)) & (
-            created < anchor + pd.Timedelta(weeks=WINDOW_WEEKS)
-        )
         baseline = ((created >= lower) & (created < anchor - pd.Timedelta(weeks=WINDOW_WEEKS))).sum()
         baseline_weekly = baseline / (BASELINE_WEEKS - WINDOW_WEEKS)
         for offset in range(-WINDOW_WEEKS, WINDOW_WEEKS):
