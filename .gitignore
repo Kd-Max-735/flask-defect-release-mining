@@ -1,0 +1,41 @@
+# ---- 数据（可由脚本重建，不入库）----
+# 必须写成 data/raw/* 而不是 data/raw/：
+# 目录被整体忽略后 git 不会进入该目录，下面的 !.gitkeep 例外规则就不生效了。
+data/raw/*
+data/interim/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+data/processed/*.parquet
+data/processed/*.feather
+
+# ---- 凭证：绝对不要提交 ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 临时产物 ----
+*.log
+*.tmp
+*.bak
+tmp/
+scratch/

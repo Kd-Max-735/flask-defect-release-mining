@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "基于 Git 本地历史与 GitHub Issue 的 Flask 缺陷上报与版本发布时序规律研究"
+message: "如果本文档或数据集对你有帮助，请引用本项目。"
+type: software
+authors:
+  # TODO: 提交前把占位替换为四位组员的真实姓名与（可选）ORCID
+  - name: "Flask 缺陷与发布时序研究小组"
+  - family-names: "组员一"
+    given-names: "姓名"
+  - family-names: "组员二"
+    given-names: "姓名"
+  - family-names: "组员三"
+    given-names: "姓名"
+  - family-names: "组员四"
+    given-names: "姓名"
+repository-code: "https://github.com/OWNER/flask-defect-release-mining"
+url: "https://github.com/OWNER/flask-defect-release-mining"
+license: MIT
+version: 0.1.0
+date-released: "2026-11-30"
+keywords:
+  - 挖掘软件仓库
+  - MSR
+  - 缺陷上报
+  - 版本发布
+  - Flask
+  - 开源软件
+keywords-url: ""
+abstract: >-
+  以 Flask 为对象，结合本地 Git 历史（发布 tag、提交可达关系）与 GitHub Issue 数据，
+  研究缺陷上报率的时间演化、发布事件前后的上报变化，以及缺陷从上报到进入正式版本的时延。

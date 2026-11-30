@@ -1,0 +1,4 @@
+-r requirements.txt
+
+# 代码风格检查（CI 使用）
+ruff>=0.6

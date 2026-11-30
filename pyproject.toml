@@ -1,0 +1,19 @@
+[project]
+name = "flask-defect-release-mining"
+version = "0.1.0"
+description = "基于 Git 本地历史与 GitHub Issue 的 Flask 缺陷上报与版本发布时序规律研究"
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["data", "figures"]
+
+[tool.ruff.lint]
+# 只启用"真错误"类规则：语法问题、未定义名、明显的 bug 模式。
+# 不启用 import 排序（I）等纯风格规则，避免组员每次提交都被格式化问题卡住。
+select = ["E4", "E7", "E9", "F", "W"]
+ignore = ["E501"]  # 长行不强制断行（中文注释硬断反而难读）
+
+[tool.ruff.format]
+quote-style = "double"

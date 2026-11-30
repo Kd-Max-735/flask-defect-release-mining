@@ -1,0 +1,130 @@
+# 数据字典
+
+**改字段必须同步本文档**，否则 CI 与 `scripts/validate.py` 会对不上。
+
+所有 CSV 均为 UTF-8（带 BOM，方便 Excel 直接打开）；时间字段为 ISO 8601 UTC。
+
+---
+
+## data/raw/（不入库，脚本可重建）
+
+| 文件 | 内容 |
+|---|---|
+| `issues.jsonl` | `/issues` 端点原始对象，每行一条（含 PR） |
+| `timeline.jsonl` | 每行 `{"issue": N, "events": [...]}`，只保留关联分析需要的字段 |
+| `git_tags.csv` | 上游 tag 清单 |
+| `git_commits.csv` | 上游提交清单（`--all`） |
+| `git_meta.json` | 上游 HEAD、tag 数、提交数、采集时间 |
+| `MANIFEST.json` | 全局快照清单：各数据集条数、采集时间 |
+| `upstream/` | 上游 Git 仓库 clone |
+| `cache/` | GitHub API 响应缓存（每请求一个文件） |
+
+### `git_tags.csv`
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `tag` | str | 标签名，如 `2.2.2` |
+| `object_type` | str | `tag`（annotated）或 `commit`（lightweight） |
+| `tagger_date` | ISO/空 | annotated tag 的打标签时间；lightweight 为空 |
+| `creator_date` | ISO | **发布时间口径**：annotated 取 tagger，lightweight 取提交时间 |
+| `object_sha` | str | tag 对象或提交的 SHA |
+| `target_sha` | str | tag 指向的提交 SHA |
+
+### `git_commits.csv`
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `sha` | str | 提交完整 SHA |
+| `author_name` / `author_email` | str | 作者（用于识别核心成员，报告中做聚合，不点名评价） |
+| `authored_at` / `committed_at` | ISO | 作者时间 / 提交时间 |
+| `is_merge` | 0/1 | 是否合并提交 |
+| `parents` | str | 父提交 SHA，空格分隔 |
+| `subject` | str | 提交信息首行 |
+
+## data/processed/（入库）
+
+### `issues.csv` — 全部 issue + PR
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `number` | int | issue/PR 编号，唯一 |
+| `kind` | str | `issue` 或 `pr` |
+| `state` | str | `open` / `closed` |
+| `created_at` / `closed_at` | datetime | UTC |
+| `created_year` / `created_month` | int/str | 派生字段，`created_month` 形如 `2023-05` |
+| `author` | str | 提交者登录名 |
+| `author_association` | str | `OWNER / MEMBER / COLLABORATOR / CONTRIBUTOR / NONE` |
+| `comments` | int | 评论数（不含正文） |
+| `labels` | str | 分号分隔的标签名 |
+| `label_count` | int | 标签数 |
+| `title_len` / `body_len` | int | 字符长度，不保留原文 |
+| `is_bug_label` | bool | 标签判定为缺陷 |
+| `is_bug_keyword` | bool | 标题关键词判定为缺陷 |
+| `is_bug` | bool | 最终判定（有标签用标签，否则用关键词） |
+| `is_merged` / `merged_at` / `merge_commit_sha` | bool/datetime/str | 仅 PR 有值 |
+| `is_core_author` | bool | `author_association` 属于 OWNER/MEMBER/COLLABORATOR |
+| `time_to_close_days` | float | 关闭耗时（天），未关闭为空 |
+
+### `issue_fix_release.csv` — issue → 修复提交 → 发布
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `number` | int | issue 编号 |
+| `link_source` | str | `timeline_closed` / `cross_referenced_pr` / `commit_message` |
+| `commit_sha` | str | 判定为修复提交的 SHA |
+| `first_tag` | str | **首个包含该提交的正式版本（版本号升序）** |
+| `first_tag_date` | datetime | 该版本的发布时间 |
+| `first_tag_by_date` | str | 按发布时间最早口径的首个包含版本 |
+| `created_at` / `closed_at` | datetime | issue 时间 |
+| `author_association` | str | 上报者身份 |
+
+### `issue_lifecycle.csv` — RQ3 输入（缺陷 issue + 关联）
+
+在 `issues.csv` 基础上去掉 PR、只留 `is_bug`，并合并上表字段，新增：
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `days_to_first_release` | float | 从上报到首个正式版本的天数 |
+| `has_release` | bool | 是否成功关联到发布（False 即生存分析的删失样本） |
+
+### `link_report.json`
+
+关联质量报告：总 issue 数、有修复提交的 issue 数及比例、按来源分布、按年份分布、
+未进入任何发布的修复提交数。**报告必须引用这里的关联率。**
+
+### `dataset_summary.json`
+
+数据规模摘要：issue / PR 数、时间范围、缺陷数、标签覆盖率。
+
+### `rq1_monthly.csv`
+
+| 字段 | 说明 |
+|---|---|
+| `created_at` | 月首日（UTC） |
+| `total` / `bugs` | 当月 issue 总数 / 缺陷数 |
+| `bug_share` | 缺陷占比 |
+| `total_roll12` / `bugs_roll12` | 12 月滚动均值 |
+
+### `rq2_event_windows.csv`
+
+| 字段 | 说明 |
+|---|---|
+| `tag` / `release_date` / `kind` | 发布版本、时间、类型（major/minor/patch） |
+| `week_offset` | 相对发布日的周偏移（-8…+7） |
+| `bug_count` | 该周缺陷 issue 数 |
+| `baseline_weekly_bugs` | 发布前 26 周（剔除窗口）的周均缺陷数 |
+| `ratio` | `bug_count / baseline_weekly_bugs` |
+
+### `rq3_survival_input.csv`
+
+| 字段 | 说明 |
+|---|---|
+| `duration_days` | 生存时长（天） |
+| `event` | 1 = 观察到进入正式版本；0 = 删失 |
+| `snapshot_at` | 快照时间（末次发布） |
+| `group` | `核心成员` / `外部贡献者` |
+| `comments` / `title_len` / `body_len` | 协变量 |
+
+### `rq3_cox_summary.csv`
+
+Cox 模型系数表（`lifelines` 输出），含 `coef`、`exp(coef)`、`p`。

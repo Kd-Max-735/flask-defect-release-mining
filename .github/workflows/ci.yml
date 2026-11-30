@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: 代码风格
+        run: ruff check scripts analysis
+
+      - name: 语法编译
+        run: python -m compileall -q scripts analysis
+
+      # 数据表还没生成时不阻塞：validate 默认把"缺表"当警告
+      - name: 数据与仓库自检
+        run: python -m scripts.validate
+
+      - name: 禁止提交原始数据
+        run: |
+          if git ls-files | grep -qE '^(data/raw/|data/interim/)'; then
+            echo "::error::data/raw 或 data/interim 被提交了。原始数据不入库，请用脚本重建。"
+            git ls-files | grep -E '^(data/raw/|data/interim/)' | head -20
+            exit 1
+          fi
+
+      - name: 禁止提交凭证
+        run: |
+          if git ls-files | grep -qx '\.env'; then
+            echo "::error::.env 被提交了。请移除并立刻吊销对应 token。"
+            exit 1
+          fi

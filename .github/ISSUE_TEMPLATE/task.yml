@@ -1,0 +1,54 @@
+name: 任务
+description: 一个可交付的工作单元（对应里程碑与负责人）
+title: "[任务] "
+labels: ["task"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 目标
+      description: 做完之后能做什么？验收标准是什么？（写"可检验"的标准，不要写"完善分析"）
+      placeholder: |
+        例如：跑通 tag 可达集 + 50 条 issue 的关联，报出关联率数字。
+        验收：命令行输出关联率，且 link_report.json 里有 by_source 分布。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 所属环节
+      options:
+        - 数据采集
+        - 缺陷识别
+        - 时序分析（RQ1/RQ2）
+        - 生命周期分析（RQ3）
+        - 写作与整合
+        - 工程与复现
+    validations:
+      required: true
+
+  - type: dropdown
+    id: milestone
+    attributes:
+      label: 里程碑
+      options:
+        - W1 全链路跑通
+        - W2 数据冻结
+        - W3 分析收尾
+        - W4 整合复现
+    validations:
+      required: true
+
+  - type: input
+    id: due
+    attributes:
+      label: 期望完成日期
+      placeholder: 2026-12-07
+
+  - type: textarea
+    id: risk
+    attributes:
+      label: 风险 / 依赖
+      description: 卡住了会卡住谁？需要谁的输入？
+      placeholder: 例如：依赖 #12 的采集结果；如果关联率低于 30% 需要组内决策。

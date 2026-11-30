@@ -1,0 +1,12 @@
+# CODEOWNERS：指定每个目录的负责人，PR 会自动请求对应 reviewer。
+#
+# 用法：把下面的 @占位符替换为真实 GitHub 用户名后取消注释。
+# 注意：GitHub 上不存在的用户名会产生 "Invalid owner" 警告，所以先留注释。
+#
+# 格式：<路径模式>  <@用户名> [<@用户名> ...]
+#
+# /scripts/            @owner-p1
+# /analysis/           @owner-p3
+# /docs/               @owner-p2
+# /report/             @owner-p1
+# /figures/            @owner-p3
