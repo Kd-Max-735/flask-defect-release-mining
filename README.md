@@ -11,15 +11,18 @@
 
 Flask 是一个维护了 15 年以上、模型成熟的中小型开源项目。我们想知道：**它的缺陷上报和版本发布在时间上到底是什么关系**——是"发布引出缺陷"，还是"缺陷节奏被维护者带宽支配"？
 
-三个研究问题：
+围绕这一主题，项目设置四个研究问题，四名成员各负责一个问题的分析、图表与报告章节，并通过共享数据口径和交叉复核保证结论可比较。
 
-| 编号 | 研究问题 | 核心方法 | 主要产出 |
-|---|---|---|---|
-| **RQ1** | 缺陷上报率随时间如何演化？是否存在结构性拐点？ | 周/月粒度时间序列、变点检测（PELT）、上报行为漂移校正 | 时间序列图 + 拐点清单 |
-| **RQ2** | 发布事件前后，缺陷上报是否存在系统性变化？patch / minor / major 是否不同？ | 事件研究（±8 周窗口）+ 活跃度归一化 | 事件窗口图 + 分组对比表 |
-| **RQ3** | 一条缺陷从被上报到"进入某个正式版本"要多久？受什么因素影响？ | issue → 修复提交 → 首个包含它的 tag 映射；Kaplan–Meier / Cox | 生存曲线 + 影响因素 |
+四个研究问题：
 
-RQ3 是本项目的方法论支点：只有把 **Git 本地历史**（tag、提交图）和 **GitHub Issue** 两边接起来，才能把"缺陷"和"发布"放进同一个时间轴。`git tag --contains` 是这个连接的技术核心。
+| 编号 | 研究问题 | 核心方法 | 主要产出 | 负责人 |
+|---|---|---|---|---|
+| **RQ1** | 缺陷上报率随时间如何演化？是否存在结构性拐点？ | 周/月粒度时间序列、变点检测（PELT）、上报行为漂移校正 | 时间序列图 + 拐点清单 | P1 |
+| **RQ2** | 发布事件前后，缺陷上报量是否存在系统性变化？ | 事件研究（±8 周窗口）、活跃度归一化、安慰剂/稳健性检验 | 事件窗口图 + 总体效应表 | P2 |
+| **RQ3** | patch、minor、major 三类发布对缺陷上报的影响是否不同？ | 按发布类型分层的事件研究、组间差异比较、置信区间估计 | 分组事件图 + 类型对比表 | P3 |
+| **RQ4** | 一条缺陷从被上报到"进入某个正式版本"要多久？受什么因素影响？ | issue → 修复提交 → 首个包含它的 tag 映射；Kaplan–Meier / Cox | 生存曲线 + 影响因素表 | P4 |
+
+RQ4 是本项目的方法论支点：只有把 **Git 本地历史**（tag、提交图）和 **GitHub Issue** 两边接起来，才能把"缺陷"和"发布"放进同一个时间轴。`git tag --contains` 是这个连接的技术核心。
 
 ## 2. 数据来源与口径
 
@@ -51,7 +54,7 @@ RQ3 是本项目的方法论支点：只有把 **Git 本地历史**（tag、提�
 │   ├── interim/               # 中间结果（git-ignored）
 │   └── processed/             # 派生小表（入库，供分析与复核）
 ├── scripts/                   # 数据管线：采集 → 关联 → 建表 → 校验
-├── analysis/                  # 分析脚本（RQ1/RQ2/RQ3），输出到 figures/
+├── analysis/                  # 分析脚本（RQ1/RQ2/RQ3/RQ4），输出到 figures/
 ├── figures/                   # 报告用图（入库）
 ├── report/                    # 报告正文
 └── .github/                   # Issue/PR 模板、CI、CODEOWNERS
@@ -89,7 +92,8 @@ python -m scripts.build_dataset       # 归一化、缺陷识别、生成 proces
 python -m scripts.validate            # 数据自检（--strict 用于结题）
 python -m analysis.01_overview        # 生成 RQ1 图
 python -m analysis.02_release_event_study
-python -m analysis.03_lifecycle_survival
+python -m analysis.03_release_type_compare
+python -m analysis.04_lifecycle_survival
 ```
 
 有 GNU Make 时可用 `make all` / `make collect` / `make analyze`。
@@ -98,19 +102,19 @@ python -m analysis.03_lifecycle_survival
 
 ## 6. 分工与里程碑
 
-| 角色 | 负责 | 主要交付物 |
-|---|---|---|
-| **P1 数据工程** | API 客户端、限流/缓存/断点续采、Git 抽取、Makefile 与 CI、复现测试 | `scripts/`、`MANIFEST.json`、复现说明 |
-| **P2 缺陷识别** | label 归一、关键词规则、人工标注 250 条 + Cohen's κ、抽样验证 | 缺陷判定规则、标注集、κ 报告 |
-| **P3 时序分析** | RQ1（变点）、RQ2（事件研究）、图 | `analysis/01,02`、报告第 5.1–5.2 节 |
-| **P4 生命周期** | issue→commit→tag 关联、RQ3 生存分析 | `analysis/03`、关联率报告、第 5.3 节 |
-| **全员** | 各写自己负责的章节；一人统筹整合与答辩 slides（建议 P1） | 报告、slides |
+| 角色 | 负责研究问题 | 研究任务 | 主要交付物 |
+|---|---|---|---|
+| **P1 数据与时序演化** | **RQ1** | 数据工程基线（API、限流/缓存、Git 抽取、复现）、缺陷上报率时间序列与变点检测 | `scripts/`、`MANIFEST.json`、`analysis/01`、第 5.1 节 |
+| **P2 缺陷识别与发布效应** | **RQ2** | 缺陷判定规则与人工标注（250 条 + Cohen's κ）、发布前后总体事件研究 | 判定规则、标注集、κ 报告、`analysis/02`、第 5.2 节 |
+| **P3 发布类型异质性** | **RQ3** | patch / minor / major 分层、组间差异比较与稳健性检验 | `analysis/03`、分组对比表、第 5.3 节 |
+| **P4 生命周期** | **RQ4** | issue→commit→tag 关联、生存分析与影响因素分析 | `analysis/04`、关联率报告、第 5.4 节 |
+| **全员** | 共同支撑 | 维护数据口径与效度威胁清单；各写本人负责章节；一人统筹整合与答辩 slides（建议 P1） | 报告、slides |
 
 | 周 | 里程碑 | 出口标准 |
 |---|---|---|
 | W1 | 全链路小样本跑通 | 2018 年后子集端到端出图；**关联率试算完成**（<30% 则改用 PR 合并路径为主） |
-| W2 | 数据集 v1 冻结 | 全量 raw + `MANIFEST.json`；标注集与 κ；RQ1/RQ2 初版 |
-| W3 | 分析收尾 | RQ3 完成；图定稿；`threats-to-validity.md` 完稿 |
+| W2 | 数据集 v1 冻结 | 全量 raw + `MANIFEST.json`；标注集与 κ；RQ1/RQ2/RQ3 初版 |
+| W3 | 分析收尾 | RQ4 完成；四个研究问题统一复核；图定稿；`threats-to-validity.md` 完稿 |
 | W4 | 整合与复现 | 报告定稿、slides、全新 clone 复现通过；留 3–4 天 buffer |
 
 ## 7. 协作约定
