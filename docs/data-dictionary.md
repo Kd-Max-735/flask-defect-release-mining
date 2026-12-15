@@ -128,3 +128,15 @@
 ### `rq3_cox_summary.csv`
 
 Cox 模型系数表（`lifelines` 输出），含 `coef`、`exp(coef)`、`p`。
+
+## RQ4 独立采集目录（本地）
+
+目录由 `analysis.rq4.collect --work-dir` 指定。Issue 和 Git CSV 继承上述原始表口径，Git 时间统一为 UTC。新增字段和清单如下。
+
+| 文件 | 字段或内容 |
+|---|---|
+| `git_tags.csv` | `kind` 为 `annotated` / `lightweight`，`is_release` 为 1（正式版本）或 0 |
+| `timeline.jsonl` | 每条 Issue 一行。保留公共 Timeline 字段，并记录 `collected_at`（UTC）、事件 `event_id`、`source_url` 和 `commit_url`（源数据提供时） |
+| `issues_snapshot.json` | Issue/PR 的创建时间截点 `started_at`、列表采集完成时间 `completed_at`、原始行数 `rows`（完成后） |
+| `git_meta.json` | Git 上游地址、HEAD、采集时间、提交和标签数量、浅克隆及对象完整性检查结果 |
+| `MANIFEST.json` / `quality.json` | 快照清单、唯一计数、时间和字段异常、Timeline 覆盖及可追溯示例 |
