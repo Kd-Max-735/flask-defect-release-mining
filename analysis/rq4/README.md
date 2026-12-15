@@ -1,0 +1,19 @@
+# RQ4 数据采集与质量检查
+
+在仓库根目录运行。使用 `requirements-dev.txt`，工作目录使用单独的本地目录。认证沿用已设置的 `GITHUB_TOKEN` 或仓库本地 `.env`。匿名 API 额度适合验证少量数据。
+
+```powershell
+$work = 'D:/path/to/rq4-snapshot'
+python -m analysis.rq4.collect --work-dir $work git
+python -m analysis.rq4.collect --work-dir $work issues
+python -m analysis.rq4.collect --work-dir $work timeline --limit 5
+python -m analysis.rq4.collect --work-dir $work timeline
+python -m analysis.rq4.collect --work-dir $work check
+python -m unittest discover -s tests/rq4 -v
+```
+
+- Issue 列表以采集开始时间限制创建时间，按 GitHub 返回的游标继续翻页。Issue 状态、标签和 Timeline 在各自请求时读取，跨请求快照可能存在时间差。
+- 达到限流或被中断后，用同一目录重跑原命令。缓存分别保存每页响应和续页链接，Timeline 每条 Issue 成功翻完全部页后保存检查点。用新目录采集新的快照。按需使用 `--workers` 提高 Timeline 采集速度，同一快照同时只运行一个 Timeline 命令。
+- Git 抽取复用项目的 Git 采集函数，从本地完整克隆可见的所有引用和标签导出提交。对照 `rev-list --count --all` 校验，并检查父提交和标签目标、运行 `git fsck`。正式 tag 仅包含 `x.y` 和 `x.y.z`，annotated tag 使用打标签时间，lightweight tag 使用目标提交时间。
+- `MANIFEST.json` 记录 Issue/PR 请求窗口、上游 Git HEAD 和 Timeline 覆盖。详细计数、异常时间和记录示例见 `quality.json`。Timeline 覆盖按去重后的真实 Issue 编号计数，成功查询且无保留事件的 Issue 也计入覆盖。
+- 后续阶段从该目录读取 `issues.jsonl`、`timeline.jsonl`、`git_commits.csv`、`git_tags.csv` 和 `upstream/`。数据、缓存和上游仓库均留在工作目录。
