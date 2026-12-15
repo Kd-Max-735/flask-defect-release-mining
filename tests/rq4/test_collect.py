@@ -1,13 +1,15 @@
 """RQ4 数据采集及质量检查的回归测试。"""
 
 import csv
+import io
 import json
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
-from analysis.rq4.collect import CollectionClient, fetch_timeline
+from analysis.rq4.collect import CollectionClient, collect_timeline, fetch_timeline
 from analysis.rq4.quality import read_issues, summarize, utc
 
 
@@ -136,6 +138,23 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(timeline["events"][0]["commit_id"], "a" * 40)
         self.assertTrue(timeline["events"][1]["source_is_pr"])
         self.assertEqual(timeline["events"][1]["source_number"], 2)
+
+    def test_timeline_progress_uses_issue_count(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "issues_snapshot.json").write_text(
+                '{"completed_at": "2026-01-01T00:00:00Z"}', encoding="utf-8"
+            )
+            (root / "issues.jsonl").write_text(
+                '{"number": 1}\n{"number": 2, "pull_request": {}}\n', encoding="utf-8"
+            )
+            output = io.StringIO()
+            with redirect_stdout(output), patch("analysis.rq4.collect.CollectionClient") as client:
+                client.return_value.paginate.return_value = []
+                collect_timeline(root, limit=0)
+                collect_timeline(root, limit=0)
+            self.assertEqual(output.getvalue().splitlines(), ["Timeline 已有 1/1 条"] * 2)
+            client.return_value.paginate.assert_called_once()
 
 
 if __name__ == "__main__":

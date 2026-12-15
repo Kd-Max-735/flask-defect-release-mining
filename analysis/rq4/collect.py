@@ -223,6 +223,7 @@ def collect_timeline(work: Path, limit: int, workers: int = 1) -> None:
                 raise ValueError(f"{path}：无效的 Timeline 检查点")
             done[number] = row
     todo = [n for n, item in issues.items() if "pull_request" not in item and n not in done]
+    total = len(todo) + len(done)
     numbers = sorted(todo)[: limit or None]
     stop = Event()
 
@@ -258,7 +259,7 @@ def collect_timeline(work: Path, limit: int, workers: int = 1) -> None:
             run_batch(numbers)
     finally:
         write_jsonl(work / "timeline.jsonl", (done[n] for n in sorted(done)))
-        print(f"Timeline 已有 {len(done)}/{len(todo) + len(done)} 条")
+        print(f"Timeline 已有 {len(done)}/{total} 条")
 
 
 def collect_history(work: Path) -> None:
