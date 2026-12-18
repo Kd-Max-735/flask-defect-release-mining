@@ -1,0 +1,110 @@
+{
+  "table": "rq3_release_inventory",
+  "description": "RQ3 正式发布清单：共享 RELEASE_TAG_RE 完整匹配的每个正式标签一行，类型由 analysis.release_types 判定。",
+  "protocol_version": "v1.2",
+  "generated_at": "2026-12-18T10:31:56+00:00",
+  "generator": "python -m scripts.build_rq3_release_inventory",
+  "classifier": {
+    "module": "analysis.release_types",
+    "function": "classify_release",
+    "source_sha256": "876420c9a2f8ff0e990445c186ee2e12187c9beccbbd2b50c0fb8954bc6b4f59"
+  },
+  "input": {
+    "path": "data/raw/git_tags.csv",
+    "sha256": "6a0a41ce501b10f78191354f90181a4abcbe4aaf65b8d356dd350591a70da7ff",
+    "bytes": 9337,
+    "rows": 69,
+    "snapshot_created_at": "2026-12-18T10:30:01+00:00",
+    "git_meta": {
+      "remote": "https://github.com/pallets/flask.git",
+      "head_sha": "49943b5a94413a530761350f04e896f76e8d620e",
+      "head_describe": "3.1.3-103-g49943b5a",
+      "tag_count": 69,
+      "commit_count": 5607,
+      "cloned_at": "2026-12-18T10:30:01+00:00"
+    }
+  },
+  "summary": {
+    "raw_tag_count": 69,
+    "formal_tag_count": 60,
+    "excluded_nonformal_count": 9,
+    "duplicate_tag_count": 0,
+    "excluded_nonformal_tags": [
+      "0.12.x",
+      "1.0.x",
+      "1.1.x",
+      "2.0.0rc1",
+      "2.0.0rc2",
+      "2.0.x",
+      "2.1.x",
+      "2.2.x",
+      "2.3.x"
+    ],
+    "counts_by_kind": {
+      "major": 3,
+      "minor": 17,
+      "patch": 40
+    },
+    "counts_by_year": {
+      "2010": 8,
+      "2011": 4,
+      "2012": 2,
+      "2013": 2,
+      "2016": 3,
+      "2017": 2,
+      "2018": 5,
+      "2019": 4,
+      "2020": 2,
+      "2021": 5,
+      "2022": 8,
+      "2023": 8,
+      "2024": 4,
+      "2025": 2,
+      "2026": 1
+    },
+    "counts_by_kind_year": {
+      "major": {
+        "2018": 1,
+        "2021": 1,
+        "2023": 1
+      },
+      "minor": {
+        "2010": 6,
+        "2011": 2,
+        "2012": 1,
+        "2013": 1,
+        "2016": 2,
+        "2019": 1,
+        "2022": 2,
+        "2023": 1,
+        "2024": 1
+      },
+      "patch": {
+        "2010": 2,
+        "2011": 2,
+        "2012": 1,
+        "2013": 1,
+        "2016": 1,
+        "2017": 2,
+        "2018": 4,
+        "2019": 3,
+        "2020": 2,
+        "2021": 4,
+        "2022": 6,
+        "2023": 6,
+        "2024": 3,
+        "2025": 2,
+        "2026": 1
+      }
+    }
+  },
+  "columns": {
+    "tag": "原始正式标签字符串；一 formal tag 一行，唯一",
+    "release_date": "tag.creator_date 归一后的 UTC 时刻，ISO 8601（Z 结尾）",
+    "release_year": "release_date 的 UTC 年份（用于年度计数）",
+    "version_major": "补全后的整数三元组 (x, y, z) 的 x",
+    "version_minor": "补全后的整数三元组 (x, y, z) 的 y（两段式 x.y 的 y）",
+    "version_patch": "补全后的整数三元组 (x, y, z) 的 z（两段式补 0）",
+    "kind": "按协议 §3.3 判定的发布类型：major / minor / patch 三者之一"
+  }
+}
