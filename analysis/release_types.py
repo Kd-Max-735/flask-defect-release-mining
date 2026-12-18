@@ -11,11 +11,15 @@
 from __future__ import annotations
 
 import re
-from typing import TypeAlias
+from typing import Literal, TypeAlias
 
 from scripts.config import RELEASE_TAG_RE
 
 ReleaseVersion: TypeAlias = tuple[int, int, int]
+ReleaseType: TypeAlias = Literal["major", "minor", "patch"]
+
+#: 类型遍历顺序固定为 major → minor → patch（协议 §5.2），不按结果重排。
+RELEASE_TYPES: tuple[ReleaseType, ...] = ("major", "minor", "patch")
 
 _RELEASE_TAG_PATTERN = re.compile(RELEASE_TAG_RE)
 
@@ -52,3 +56,24 @@ def parse_release_tag(tag: object) -> ReleaseVersion:
         parts.append(0)
     x, y, z = parts
     return (x, y, z)
+
+
+def classify_release(tag: object) -> ReleaseType:
+    """按协议 v1.1 §3.3 的语法规则判定正式发布类型。
+
+    两段式先补成 ``(x, y, 0)``；补全后 ``y == 0 且 z == 0`` 为 ``major``，
+    ``z == 0 且 y > 0`` 为 ``minor``，``z > 0`` 为 ``patch``。
+    判定完全不看发布日期先后、提交内容或版本号的大小顺序；非法、预发布或
+    非字符串输入抛出 ``ValueError``，绝不静默落回 ``patch``。
+    """
+
+    _, y, z = parse_release_tag(tag)
+    if y == 0 and z == 0:
+        return "major"
+    if z == 0:
+        return "minor"
+    return "patch"
+
+
+#: 与计划中的 ``release_types`` 函数名保持同一入口；两者是同一个函数对象。
+release_types = classify_release
