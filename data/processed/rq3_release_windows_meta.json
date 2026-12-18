@@ -1,0 +1,315 @@
+{
+  "table": "rq3_release_windows",
+  "description": "RQ3 发布类型事件窗口底表：仅纳入主分析的正式 release × 16 个 UTC 周桶；kind 取共享分类器。",
+  "protocol_version": "v1.3",
+  "generated_at": "2026-12-18T10:52:03+00:00",
+  "generator": "python -m scripts.build_rq3_release_windows",
+  "window": {
+    "offsets": [
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "n_offsets": 16,
+    "window_weeks": 8,
+    "baseline_weeks": 26,
+    "baseline_buckets": 18,
+    "analysis_start": "2015-01-01T00:00:00Z",
+    "week_definition": "UTC 的 7×24 小时；第 k 桶 [anchor+k周, anchor+(k+1)周)，左闭右开"
+  },
+  "classification": {
+    "module": "analysis.release_types",
+    "function": "classify_release",
+    "source_sha256": "f27eabc1e2731532a16b8048a18d4646f085ba50a3badc2c5b0f93064f251f36",
+    "p2_kind_reclassified_count": 2,
+    "p2_kind_reclassified": [
+      {
+        "tag": "0.11",
+        "kind_p2": "patch",
+        "kind": "minor"
+      },
+      {
+        "tag": "0.12",
+        "kind_p2": "patch",
+        "kind": "minor"
+      }
+    ],
+    "note": "kind 列已改用共享分类器；P2 原值仅保留在对账字段 kind_p2。"
+  },
+  "coverage": {
+    "c_start": "2010-04-13T03:31:11Z",
+    "c_end": "2026-12-18T10:48:48Z",
+    "c_start_derivation": "MANIFEST.issues.first_created_at：快照中最早 issue 的创建时间",
+    "c_end_derivation": "MANIFEST.issues.collected_at：issues 列表采集完成的 UTC 时间",
+    "criterion": "C_start <= anchor - 26 周 且 C_end >= anchor + 8 周"
+  },
+  "is_bug_rule": {
+    "source": "scripts/build_dataset.py（仓库既有共享实现）",
+    "source_sha256": "82a26398ba47f36dd98824ee7187de06662ec0bdaa6cf22d3e22ee32b1e7b629",
+    "definition": "有标签时用 is_bug_label，否则用标题关键词 is_bug_keyword（docs/methodology.md §4）",
+    "eligible_issue_count": 698,
+    "confirmed_by_p2": false,
+    "status": "P2 冻结 is_bug 版本未交付；P3 本地重建使用仓库既有实现，不是 P2 确认的冻结版本"
+  },
+  "inputs": {
+    "rq2_event_windows": {
+      "path": "data/processed/rq2_event_windows.csv",
+      "sha256": "d56a940ae017c5d91ac5fb38568858cbd4a457c3374d09d4f69fea1b0dc01209",
+      "bytes": 38100,
+      "rows": 704,
+      "releases": 44
+    },
+    "issues": {
+      "path": "data/processed/issues.csv",
+      "sha256": "3413dc00657a19e885b60871e35fa03ccde5788600362bcb0bf2f8a0bf870944",
+      "bytes": 880266,
+      "rows": 5659
+    },
+    "release_inventory": {
+      "path": "data/processed/rq3_release_inventory.csv",
+      "sha256": "89bb0c74de17ba003aa718dcdb3c95de3abb5a0ce74f64131cc00da3f22860a7",
+      "bytes": 2714,
+      "rows": 60
+    },
+    "snapshot_manifest": {
+      "path": "data/raw/MANIFEST.json",
+      "sha256": "4c4983b638cd4ac6ceca4eed4de732ba1783518e0b45e652660ee1c5a21150b5",
+      "bytes": 682,
+      "issues": {
+        "file": "issues.jsonl",
+        "state": "all",
+        "issues": 2784,
+        "pull_requests": 2875,
+        "first_created_at": "2010-04-13T03:31:11Z",
+        "last_created_at": "2026-12-17T10:08:25Z",
+        "collected_at": "2026-12-18T10:48:48+00:00"
+      },
+      "git": {
+        "remote": "https://github.com/pallets/flask.git",
+        "head_sha": "49943b5a94413a530761350f04e896f76e8d620e",
+        "head_describe": "3.1.3-103-g49943b5a",
+        "tag_count": 69,
+        "commit_count": 5607,
+        "cloned_at": "2026-12-18T10:30:01+00:00"
+      }
+    },
+    "raw_issues_snapshot": {
+      "path": "data/raw/issues.jsonl",
+      "sha256": "48e4d87ac8ec2f086468f8c2f1c16caf06cb4497b9e3afc776f75446859fe504",
+      "bytes": 27372655,
+      "tracked": false,
+      "rows": 5659
+    }
+  },
+  "summary": {
+    "formal_tags_total": 60,
+    "background_before_2015": 16,
+    "candidates_ge_2015": 44,
+    "included_releases": 44,
+    "excluded_releases": 0,
+    "window_rows": 704,
+    "counts_by_kind": {
+      "major": 3,
+      "minor": 7,
+      "patch": 34
+    },
+    "rows_by_kind": {
+      "major": 48,
+      "minor": 112,
+      "patch": 544
+    },
+    "bug_count_total": 869,
+    "bug_count_by_kind": {
+      "major": 78,
+      "minor": 119,
+      "patch": 672
+    },
+    "baseline_nonpositive_count": 0,
+    "baseline_lt_1_count": 28,
+    "notes": "baseline < 1 的 release 主分析仍纳入（D8 R3 才做敏感性排除）。"
+  },
+  "included_tags": [
+    "0.11",
+    "0.11.1",
+    "0.12",
+    "0.12.1",
+    "0.12.2",
+    "0.12.3",
+    "1.0",
+    "0.12.4",
+    "1.0.1",
+    "1.0.2",
+    "1.0.3",
+    "1.0.4",
+    "1.1.0",
+    "1.1.1",
+    "0.12.5",
+    "1.1.2",
+    "2.0.0",
+    "1.1.3",
+    "1.1.4",
+    "2.0.1",
+    "2.0.2",
+    "2.0.3",
+    "2.1.0",
+    "2.1.1",
+    "2.1.2",
+    "2.1.3",
+    "2.2.0",
+    "2.2.1",
+    "2.2.2",
+    "2.2.3",
+    "2.2.4",
+    "2.3.0",
+    "2.3.1",
+    "2.3.2",
+    "2.2.5",
+    "2.3.3",
+    "3.0.0",
+    "3.0.1",
+    "3.0.2",
+    "3.0.3",
+    "3.1.0",
+    "3.1.1",
+    "3.1.2",
+    "3.1.3"
+  ],
+  "exclusions": [],
+  "background": [
+    {
+      "tag": "0.1",
+      "release_date": "2010-04-16T12:25:24Z",
+      "kind": "minor",
+      "reason": "before_2015_background"
+    },
+    {
+      "tag": "0.2",
+      "release_date": "2010-05-11T23:30:10Z",
+      "kind": "minor",
+      "reason": "before_2015_background"
+    },
+    {
+      "tag": "0.3",
+      "release_date": "2010-05-27T23:18:29Z",
+      "kind": "minor",
+      "reason": "before_2015_background"
+    },
+    {
+      "tag": "0.3.1",
+      "release_date": "2010-05-28T19:21:28Z",
+      "kind": "patch",
+      "reason": "before_2015_background"
+    },
+    {
+      "tag": "0.4",
+      "release_date": "2010-06-18T15:13:32Z",
+      "kind": "minor",
+      "reason": "before_2015_background"
+    },
+    {
+      "tag": "0.5",
+      "release_date": "2010-07-06T14:25:44Z",
+      "kind": "minor",
+      "reason": "before_2015_background"
+    },
+    {
+      "tag": "0.6",
+      "release_date": "2010-07-27T12:38:59Z",
+      "kind": "minor",
+      "reason": "before_2015_background"
+    },
+    {
+      "tag": "0.6.1",
+      "release_date": "2010-12-31T14:21:46Z",
+      "kind": "patch",
+      "reason": "before_2015_background"
+    },
+    {
+      "tag": "0.7",
+      "release_date": "2011-06-28T12:36:52Z",
+      "kind": "minor",
+      "reason": "before_2015_background"
+    },
+    {
+      "tag": "0.7.1",
+      "release_date": "2011-06-29T16:37:22Z",
+      "kind": "patch",
+      "reason": "before_2015_background"
+    },
+    {
+      "tag": "0.7.2",
+      "release_date": "2011-07-06T08:19:27Z",
+      "kind": "patch",
+      "reason": "before_2015_background"
+    },
+    {
+      "tag": "0.8",
+      "release_date": "2011-09-29T21:34:02Z",
+      "kind": "minor",
+      "reason": "before_2015_background"
+    },
+    {
+      "tag": "0.8.1",
+      "release_date": "2012-07-01T11:08:38Z",
+      "kind": "patch",
+      "reason": "before_2015_background"
+    },
+    {
+      "tag": "0.9",
+      "release_date": "2012-07-01T11:12:36Z",
+      "kind": "minor",
+      "reason": "before_2015_background"
+    },
+    {
+      "tag": "0.10",
+      "release_date": "2013-06-13T08:35:35Z",
+      "kind": "minor",
+      "reason": "before_2015_background"
+    },
+    {
+      "tag": "0.10.1",
+      "release_date": "2013-06-14T08:54:07Z",
+      "kind": "patch",
+      "reason": "before_2015_background"
+    }
+  ],
+  "reconciliation": {
+    "ok": true,
+    "table_releases": 44,
+    "table_rows": 704,
+    "table_total_bug_count": 869,
+    "recounted_total_bug_count": 869,
+    "table_bug_count_by_kind": {
+      "major": 78,
+      "minor": 119,
+      "patch": 672
+    },
+    "recounted_bug_count_by_kind": {
+      "major": 78,
+      "minor": 119,
+      "patch": 672
+    }
+  },
+  "columns": {
+    "tag": "共享 RELEASE_TAG_RE 的正式发布标签；每 tag 16 行",
+    "release_date": "tag.creator_date 的 UTC 锚点，ISO 8601（Z 结尾）",
+    "kind": "共享 analysis.release_types.classify_release 判定的 major / minor / patch",
+    "week_offset": "相对发布锚点的周偏移，-8…+7 共 16 个 UTC 半开周桶",
+    "bug_count": "该周桶内 kind == issue 且 is_bug 为真的 issue 数（不含 PR）",
+    "baseline_weekly_bugs": "基线窗 -26…-9 共 18 周的周均缺陷数（取自 P2 窗口表）",
+    "ratio": "bug_count / baseline_weekly_bugs（取自 P2 窗口表；基线为 0 时为空）"
+  }
+}
