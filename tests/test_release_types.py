@@ -2,7 +2,13 @@
 
 import unittest
 
-from analysis.release_types import is_release_tag, parse_release_tag
+from analysis.release_types import (
+    RELEASE_TYPES,
+    classify_release,
+    is_release_tag,
+    parse_release_tag,
+    release_types,
+)
 
 
 class ReleaseTagFilteringTests(unittest.TestCase):
@@ -69,3 +75,63 @@ class ReleaseTagParsingTests(unittest.TestCase):
             with self.subTest(value=value):
                 with self.assertRaises(ValueError):
                     parse_release_tag(value)
+
+
+class ReleaseTypeClassificationTests(unittest.TestCase):
+    def test_two_and_three_segment_major_tags(self):
+        for tag in ("2.0", "2.0.0", "1.0.0", "0.0.0", "10.0"):
+            with self.subTest(tag=tag):
+                self.assertEqual(classify_release(tag), "major")
+
+    def test_two_and_three_segment_minor_tags(self):
+        for tag in ("0.10", "2.1", "2.1.0", "0.10.0", "0.9"):
+            with self.subTest(tag=tag):
+                self.assertEqual(classify_release(tag), "minor")
+
+    def test_patch_tags_require_nonzero_patch_component(self):
+        for tag in ("2.0.1", "0.0.1", "2.1.3", "0.0.2"):
+            with self.subTest(tag=tag):
+                self.assertEqual(classify_release(tag), "patch")
+
+    def test_major_check_requires_both_minor_and_patch_zero(self):
+        for tag in ("2.1.0", "2.0.1", "2.1.1"):
+            with self.subTest(tag=tag):
+                self.assertNotEqual(classify_release(tag), "major")
+
+    def test_classification_uses_version_syntax_not_call_order_or_date(self):
+        # 子版本号按十进制整数理解；"0.10" 是 minor，不应被当字符串或日期排序。
+        self.assertEqual(classify_release("0.10"), "minor")
+        self.assertEqual(classify_release("0.9"), "minor")
+        self.assertEqual(classify_release("10.0.0"), "major")
+        # 同一标签先判定/后判定都返回同一结果，函数不持有发布日期或顺序状态。
+        self.assertEqual(classify_release("2.0"), classify_release("2.0"))
+        self.assertEqual(classify_release("0.10"), classify_release("0.10"))
+        self.assertEqual(classify_release("2.0.1"), classify_release("2.0.1"))
+
+    def test_invalid_or_prerelease_input_raises_instead_of_falling_back_to_patch(self):
+        tags = (
+            "1.0rc1",
+            "2.0.0b1",
+            "2.0.0-dev",
+            "0.10-dev",
+            "2.0.0-alpha",
+            "v2.0.0",
+            "2",
+            "2.0.0.1",
+            "2..0",
+            "",
+        )
+        for tag in tags:
+            with self.subTest(tag=tag):
+                with self.assertRaises(ValueError):
+                    classify_release(tag)
+
+    def test_non_string_input_is_rejected(self):
+        for value in (None, 2.0, b"2.0"):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    classify_release(value)
+
+    def test_public_classifier_is_single_entry_with_fixed_type_order(self):
+        self.assertIs(release_types, classify_release)
+        self.assertEqual(RELEASE_TYPES, ("major", "minor", "patch"))
