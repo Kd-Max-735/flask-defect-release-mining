@@ -6,6 +6,7 @@
   即 ``x.y`` 或 ``x.y.z``；预发布、带前缀、带后缀或段数不符的输入一律拒绝。
 * 解析时把两段式 ``x.y`` 补成整数三元组 ``(x, y, 0)``，三段式原样解析。
 * 只做语法层面的整数解析，不读取发布日期、提交内容或标签数量。
+* ``legacy_release_kind`` 只冻结 P2 旧实现供 D2 对账与 D8 R5 敏感性使用，不是主分类。
 """
 
 from __future__ import annotations
@@ -77,3 +78,22 @@ def classify_release(tag: object) -> ReleaseType:
 
 #: 与计划中的 ``release_types`` 函数名保持同一入口；两者是同一个函数对象。
 release_types = classify_release
+
+
+def legacy_release_kind(tag: str) -> ReleaseType:
+    """冻结的旧实现快照，仅供 D2 对账与 D8 R5 替代分类敏感性使用。
+
+    逐字保留 ``main@be5215a`` 中 ``analysis/02_release_event_study.py::release_kind``
+    的判定条件（与当前 ``main`` 版本一致）：两段式 ``x.y (y>0)`` 因未补 ``.0``
+    而落入 ``patch``。旧函数不校验正式标签格式，调用方只应传入正式标签；
+    **主口径必须使用 ``classify_release``，不得用本函数替换**。
+    """
+
+    parts = [int(part) for part in tag.split(".")]
+    if len(parts) == 3 and parts[1] == 0 and parts[2] == 0:
+        return "major"
+    if len(parts) >= 2 and parts[1] == 0 and len(parts) == 2:
+        return "major"
+    if len(parts) == 3 and parts[2] == 0:
+        return "minor"
+    return "patch"
