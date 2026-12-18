@@ -17,3 +17,23 @@ python -m unittest discover -s tests/rq4 -v
 - Git 抽取复用项目的 Git 采集函数，从本地完整克隆可见的所有引用和标签导出提交。对照 `rev-list --count --all` 校验，并检查父提交和标签目标、运行 `git fsck`。正式 tag 仅包含 `x.y` 和 `x.y.z`，annotated tag 使用打标签时间，lightweight tag 使用目标提交时间。
 - `MANIFEST.json` 记录 Issue/PR 请求窗口、上游 Git HEAD 和 Timeline 覆盖。详细计数、异常时间和记录示例见 `quality.json`。Timeline 覆盖按去重后的真实 Issue 编号计数，成功查询且无保留事件的 Issue 也计入覆盖。
 - 后续阶段从该目录读取 `issues.jsonl`、`timeline.jsonl`、`git_commits.csv`、`git_tags.csv` 和 `upstream/`。数据、缓存和上游仓库均留在工作目录。
+
+## Issue → 修复提交关联
+
+```powershell
+python -m analysis.rq4.linkage --work-dir $work
+```
+
+若本地还没有被 Timeline 引用的 PR 详情，可配置只读 `GITHUB_TOKEN` 后运行：
+
+```powershell
+python -m analysis.rq4.linkage --work-dir $work --fetch-pr-details
+```
+
+只补采被引用 PR 的状态、合并 SHA、目标仓库和从 PR 正文解析出的关闭 Issue 编号，不保存正文或用户信息。分析输出写入 `data/processed/rq4/`。缺少 P2 正式缺陷编号时，范围为探索性全体非 PR Issue；接入正式缺陷编号时使用 JSON 数组运行：
+
+```powershell
+python -m analysis.rq4.linkage --work-dir $work --defects-file path/to/defect_issue_numbers.json
+```
+
+候选表保留所有证据和 SHA 验证状态。最终表对多项不同的高可信 SHA 标记歧义，且不选择 Issue 当前仍打开或重新打开后缺少新修复证据的旧候选。
