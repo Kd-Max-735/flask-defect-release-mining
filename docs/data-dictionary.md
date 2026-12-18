@@ -115,6 +115,20 @@
 | `baseline_weekly_bugs` | 发布前 26 周（剔除窗口）的周均缺陷数 |
 | `ratio` | `bug_count / baseline_weekly_bugs` |
 
+### `rq3_release_inventory.csv` — RQ3 正式发布清单（D2 R3）
+
+由 `python -m scripts.build_rq3_release_inventory` 从本地冻结的 `data/raw/git_tags.csv` 生成；只含完全匹配共享 `RELEASE_TAG_RE` 的正式标签，一个标签一行，按 `release_date` UTC 升序、`tag` 升序排列。非正式标签不进入本表，只在伴随的 `rq3_release_inventory_meta.json` 中列出。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `tag` | str | 原始正式标签，如 `2.0`、`2.0.0`、`0.10`；唯一 |
+| `release_date` | datetime | `tag.creator_date` 归一后的 UTC 时刻，ISO 8601（`Z` 结尾） |
+| `release_year` | int | `release_date` 的 UTC 年份，用于类型/年份计数 |
+| `version_major` / `version_minor` / `version_patch` | int | 补全后的整数三元组 `(x, y, z)`；两段式 `x.y` 的 `z` 补 0 |
+| `kind` | str | `major` / `minor` / `patch` 三者之一，由 `analysis.release_types.classify_release` 判定 |
+
+伴随文件 `rq3_release_inventory_meta.json` 记录输入 `git_tags.csv` 的 SHA-256 与行数、`git_meta.json`（上游 remote/HEAD/采集时间/tag 与 commit 数）、分类器源码 SHA-256、各类型计数、各年份计数、类型×年份计数及被排除的非正式标签名单。
+
 ### `rq3_survival_input.csv`
 
 | 字段 | 说明 |
