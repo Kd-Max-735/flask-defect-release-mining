@@ -139,4 +139,19 @@ Cox 模型系数表（`lifelines` 输出），含 `coef`、`exp(coef)`、`p`。
 | `timeline.jsonl` | 每条 Issue 一行。保留公共 Timeline 字段，并记录 `collected_at`（UTC）、事件 `event_id`、`source_url` 和 `commit_url`（源数据提供时） |
 | `issues_snapshot.json` | Issue/PR 的创建时间截点 `started_at`、列表采集完成时间 `completed_at`、原始行数 `rows`（完成后） |
 | `git_meta.json` | Git 上游地址、HEAD、采集时间、提交和标签数量、浅克隆及对象完整性检查结果 |
+| `pull_requests.jsonl` | 仅保留按需补采的 PR 编号、状态、合并时间、`merge_commit_sha`、目标仓库、PR 正文中明确关闭的 Issue 编号及采集时间；不保留正文和用户资料 |
 | `MANIFEST.json` / `quality.json` | 快照清单、唯一计数、时间和字段异常、Timeline 覆盖及可追溯示例 |
+
+## data/processed/rq4/（入库）
+
+### `issue_fix_candidates.csv`
+
+每行保留一个 Issue、SHA、证据类型及 PR 的候选关系，包括无法验证的候选。字段包括 `issue_number`、`fix_sha`、`fix_time`、`pr_number`、`evidence_type`、`confidence`、`candidate_status`、`evidence_time` 和 `reason`。缺失或不属于上游历史的 SHA 不得进入最终选择。
+
+### `issue_fix_links.csv`
+
+每个纳入范围的非 PR Issue 一行。含 `issue_number`、`sample_scope`、`fix_sha`、`fix_time`、`pr_number`、`evidence_type`、`confidence`、`linkage_status`、候选数量和选择理由。多项不同的高可信 SHA 标记为 `ambiguous` 并留空最终 SHA。正式 P2 缺陷编号尚未提供时，`sample_scope` 为 `exploratory_all_issues`。
+
+### `linkage_summary.json`
+
+记录分母口径、成功关联率、高可信关联数、多候选、未关联、重新打开、缺少数据及证据类型和状态分布。关联率分母为 `issue_fix_links.csv` 纳入的非 PR Issue 数量。
