@@ -2,12 +2,12 @@
   "table": "rq3_release_inventory",
   "description": "RQ3 正式发布清单：共享 RELEASE_TAG_RE 完整匹配的每个正式标签一行，类型由 analysis.release_types 判定。",
   "protocol_version": "v1.2",
-  "generated_at": "2026-12-18T10:31:56+00:00",
+  "generated_at": "2026-12-18T10:33:41+00:00",
   "generator": "python -m scripts.build_rq3_release_inventory",
   "classifier": {
     "module": "analysis.release_types",
     "function": "classify_release",
-    "source_sha256": "876420c9a2f8ff0e990445c186ee2e12187c9beccbbd2b50c0fb8954bc6b4f59"
+    "source_sha256": "f27eabc1e2731532a16b8048a18d4646f085ba50a3badc2c5b0f93064f251f36"
   },
   "input": {
     "path": "data/raw/git_tags.csv",

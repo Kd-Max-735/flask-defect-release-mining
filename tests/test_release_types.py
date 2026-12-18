@@ -6,6 +6,7 @@ from analysis.release_types import (
     RELEASE_TYPES,
     classify_release,
     is_release_tag,
+    legacy_release_kind,
     parse_release_tag,
     release_types,
 )
@@ -135,3 +136,20 @@ class ReleaseTypeClassificationTests(unittest.TestCase):
     def test_public_classifier_is_single_entry_with_fixed_type_order(self):
         self.assertIs(release_types, classify_release)
         self.assertEqual(RELEASE_TYPES, ("major", "minor", "patch"))
+
+
+class LegacyReleaseKindSnapshotTests(unittest.TestCase):
+    def test_legacy_agrees_on_three_segment_and_two_segment_zero_patch_tags(self):
+        for tag in ("2.0", "2.0.0", "1.0.0", "0.10.0", "2.1.0", "2.0.1", "0.0.1"):
+            with self.subTest(tag=tag):
+                self.assertEqual(legacy_release_kind(tag), classify_release(tag))
+
+    def test_legacy_misclassifies_two_segment_nonzero_minor_as_patch(self):
+        for tag in ("0.1", "0.9", "0.10", "0.11", "0.12", "2.1"):
+            with self.subTest(tag=tag):
+                self.assertEqual(classify_release(tag), "minor")
+                self.assertEqual(legacy_release_kind(tag), "patch")
+
+    def test_legacy_two_segment_with_zero_minor_is_major(self):
+        self.assertEqual(legacy_release_kind("2.0"), "major")
+        self.assertEqual(legacy_release_kind("2.0.0"), "major")
