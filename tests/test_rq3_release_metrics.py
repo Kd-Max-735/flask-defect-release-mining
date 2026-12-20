@@ -18,6 +18,7 @@
 from __future__ import annotations
 
 import json
+import math
 import unittest
 from pathlib import Path
 
@@ -28,6 +29,7 @@ from analysis.release_windows import EXPECTED_OFFSETS
 from analysis.rq3_release_metrics import (
     METRIC_COLUMNS,
     SUMMARY_COLUMNS,
+    MetricsInputError,
     release_level_metrics,
     summarize_release_types,
 )
@@ -205,6 +207,232 @@ class SummarizeReleaseTypesGoldenTests(unittest.TestCase):
                     self.assertAlmostEqual(
                         getattr(row, metric), expected[metric], places=12
                     )
+
+
+def set_cell(
+    frame: pd.DataFrame, tag: str, offset: int, column: str, value: object
+) -> pd.DataFrame:
+    """复制金样表并改一个单元格，避免就地修改影响其它断言。"""
+
+    result = frame.copy(deep=True)
+    mask = (result["tag"] == tag) & (result["week_offset"] == offset)
+    if int(mask.sum()) != 1:
+        raise AssertionError(f"金样中 tag={tag!r}, offset={offset} 不唯一")
+    result[column] = result[column].astype(object)
+    result.loc[mask, column] = value
+    return result
+
+
+class ReleaseLevelMetricsContractTests(unittest.TestCase):
+    """R2：异常与边界输入必须可定位地报错，不静默补零或删除。"""
+
+    def assert_metrics_error(self, frame: pd.DataFrame, *fragments: str) -> None:
+        with self.assertRaises(MetricsInputError) as caught:
+            release_level_metrics(frame)
+        message = str(caught.exception)
+        for fragment in fragments:
+            self.assertIn(fragment, message)
+
+    def test_missing_required_column_is_named(self):
+        frame = golden_windows().drop(columns=["bug_count"])
+        self.assert_metrics_error(frame, "bug_count")
+
+    def test_empty_windows_are_rejected(self):
+        frame = pd.DataFrame(columns=list(WINDOW_COLUMNS))
+        self.assert_metrics_error(frame, "没有数据行")
+
+    def test_missing_week_offset_is_rejected_with_tag_and_offset(self):
+        frame = golden_windows()
+        frame = frame.drop(frame.index[(frame["tag"] == "2.1.0") & (frame["week_offset"] == 7)])
+        self.assert_metrics_error(frame, "'2.1.0'", "缺少 [7]")
+
+    def test_duplicate_week_offset_is_rejected_with_tag_and_offset(self):
+        frame = golden_windows()
+        frame = pd.concat([frame, frame.iloc[[0]]], ignore_index=True)
+        self.assert_metrics_error(frame, "'2.0.0'", "重复 [-8]")
+
+    def test_out_of_window_offset_is_rejected_as_extra(self):
+        frame = set_cell(golden_windows(), "2.1.1", 7, "week_offset", 8)
+        self.assert_metrics_error(frame, "'2.1.1'", "多出 [8]", "缺少 [7]")
+
+    def test_missing_bug_count_is_not_treated_as_zero(self):
+        frame = set_cell(golden_windows(), "2.0.0", -8, "bug_count", float("nan"))
+        self.assert_metrics_error(frame, "'2.0.0'", "bug_count", "缺失")
+
+    def test_non_integer_negative_or_boolean_bug_count_is_rejected(self):
+        for value in (-1, 1.5, True):
+            with self.subTest(value=value):
+                frame = set_cell(golden_windows(), "2.0.0", -8, "bug_count", value)
+                self.assert_metrics_error(frame, "'2.0.0'", "bug_count")
+
+    def test_zero_negative_or_missing_baseline_is_rejected_not_dropped(self):
+        for value in (0.0, -1.0, float("nan")):
+            with self.subTest(value=value):
+                frame = set_cell(
+                    golden_windows(), "2.1.0", -8, "baseline_weekly_bugs", value
+                )
+                self.assert_metrics_error(frame, "'2.1.0'", "baseline_weekly_bugs")
+        self.assert_metrics_error(
+            set_cell(golden_windows(), "2.1.0", -8, "baseline_weekly_bugs", 0.0),
+            "正数",
+        )
+
+    def test_baseline_must_be_constant_within_a_release(self):
+        frame = set_cell(
+            golden_windows(), "2.0.0", 0, "baseline_weekly_bugs", 2.5
+        )
+        self.assert_metrics_error(
+            frame, "'2.0.0'", "baseline_weekly_bugs", "不一致"
+        )
+
+    def test_invalid_or_inconsistent_kind_is_rejected(self):
+        invalid = golden_windows()
+        invalid["kind"] = invalid["kind"].astype(object)
+        invalid.loc[invalid["tag"] == "2.0.0", "kind"] = "pr"
+        self.assert_metrics_error(invalid, "'2.0.0'", "kind 必须是", "'pr'")
+
+        inconsistent = set_cell(golden_windows(), "2.0.0", 0, "kind", "patch")
+        self.assert_metrics_error(inconsistent, "'2.0.0'", "kind", "不一致")
+
+    def test_naive_or_inconsistent_release_date_is_rejected(self):
+        naive = golden_windows()
+        naive["release_date"] = naive["release_date"].astype(object)
+        naive.loc[naive["tag"] == "2.1.0", "release_date"] = "2024-03-01 00:00:00"
+        self.assert_metrics_error(naive, "'2.1.0'", "release_date", "必须带时区")
+
+        inconsistent = set_cell(
+            golden_windows(), "2.0.0", 0, "release_date", "2024-01-02T00:00:00Z"
+        )
+        self.assert_metrics_error(inconsistent, "'2.0.0'", "release_date", "不一致")
+
+    def test_blank_or_non_string_tag_is_rejected(self):
+        for value in ("   ", None, 123):
+            with self.subTest(value=value):
+                frame = set_cell(golden_windows(), "2.0.0", -8, "tag", value)
+                self.assert_metrics_error(frame, "tag")
+
+    def test_stored_ratio_must_be_present_finite_and_consistent(self):
+        for value in (float("nan"), float("inf"), 999.0):
+            with self.subTest(value=value):
+                frame = set_cell(golden_windows(), "2.0.0", -8, "ratio", value)
+                self.assert_metrics_error(frame, "'2.0.0'", "ratio")
+        mismatched = set_cell(golden_windows(), "2.0.0", -8, "ratio", 999.0)
+        self.assert_metrics_error(mismatched, "不一致")
+
+    def test_ratio_column_is_optional_and_recomputed_from_counts_and_baseline(self):
+        without_ratio = golden_windows().drop(columns=["ratio"])
+        result = release_level_metrics(without_ratio)
+        pd.testing.assert_frame_equal(result, golden_metrics())
+
+    def test_input_is_not_mutated_and_output_is_deterministic(self):
+        frame = golden_windows()
+        before = frame.copy(deep=True)
+        first = release_level_metrics(frame)
+        second = release_level_metrics(frame)
+        pd.testing.assert_frame_equal(frame, before)
+        pd.testing.assert_frame_equal(first, second)
+        self.assertEqual(first.index.tolist(), [0, 1, 2])
+
+
+def hand_written_metrics() -> pd.DataFrame:
+    """6 个合成 release 的 release 级表，用来单独检查汇总的等权算术。"""
+
+    return pd.DataFrame(
+        [
+            {"tag": "maj-1", "kind": "major", "pre": 1.0, "post": 3.0, "delta": 2.0},
+            {"tag": "min-1", "kind": "minor", "pre": 0.0, "post": 2.0, "delta": 2.0},
+            {"tag": "min-2", "kind": "minor", "pre": 2.0, "post": 2.0, "delta": 0.0},
+            {"tag": "pat-1", "kind": "patch", "pre": 1.0, "post": 2.0, "delta": 1.0},
+            {"tag": "pat-2", "kind": "patch", "pre": 2.0, "post": 4.0, "delta": 2.0},
+            {"tag": "pat-3", "kind": "patch", "pre": 6.0, "post": 9.0, "delta": 3.0},
+        ]
+    )
+
+
+class SummarizeReleaseTypesContractTests(unittest.TestCase):
+    def assert_summary_error(self, metrics: pd.DataFrame, *fragments: str) -> None:
+        with self.assertRaises(MetricsInputError) as caught:
+            summarize_release_types(metrics)
+        message = str(caught.exception)
+        for fragment in fragments:
+            self.assertIn(fragment, message)
+
+    def test_type_summary_averages_releases_equally_with_release_count_n(self):
+        summary = summarize_release_types(hand_written_metrics())
+
+        self.assertEqual(tuple(summary.columns), SUMMARY_COLUMNS)
+        self.assertEqual(summary["kind"].tolist(), ["major", "minor", "patch"])
+        self.assertEqual(summary["n_releases"].tolist(), [1, 2, 3])
+        # minor: Pre=(0+2)/2=1, Post=(2+2)/2=2, Delta=(2+0)/2=1；
+        # patch: Pre=(1+2+6)/3=3, Post=(2+4+9)/3=5, Delta=(1+2+3)/3=2。
+        expected = {
+            "major": (1.0, 3.0, 2.0),
+            "minor": (1.0, 2.0, 1.0),
+            "patch": (3.0, 5.0, 2.0),
+        }
+        for row in summary.itertuples(index=False):
+            with self.subTest(kind=row.kind):
+                for metric, value in zip(
+                    ("pre", "post", "delta"), expected[row.kind], strict=True
+                ):
+                    self.assertAlmostEqual(getattr(row, metric), value, places=12)
+
+    def test_empty_group_is_na_not_zero_and_all_three_types_remain(self):
+        metrics = golden_metrics()
+        only_patch = metrics.loc[metrics["kind"] == "patch"].reset_index(drop=True)
+        summary = summarize_release_types(only_patch).set_index("kind")
+
+        self.assertEqual(summary.index.tolist(), ["major", "minor", "patch"])
+        self.assertEqual(summary["n_releases"].tolist(), [0, 0, 1])
+        for kind in ("major", "minor"):
+            with self.subTest(kind=kind):
+                self.assertEqual(summary.loc[kind, "n_releases"], 0)
+                for metric in ("pre", "post", "delta"):
+                    self.assertTrue(math.isnan(float(summary.loc[kind, metric])))
+        self.assertAlmostEqual(float(summary.loc["patch", "pre"]), 0.625, places=12)
+        self.assertAlmostEqual(float(summary.loc["patch", "post"]), 1.125, places=12)
+        self.assertAlmostEqual(float(summary.loc["patch", "delta"]), 0.5, places=12)
+
+    def test_empty_metrics_table_gives_three_na_groups(self):
+        summary = summarize_release_types(
+            pd.DataFrame(columns=["tag", "kind", "pre", "post", "delta"])
+        )
+        self.assertEqual(summary["kind"].tolist(), ["major", "minor", "patch"])
+        self.assertEqual(summary["n_releases"].tolist(), [0, 0, 0])
+        for metric in ("pre", "post", "delta"):
+            self.assertTrue(summary[metric].isna().all())
+
+    def test_missing_columns_and_invalid_metric_values_are_rejected(self):
+        self.assert_summary_error(
+            hand_written_metrics().drop(columns=["delta"]), "delta"
+        )
+        for field, value in (("pre", float("nan")), ("post", float("inf")), ("delta", True)):
+            with self.subTest(field=field, value=value):
+                metrics = hand_written_metrics()
+                metrics[field] = metrics[field].astype(object)
+                metrics.loc[metrics["tag"] == "maj-1", field] = value
+                self.assert_summary_error(metrics, "'maj-1'", field)
+
+    def test_invalid_kind_and_duplicate_tag_are_rejected(self):
+        invalid = hand_written_metrics()
+        invalid["kind"] = invalid["kind"].astype(object)
+        invalid.loc[invalid["tag"] == "maj-1", "kind"] = "pr"
+        self.assert_summary_error(invalid, "'maj-1'", "kind 必须是", "'pr'")
+
+        duplicated = pd.concat(
+            [hand_written_metrics(), hand_written_metrics().iloc[[0]]],
+            ignore_index=True,
+        )
+        self.assert_summary_error(duplicated, "'maj-1'", "重复")
+
+    def test_input_is_not_mutated_and_output_is_deterministic(self):
+        metrics = hand_written_metrics()
+        before = metrics.copy(deep=True)
+        first = summarize_release_types(metrics)
+        second = summarize_release_types(metrics)
+        pd.testing.assert_frame_equal(metrics, before)
+        pd.testing.assert_frame_equal(first, second)
+        self.assertEqual(first.index.tolist(), [0, 1, 2])
 
 
 if __name__ == "__main__":
