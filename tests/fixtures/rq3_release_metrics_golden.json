@@ -1,0 +1,88 @@
+{
+  "description": "RQ3 D5 手算金样：3 个合成 release（major/minor/patch 各 1 个），仅用于固定纯函数算术；不是真实 Flask 数据，不产出任何真实结论。",
+  "conventions": {
+    "week_offsets": [-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7],
+    "pre_offsets": [-8, -7, -6, -5, -4, -3, -2, -1],
+    "post_offsets": [0, 1, 2, 3, 4, 5, 6, 7],
+    "pre_denominator_weeks": 8,
+    "post_denominator_weeks": 8,
+    "baseline_denominator_weeks": 18,
+    "weekly_ratio": "ratio[r,k] = bug_count[r,k] / baseline_weekly_bugs[r]；baseline_weekly_bugs[r] = B_r / 18（主基线 18 个周桶）。baseline_weekly_bugs <= 0 时 ratio 不定义。",
+    "release_pre": "Pre_r = (1/8) * Σ_{k=-8}^{-1} ratio[r,k]：发布前 8 个周桶等权算术平均。",
+    "release_post": "Post_r = (1/8) * Σ_{k=0}^{+7} ratio[r,k]：发布后 8 个周桶等权算术平均。",
+    "release_delta": "Δ_r = Post_r − Pre_r（比值差，单位为“相对基线周均缺陷上报量”的比值差）。",
+    "type_summary": "类型汇总先在各 release 内平均，再在类型内按 release 等权算术平均：n_g 是 release 数，不是周数或 issue 数；n_g = 0 时 Pre/Post/Δ 均为缺失 NA，不写 0，不插值，不跨类型合并。",
+    "zero_count": "bug_count = 0 是有效观察零，ratio = 0.0 并参与 8 周平均，不当成缺失。",
+    "missing_values": "缺失不是 0：每个 release 必须恰有 -8…+7 共 16 个 week_offset 各一次；bug_count、baseline_weekly_bugs、release_date 或 kind 缺失/非法时纯函数报错并给出 tag 与 week_offset，不静默补零、不悄悄丢弃整周或整个 release。",
+    "zero_baseline": "baseline_weekly_bugs <= 0 时 ratio 不定义：按协议由上游纳入/排除流程逐条留痕，本纯函数直接报错而不是用 0 替换基线、跳过该周或静默删除 release。",
+    "low_baseline": "0 < baseline_weekly_bugs < 1 的 release 仍按主口径参与计算（R3 低基线敏感性由 D8 另行排除），本函数不按阈值删样本。",
+    "precision": "本文件的手算期望值都是可精确表示的十进制/二进制小数；实现使用未提前舍入的中间计算，release 级与汇总结果不取整。"
+  },
+  "releases": [
+    {
+      "tag": "2.0.0",
+      "release_date": "2024-01-01T00:00:00Z",
+      "kind": "major",
+      "baseline_weekly_bugs": 2.0,
+      "week_offsets": [-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7],
+      "bug_counts": [2, 4, 0, 2, 4, 6, 0, 2, 4, 6, 2, 4, 0, 2, 4, 2],
+      "ratios": [1.0, 2.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 1.0, 2.0, 0.0, 1.0, 2.0, 1.0],
+      "expected": {
+        "pre": 1.25,
+        "post": 1.5,
+        "delta": 0.25
+      }
+    },
+    {
+      "tag": "2.1.0",
+      "release_date": "2024-03-01T00:00:00Z",
+      "kind": "minor",
+      "baseline_weekly_bugs": 0.5,
+      "week_offsets": [-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7],
+      "bug_counts": [1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0],
+      "ratios": [2.0, 0.0, 2.0, 0.0, 2.0, 0.0, 2.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 2.0, 0.0, 0.0],
+      "expected": {
+        "pre": 1.0,
+        "post": 0.5,
+        "delta": -0.5
+      }
+    },
+    {
+      "tag": "2.1.1",
+      "release_date": "2024-05-01T00:00:00Z",
+      "kind": "patch",
+      "baseline_weekly_bugs": 4.0,
+      "week_offsets": [-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7],
+      "bug_counts": [1, 2, 3, 4, 1, 2, 3, 4, 3, 4, 5, 6, 3, 4, 5, 6],
+      "ratios": [0.25, 0.5, 0.75, 1.0, 0.25, 0.5, 0.75, 1.0, 0.75, 1.0, 1.25, 1.5, 0.75, 1.0, 1.25, 1.5],
+      "expected": {
+        "pre": 0.625,
+        "post": 1.125,
+        "delta": 0.5
+      }
+    }
+  ],
+  "expected_summary": [
+    {
+      "kind": "major",
+      "n_releases": 1,
+      "pre": 1.25,
+      "post": 1.5,
+      "delta": 0.25
+    },
+    {
+      "kind": "minor",
+      "n_releases": 1,
+      "pre": 1.0,
+      "post": 0.5,
+      "delta": -0.5
+    },
+    {
+      "kind": "patch",
+      "n_releases": 1,
+      "pre": 0.625,
+      "post": 1.125,
+      "delta": 0.5
+    }
+  ]
+}

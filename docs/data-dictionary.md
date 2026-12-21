@@ -115,6 +115,36 @@
 | `baseline_weekly_bugs` | 发布前 26 周（剔除窗口）的周均缺陷数 |
 | `ratio` | `bug_count / baseline_weekly_bugs` |
 
+### `rq3_release_inventory.csv` — RQ3 正式发布清单（D2 R3）
+
+由 `python -m scripts.build_rq3_release_inventory` 从本地冻结的 `data/raw/git_tags.csv` 生成；只含完全匹配共享 `RELEASE_TAG_RE` 的正式标签，一个标签一行，按 `release_date` UTC 升序、`tag` 升序排列。非正式标签不进入本表，只在伴随的 `rq3_release_inventory_meta.json` 中列出。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `tag` | str | 原始正式标签，如 `2.0`、`2.0.0`、`0.10`；唯一 |
+| `release_date` | datetime | `tag.creator_date` 归一后的 UTC 时刻，ISO 8601（`Z` 结尾） |
+| `release_year` | int | `release_date` 的 UTC 年份，用于类型/年份计数 |
+| `version_major` / `version_minor` / `version_patch` | int | 补全后的整数三元组 `(x, y, z)`；两段式 `x.y` 的 `z` 补 0 |
+| `kind` | str | `major` / `minor` / `patch` 三者之一，由 `analysis.release_types.classify_release` 判定 |
+
+伴随文件 `rq3_release_inventory_meta.json` 记录输入 `git_tags.csv` 的 SHA-256 与行数、`git_meta.json`（上游 remote/HEAD/采集时间/tag 与 commit 数）、分类器源码 SHA-256、各类型计数、各年份计数、类型×年份计数及被排除的非正式标签名单。
+
+### `rq3_release_windows.csv` — RQ3 发布类型事件窗口底表（D3 R3）
+
+由 `python -m scripts.build_rq3_release_windows` 读取 P2 的 `rq2_event_windows.csv`，经输入契约校验、共享 `kind` 连接与独立对账后生成；只含**纳入主分析的 release × 16 个周桶**（一行一个 `tag × week_offset`，按 `release_date`、`tag`、`week_offset` 升序）。`kind` 一律来自共享 `analysis.release_types.classify_release`，P2 旧 `kind` 的改判见 meta（`0.11`、`0.12` 由旧 `patch` 改为 `minor`）。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `tag` | str | 正式发布标签；每个 tag 恰 16 行 |
+| `release_date` | datetime | tag `creator_date` 的 UTC 锚点，ISO 8601（`Z` 结尾） |
+| `kind` | str | 共享分类器的 `major` / `minor` / `patch` |
+| `week_offset` | int | 周偏移，-8…+7（16 个 UTC 半开周桶 `[anchor+k周, anchor+(k+1)周)`） |
+| `bug_count` | int | 该周桶内 `kind == issue` 且 `is_bug` 为真的 issue 数（取自 P2 窗口表，不含 PR） |
+| `baseline_weekly_bugs` | float | 基线窗 -26…-9 共 18 周的周均缺陷数（取自 P2 窗口表） |
+| `ratio` | float | `bug_count / baseline_weekly_bugs`（取自 P2 窗口表；基线为 0 时缺失） |
+
+伴随文件 `rq3_release_windows_meta.json` 记录输入 `rq2_event_windows.csv`、`issues.csv`、`rq3_release_inventory.csv` 与 `data/raw/MANIFEST.json` 的 SHA-256/行数、观测覆盖 `C_start = issues.first_created_at` 与 `C_end = issues.collected_at`、纳入/排除名单与原因、三类 release 数与缺陷数、共享分类对 P2 旧 `kind` 的改判，以及独立重算的对账结果（总 `bug_count` 与分类型合计）。2015 前正式标签只记为 `background`，不属于主分析排除；`baseline < 1` 的 release 主分析仍纳入（D8 R3 才做敏感性排除）。
+
 ### `rq3_survival_input.csv`
 
 | 字段 | 说明 |
