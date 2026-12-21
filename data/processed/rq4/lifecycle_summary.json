@@ -1,0 +1,39 @@
+{
+  "input_issue_rows": 2782,
+  "unique_issues": 2782,
+  "duplicate_issue_numbers": 0,
+  "confirmed_fix_count": 376,
+  "observed_release_count": 366,
+  "right_censored_count": 10,
+  "excluded_count": 2406,
+  "lifecycle_status_counts": {
+    "excluded_missing_data": 2205,
+    "excluded_unconfirmed_fix": 201,
+    "observed_release": 366,
+    "right_censored_unreleased": 10
+  },
+  "exclusion_reasons": {
+    "fix_linkage_data_missing": 2205,
+    "fix_not_confirmed:ambiguous": 20,
+    "fix_not_confirmed:reopened": 63,
+    "fix_not_confirmed:unlinked": 115,
+    "fix_not_confirmed:unverified_candidate": 3
+  },
+  "formal_defect_count": null,
+  "formal_defect_status": "P2 正式缺陷编号清单尚未提供，本表为探索性非 PR Issue 范围。",
+  "survival_population": "仅纳入唯一且修复提交已确认的 Issue，结果不能推广到全部缺陷。",
+  "generated_at": "2026-12-21T08:01:26+00:00",
+  "upstream": "pallets/flask",
+  "observation_end": {
+    "timestamp": "2026-12-15T13:27:15+00:00",
+    "timezone": "UTC",
+    "rule": "采用 Issue、Git、Timeline 三类完整覆盖时间的最早值。",
+    "source_timestamps": {
+      "issue_snapshot_completed_at": "2026-12-15T13:27:15+00:00",
+      "git_snapshot_collected_at": "2026-12-15T13:27:55+00:00",
+      "timeline_collection_latest": "2026-12-15T13:40:24+00:00"
+    }
+  },
+  "duration_unit": "days (elapsed seconds / 86400)",
+  "reopen_policy": "closed_at uses the issue snapshot; linkage uses the selected post-reopen evidence where available."
+}

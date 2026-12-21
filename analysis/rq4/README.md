@@ -45,3 +45,15 @@ python -m analysis.rq4.release --work-dir $work
 ```
 
 程序读取 `issue_fix_links.csv` 和快照内的 `git_tags.csv`，仅用完整上游 Git 历史验证 SHA 对 tag 的可达性。正式版本按 `x.y` / `x.y.z` 筛选，预发布版本排除。首次版本按 UTC 发布时间排序。Annotated tag 使用 tagger 时间；lightweight tag 使用目标提交时间作为代理。映射写入 `data/processed/rq4/issue_release_mapping.csv`，可达 tag 候选和汇总分别写入 `release_candidates.csv` 与 `release_mapping_summary.json`。
+
+## RQ4 生命周期数据集
+
+从同一独立快照依次运行采集关联、发布映射和生命周期构建：
+
+```powershell
+python -m analysis.rq4.linkage --work-dir $work
+python -m analysis.rq4.release --work-dir $work
+python -m analysis.rq4.lifecycle --work-dir $work
+```
+
+生命周期结果写入 `data/processed/rq4/lifecycle.csv`，筛选和观察截止统计写入 `lifecycle_summary.json`，样本流程计数写入 `linkage_summary.csv`。截止时间从 Issue、Git 和 Timeline 完整快照时间取最早值。样本仅为探索性非 PR Issue；P2 正式缺陷清单提供后，需先用该清单重跑修复关联和发布映射，再生成正式分析队列。
