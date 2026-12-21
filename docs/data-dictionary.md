@@ -178,6 +178,19 @@
 
 当前快照（release 等权，10 位小数见 CSV）：major `n=3, Pre=1.3128668285, Post=2.6220900058, Δ=1.3092231773`；minor `n=7, Pre=0.9282629692, Post=1.5817769528, Δ=0.6535139836`；patch `n=34, Pre=1.4770257512, Post=1.7026010697, Δ=0.2255753185`。伴随 `rq3_release_type_summary_meta.json` 记录 `status=descriptive`、`descriptive_only=true`、`contains_intervals=false`、`contains_contrasts=false`、输入指标表哈希、等权汇总口径、三组点估计与 `groupby` 独立复算差（当前 `2.220e-16`，阈值 `1e-9`）。空组 `n=0` 时点估计写空值（NA），不写 0、不插值。
 
+### `rq3_release_type_profiles.csv` — RQ3 三型周对齐曲线初稿底表（D6 R3）
+
+由 `python analysis/03_release_type_compare.py`（等价 `python -m analysis.03_release_type_compare`）读取 D3 `rq3_release_windows.csv`，调用纯函数 `analysis.rq3_release_metrics.weekly_ratio_profiles` 生成；固定 `kind = major -> minor -> patch` × `week_offset = -8…+7`，共 **48 行**（每类 16 行）。它是协议 §4.4 的辅助描述量，**只有描述性点估计，无 95% 区间、无两两差值、不作推断**。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `kind` | str | `major` / `minor` / `patch`，每类 16 行 |
+| `week_offset` | int | 周偏移 `-8…+7`（UTC 半开周桶） |
+| `n_releases` | int | 该类型的 release 数（每个偏移行重复；不是周数或 issue 数） |
+| `mean_ratio` | float | 该类型在该偏移上各 release `ratio` 的等权算术平均 `ȳ[g,k] = (1/n_g) Σ ratio[r,k]`；空组为 NA |
+
+`ratio = bug_count / baseline_weekly_bugs` 用未提前舍入的计数与基线重新相除，不直接使用存储的 3 位小数列；不按周数或原始 issue 数合池加权。CSV 浮点列写出 10 位小数。伴随 `rq3_release_type_profiles_meta.json` 记录输入窗口表哈希、等权口径、三类 n、最小/最大周均值与直接由底表 `groupby(kind, week_offset).mean()` 复算的最大绝对差（当前 `8.882e-16`，阈值 `1e-12`）。同入口输出初版主图 `figures/rq3_release_type_profiles.png`（标题/图例/脚注写明 n、单位、口径与“仅点估计、尚无区间”）。
+
 ### `rq3_survival_input.csv`
 
 | 字段 | 说明 |

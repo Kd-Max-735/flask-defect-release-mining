@@ -1,4 +1,4 @@
-"""RQ3 release 级指标与三型汇总的纯函数（D5，协议 v1.3 §4.1–§4.2）。
+"""RQ3 release 级指标、三型汇总与周对齐曲线的纯函数（D5/D6 R3，协议 v1.3 §4.1–§4.4）。
 
 只做计算，不读写真实数据文件、不访问网络、不依赖运行时间。输入是已经
 按协议纳入主分析的周级窗口表；本模块不重做纳入/排除，也不重定义缺陷。
@@ -37,6 +37,14 @@
 本模块不把 PR 计入缺陷计数：``bug_count`` 按输入契约已经是
 ``kind == issue`` 且 ``is_bug`` 为真的合格缺陷 issue 周计数，``kind`` 列
 是发布类型（major/minor/patch），不存在把 PR 当 release 的分支。
+
+周对齐曲线
+----------
+
+``weekly_ratio_profiles`` 只做 D6 R3 初稿主图的辅助描述：对每个类型与偏移
+``k=-8…+7``，先在各 release 内用未舍入的 ``bug_count / baseline_weekly_bugs``
+得到 ``ratio``，再在类型内对 release 等权平均（n 仍是 release 数）。它不把周
+当独立观测、不合并原始计数、不给区间或推断；空组 mean 为 NaN。
 """
 
 from __future__ import annotations
@@ -87,6 +95,14 @@ SUMMARY_COLUMNS: Final[tuple[str, ...]] = (
     "pre",
     "post",
     "delta",
+)
+
+#: 三型周对齐曲线输出列顺序；每类 × 每个周偏移一行（固定 3 × 16 = 48 行）。
+PROFILE_COLUMNS: Final[tuple[str, ...]] = (
+    "kind",
+    "week_offset",
+    "n_releases",
+    "mean_ratio",
 )
 
 
@@ -376,14 +392,72 @@ def summarize_release_types(metrics: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame.from_records(records, columns=list(SUMMARY_COLUMNS))
 
 
+def weekly_ratio_profiles(windows: pd.DataFrame) -> pd.DataFrame:
+    """计算三型周对齐曲线：每个类型 × 每个周偏移上 release 的等权平均 ratio。
+
+    这是协议 §4.4 的辅助描述量（D6 R3 初版主图的数据底表），不是主估计量：
+
+    * 先按 :func:`release_level_metrics` 的同一契约校验输入（16 个偏移唯一且
+      完整、kind/release_date/baseline 合法且同 tag 一致、stored ``ratio`` 在
+      容差内）；任何不合法输入直接抛 :class:`MetricsInputError`。
+    * 周 ratio 始终用未提前舍入的 ``bug_count / baseline_weekly_bugs`` 重新相除，
+      不直接取存储的 3 位小数列。每个释放偏移上的周 ratio 先在各 release 内
+      定义，再在该类型内对 release 等权平均：
+      ``ȳ[g,k] = (1/n_g) * Σ_{r∈g} ratio[r,k]``；不是按周数或 issue 数合池加权。
+    * ``n_releases`` 是该类型的 release 数，在每个偏移行重复；``n_g=0`` 时
+      ``mean_ratio`` 为 NaN，仍保留该类型 × 偏移行，不插值、不补 0。
+    * 输出固定按 ``major -> minor -> patch``、``week_offset = -8…+7`` 排序，
+      共 ``3 × 16 = 48`` 行。**只给描述性点估计，无区间、无推断**；95% 区间带
+      由 D7 bootstrap 另行计算。
+
+    返回列见 :data:`PROFILE_COLUMNS`；不修改入参、不读文件/网络、确定性。
+    """
+
+    metrics = release_level_metrics(windows)
+    ratio_by_tag_offset: dict[tuple[str, int], float] = {}
+    for _, row in windows.iterrows():
+        tag = row["tag"]
+        offset = int(row["week_offset"])
+        ratio_by_tag_offset[(tag, offset)] = float(row["bug_count"]) / float(
+            row["baseline_weekly_bugs"]
+        )
+
+    records: list[dict[str, object]] = []
+    for kind in RELEASE_TYPES:
+        tags = metrics.loc[metrics["kind"] == kind, "tag"].tolist()
+        n_releases = len(tags)
+        for offset in EXPECTED_OFFSETS:
+            if n_releases:
+                mean_ratio = (
+                    sum(ratio_by_tag_offset[(tag, offset)] for tag in tags) / n_releases
+                )
+            else:
+                mean_ratio = math.nan
+            records.append(
+                {
+                    "kind": kind,
+                    "week_offset": offset,
+                    "n_releases": n_releases,
+                    "mean_ratio": mean_ratio,
+                }
+            )
+
+    result = pd.DataFrame.from_records(records, columns=list(PROFILE_COLUMNS))
+    result["week_offset"] = result["week_offset"].astype("int64")
+    result["n_releases"] = result["n_releases"].astype("int64")
+    return result
+
+
 __all__ = [
     "METRIC_COLUMNS",
     "POST_OFFSETS",
     "PRE_OFFSETS",
+    "PROFILE_COLUMNS",
     "REQUIRED_COLUMNS",
     "SUMMARY_COLUMNS",
     "SUMMARY_INPUT_COLUMNS",
     "MetricsInputError",
     "release_level_metrics",
     "summarize_release_types",
+    "weekly_ratio_profiles",
 ]
