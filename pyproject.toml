@@ -23,3 +23,7 @@ ignore = ["E501"]  # 长行不强制断行（中文注释硬断反而难读）
 
 [tool.ruff.format]
 quote-style = "double"
+
+[tool.pytest.ini_options]
+# data/raw 下可能有上游仓库 clone（如 data/raw/upstream/tests），不能当成本项目测试收集。
+testpaths = ["tests"]
