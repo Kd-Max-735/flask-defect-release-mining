@@ -37,3 +37,11 @@ python -m analysis.rq4.linkage --work-dir $work --defects-file path/to/defect_is
 ```
 
 候选表保留所有证据和 SHA 验证状态。最终表对多项不同的高可信 SHA 标记歧义，且不选择 Issue 当前仍打开或重新打开后缺少新修复证据的旧候选。
+
+## 修复提交 → 首次正式发布
+
+```powershell
+python -m analysis.rq4.release --work-dir $work
+```
+
+程序读取 `issue_fix_links.csv` 和快照内的 `git_tags.csv`，仅用完整上游 Git 历史验证 SHA 对 tag 的可达性。正式版本按 `x.y` / `x.y.z` 筛选，预发布版本排除。首次版本按 UTC 发布时间排序。Annotated tag 使用 tagger 时间；lightweight tag 使用目标提交时间作为代理。映射写入 `data/processed/rq4/issue_release_mapping.csv`，可达 tag 候选和汇总分别写入 `release_candidates.csv` 与 `release_mapping_summary.json`。

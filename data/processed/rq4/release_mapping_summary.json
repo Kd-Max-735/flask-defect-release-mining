@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-12-21T04:43:12+00:00",
+  "upstream": "pallets/flask",
+  "issue_count": 2782,
+  "confirmed_fix_commit_count": 376,
+  "published_count": 366,
+  "unreleased_count": 10,
+  "invalid_mapping_count": 0,
+  "release_coverage": 0.973404255319149,
+  "status_counts": {
+    "ambiguous_fix_commit": 20,
+    "fix_link_data_incomplete": 2205,
+    "fix_sha_unverified": 3,
+    "issue_reopened": 63,
+    "no_fix_commit": 115,
+    "published": 366,
+    "unreleased": 10
+  },
+  "tag_time_policy": {
+    "annotated": "tagger_date (UTC)",
+    "lightweight": "creator_date, the target commit time, used as a proxy (UTC)"
+  },
+  "earliest_mapped_release_time": "2010-05-11T23:30:10+00:00",
+  "latest_mapped_release_time": "2026-02-19T04:56:48+00:00",
+  "candidate_rows": 11416,
+  "sample_mappings": [
+    {
+      "issue_number": 16,
+      "fix_sha": "36717b02731ad7d86ba8effbe27e70405e48cd9b",
+      "fix_time": "2010-04-27T12:32:09+00:00",
+      "first_release": "0.2",
+      "release_time": "2010-05-11T23:30:10+00:00",
+      "release_status": "published",
+      "tag_time_source": "creator_date_commit_time_proxy",
+      "candidate_count": 59,
+      "mapping_reason": "SHA 可从正式 tag 0.2 到达，且该 tag 的可信发布时间最早。"
+    },
+    {
+      "issue_number": 18,
+      "fix_sha": "8d49440d8b881b2df2c10085a58d3a4e4085147e",
+      "fix_time": "2010-05-02T09:45:40+00:00",
+      "first_release": "0.2",
+      "release_time": "2010-05-11T23:30:10+00:00",
+      "release_status": "published",
+      "tag_time_source": "creator_date_commit_time_proxy",
+      "candidate_count": 59,
+      "mapping_reason": "SHA 可从正式 tag 0.2 到达，且该 tag 的可信发布时间最早。"
+    },
+    {
+      "issue_number": 19,
+      "fix_sha": "a9284afde97c30d136e8ec675794c7cdcf4ca277",
+      "fix_time": "2010-05-02T09:38:40+00:00",
+      "first_release": "0.2",
+      "release_time": "2010-05-11T23:30:10+00:00",
+      "release_status": "published",
+      "tag_time_source": "creator_date_commit_time_proxy",
+      "candidate_count": 59,
+      "mapping_reason": "SHA 可从正式 tag 0.2 到达，且该 tag 的可信发布时间最早。"
+    },
+    {
+      "issue_number": 20,
+      "fix_sha": "f1603d33f266ab24eda604f76632fa604b91e3f9",
+      "fix_time": "2010-05-02T09:36:42+00:00",
+      "first_release": "0.2",
+      "release_time": "2010-05-11T23:30:10+00:00",
+      "release_status": "published",
+      "tag_time_source": "creator_date_commit_time_proxy",
+      "candidate_count": 59,
+      "mapping_reason": "SHA 可从正式 tag 0.2 到达，且该 tag 的可信发布时间最早。"
+    },
+    {
+      "issue_number": 21,
+      "fix_sha": "31493850de3d7765d09419aa49b98089f79da3c2",
+      "fix_time": "2010-05-02T09:32:14+00:00",
+      "first_release": "0.2",
+      "release_time": "2010-05-11T23:30:10+00:00",
+      "release_status": "published",
+      "tag_time_source": "creator_date_commit_time_proxy",
+      "candidate_count": 59,
+      "mapping_reason": "SHA 可从正式 tag 0.2 到达，且该 tag 的可信发布时间最早。"
+    }
+  ]
+}
