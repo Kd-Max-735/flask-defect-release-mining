@@ -145,6 +145,24 @@
 
 伴随文件 `rq3_release_windows_meta.json` 记录输入 `rq2_event_windows.csv`、`issues.csv`、`rq3_release_inventory.csv` 与 `data/raw/MANIFEST.json` 的 SHA-256/行数、观测覆盖 `C_start = issues.first_created_at` 与 `C_end = issues.collected_at`、纳入/排除名单与原因、三类 release 数与缺陷数、共享分类对 P2 旧 `kind` 的改判，以及独立重算的对账结果（总 `bug_count` 与分类型合计）。2015 前正式标签只记为 `background`，不属于主分析排除；`baseline < 1` 的 release 主分析仍纳入（D8 R3 才做敏感性排除）。
 
+### `rq3_release_level_metrics.csv` — RQ3 release 级 Pre/Post/Δ 指标（D6 R1）
+
+由 `python -m scripts.build_rq3_release_level_metrics` 读取 D3 `rq3_release_windows.csv`，调用 D5 纯函数 `analysis.rq3_release_metrics.release_level_metrics` 生成；只含主分析纳入 release，每个 release 一行（按 `release_date` UTC 升序、`tag` 升序），44 行；**只有描述性点估计，没有区间/两两对比/推断**。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `tag` | str | 纳入主分析的正式发布标签；唯一 |
+| `release_date` | datetime | UTC 锚点，ISO 8601（`Z` 结尾） |
+| `kind` | str | 共享分类器的 `major` / `minor` / `patch` |
+| `baseline_weekly_bugs` | float | 主基线 `-26…-9` 共 18 桶的周均缺陷数（沿用底表） |
+| `pre` | float | `Pre_r`：`-8…-1` 八个周桶 `ratio` 的等权算术平均 |
+| `post` | float | `Post_r`：`0…+7` 八个周桶 `ratio` 的等权算术平均 |
+| `delta` | float | `Δ_r = Post_r − Pre_r`（相对基线周均缺陷上报量的比值差） |
+| `included` | bool | 主分析纳入标记；本表每行均为 `True`（只收 D3 已纳入 release） |
+| `input_snapshot_sha256` | str | 输入 `rq3_release_windows.csv` 的完整 SHA-256（每行重复，单表可追溯） |
+
+计算不提前舍入：`ratio = bug_count / baseline_weekly_bugs`，CSV 浮点列写出 10 位小数。不完整窗口、零/负基线等排除由 D3 逐条留痕，本表不重新纳入、不静默删除；低基线（`<1`）与窗口重叠不是排除理由。伴随 `rq3_release_level_metrics_meta.json` 记录输入文件哈希、源快照（`MANIFEST`/上游 HEAD/issues 采集时间/覆盖/分类器/`is_bug` 规则）、纳入与不计入说明、计算口径、列说明，以及直接由周级计数/基线独立复算的最大绝对差（当前 `8.882e-16`，阈值 `1e-12`）。
+
 ### `rq3_survival_input.csv`
 
 | 字段 | 说明 |
