@@ -145,6 +145,52 @@
 
 伴随文件 `rq3_release_windows_meta.json` 记录输入 `rq2_event_windows.csv`、`issues.csv`、`rq3_release_inventory.csv` 与 `data/raw/MANIFEST.json` 的 SHA-256/行数、观测覆盖 `C_start = issues.first_created_at` 与 `C_end = issues.collected_at`、纳入/排除名单与原因、三类 release 数与缺陷数、共享分类对 P2 旧 `kind` 的改判，以及独立重算的对账结果（总 `bug_count` 与分类型合计）。2015 前正式标签只记为 `background`，不属于主分析排除；`baseline < 1` 的 release 主分析仍纳入（D8 R3 才做敏感性排除）。
 
+### `rq3_release_level_metrics.csv` — RQ3 release 级 Pre/Post/Δ 指标（D6 R1）
+
+由 `python -m scripts.build_rq3_release_level_metrics` 读取 D3 `rq3_release_windows.csv`，调用 D5 纯函数 `analysis.rq3_release_metrics.release_level_metrics` 生成；只含主分析纳入 release，每个 release 一行（按 `release_date` UTC 升序、`tag` 升序），44 行；**只有描述性点估计，没有区间/两两对比/推断**。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `tag` | str | 纳入主分析的正式发布标签；唯一 |
+| `release_date` | datetime | UTC 锚点，ISO 8601（`Z` 结尾） |
+| `kind` | str | 共享分类器的 `major` / `minor` / `patch` |
+| `baseline_weekly_bugs` | float | 主基线 `-26…-9` 共 18 桶的周均缺陷数（沿用底表） |
+| `pre` | float | `Pre_r`：`-8…-1` 八个周桶 `ratio` 的等权算术平均 |
+| `post` | float | `Post_r`：`0…+7` 八个周桶 `ratio` 的等权算术平均 |
+| `delta` | float | `Δ_r = Post_r − Pre_r`（相对基线周均缺陷上报量的比值差） |
+| `included` | bool | 主分析纳入标记；本表每行均为 `True`（只收 D3 已纳入 release） |
+| `input_snapshot_sha256` | str | 输入 `rq3_release_windows.csv` 的完整 SHA-256（每行重复，单表可追溯） |
+
+计算不提前舍入：`ratio = bug_count / baseline_weekly_bugs`，CSV 浮点列写出 10 位小数。不完整窗口、零/负基线等排除由 D3 逐条留痕，本表不重新纳入、不静默删除；低基线（`<1`）与窗口重叠不是排除理由。伴随 `rq3_release_level_metrics_meta.json` 记录输入文件哈希、源快照（`MANIFEST`/上游 HEAD/issues 采集时间/覆盖/分类器/`is_bug` 规则）、纳入与不计入说明、计算口径、列说明，以及直接由周级计数/基线独立复算的最大绝对差（当前 `8.882e-16`，阈值 `1e-12`）。
+
+### `rq3_release_type_summary.csv` — RQ3 三类发布描述性汇总 v0（D6 R2）
+
+由 `python -m scripts.build_rq3_release_type_summary` 读取 D6 R1 `rq3_release_level_metrics.csv`，调用 D5 纯函数 `analysis.rq3_release_metrics.summarize_release_types` 生成；固定 `major -> minor -> patch` 每类一行（当前 3 / 7 / 34，n 合计 44 = 纳入 release 数），按 release 等权。**本表是 `descriptive` 点估计 v0：没有 95% 区间、两两差值或 p 值，不作推断**（D7 再补 bootstrap CI 与类型对比）。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `kind` | str | `major` / `minor` / `patch` |
+| `n_releases` | int | 该类型的 release 数（不是周数或 issue 数） |
+| `pre` | float | 该类型内各 release `Pre_r` 的等权算术平均 |
+| `post` | float | 该类型内各 release `Post_r` 的等权算术平均 |
+| `delta` | float | 该类型内各 release `Δ_r` 的等权算术平均；恒等于 `post - pre` |
+| `estimate_status` | str | 固定 `descriptive`，提示仅有描述性点估计、尚无区间/推断 |
+
+当前快照（release 等权，10 位小数见 CSV）：major `n=3, Pre=1.3128668285, Post=2.6220900058, Δ=1.3092231773`；minor `n=7, Pre=0.9282629692, Post=1.5817769528, Δ=0.6535139836`；patch `n=34, Pre=1.4770257512, Post=1.7026010697, Δ=0.2255753185`。伴随 `rq3_release_type_summary_meta.json` 记录 `status=descriptive`、`descriptive_only=true`、`contains_intervals=false`、`contains_contrasts=false`、输入指标表哈希、等权汇总口径、三组点估计与 `groupby` 独立复算差（当前 `2.220e-16`，阈值 `1e-9`）。空组 `n=0` 时点估计写空值（NA），不写 0、不插值。
+
+### `rq3_release_type_profiles.csv` — RQ3 三型周对齐曲线初稿底表（D6 R3）
+
+由 `python analysis/03_release_type_compare.py`（等价 `python -m analysis.03_release_type_compare`）读取 D3 `rq3_release_windows.csv`，调用纯函数 `analysis.rq3_release_metrics.weekly_ratio_profiles` 生成；固定 `kind = major -> minor -> patch` × `week_offset = -8…+7`，共 **48 行**（每类 16 行）。它是协议 §4.4 的辅助描述量，**只有描述性点估计，无 95% 区间、无两两差值、不作推断**。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `kind` | str | `major` / `minor` / `patch`，每类 16 行 |
+| `week_offset` | int | 周偏移 `-8…+7`（UTC 半开周桶） |
+| `n_releases` | int | 该类型的 release 数（每个偏移行重复；不是周数或 issue 数） |
+| `mean_ratio` | float | 该类型在该偏移上各 release `ratio` 的等权算术平均 `ȳ[g,k] = (1/n_g) Σ ratio[r,k]`；空组为 NA |
+
+`ratio = bug_count / baseline_weekly_bugs` 用未提前舍入的计数与基线重新相除，不直接使用存储的 3 位小数列；不按周数或原始 issue 数合池加权。CSV 浮点列写出 10 位小数。伴随 `rq3_release_type_profiles_meta.json` 记录输入窗口表哈希、等权口径、三类 n、最小/最大周均值与直接由底表 `groupby(kind, week_offset).mean()` 复算的最大绝对差（当前 `8.882e-16`，阈值 `1e-12`）。同入口输出初版主图 `figures/rq3_release_type_profiles.png`（标题/图例/脚注写明 n、单位、口径与“仅点估计、尚无区间”）。
+
 ### `rq3_survival_input.csv`
 
 | 字段 | 说明 |

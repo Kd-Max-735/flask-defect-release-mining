@@ -1,0 +1,165 @@
+{
+  "table": "rq3_release_level_metrics",
+  "stage": "D6 R1",
+  "description": "RQ3 D6 release 级指标：对 D3 主分析纳入的每个正式 release 计算 Pre/Post/Δ（描述性点估计；尚无区间、两两对比或推断）。",
+  "status": "descriptive_point_estimates",
+  "contains_intervals": false,
+  "protocol_version": "v1.3",
+  "generated_at": "2026-12-21T04:44:03+00:00",
+  "generator": "python -m scripts.build_rq3_release_level_metrics",
+  "functions": {
+    "release_level_metrics": "analysis.rq3_release_metrics:release_level_metrics",
+    "contract": "analysis.rq3_release_metrics（D5 纯函数，未改口径）"
+  },
+  "inputs": {
+    "release_windows": {
+      "path": "data/processed/rq3_release_windows.csv",
+      "sha256": "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068",
+      "bytes": 33875,
+      "rows": 704,
+      "releases": 44
+    },
+    "release_windows_meta": {
+      "path": "data/processed/rq3_release_windows_meta.json",
+      "sha256": "c4872a42e4d5e6e61c4cf06ee8bc215396cece66af944a265ba00640072e55f0",
+      "bytes": 8431,
+      "included_releases": 44
+    }
+  },
+  "source_snapshot": {
+    "snapshot_manifest": {
+      "path": "data/raw/MANIFEST.json",
+      "sha256": "4c4983b638cd4ac6ceca4eed4de732ba1783518e0b45e652660ee1c5a21150b5",
+      "bytes": 682
+    },
+    "issues_snapshot": {
+      "issues": 2784,
+      "pull_requests": 2875,
+      "first_created_at": "2010-04-13T03:31:11Z",
+      "last_created_at": "2026-12-17T10:08:25Z",
+      "collected_at": "2026-12-18T10:48:48+00:00"
+    },
+    "upstream_git": {
+      "remote": "https://github.com/pallets/flask.git",
+      "head_sha": "49943b5a94413a530761350f04e896f76e8d620e",
+      "head_describe": "3.1.3-103-g49943b5a",
+      "tag_count": 69
+    },
+    "coverage": {
+      "c_start": "2010-04-13T03:31:11Z",
+      "c_end": "2026-12-18T10:48:48Z",
+      "c_start_derivation": "MANIFEST.issues.first_created_at：快照中最早 issue 的创建时间",
+      "c_end_derivation": "MANIFEST.issues.collected_at：issues 列表采集完成的 UTC 时间",
+      "criterion": "C_start <= anchor - 26 周 且 C_end >= anchor + 8 周"
+    },
+    "classification": {
+      "module": "analysis.release_types",
+      "function": "classify_release",
+      "source_sha256": "f27eabc1e2731532a16b8048a18d4646f085ba50a3badc2c5b0f93064f251f36",
+      "p2_kind_reclassified_count": 2,
+      "p2_kind_reclassified": [
+        {
+          "tag": "0.11",
+          "kind_p2": "patch",
+          "kind": "minor"
+        },
+        {
+          "tag": "0.12",
+          "kind_p2": "patch",
+          "kind": "minor"
+        }
+      ],
+      "note": "kind 列已改用共享分类器；P2 原值仅保留在对账字段 kind_p2。"
+    },
+    "is_bug_rule": {
+      "source": "scripts/build_dataset.py（仓库既有共享实现）",
+      "source_sha256": "82a26398ba47f36dd98824ee7187de06662ec0bdaa6cf22d3e22ee32b1e7b629",
+      "definition": "有标签时用 is_bug_label，否则用标题关键词 is_bug_keyword（docs/methodology.md §4）",
+      "eligible_issue_count": 698,
+      "confirmed_by_p2": false,
+      "status": "P2 冻结 is_bug 版本未交付；P3 本地重建使用仓库既有实现，不是 P2 确认的冻结版本"
+    },
+    "note": "输入快照信息转录自 rq3_release_windows_meta.json；本表不另采数据。"
+  },
+  "inclusion": {
+    "unit": "release",
+    "row_level_flag": "included",
+    "all_rows_included": true,
+    "included_releases": 44,
+    "excluded_releases": 0,
+    "exclusions_from_source_meta": [],
+    "baseline_nonpositive_count": 0,
+    "baseline_lt_1_count": 28,
+    "handling": "rq3_release_windows.csv 只含通过 D3 C1–C6 的主分析纳入 release；不完整窗口与零/负基线等由 D3 逐条留痕排除，本入口不重新纳入、不静默删除。低基线（<1）与窗口重叠不是排除理由，主口径保留全部纳入 release。"
+  },
+  "method": {
+    "ratio": "ratio[r,k] = bug_count[r,k] / baseline_weekly_bugs[r]；计算前不舍入（输入 ratio 列仅按协议 3 位小数舍入容差交叉校验，不直接信任）。",
+    "pre": "Pre_r = (1/8) × Σ_{k∈-8…-1} ratio[r,k]",
+    "post": "Post_r = (1/8) × Σ_{k∈0…+7} ratio[r,k]",
+    "delta": "Δ_r = Post_r − Pre_r",
+    "pre_offsets": [
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1
+    ],
+    "post_offsets": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "event_offsets": [
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "baseline_buckets": 18,
+    "ordering": "按 (release_date UTC 升序, tag 升序) 每个 release 一行。",
+    "rounding": "CSV 浮点列写出 10 位小数；计算与独立复核使用未舍入值，展示层才四舍五入。"
+  },
+  "summary": {
+    "rows": 44,
+    "included_releases": 44,
+    "counts_by_kind": {
+      "major": 3,
+      "minor": 7,
+      "patch": 34
+    },
+    "all_included_flag_true": true,
+    "audit_max_abs_difference_vs_windows": 8.881784197001252e-16,
+    "audit_rule": "直接从周级 bug_count / baseline_weekly_bugs 分组重算 Pre/Post/Δ，最大绝对差须 ≤ 1e-12。"
+  },
+  "columns": {
+    "tag": "纳入主分析的正式发布标签；每 tag 一行，唯一",
+    "release_date": "tag.creator_date 的 UTC 锚点，ISO 8601（Z 结尾）",
+    "kind": "共享 classify_release 判定的 major / minor / patch",
+    "baseline_weekly_bugs": "主基线窗 -26…-9 共 18 个周桶的周均缺陷数（沿用底表）",
+    "pre": "Pre_r = (-8…-1) 八个周桶 ratio 的等权算术平均；计算不舍入",
+    "post": "Post_r = (0…+7) 八个周桶 ratio 的等权算术平均；计算不舍入",
+    "delta": "Δ_r = Post_r − Pre_r，单位为相对基线周均缺陷上报量的比值差",
+    "included": "主分析纳入标记；本表只收 D3 已纳入 release，每行均为 True",
+    "input_snapshot_sha256": "输入快照 rq3_release_windows.csv 的完整 SHA-256（每行重复，便于单表追溯）"
+  }
+}
