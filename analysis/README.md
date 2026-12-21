@@ -6,7 +6,8 @@
 |---|---|---|
 | `01_overview.py` | RQ1 上报率演化 + 变点 | `rq1_monthly_activity.png`、`rq1_monthly.csv` |
 | `02_release_event_study.py` | RQ2 发布事件窗口 | `rq2_event_window.png`、`rq2_event_windows.csv` |
-| `03_lifecycle_survival.py` | RQ3 缺陷到发布的时延 | `rq3_km.png`、`rq3_survival_input.csv`、`rq3_cox_summary.csv` |
+| `03_release_type_compare.py` | RQ3 发布类型异质性（D6 周对齐曲线初稿，仅点估计） | `rq3_release_type_profiles.png`、`rq3_release_type_profiles.csv`、`rq3_release_type_profiles_meta.json` |
+| `03_lifecycle_survival.py` | RQ3 缺陷到发布的时延（旧编号，待迁移 RQ4） | `rq3_km.png`、`rq3_survival_input.csv`、`rq3_cox_summary.csv` |
 
 ## 为什么用 .py 而不是 .ipynb
 
