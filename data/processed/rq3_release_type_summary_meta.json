@@ -1,0 +1,103 @@
+{
+  "table": "rq3_release_type_summary",
+  "stage": "D6 R2",
+  "status": "descriptive",
+  "descriptive_only": true,
+  "contains_intervals": false,
+  "contains_contrasts": false,
+  "inference_status": "not_for_inference",
+  "description": "RQ3 D6 三类发布描述性汇总 v0（descriptive）：按 release 等权汇总 Pre/Post/Δ 点估计；尚未计算 95% 区间、两两差值或 p 值，不作推断。",
+  "protocol_version": "v1.3",
+  "generated_at": "2026-12-21T04:44:46+00:00",
+  "generator": "python -m scripts.build_rq3_release_type_summary",
+  "functions": {
+    "summarize_release_types": "analysis.rq3_release_metrics:summarize_release_types"
+  },
+  "inputs": {
+    "release_level_metrics": {
+      "path": "data/processed/rq3_release_level_metrics.csv",
+      "sha256": "4dea2eac5a0e99606389cb9f3d3a3772aa166bec09e06186095f34a107b04e38",
+      "bytes": 6925,
+      "rows": 44,
+      "releases": 44,
+      "snapshot_sha256": "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068"
+    },
+    "release_level_metrics_meta": {
+      "path": "data/processed/rq3_release_level_metrics_meta.json",
+      "sha256": "96cca6d0ef13f4206e779583aab1cc5cf25474152925a66c0f7d3de0165391ce",
+      "bytes": 6312,
+      "included_releases": 44
+    }
+  },
+  "source_snapshot": {
+    "input_windows_sha256": [
+      "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068"
+    ],
+    "note": "输入快照哈希转录自 release 级指标表；完整快照/覆盖/分类器信息见 rq3_release_level_metrics_meta.json。"
+  },
+  "method": {
+    "unit": "release",
+    "group_order": [
+      "major",
+      "minor",
+      "patch"
+    ],
+    "aggregation": "先在各 release 内对 8 个周的 ratio 等权平均得到 Pre_r/Post_r/Δ_r；再在每个类型内对 release 级 Pre/Post/Δ 做等权算术平均。",
+    "n_definition": "n_releases 是该类型 release 数，不是周数或 issue 数；不按周或 issue 合池加权。",
+    "empty_group": "若某类型 n=0，三列点估计记 NA（CSV 空值），不写 0、不插值。",
+    "rounding": "CSV 浮点列写出 10 位小数；审计使用读入值，显示层才四舍五入。",
+    "inference": "本表只有描述性点估计；待 D7 用分层 release 级 bootstrap（seed 20261216，10,000 次）补 95% CI 与两两 Δ 差值。"
+  },
+  "descriptive_marking": {
+    "csv_column": "estimate_status",
+    "csv_value": "descriptive",
+    "meta_status": "descriptive",
+    "meta_flags": [
+      "descriptive_only",
+      "contains_intervals=false",
+      "contains_contrasts=false"
+    ]
+  },
+  "summary": {
+    "rows": 3,
+    "total_releases": 44,
+    "included_releases_from_input_meta": 44,
+    "n_sum_equals_included_releases": true,
+    "counts_by_kind": {
+      "major": 3,
+      "minor": 7,
+      "patch": 34
+    },
+    "all_three_groups_present": true,
+    "point_estimates": {
+      "major": {
+        "n_releases": 3,
+        "pre": 1.3128668285,
+        "post": 2.6220900058,
+        "delta": 1.3092231773333334
+      },
+      "minor": {
+        "n_releases": 7,
+        "pre": 0.9282629692285714,
+        "post": 1.5817769528428571,
+        "delta": 0.6535139836285714
+      },
+      "patch": {
+        "n_releases": 34,
+        "pre": 1.4770257511588238,
+        "post": 1.7026010696882352,
+        "delta": 0.22557531853235305
+      }
+    },
+    "audit_max_abs_difference_vs_groupby": 2.220446049250313e-16,
+    "audit_rule": "直接从 release 级指标表按 kind 分组求均值与计数，最大绝对差须 ≤ 1e-9。"
+  },
+  "columns": {
+    "kind": "发布类型：major / minor / patch，每类固定一行",
+    "n_releases": "该类型的 release 数（不是周数、不是 issue 数）",
+    "pre": "该类型内各 release 的 Pre_r 等权算术平均（辅助水平描述）",
+    "post": "该类型内各 release 的 Post_r 等权算术平均（辅助水平描述）",
+    "delta": "该类型内各 release 的 Δ_r 等权算术平均；Δ_r = Post_r − Pre_r",
+    "estimate_status": "固定为 descriptive：表示仅有描述性点估计，尚无区间或推断"
+  }
+}

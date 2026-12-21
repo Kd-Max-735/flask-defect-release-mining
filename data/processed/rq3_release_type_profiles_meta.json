@@ -1,0 +1,50 @@
+{
+  "table": "rq3_release_type_profiles",
+  "stage": "D6 R3",
+  "status": "descriptive_point_estimates",
+  "contains_intervals": false,
+  "contains_contrasts": false,
+  "inference_status": "not_for_inference",
+  "description": "RQ3 D6 R3 三型周对齐曲线初稿的数据底表：每个 kind × week_offset 的组内 release 等权平均 ratio；仅描述性点估计，无 95% 区间或推断。",
+  "protocol_version": "v1.3",
+  "generated_at": "2026-12-21T04:46:18+00:00",
+  "generator": "python analysis/03_release_type_compare.py（等价：python -m analysis.03_release_type_compare）",
+  "inputs": {
+    "release_windows": {
+      "path": "data/processed/rq3_release_windows.csv",
+      "sha256": "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068",
+      "bytes": 33875,
+      "rows": 704,
+      "releases": 44
+    }
+  },
+  "method": {
+    "profile": "ȳ[g,k] = (1/n_g) × Σ_{r∈g} ratio[r,k]，k = -8…+7",
+    "ratio": "ratio[r,k] = bug_count[r,k] / baseline_weekly_bugs[r]；用计数与基线重新相除、计算前不舍入，不直接用存储的 3 位小数列。",
+    "n_definition": "n_releases 为该类型 release 数，在每个偏移行重复；不按周数或 issue 数加权。",
+    "empty_group": "某类型 n=0 时 mean_ratio 为 NA，仍保留该类型 × 偏移行，不插值。",
+    "ordering": "kind 固定 major → minor → patch；week_offset 固定 -8 → +7；共 48 行。",
+    "rounding": "CSV 浮点列写出 10 位小数；计算与审计使用未舍入值。",
+    "intervals": "未计算；D7 bootstrap 将另加区间带，本表不作推断。"
+  },
+  "summary": {
+    "rows": 48,
+    "total_releases": 44,
+    "counts_by_kind": {
+      "major": 3,
+      "minor": 7,
+      "patch": 34
+    },
+    "min_mean_ratio": 0.25006251562890724,
+    "max_mean_ratio": 6.8704413294180275,
+    "audit_max_abs_difference_vs_windows": 8.881784197001252e-16,
+    "audit_rule": "直接由窗口底表按 kind × week_offset groupby 求 mean(ratio)，最大绝对差须 ≤ 1e-12。",
+    "figure": "figures/rq3_release_type_profiles.png"
+  },
+  "columns": {
+    "kind": "发布类型：major / minor / patch，固定顺序每类 16 行",
+    "week_offset": "相对发布锚点的周偏移，-8…+7（主窗口 16 个 UTC 半开周桶）",
+    "n_releases": "该类型的 release 数；在每个偏移行重复，不是周数或 issue 数",
+    "mean_ratio": "该类型在该偏移上各 release ratio 的等权算术平均；空组为 NA"
+  }
+}
