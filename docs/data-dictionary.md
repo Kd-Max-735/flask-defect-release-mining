@@ -155,3 +155,20 @@ Cox 模型系数表（`lifelines` 输出），含 `coef`、`exp(coef)`、`p`。
 ### `linkage_summary.json`
 
 记录分母口径、成功关联率、高可信关联数、多候选、未关联、重新打开、缺少数据及证据类型和状态分布。关联率分母为 `issue_fix_links.csv` 纳入的非 PR Issue 数量。
+
+### `issue_release_mapping.csv` 与 `release_candidates.csv`
+
+`issue_release_mapping.csv` 每个非 PR Issue 一行，依据已确定的修复 SHA 映射正式发布。`release_candidates.csv` 保留该 SHA 可达的正式 tag 及无效 tag 数据，支持复核。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `issue_number` | int | Flask Issue 编号 |
+| `fix_sha` / `fix_time` | str / ISO | 已关联修复提交 SHA 及提交时间，均为 UTC |
+| `first_release` | str | 按可信发布时间最早的正式 tag，不按版本号排序 |
+| `release_time` | ISO | 首次正式发布的可信时间，UTC |
+| `release_status` | str | `published`、`unreleased`、`ambiguous_fix_commit`、`tag_before_fix` 等映射状态 |
+| `tag_time_source` | str | annotated tag 的 `tagger_date`，或 lightweight tag 的提交时间代理 |
+| `candidate_count` | int | 包含该修复提交且时间有效的正式 tag 数 |
+| `mapping_reason` | str | 映射结果或无法确认的理由 |
+
+发布映射汇总保存于 `release_mapping_summary.json`，包含各状态数量、映射覆盖率和时间口径。
