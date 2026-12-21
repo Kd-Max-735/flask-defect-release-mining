@@ -248,3 +248,9 @@ Cox 模型系数表（`lifelines` 输出），含 `coef`、`exp(coef)`、`p`。
 | `mapping_reason` | str | 映射结果或无法确认的理由 |
 
 发布映射汇总保存于 `release_mapping_summary.json`，包含各状态数量、映射覆盖率和时间口径。
+
+### `rq4/lifecycle.csv` 与 `rq4/lifecycle_summary.json`
+
+RQ4 生命周期表每个唯一非 PR Issue 一行。`created_at`、`closed_at`、`fix_time`、`release_time` 与 `observation_end` 是 ISO 8601 UTC 时间；`time_to_fix`、`time_to_close`、`time_to_release`、`release_wait` 和 `duration_days` 以实际经过秒数除以 86,400 计算，保留小数。`event_observed=1` 表示首次正式发布时间不晚于共同观察截止，`0` 表示确认修复后截至截止时间仍未观察到发布；空值表示该行未进入生存队列。`lifecycle_status` 区分已发布、右删失、缺失关联、未确认修复、异常和重复记录；`exclusion_reason` 记录排除原因。主要生存队列只包括确认修复的 Issue，不能外推到全部缺陷。
+
+`lifecycle_summary.json` 记录观察截止来源、UTC 时区、队列范围及可核对的状态计数。`rq4/linkage_summary.csv` 用 `metric,count,notes` 汇总输入、正式缺陷、修复、发布、删失和排除数量。P2 正式缺陷编号清单尚未提供时，正式缺陷数量留空。
