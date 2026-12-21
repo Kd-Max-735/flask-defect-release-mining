@@ -1,0 +1,10 @@
+﻿metric,count,notes
+all_input_issues,2782,唯一非 PR Issue
+formal_defects,,P2 正式缺陷编号清单未提供
+confirmed_fix_links,376,高可信且唯一的修复 SHA
+observed_releases,366,正式发布时间不晚于共同观察截止
+right_censored,10,确认修复但截止时未观察到正式发布
+excluded_missing_data,2205,关联证据或数据缺失
+excluded_unconfirmed_fix,201,歧义、未关联或未验证候选
+excluded_invalid_data,0,时间或其他字段异常
+excluded_duplicate,0,重复 Issue 或候选
