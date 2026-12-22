@@ -12,11 +12,16 @@
 | Issue 数据 | `GET /repos/{owner}/{repo}/issues?state=all&sort=created&direction=asc` |
 | Timeline | `GET /repos/{owner}/{repo}/issues/{n}/timeline` |
 | Git 数据 | 完整 clone 后本地抽取，不依赖 GitHub API |
-| 快照记录 | `data/raw/MANIFEST.json`：采集时间、条数、上游 HEAD SHA |
+| 快照记录 | 采集工作清单 `data/raw/MANIFEST.json`：采集时间、条数、上游 HEAD SHA |
+| 公开冻结清单 | 仓库根 `MANIFEST.json`：`snapshot_id`、`coverage`、`source`、计数与 raw/processed 文件 SHA-256 |
+| 观察边界 | `C_start = issues.first_created_at`；`C_end = issues.collected_at`；观察区间为 UTC 半开区间 `[C_start, C_end)`，字段也写入根 `MANIFEST.json` 的 `coverage`。区间外缺失不视为 0。 |
 
 **为什么保留原始 JSON**：派生表的口径会随分析推进而调整，原始数据不动才能重算。
 `data/raw/` 不入库，任何人用同一套脚本重采即可；受 API 时序影响，重采结果会有增量差异，
-因此报告中所有数字都必须注明对应的快照时间。
+因此报告中所有数字都必须注明对应的快照时间。`python -m scripts.freeze_snapshot` 会独立
+重数 raw JSONL/CSV 的行与首末时间，核对 `issues.csv` 行数，再写出仓库根 `MANIFEST.json`；
+清单不包含 issue 正文或任何 token，原始文件仍留在本机 `data/raw/`。采集与派生文本统一用
+LF 行尾写出，避免 Windows/Linux 的换行差异让清单 SHA-256 无法复核。
 
 ## 2. 时间口径
 

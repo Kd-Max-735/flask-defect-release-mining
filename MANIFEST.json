@@ -1,0 +1,101 @@
+{
+  "counts": {
+    "bugs": 698,
+    "git_commits": 5607,
+    "git_tags": 69,
+    "issues": 2783,
+    "label_coverage": 0.1358,
+    "pull_requests": 2875,
+    "timeline_issues": null
+  },
+  "coverage": {
+    "C_end": "2026-12-22T08:19:31Z",
+    "C_start": "2010-04-13T03:31:11Z",
+    "definition": "观察区间是 UTC 半开区间；左端为 issue 快照中最早的创建时间，右端为本次 issue 列表采集完成时间。区间内 issue 创建事件视为完整观察，不得把区间外缺失当作 0。",
+    "derived_from": {
+      "C_end": "issues.collected_at",
+      "C_start": "issues.first_created_at"
+    },
+    "interval": "[C_start, C_end)"
+  },
+  "dataset": "flask-defect-release-mining",
+  "files": {
+    "processed": [
+      {
+        "bytes": 315,
+        "path": "data/processed/dataset_summary.json",
+        "rows": null,
+        "sha256": "d45c4fd3b17d83f792878d187f4afb7c6f3097c2374113eb7cd12794887f0b57",
+        "tracked": true
+      },
+      {
+        "bytes": 874447,
+        "path": "data/processed/issues.csv",
+        "rows": 5658,
+        "sha256": "099b3b66aa53693057845c4dfd64b0928a63fa7f7c7759d955e465621974f7aa",
+        "tracked": true
+      }
+    ],
+    "raw": [
+      {
+        "bytes": 660,
+        "path": "data/raw/MANIFEST.json",
+        "rows": null,
+        "sha256": "4ba6d1a37ae7d735b8f01319a2e009350815494b1b728971a82c171e86b56db2",
+        "tracked": false
+      },
+      {
+        "bytes": 1279190,
+        "path": "data/raw/git_commits.csv",
+        "rows": 5607,
+        "sha256": "7fa5cf3b4e87734befea86467f59556d81d0c27a8d7da5c3b23c6aa19cc9e010",
+        "tracked": false
+      },
+      {
+        "bytes": 242,
+        "path": "data/raw/git_meta.json",
+        "rows": null,
+        "sha256": "ce7add75279946330e12bc5365896477c0befd51cfcd09478d4230dcef1b2c07",
+        "tracked": false
+      },
+      {
+        "bytes": 9267,
+        "path": "data/raw/git_tags.csv",
+        "rows": 69,
+        "sha256": "1d37f56509d6fef7e206d08e9a8e70c8ecf172343b4fb70058d37623678293d0",
+        "tracked": false
+      },
+      {
+        "bytes": 27362076,
+        "path": "data/raw/issues.jsonl",
+        "rows": 5658,
+        "sha256": "457cc87f5d939657e3360a4233af4e3beff90541036692c06687c1311c7201ae",
+        "tracked": false
+      }
+    ]
+  },
+  "manifest_schema": 1,
+  "notes": [
+    "raw 文件不入库；本清单记录其 SHA-256，供重新采集后核对。",
+    "采集与派生文本统一用 LF 写出；清单哈希按工作区字节计算，跨平台重新生成应得到同一哈希。",
+    "C_start/C_end 是团队 RQ2/RQ3 窗口覆盖契约的正式字段，来源见 coverage.derived_from。",
+    "processed/issues.csv 是本次快照的公开分析表；其行数已与原始 JSONL 独立对账。"
+  ],
+  "release_tag_pattern": "^\\d+(?:\\.\\d+){1,2}$",
+  "scope": {
+    "git_commits": true,
+    "git_tags": true,
+    "issues": true,
+    "pull_requests": true,
+    "timeline": false
+  },
+  "snapshot_id": "2026-12-22T08:19:31Z",
+  "source": {
+    "git_head_describe": "3.1.3-103-g49943b5a",
+    "git_head_sha": "49943b5a94413a530761350f04e896f76e8d620e",
+    "git_remote": "https://github.com/pallets/flask.git",
+    "issue_state": "all",
+    "issues_endpoint": "/repos/pallets/flask/issues?state=all&sort=created&direction=asc",
+    "repository": "pallets/flask"
+  }
+}

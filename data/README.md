@@ -18,6 +18,20 @@ processed/  派生小表。入库，供分析脚本与复核使用。
 - 报告中引用的数字必须注明快照时间；
 - 结题时把 `MANIFEST.json` 的一小段贴进报告附录即可。
 
+## 根目录 `MANIFEST.json`（公开冻结清单）
+
+`raw/MANIFEST.json` 只在本机使用；为了让队友、报告和复核者看到的是同一份快照，P1 用
+`python -m scripts.freeze_snapshot` 生成并校验仓库根目录的 `MANIFEST.json`。它记录：
+
+- `snapshot_id`、`C_start` / `C_end` 与 `[C_start, C_end)` 覆盖契约；
+- issue、PR、Git tag、commit 的数量与上游 HEAD；
+- `data/raw/` 下的原始文件及 `data/processed/` 派生表的 SHA-256 和行数；
+- 明确标注 `scope.timeline`：P1 的冻结快照目前覆盖 issue 列表与 Git 元数据，
+  timeline 由 RQ4 自己的数据流程负责，不在这里冒充完整。
+
+清单不含 issue 正文、token 或 raw 文件本身；重新采集后若行数、首末时间或哈希不一致，
+`freeze_snapshot` 会报错并拒绝写出。
+
 ## processed 里放什么
 
 只放**分析脚本真正读取的**小表：
@@ -25,6 +39,7 @@ processed/  派生小表。入库，供分析脚本与复核使用。
 - `issues.csv`、`issue_lifecycle.csv`、`issue_fix_release.csv`
 - 各 RQ 的中间表（`rq1_monthly.csv` 等）
 - `link_report.json`、`dataset_summary.json`
+- P1 的冻结公开清单在仓库根 `MANIFEST.json`，不放在 `processed/`，避免与采集工作清单混淆
 
 体积控制在 10 MB 以内；超过就说明放错了位置，应该去 `interim/`。
 
