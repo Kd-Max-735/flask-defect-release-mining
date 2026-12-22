@@ -41,6 +41,31 @@
 | `parents` | str | 父提交 SHA，空格分隔 |
 | `subject` | str | 提交信息首行 |
 
+## 根目录 `MANIFEST.json`（P1 公开冻结清单，入库）
+
+由 `python -m scripts.freeze_snapshot` 从 `data/raw/` 与 `data/processed/` 生成，用于把一次
+采集冻结成可核对的快照。它不包含 issue 原文或 token；raw 文件本身仍不入库。
+
+| 字段 | 说明 |
+|---|---|
+| `manifest_schema` | 清单结构版本，当前为 1 |
+| `dataset` | 数据集名 |
+| `snapshot_id` | 本次 issue 列表采集完成时间（UTC），与 `coverage.C_end` 相同 |
+| `scope` | 是否为 `issues` / `pull_requests` / `git_tags` / `git_commits` / `timeline` 冻结；P1 当前不冻结 timeline |
+| `coverage.C_start` / `C_end` | 观察区间 UTC 半开边界；分别等于 `issues.first_created_at` / `issues.collected_at` |
+| `coverage.interval` | 固定为 `[C_start, C_end)` |
+| `coverage.derived_from` | 两个边界的原始字段来源 |
+| `source` | 上游仓库、issue 接口、Git remote 与 clone HEAD SHA |
+| `counts` | issue、PR、Git tag、commit、缺陷 issue 与标签覆盖率；`timeline_issues` 不在范围内时为 null |
+| `release_tag_pattern` | 正式发布标签正则（与 `scripts.config.RELEASE_TAG_RE` 一致） |
+| `files.raw[]` | 原始文件路径、SHA-256、字节数、行数、`tracked=false` |
+| `files.processed[]` | 公开派生表路径、SHA-256、字节数、行数、`tracked=true` |
+| `notes` | 冻结范围与使用注意事项 |
+
+清单写出前会独立重数 `issues.jsonl`（含 PR）、`git_tags.csv`、`git_commits.csv`、
+`issues.csv` 的行数，并核对 `dataset_summary.json` 的 issue/PR 计数；任何一项不一致都会拒绝写出。
+`--check` 只比较现有清单，不写入。
+
 ## data/processed/（入库）
 
 ### `issues.csv` — 全部 issue + PR
