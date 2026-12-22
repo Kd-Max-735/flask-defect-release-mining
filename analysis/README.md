@@ -6,7 +6,7 @@
 |---|---|---|
 | `01_overview.py` | RQ1 上报率演化 + 变点 | `rq1_monthly_activity.png`、`rq1_monthly.csv` |
 | `02_release_event_study.py` | RQ2 发布事件窗口 | `rq2_event_window.png`、`rq2_event_windows.csv` |
-| `03_release_type_compare.py` | RQ3 发布类型异质性（D6 周对齐曲线初稿，仅点估计） | `rq3_release_type_profiles.png`、`rq3_release_type_profiles.csv`、`rq3_release_type_profiles_meta.json` |
+| `03_release_type_compare.py` | RQ3 发布类型异质性（D7 最终分组周曲线 + 95% CI 区间带；并绘制类型差值森林图） | `rq3_release_type_profiles.png`、`rq3_type_contrasts.png`、`rq3_release_type_profiles.csv`、`rq3_release_type_profiles_meta.json` |
 | `03_lifecycle_survival.py` | RQ3 缺陷到发布的时延（旧编号，待迁移 RQ4） | `rq3_km.png`、`rq3_survival_input.csv`、`rq3_cox_summary.csv` |
 
 ## 为什么用 .py 而不是 .ipynb
@@ -26,3 +26,11 @@
 - 图必须自解释：标题、坐标轴单位、样本量、口径说明（用 `common.footnote`）。
 - 改分析口径时，同步更新 `docs/methodology.md`；改字段时同步 `docs/data-dictionary.md`。
 - 阶段结论先写进 `docs/findings.md`（自建），再润色进报告——避免"结论只存在于某人脑子里"。
+
+## RQ3（D7）推断表的生成入口
+
+- `python -m scripts.build_rq3_release_type_summary`：读取 D6 R1 release 级指标，生成三组 `Pre/Post/Δ` 点估计与百分位 95% bootstrap CI（`data/processed/rq3_release_type_summary.csv`）。
+- `python -m scripts.build_rq3_type_contrasts`：读取 release 级指标与上一步汇总，生成三个预设两两 `Δ` 均值差与同套重采样 CI（`data/processed/rq3_type_contrasts.csv`），并审计组内区间复算/代数关系。
+- `python -m analysis.03_release_type_compare`：生成带 95% CI 区间带的周曲线底表与两张最终主图（`figures/rq3_release_type_profiles.png`、`figures/rq3_type_contrasts.png`）；森林图直接读取上一步对比表。
+
+分层 release 级 bootstrap 纯函数在 `analysis/rq3_release_bootstrap.py`（按 kind 分层、类型内有放回重采样 release，seed `20261216`、B=10,000、PCG64、百分位 2.5%/97.5%）；`n_g=0/1` 按协议 §5.3 记 `empty_group`/`single_release` 并抑制退化 CI。所有区间为探索性描述，不计算 p 值、不宣称显著或因果。

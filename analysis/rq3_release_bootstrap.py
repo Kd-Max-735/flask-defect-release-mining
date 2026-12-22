@@ -46,7 +46,12 @@ import numpy as np
 import pandas as pd
 
 from analysis.release_types import RELEASE_TYPES
-from analysis.rq3_release_metrics import summarize_release_types
+from analysis.release_windows import EXPECTED_OFFSETS
+from analysis.rq3_release_metrics import (
+    release_level_metrics,
+    summarize_release_types,
+    weekly_ratio_profiles,
+)
 
 #: 协议冻结的种子与次数。
 BOOTSTRAP_SEED: Final[int] = 20261216
@@ -106,6 +111,17 @@ CONTRAST_COLUMNS: Final[tuple[str, ...]] = (
     "delta_a",
     "delta_b",
     "estimate",
+    "ci_low",
+    "ci_high",
+    "ci_status",
+)
+
+#: D7 R4 周对齐曲线底表列：D6 点估计 + 每个 kind × 偏移的百分位 95% CI。
+PROFILE_CI_COLUMNS: Final[tuple[str, ...]] = (
+    "kind",
+    "week_offset",
+    "n_releases",
+    "mean_ratio",
     "ci_low",
     "ci_high",
     "ci_status",
@@ -517,6 +533,81 @@ def compute_contrasts(
     return _contrasts_from_bootstrap(result, metrics)
 
 
+def weekly_profiles_with_ci(
+    windows: pd.DataFrame,
+    *,
+    n_bootstrap: int = N_BOOTSTRAP,
+    seed: int = BOOTSTRAP_SEED,
+) -> pd.DataFrame:
+    """计算三型周对齐曲线的点估计与每个偏移的百分位 95% CI（D7 R4）。
+
+    * 点估计沿用 :func:`analysis.rq3_release_metrics.weekly_ratio_profiles`：
+      每个 ``kind × week_offset`` 上组内 release 的周 ratio 等权均值；ratio 用
+      未舍入的 ``bug_count / baseline_weekly_bugs`` 重新相除。
+    * 区间用与主汇总/两两对比相同 seed、类型顺序和次数的主分层重采样：每次
+      在类型内有放回抽取 ``n_g`` 个 release，被抽中的 release 带着整条 16 周
+      ratio 曲线进入该次重采样，随后对该类型在该偏移上的 release 等权均值取
+      2.5%/97.5% 经验分位数。不是按周独立重采样，也不是对原始 issue 合池。
+    * ``n_g=0`` 点/区间均 NA（``empty_group``）；``n_g=1`` 点估计照报但 CI NA
+      （``single_release``，不报假窄区间）；``n_g>=2`` 按百分位报告区间。
+
+    这是协议 §4.4 的**辅助描述量**，用于分组事件图的区间带；主对比仍是
+    D7 R3 的两两 ``Δ̄`` 差值。不宣称显著或因果。输出列见
+    :data:`PROFILE_CI_COLUMNS`，固定 3 × 16 = 48 行。
+    """
+
+    points = weekly_ratio_profiles(windows)
+    metrics = release_level_metrics(windows)
+    result = stratified_bootstrap(metrics, n_bootstrap=n_bootstrap, seed=seed)
+    ratio_lookup: dict[tuple[str, int], float] = {}
+    for _, row in windows.iterrows():
+        ratio_lookup[(str(row["tag"]), int(row["week_offset"]))] = float(
+            row["bug_count"]
+        ) / float(row["baseline_weekly_bugs"])
+
+    records: list[dict[str, object]] = []
+    for kind in RELEASE_TYPES:
+        tags = result.tags_by_kind[kind]
+        n_releases = len(tags)
+        status = _group_ci_status(n_releases)
+        subset = points.loc[points["kind"] == kind].sort_values("week_offset")
+        draw_means: np.ndarray | None = None
+        if n_releases > 0:
+            matrix = np.array(
+                [
+                    [ratio_lookup[(tag, offset)] for offset in EXPECTED_OFFSETS]
+                    for tag in tags
+                ],
+                dtype=np.float64,
+            )
+            draw_means = matrix[result.indices[kind]].mean(axis=1)
+        for position, offset in enumerate(EXPECTED_OFFSETS):
+            point_row = subset.iloc[position]
+            if int(point_row["week_offset"]) != offset:
+                raise BootstrapInputError(
+                    f"{kind} 周对齐曲线偏移顺序异常：期望 {offset}，实际 {point_row['week_offset']}"
+                )
+            if status == CI_ESTIMABLE and draw_means is not None:
+                low, high = percentile_interval(draw_means[:, position])
+            else:
+                low = high = math.nan
+            records.append(
+                {
+                    "kind": kind,
+                    "week_offset": offset,
+                    "n_releases": int(point_row["n_releases"]),
+                    "mean_ratio": float(point_row["mean_ratio"]),
+                    "ci_low": low,
+                    "ci_high": high,
+                    "ci_status": status,
+                }
+            )
+    frame = pd.DataFrame.from_records(records, columns=list(PROFILE_CI_COLUMNS))
+    frame["week_offset"] = frame["week_offset"].astype("int64")
+    frame["n_releases"] = frame["n_releases"].astype("int64")
+    return frame
+
+
 def bootstrap_provenance(
     *, n_bootstrap: int = N_BOOTSTRAP, seed: int = BOOTSTRAP_SEED
 ) -> dict[str, object]:
@@ -548,6 +639,7 @@ __all__ = [
     "CONTRAST_COLUMNS",
     "GROUP_CI_COLUMNS",
     "N_BOOTSTRAP",
+    "PROFILE_CI_COLUMNS",
     "QUANTILE_METHOD",
     "RNG_ALGORITHM",
     "BootstrapInputError",
@@ -560,4 +652,5 @@ __all__ = [
     "prepare_group_metrics",
     "stratified_bootstrap",
     "summarize_groups_with_ci",
+    "weekly_profiles_with_ci",
 ]
