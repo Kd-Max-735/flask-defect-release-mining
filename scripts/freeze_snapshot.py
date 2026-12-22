@@ -253,6 +253,7 @@ def build_snapshot_manifest(root: Path = ROOT) -> dict[str, Any]:
         },
         "notes": [
             "raw 文件不入库；本清单记录其 SHA-256，供重新采集后核对。",
+            "采集与派生文本统一用 LF 写出；清单哈希按工作区字节计算，跨平台重新生成应得到同一哈希。",
             "C_start/C_end 是团队 RQ2/RQ3 窗口覆盖契约的正式字段，来源见 coverage.derived_from。",
             "processed/issues.csv 是本次快照的公开分析表；其行数已与原始 JSONL 独立对账。",
         ],
@@ -291,7 +292,7 @@ def main() -> int:
         print(f"清单一致：{out}")
         return 0
 
-    out.write_text(text, encoding="utf-8")
+    out.write_text(text, encoding="utf-8", newline="\n")
     print(
         f"快照 {manifest['snapshot_id']}：issue {manifest['counts']['issues']}，"
         f"PR {manifest['counts']['pull_requests']}，tag {manifest['counts']['git_tags']}，"

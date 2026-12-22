@@ -20,7 +20,8 @@
 `data/raw/` 不入库，任何人用同一套脚本重采即可；受 API 时序影响，重采结果会有增量差异，
 因此报告中所有数字都必须注明对应的快照时间。`python -m scripts.freeze_snapshot` 会独立
 重数 raw JSONL/CSV 的行与首末时间，核对 `issues.csv` 行数，再写出仓库根 `MANIFEST.json`；
-清单不包含 issue 正文或任何 token，原始文件仍留在本机 `data/raw/`。
+清单不包含 issue 正文或任何 token，原始文件仍留在本机 `data/raw/`。采集与派生文本统一用
+LF 行尾写出，避免 Windows/Linux 的换行差异让清单 SHA-256 无法复核。
 
 ## 2. 时间口径
 

@@ -35,6 +35,6 @@ def update_manifest(key: str, payload: dict[str, Any]) -> dict[str, Any]:
     data["updated_at"] = _now()
     SNAPSHOT_MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     SNAPSHOT_MANIFEST.write_text(
-        json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     return data

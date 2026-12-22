@@ -22,54 +22,54 @@
   "files": {
     "processed": [
       {
-        "bytes": 329,
+        "bytes": 315,
         "path": "data/processed/dataset_summary.json",
         "rows": null,
-        "sha256": "0519ce44eac3983e8a25e8b86dba63d0e61811f76c57cd2469a1b8d5deba0087",
+        "sha256": "d45c4fd3b17d83f792878d187f4afb7c6f3097c2374113eb7cd12794887f0b57",
         "tracked": true
       },
       {
-        "bytes": 880106,
+        "bytes": 874447,
         "path": "data/processed/issues.csv",
         "rows": 5658,
-        "sha256": "9e9f3e48119c5a23c6ae9731ea9825923dc26e54fc7c047b38c9d832fcb7a30e",
+        "sha256": "099b3b66aa53693057845c4dfd64b0928a63fa7f7c7759d955e465621974f7aa",
         "tracked": true
       }
     ],
     "raw": [
       {
-        "bytes": 682,
+        "bytes": 660,
         "path": "data/raw/MANIFEST.json",
         "rows": null,
-        "sha256": "54926fde3a04337ff85d23ae73ff483669a2b95267e12678ec554f98df534371",
+        "sha256": "4ba6d1a37ae7d735b8f01319a2e009350815494b1b728971a82c171e86b56db2",
         "tracked": false
       },
       {
-        "bytes": 1284798,
+        "bytes": 1279190,
         "path": "data/raw/git_commits.csv",
         "rows": 5607,
-        "sha256": "8a32e431c3428479d0c155256be3ffded908ecbfa0bb8b090b1f48bd549f9554",
+        "sha256": "7fa5cf3b4e87734befea86467f59556d81d0c27a8d7da5c3b23c6aa19cc9e010",
         "tracked": false
       },
       {
-        "bytes": 250,
+        "bytes": 242,
         "path": "data/raw/git_meta.json",
         "rows": null,
-        "sha256": "11db09eb592d892018245d1a273fd36563df40ff8430c17ab51cbc072d9e9039",
+        "sha256": "ce7add75279946330e12bc5365896477c0befd51cfcd09478d4230dcef1b2c07",
         "tracked": false
       },
       {
-        "bytes": 9337,
+        "bytes": 9267,
         "path": "data/raw/git_tags.csv",
         "rows": 69,
-        "sha256": "6a0a41ce501b10f78191354f90181a4abcbe4aaf65b8d356dd350591a70da7ff",
+        "sha256": "1d37f56509d6fef7e206d08e9a8e70c8ecf172343b4fb70058d37623678293d0",
         "tracked": false
       },
       {
-        "bytes": 27367734,
+        "bytes": 27362076,
         "path": "data/raw/issues.jsonl",
         "rows": 5658,
-        "sha256": "1ecaee9498d13afeee3992a55543afb5d70d70fe30befe90ded1f9901c7d692e",
+        "sha256": "457cc87f5d939657e3360a4233af4e3beff90541036692c06687c1311c7201ae",
         "tracked": false
       }
     ]
@@ -77,6 +77,7 @@
   "manifest_schema": 1,
   "notes": [
     "raw 文件不入库；本清单记录其 SHA-256，供重新采集后核对。",
+    "采集与派生文本统一用 LF 写出；清单哈希按工作区字节计算，跨平台重新生成应得到同一哈希。",
     "C_start/C_end 是团队 RQ2/RQ3 窗口覆盖契约的正式字段，来源见 coverage.derived_from。",
     "processed/issues.csv 是本次快照的公开分析表；其行数已与原始 JSONL 独立对账。"
   ],
