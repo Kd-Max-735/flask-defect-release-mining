@@ -1,0 +1,117 @@
+{
+  "table": "rq1_timeseries",
+  "stage": "RQ1",
+  "status": "descriptive_exploratory",
+  "generated_at": "2026-12-22T08:56:56+00:00",
+  "generator": "python -m analysis.01_overview",
+  "snapshot": {
+    "snapshot_id": "2026-12-22T08:19:31Z",
+    "C_start": "2010-04-13T03:31:11Z",
+    "C_end": "2026-12-22T08:19:31Z",
+    "manifest": "MANIFEST.json",
+    "manifest_sha256": "3fafdce2750f5f29185c82984d8eed2b64dfbe662cb014f73b32d2011489524b"
+  },
+  "inputs": {
+    "issues": {
+      "path": "data/processed/issues.csv",
+      "sha256": "099b3b66aa53693057845c4dfd64b0928a63fa7f7c7759d955e465621974f7aa",
+      "rows": 5658
+    },
+    "release_inventory": {
+      "path": "data/processed/rq3_release_inventory.csv",
+      "sha256": "89bb0c74de17ba003aa718dcdb3c95de3abb5a0ce74f64131cc00da3f22860a7",
+      "rows": 60
+    }
+  },
+  "window": {
+    "analysis_start": "2015-01",
+    "analysis_end": "2026-11",
+    "months": 143,
+    "complete_months_only": true,
+    "background_start": "2010-05",
+    "early_years_note": "分析起点之前的月份只用于背景展示，不进入 PELT 分析窗口。"
+  },
+  "defect_definition": {
+    "primary": "issues.csv:is_bug（有标签时按标签，否则按标题关键词；继承仓库规则，尚未由 P2 人工标注确认）",
+    "alternative": "issues.csv:is_bug_keyword（只按标题关键词，完全忽略标签）",
+    "label_coverage": "issue 记录中 label_count>0 的比例"
+  },
+  "monthly_panel": {
+    "aggregation": "created_at（UTC）按月聚合；total 只计 kind == issue，PR 单独为 prs",
+    "shares": "bugs / total、bugs_keyword / total，分母为 0 时缺失",
+    "rolling": "12 个月滚动均值；仅用完整月，min_periods=12",
+    "analysis_window": "完整月且 >= 2015-01",
+    "complete_month": "完全落在根 MANIFEST.coverage 的 UTC 半开区间 [C_start, C_end) 内"
+  },
+  "behavior_drift_diagnostics": {
+    "activity_normalization": "用 bug_share = bugs / total 校正 issue 总量变化；同时展示 issue 与 PR 的 12 月滚动活动",
+    "definition_drift": "用 is_bug_keyword（完全忽略标签）复核主口径 is_bug，并展示 label_coverage 的变化",
+    "pelt_note": "PELT 的惩罚系数在方法论中按月度缺陷量校准；对所占比例不另做同数值 PELT，避免把尺度差异当作结构差异，改用候选变点前后均值与 12 月滚动占比描述。"
+  },
+  "pelt": {
+    "library": "ruptures",
+    "version": "v1.1.10",
+    "model": "rbf",
+    "min_size": 6,
+    "series": [
+      "bugs",
+      "total",
+      "bugs_keyword"
+    ],
+    "penalties": [
+      5.0,
+      10.0,
+      20.0
+    ],
+    "default_pen": 10.0,
+    "convention": "change_month 是新段第一个月，previous_month 是旧段最后一个月；边界在两者之间。"
+  },
+  "results": {
+    "bugs": {
+      "5": [
+        "2024-03"
+      ],
+      "10": [
+        "2024-03"
+      ],
+      "20": []
+    },
+    "total": {
+      "5": [
+        "2020-06",
+        "2024-03"
+      ],
+      "10": [
+        "2024-03"
+      ],
+      "20": []
+    },
+    "bugs_keyword": {
+      "5": [
+        "2023-10"
+      ],
+      "10": [
+        "2023-10"
+      ],
+      "20": []
+    }
+  },
+  "primary_candidates": [
+    "2024-03"
+  ],
+  "major_releases": [
+    {
+      "tag": "1.0",
+      "release_date": "2018-04-26"
+    },
+    {
+      "tag": "2.0.0",
+      "release_date": "2021-05-11"
+    },
+    {
+      "tag": "3.0.0",
+      "release_date": "2023-09-30"
+    }
+  ],
+  "interpretation_boundary": "PELT 只描述序列均值结构变化，不作因果解释；pen 敏感性及行为漂移校正结果须与图表一并阅读。"
+}

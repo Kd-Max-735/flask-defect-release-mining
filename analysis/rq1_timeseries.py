@@ -1,0 +1,346 @@
+"""RQ1 时序分析的纯函数：月度面板、PELT、惩罚敏感性与漂移诊断。
+
+这些函数不写文件、不读全局数据，方便在测试里用小型 DataFrame 复核。
+数据与图的入口在 ``analysis/01_overview.py``。
+"""
+
+from __future__ import annotations
+
+import hashlib
+from pathlib import Path
+from typing import Sequence
+
+import numpy as np
+import pandas as pd
+import ruptures as rpt
+
+ANALYSIS_START = "2015-01-01"
+DEFAULT_PENALTIES = (5.0, 10.0, 20.0)
+DEFAULT_PEN = 10.0
+PELT_MODEL = "rbf"
+PELT_MIN_SIZE = 6
+PELT_SERIES = ("bugs", "total", "bugs_keyword")
+PELT_SERIES_LABELS = {
+    "bugs": "缺陷 issue（主口径）",
+    "total": "全部 issue",
+    "bugs_keyword": "缺陷 issue（仅关键词）",
+}
+SHIFT_METRICS = (
+    "total",
+    "bugs",
+    "bugs_keyword",
+    "bug_share",
+    "bug_share_keyword",
+    "label_coverage",
+    "prs",
+)
+ROLLING_COLUMNS = {
+    "total": "total_roll12",
+    "bugs": "bugs_roll12",
+    "bugs_keyword": "bugs_keyword_roll12",
+    "bug_share": "bug_share_roll12",
+    "bug_share_keyword": "bug_share_keyword_roll12",
+    "label_coverage": "label_coverage_roll12",
+    "prs": "prs_roll12",
+}
+MONTHLY_COLUMNS = [
+    "created_at",
+    "total",
+    "bugs",
+    "bug_share",
+    "bugs_keyword",
+    "bug_share_keyword",
+    "label_coverage",
+    "prs",
+    "total_roll12",
+    "bugs_roll12",
+    "bug_share_roll12",
+    "bugs_keyword_roll12",
+    "bug_share_keyword_roll12",
+    "label_coverage_roll12",
+    "prs_roll12",
+    "is_complete_month",
+    "in_analysis_window",
+]
+CHANGEPOINT_COLUMNS = [
+    "series",
+    "pen",
+    "n_breaks",
+    "break_order",
+    "change_month",
+    "previous_month",
+    "break_index",
+]
+SHIFT_COLUMNS = [
+    "break_month",
+    "metric",
+    "pre_mean",
+    "post_mean",
+    "difference",
+    "ratio",
+    "pct_change",
+    "n_pre",
+    "n_post",
+]
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _to_utc(value: str | pd.Timestamp) -> pd.Timestamp:
+    timestamp = pd.Timestamp(value)
+    if timestamp.tzinfo is None:
+        return timestamp.tz_localize("UTC")
+    return timestamp.tz_convert("UTC")
+
+
+def _month_floor(value: str | pd.Timestamp) -> pd.Timestamp:
+    return _to_utc(value).floor("D").replace(day=1)
+
+
+def build_monthly_table(
+    issues: pd.DataFrame,
+    *,
+    coverage_start: str | pd.Timestamp,
+    coverage_end: str | pd.Timestamp,
+    analysis_start: str | pd.Timestamp = ANALYSIS_START,
+    roll_window: int = 12,
+) -> pd.DataFrame:
+    """生成 RQ1 月度面板（含 PR、标签覆盖率、滚动均值与窗口标记）。"""
+    required = {"kind", "created_at", "is_bug", "is_bug_keyword", "label_count", "number"}
+    missing = sorted(required - set(issues.columns))
+    if missing:
+        raise ValueError(f"issues 缺少字段：{missing}")
+    if roll_window < 2:
+        raise ValueError("roll_window 至少为 2")
+
+    frame = issues.copy()
+    frame["created_at"] = pd.to_datetime(frame["created_at"], utc=True, errors="raise")
+    if frame["created_at"].isna().any():
+        raise ValueError("created_at 存在无法解析的日期")
+    start = _to_utc(coverage_start)
+    end = _to_utc(coverage_end)
+    if end <= start:
+        raise ValueError("coverage_end 必须晚于 coverage_start")
+
+    earliest = _month_floor(frame["created_at"].min())
+    latest = _month_floor(frame["created_at"].max())
+    months = pd.date_range(earliest, latest, freq="MS")
+
+    issue_part = frame[frame["kind"] == "issue"].copy()
+    if issue_part.empty:
+        raise ValueError("issues 中没有 kind == 'issue' 的记录")
+    issue_part["has_label"] = issue_part["label_count"].fillna(0).astype(int).gt(0)
+    issue_month = issue_part.set_index("created_at").resample("MS").agg(
+        total=("number", "count"),
+        bugs=("is_bug", "sum"),
+        bugs_keyword=("is_bug_keyword", "sum"),
+        label_coverage=("has_label", "mean"),
+    )
+
+    pr_part = frame[frame["kind"] == "pr"]
+    pr_month = (
+        pr_part.set_index("created_at").resample("MS").size().rename("prs")
+        if not pr_part.empty
+        else pd.Series(dtype="int64", name="prs")
+    )
+
+    panel = issue_month.reindex(months)
+    for column in ("total", "bugs", "bugs_keyword"):
+        panel[column] = panel[column].fillna(0).astype(int)
+    panel["label_coverage"] = panel["label_coverage"].where(panel["total"] > 0)
+    panel["prs"] = pr_month.reindex(months).fillna(0).astype(int)
+
+    denominator = panel["total"].where(panel["total"] > 0)
+    panel["bug_share"] = panel["bugs"] / denominator
+    panel["bug_share_keyword"] = panel["bugs_keyword"] / denominator
+
+    complete = (months >= start) & (months + pd.offsets.MonthBegin(1) <= end)
+    analysis_begin = _month_floor(analysis_start)
+    in_window = complete & (months >= analysis_begin)
+
+    panel["is_complete_month"] = complete
+    panel["in_analysis_window"] = in_window
+    mask = pd.Series(complete, index=months)
+    for source, destination in ROLLING_COLUMNS.items():
+        base = panel[source].where(mask)
+        panel[destination] = base.rolling(roll_window, min_periods=roll_window).mean()
+
+    for column in (
+        "label_coverage",
+        "bug_share",
+        "bug_share_keyword",
+        *ROLLING_COLUMNS.values(),
+    ):
+        panel[column] = panel[column].round(6)
+
+    panel.index.name = "created_at"
+    result = panel.reset_index()
+    if len(result) != len(months):
+        raise AssertionError("月度面板行数异常")
+    return result[MONTHLY_COLUMNS]
+
+
+def pelt_changepoints(
+    monthly: pd.DataFrame,
+    *,
+    series: Sequence[str] = PELT_SERIES,
+    penalties: Sequence[float] = DEFAULT_PENALTIES,
+    model: str = PELT_MODEL,
+    min_size: int = PELT_MIN_SIZE,
+) -> pd.DataFrame:
+    """对分析窗口内每个月序列运行 PELT，返回 long 表。
+
+    ``change_month`` 是新段的第一个月，``previous_month`` 是旧段的最后一个月：
+    两者之间的边界即 PELT 输出的变点。没有检出变点的序列/惩罚组合也会保留一行
+    （``n_breaks == 0``），避免把“没运行”与“未检出”混在一起。
+    """
+    if "in_analysis_window" not in monthly.columns:
+        raise ValueError("monthly 缺少 in_analysis_window")
+    window = monthly.loc[monthly["in_analysis_window"].astype(bool)].reset_index(drop=True)
+    if window.empty:
+        raise ValueError("分析窗口为空")
+    if min_size < 1:
+        raise ValueError("min_size 必须为正整数")
+    penalties = tuple(float(value) for value in penalties)
+    if not penalties or any(value <= 0 for value in penalties):
+        raise ValueError("penalties 必须为正数")
+
+    rows: list[dict] = []
+    for name in series:
+        if name not in window.columns:
+            raise ValueError(f"monthly 缺少序列 {name}")
+        signal = window[name].to_numpy(dtype=float)
+        if np.isnan(signal).any():
+            raise ValueError(f"序列 {name} 在分析窗口内有缺失值")
+        fit = rpt.Pelt(model=model, min_size=int(min_size)).fit(signal.reshape(-1, 1))
+
+        for pen in penalties:
+            if len(signal) < 2 * min_size:
+                breaks: list[int] = []
+            else:
+                try:
+                    breaks = list(fit.predict(pen=pen))
+                except Exception as exc:  # ruptures 在退化序列上会抛无可读错误
+                    raise RuntimeError(f"PELT 失败：series={name}, pen={pen}") from exc
+            break_indices = [int(index) for index in breaks if 0 < int(index) < len(signal)]
+            n_breaks = len(break_indices)
+            if not break_indices:
+                rows.append(
+                    {
+                        "series": name,
+                        "pen": pen,
+                        "n_breaks": 0,
+                        "break_order": None,
+                        "change_month": None,
+                        "previous_month": None,
+                        "break_index": None,
+                    }
+                )
+                continue
+            for order, index in enumerate(break_indices, 1):
+                rows.append(
+                    {
+                        "series": name,
+                        "pen": pen,
+                        "n_breaks": n_breaks,
+                        "break_order": order,
+                        "change_month": window["created_at"].iloc[index].strftime("%Y-%m"),
+                        "previous_month": window["created_at"].iloc[index - 1].strftime("%Y-%m"),
+                        "break_index": index,
+                    }
+                )
+
+    result = pd.DataFrame(rows, columns=CHANGEPOINT_COLUMNS)
+    for column in ("n_breaks", "break_order", "break_index"):
+        result[column] = result[column].astype("Int64")
+    return result
+
+
+def pelt_results_nested(changepoints: pd.DataFrame) -> dict[str, dict[str, list[str]]]:
+    """把 long 变点表转成写 metadata 用的嵌套结构。"""
+    results: dict[str, dict[str, list[str]]] = {}
+    for series in PELT_SERIES:
+        subset = changepoints[changepoints["series"] == series]
+        results[series] = {}
+        for pen in sorted(subset["pen"].unique()):
+            points = subset[
+                (np.isclose(subset["pen"], pen)) & subset["change_month"].notna()
+            ]["change_month"].tolist()
+            results[series][f"{float(pen):g}"] = points
+    return results
+
+
+def default_breaks(
+    changepoints: pd.DataFrame,
+    *,
+    series: str = "bugs",
+    pen: float = DEFAULT_PEN,
+) -> list[str]:
+    """返回主口径/主惩罚下检出的变点月份（按时间顺序）。"""
+    subset = changepoints[
+        (changepoints["series"] == series) & np.isclose(changepoints["pen"], pen)
+    ]
+    return subset.loc[subset["change_month"].notna(), "change_month"].tolist()
+
+
+def shift_summary(
+    monthly: pd.DataFrame,
+    break_months: Sequence[str],
+    *,
+    metrics: Sequence[str] = SHIFT_METRICS,
+) -> pd.DataFrame:
+    """描述每个候选变点前后的月度均值变化（不计算 p 值、不作因果解释）。"""
+    window = monthly.loc[monthly["in_analysis_window"].astype(bool)].copy()
+    if window.empty:
+        raise ValueError("分析窗口为空")
+    missing = sorted(set(metrics) - set(window.columns))
+    if missing:
+        raise ValueError(f"monthly 缺少指标：{missing}")
+
+    rows: list[dict] = []
+    for value in break_months:
+        month = pd.Timestamp(f"{value}-01") if len(str(value)) == 7 else pd.Timestamp(value)
+        month = _to_utc(month).floor("D").replace(day=1)
+        pre = window[window["created_at"] < month]
+        post = window[window["created_at"] >= month]
+        if pre.empty or post.empty:
+            continue
+        for metric in metrics:
+            pre_mean = float(pre[metric].mean())
+            post_mean = float(post[metric].mean())
+            ratio = post_mean / pre_mean if pre_mean != 0 else float("nan")
+            rows.append(
+                {
+                    "break_month": month.strftime("%Y-%m"),
+                    "metric": metric,
+                    "pre_mean": pre_mean,
+                    "post_mean": post_mean,
+                    "difference": post_mean - pre_mean,
+                    "ratio": ratio,
+                    "pct_change": (ratio - 1.0) * 100.0 if np.isfinite(ratio) else float("nan"),
+                    "n_pre": len(pre),
+                    "n_post": len(post),
+                }
+            )
+    if not rows:
+        return pd.DataFrame(columns=SHIFT_COLUMNS)
+    frame = pd.DataFrame(rows)
+    for column in ("pre_mean", "post_mean", "difference", "ratio", "pct_change"):
+        frame[column] = frame[column].round(6)
+    return frame[SHIFT_COLUMNS]
+
+
+def load_major_releases(path: Path) -> pd.DataFrame:
+    """读取共享正式发布清单中的 major 版本，仅用于图上的项目史标记。"""
+    releases = pd.read_csv(path, encoding="utf-8-sig")
+    if "kind" not in releases.columns or "release_date" not in releases.columns:
+        raise ValueError(f"{path} 缺少 kind 或 release_date")
+    major = releases.loc[releases["kind"] == "major"].copy()
+    major["release_date"] = pd.to_datetime(major["release_date"], utc=True, errors="raise")
+    return major.sort_values(["release_date", "tag"]).reset_index(drop=True)
