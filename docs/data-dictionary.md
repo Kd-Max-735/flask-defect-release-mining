@@ -121,14 +121,63 @@
 
 数据规模摘要：issue / PR 数、时间范围、缺陷数、标签覆盖率。
 
-### `rq1_monthly.csv`
+### `rq1_monthly.csv` — RQ1 月度面板
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `created_at` | datetime | 月首日（UTC），含完整月与边界不完整月 |
+| `total` | int | 当月 `kind == issue` 的数量（不含 PR） |
+| `bugs` | int | 主口径缺陷 issue 数（`is_bug`） |
+| `bug_share` | float | `bugs / total`；`total == 0` 时为空 |
+| `bugs_keyword` | int | 仅标题关键词口径缺陷 issue 数（`is_bug_keyword`） |
+| `bug_share_keyword` | float | `bugs_keyword / total`；`total == 0` 时为空 |
+| `label_coverage` | float | 当月至少有一个 label 的 issue 占比；`total == 0` 时为空 |
+| `prs` | int | 当月 PR 数（`kind == pr`） |
+| `total_roll12` / `bugs_roll12` | float | 12 个月滚动均值，只用完整月 |
+| `bug_share_roll12` | float | 月度 `bug_share` 的 12 个月滚动均值 |
+| `bugs_keyword_roll12` / `bug_share_keyword_roll12` | float | 仅关键词口径的 12 个月滚动均值 |
+| `label_coverage_roll12` | float | 标签覆盖率的 12 个月滚动均值 |
+| `prs_roll12` | float | PR 的 12 个月滚动均值 |
+| `is_complete_month` | bool | 该月是否完整落在根 `MANIFEST.coverage` 的 `[C_start, C_end)` |
+| `in_analysis_window` | bool | 完整月且不早于 `2015-01`（当前快照为 2015-01–2026-11） |
+
+所有滚动列均使用 `min_periods=12`；不完整月不参与滚动，但保留在表中便于复核边界。
+`total` 是 issue 量而非 PR 量；`bug_share` 是对整体 issue 上报活动的归一化，不是缺陷"概率"。
+
+### `rq1_changepoints.csv` — PELT 变点 long 表
+
+由 `python -m analysis.01_overview` 生成。`series` 取 `bugs`（主口径）、`total`、`bugs_keyword`；
+每行一个检出点；`n_breaks == 0` 的行保留空字段，表示该序列/惩罚值未检出。
 
 | 字段 | 说明 |
 |---|---|
-| `created_at` | 月首日（UTC） |
-| `total` / `bugs` | 当月 issue 总数 / 缺陷数 |
-| `bug_share` | 缺陷占比 |
-| `total_roll12` / `bugs_roll12` | 12 月滚动均值 |
+| `series` / `pen` | 序列名 / PELT 惩罚系数 |
+| `n_breaks` | 该序列在该惩罚值下的变点个数 |
+| `break_order` | 该惩罚值内第几个变点（1 起） |
+| `change_month` | 新段第一个月（`YYYY-MM`） |
+| `previous_month` | 旧段最后一个月；边界在两者之间 |
+| `break_index` | 该月在分析窗口月度序列中的 0 基位置 |
+
+### `rq1_shift_summary.csv` — 候选变点前后的月度均值
+
+以主口径 `pen=10` 的候选变点为界，对完整分析窗口做描述性前后对比；不计算 p 值。
+`pre_mean`/`post_mean` 是月度序列的算术平均，`pct_change` 以百分比记录；`ratio = post / pre`。
+
+| 字段 | 说明 |
+|---|---|
+| `break_month` | 候选新段起始月（`YYYY-MM`） |
+| `metric` | `total` / `bugs` / `bugs_keyword` / `bug_share` / `bug_share_keyword` / `label_coverage` / `prs` |
+| `pre_mean` / `post_mean` | 变点前、后的月度均值 |
+| `difference` | `post_mean - pre_mean` |
+| `ratio` / `pct_change` | `post_mean / pre_mean` 及其百分比变化 |
+| `n_pre` / `n_post` | 变点前、后参与计算的完整月数 |
+
+### `rq1_changepoints_meta.json` — RQ1 审计元数据
+
+记录根快照 ID、`MANIFEST.json` 和 `issues.csv` 的 SHA-256、输入 `rq3_release_inventory.csv`
+哈希、分析窗口、缺陷口径、12 个月滚动定义、行为漂移诊断说明、PELT 参数（`ruptures` 版本、
+rbf、`min_size=6`、pen 网格与主惩罚）、三个序列的检出结果、主候选月份、major 发布日期和
+解释边界。主候选只来自主口径 `bugs` 的默认 `pen`；没有检出的组合写成空列表，不写缺失。
 
 ### `rq2_event_windows.csv`
 
