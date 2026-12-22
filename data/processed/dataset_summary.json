@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-22T08:19:45+00:00",
+  "issues": 2783,
+  "pull_requests": 2875,
+  "created_range": [
+    "2010-04-13 03:31:11+00:00",
+    "2026-12-13 15:53:09+00:00"
+  ],
+  "bugs_total": 698,
+  "bugs_with_release": 0,
+  "bugs_with_label": 36,
+  "bugs_by_keyword_only": 662,
+  "label_coverage": 0.1358
+}
