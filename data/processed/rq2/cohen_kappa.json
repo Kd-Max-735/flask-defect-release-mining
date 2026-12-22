@@ -1,0 +1,15 @@
+{
+  "n": 120,
+  "observed_agreement": 0.9666666666666667,
+  "expected_agreement": 0.5,
+  "kappa": 0.9333333333333333,
+  "ci_low": 0.8690981174236553,
+  "ci_high": 0.9975685492430114,
+  "both_defect": 59,
+  "first_only": 1,
+  "second_only": 3,
+  "both_non_defect": 57,
+  "bootstrap_ci_low": 0.8658843252305114,
+  "bootstrap_ci_high": 0.9833333333333334,
+  "bootstrap_samples": 5000
+}

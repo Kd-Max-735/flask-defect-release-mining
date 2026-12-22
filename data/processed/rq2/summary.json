@@ -1,0 +1,11 @@
+{
+  "project": "gitlab-org/gitlab-runner",
+  "issue_count": 1050,
+  "release_count": 307,
+  "stable_event_count": 21,
+  "sample_size": 120,
+  "sample_consensus_defects": 60,
+  "all_rule_defects": 556,
+  "all_rule_defect_share": 0.5295238095238095,
+  "annotation_disagreements": 4
+}

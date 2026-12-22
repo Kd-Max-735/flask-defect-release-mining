@@ -7,9 +7,9 @@ import time
 import urllib.parse
 import urllib.request
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Iterable, Sequence
+from typing import Sequence
 
 import numpy as np
 import pandas as pd
@@ -43,11 +43,13 @@ class qwerty:
         self.project = project
         self.project_id = urllib.parse.quote(project, safe="")
         self.api = f"https://gitlab.com/api/v4/projects/{self.project_id}"
-        self.raw = self.root / "data" / "raw"
-        self.processed = self.root / "data" / "processed"
-        self.annotations = self.root / "data" / "annotations"
-        self.output = self.root / "output"
-        for directory in (self.raw, self.processed, self.annotations, self.output):
+        # 按仓库现有框架归档：原始缓存避开顶层 data/raw（CI 禁止入库），
+        # 标注与派生结果按 RQ2 子目录存放，图表进入 figures/rq2。
+        self.raw = self.root / "data" / "rq2" / "raw"
+        self.processed = self.root / "data" / "processed" / "rq2"
+        self.annotations = self.root / "data" / "annotations" / "rq2"
+        self.figures = self.root / "figures" / "rq2"
+        for directory in (self.raw, self.processed, self.annotations, self.figures):
             directory.mkdir(parents=True, exist_ok=True)
 
     def _get(self, endpoint: str, params: dict[str, object]) -> tuple[list[dict], dict[str, str]]:

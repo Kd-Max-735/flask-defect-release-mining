@@ -4,10 +4,10 @@ import unittest
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 
-from rq2 import qwerty
+from analysis.rq2 import qwerty
 
 
 class ValidationTest(unittest.TestCase):

@@ -1,0 +1,12 @@
+{
+  "tp": 54,
+  "tn": 48,
+  "fp": 12,
+  "fn": 6,
+  "accuracy": 0.85,
+  "precision": 0.8181818181818182,
+  "recall": 0.9,
+  "f1": 0.8571428571428572,
+  "sample_size": 120,
+  "consensus_defects": 60
+}
