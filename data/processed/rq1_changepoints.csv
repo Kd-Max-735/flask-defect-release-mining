@@ -1,0 +1,11 @@
+﻿series,pen,n_breaks,break_order,change_month,previous_month,break_index
+bugs,5.0,1,1,2024-03,2024-02,110
+bugs,10.0,1,1,2024-03,2024-02,110
+bugs,20.0,0,,,,
+total,5.0,2,1,2020-06,2020-05,65
+total,5.0,2,2,2024-03,2024-02,110
+total,10.0,1,1,2024-03,2024-02,110
+total,20.0,0,,,,
+bugs_keyword,5.0,1,1,2023-10,2023-09,105
+bugs_keyword,10.0,1,1,2023-10,2023-09,105
+bugs_keyword,20.0,0,,,,

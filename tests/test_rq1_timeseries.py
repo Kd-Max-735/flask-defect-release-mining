@@ -1,0 +1,187 @@
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from analysis.rq1_timeseries import (  # noqa: E402
+    build_monthly_table,
+    default_breaks,
+    pelt_changepoints,
+    pelt_results_nested,
+    shift_summary,
+)
+
+
+def _issue_rows() -> pd.DataFrame:
+    months = pd.date_range("2014-12-01", periods=18, freq="MS", tz="UTC")
+    records = []
+    for index, month in enumerate(months):
+        created = month + pd.Timedelta(days=5)
+        records.append(
+            {
+                "number": 1000 + index,
+                "kind": "issue",
+                "created_at": created,
+                "is_bug": index % 2 == 0,
+                "is_bug_keyword": index % 3 == 0,
+                "label_count": 1 if index in (0, 1, 2) else 0,
+            }
+        )
+        records.append(
+            {
+                "number": 2000 + index,
+                "kind": "pr",
+                "created_at": created,
+                "is_bug": False,
+                "is_bug_keyword": False,
+                "label_count": 0,
+            }
+        )
+    return pd.DataFrame(records)
+
+
+def _pelt_input(values: np.ndarray) -> pd.DataFrame:
+    months = pd.date_range("2020-01-01", periods=len(values), freq="MS", tz="UTC")
+    return pd.DataFrame(
+        {
+            "created_at": months,
+            "total": values,
+            "bugs": values,
+            "bugs_keyword": values,
+            "in_analysis_window": True,
+        }
+    )
+
+
+class MonthlyTableTest(unittest.TestCase):
+    def test_window_flags_counts_and_rolling(self) -> None:
+        frame = build_monthly_table(
+            _issue_rows(),
+            coverage_start="2014-12-10T00:00:00Z",
+            coverage_end="2016-05-10T00:00:00Z",
+            analysis_start="2015-01-01",
+        )
+        self.assertEqual(len(frame), 18)
+        self.assertFalse(bool(frame.iloc[0]["is_complete_month"]))
+        self.assertFalse(bool(frame.iloc[0]["in_analysis_window"]))
+        self.assertTrue(bool(frame.iloc[1]["is_complete_month"]))
+        self.assertTrue(bool(frame.iloc[1]["in_analysis_window"]))
+        self.assertFalse(bool(frame.iloc[-1]["is_complete_month"]))
+        self.assertFalse(bool(frame.iloc[-1]["in_analysis_window"]))
+        self.assertEqual(int(frame["in_analysis_window"].sum()), 16)
+        self.assertEqual(int(frame.iloc[1]["total"]), 1)
+        self.assertEqual(int(frame.iloc[1]["prs"]), 1)
+        self.assertEqual(int(frame.iloc[1]["bugs"]), 0)
+        self.assertEqual(int(frame.iloc[2]["bugs"]), 1)
+        self.assertEqual(int(frame.iloc[1]["bugs_keyword"]), 0)
+        self.assertAlmostEqual(float(frame.iloc[1]["label_coverage"]), 1.0)
+        self.assertAlmostEqual(float(frame.iloc[2]["label_coverage"]), 1.0)
+        self.assertAlmostEqual(float(frame.iloc[3]["label_coverage"]), 0.0)
+
+        # 第 13 行（2015-12）之前只有 12 个完整月份，滚动均值从此开始。
+        self.assertTrue(pd.isna(frame.iloc[11]["total_roll12"]))
+        self.assertAlmostEqual(float(frame.iloc[12]["total_roll12"]), 1.0)
+        self.assertAlmostEqual(float(frame.iloc[12]["bugs_roll12"]), 0.5)
+        self.assertTrue(pd.isna(frame.iloc[-1]["total_roll12"]))
+        self.assertAlmostEqual(float(frame.loc[frame["created_at"].dt.strftime("%Y-%m") == "2016-02", "prs_roll12"].iloc[0]), 1.0)
+
+    def test_zero_issue_month_has_nan_rate(self) -> None:
+        rows = _issue_rows().iloc[:6].copy()
+        rows.loc[rows["number"] == 1000, "kind"] = "pr"  # 第一个月只剩 PR
+        frame = build_monthly_table(
+            rows,
+            coverage_start="2014-12-01T00:00:00Z",
+            coverage_end="2015-03-20T00:00:00Z",
+        )
+        zero = frame.loc[frame["total"] == 0]
+        self.assertFalse(zero.empty)
+        self.assertTrue(zero["bug_share"].isna().all())
+        self.assertTrue(zero["label_coverage"].isna().all())
+
+
+class ChangepointTest(unittest.TestCase):
+    def test_pelt_detects_step_and_uses_new_segment_month(self) -> None:
+        values = np.array([10.0] * 15 + [30.0] * 15)
+        result = pelt_changepoints(
+            _pelt_input(values),
+            series=("bugs",),
+            penalties=(5.0,),
+        )
+        self.assertEqual(len(result), 1)
+        self.assertEqual(int(result.iloc[0]["n_breaks"]), 1)
+        self.assertEqual(int(result.iloc[0]["break_index"]), 15)
+        self.assertEqual(result.iloc[0]["change_month"], "2021-04")
+        self.assertEqual(result.iloc[0]["previous_month"], "2021-03")
+
+    def test_no_break_is_kept_as_explicit_row(self) -> None:
+        values = np.array([10.0] * 30)
+        result = pelt_changepoints(
+            _pelt_input(values),
+            series=("bugs",),
+            penalties=(20.0,),
+        )
+        self.assertEqual(len(result), 1)
+        self.assertEqual(int(result.iloc[0]["n_breaks"]), 0)
+        self.assertTrue(pd.isna(result.iloc[0]["change_month"]))
+        self.assertTrue(pd.isna(result.iloc[0]["break_index"]))
+
+    def test_default_breaks_and_nested_results(self) -> None:
+        changepoints = pd.DataFrame(
+            [
+                {"series": "bugs", "pen": 5.0, "n_breaks": 1, "break_order": 1,
+                 "change_month": "2024-03", "previous_month": "2024-02", "break_index": 110},
+                {"series": "bugs", "pen": 10.0, "n_breaks": 1, "break_order": 1,
+                 "change_month": "2024-03", "previous_month": "2024-02", "break_index": 110},
+                {"series": "bugs", "pen": 20.0, "n_breaks": 0, "break_order": None,
+                 "change_month": None, "previous_month": None, "break_index": None},
+                {"series": "total", "pen": 10.0, "n_breaks": 1, "break_order": 1,
+                 "change_month": "2020-06", "previous_month": "2020-05", "break_index": 65},
+            ]
+        )
+        self.assertEqual(default_breaks(changepoints), ["2024-03"])
+        self.assertEqual(default_breaks(changepoints, pen=5.0), ["2024-03"])
+        nested = pelt_results_nested(changepoints)
+        self.assertEqual(nested["bugs"]["10"], ["2024-03"])
+        self.assertEqual(nested["bugs"]["20"], [])
+        self.assertEqual(nested["total"]["10"], ["2020-06"])
+
+
+class ShiftSummaryTest(unittest.TestCase):
+    def test_pre_post_means(self) -> None:
+        months = pd.date_range("2020-01-01", periods=6, freq="MS", tz="UTC")
+        monthly = pd.DataFrame(
+            {
+                "created_at": months,
+                "total": [10, 10, 10, 20, 20, 20],
+                "in_analysis_window": True,
+            }
+        )
+        result = shift_summary(monthly, ["2020-04"], metrics=("total",))
+        self.assertEqual(len(result), 1)
+        self.assertAlmostEqual(float(result.iloc[0]["pre_mean"]), 10.0)
+        self.assertAlmostEqual(float(result.iloc[0]["post_mean"]), 20.0)
+        self.assertAlmostEqual(float(result.iloc[0]["ratio"]), 2.0)
+        self.assertAlmostEqual(float(result.iloc[0]["pct_change"]), 100.0)
+        self.assertEqual(int(result.iloc[0]["n_pre"]), 3)
+        self.assertEqual(int(result.iloc[0]["n_post"]), 3)
+
+    def test_empty_breaks_returns_empty_frame_with_columns(self) -> None:
+        monthly = pd.DataFrame(
+            {
+                "created_at": pd.date_range("2020-01-01", periods=3, freq="MS", tz="UTC"),
+                "total": [1, 2, 3],
+                "in_analysis_window": True,
+            }
+        )
+        result = shift_summary(monthly, [], metrics=("total",))
+        self.assertTrue(result.empty)
+        self.assertIn("pct_change", result.columns)
+
+
+if __name__ == "__main__":
+    unittest.main()
