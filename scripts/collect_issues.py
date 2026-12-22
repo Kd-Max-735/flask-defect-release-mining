@@ -37,7 +37,8 @@ def main() -> int:
     n_issue = n_pr = 0
     first_created = last_created = None
 
-    with tmp.open("w", encoding="utf-8") as fh:
+    # 显式固定 LF：快照清单记录文本 SHA-256，不能因 Windows/Linux 换行差异变化。
+    with tmp.open("w", encoding="utf-8", newline="\n") as fh:
         for item in client.paginate(
             f"/repos/{SLUG}/issues",
             {"state": args.state, "sort": "created", "direction": "asc"},
