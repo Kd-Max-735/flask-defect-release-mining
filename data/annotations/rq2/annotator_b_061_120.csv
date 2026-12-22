@@ -1,0 +1,61 @@
+iid,label,reason
+38789,0,将servicesRunning移入pod watcher属于重构维护且未报告错误行为
+38530,1,配置builds_dir与custom_build_dir后CI_BUILDS_DIR仍为默认路径配置未生效
+38351,0,移除冗余CI流水线job属于维护事项无错误行为
+37505,1,集群升级后runner执行job报exec failed与exit code 255的运行失败
+39112,1,499 Client Closed导致CI job看似运行实际未运行并指向runner超时设置问题
+37314,1,runner从v15.11.1升级到v16后kaniko构建失败属于回归
+39051,1,runner启动FATAL chdir权限拒绝且无法接收job报exit code 1的功能失败
+37907,0,询问如何在config.toml中指定Azure自定义镜像属于配置咨询
+39056,1,升级包时非预期地在systemd中自动启用并启动gitlab-runner服务
+38502,0,拆分发布流水线的提案属于流程维护无具体错误行为
+38819,1,升级后arm节点错误拉取x86_64 helper镜像导致ImagePullBackOff
+39141,1,Java job在内存限制内仍被Kubernetes executor非预期OOMKilled
+37478,0,为项目启用Merge Trains属于纯流程事项
+39106,1,postinst无条件调用systemctl导致chroot中debian包安装失败
+37387,0,文档页面过长需重组结构属于文档体验改进而非与实现矛盾
+37918,0,询问tolerations与patch的正确配置方式属于使用提问
+38018,0,IPv4迁移到双栈集群后服务未恢复属于迁移环境支持且未指向runner实现错误
+38303,0,特性冻结期部署到共享runner的流程改进建议
+38513,0,请求让Docker executor的CI service容器暴露GPU属于新功能
+38476,1,runner日志间歇出现exec create容器context deadline exceeded的非预期错误
+38363,0,用mage命令自动填充文档支持版本属于发布维护
+38678,1,17.9起被驱逐pod按时完成任务仍被判失败属于新功能引入的回归
+38503,1,latest镜像丢失gitlab-runner用户导致CI报su user does not exist的回归
+37942,0,提案启动前检测构建目录权限以改进模糊错误提示属于功能增强
+38290,0,请求docker platform字段支持变量扩展属于新功能
+38397,1,升级17.7.0后所有runner因服务端500签名密钥未设置而失败
+38576,0,利用Git 2.49新能力改回git clone属于功能增强
+37686,1,Azure缓存未按文档使用lock文件SHA生成唯一key致所有缓存同路径
+38996,0,在executeStage中拦截服务创建阶段以接入step-runner属于功能开发任务
+37901,1,config.toml中设置的CS_ANALYZER_IMAGE被忽略仍使用默认值
+37475,1,可选monitoring块未配置时gitlab-runner list非预期抛出jsonschema校验警告
+38035,1,17.4升级后service容器停止导致job一直等待无法成功结束属于回归
+38903,1,job被派发后始终不启动无日志无pod而挂起直至超时
+39163,0,改进job inputs插值错误信息使其更简洁属于体验增强
+37802,1,按文档使用host_aliases flag生成的config.toml中ip为空属无效配置且文档缺示例
+38677,1,runner将job token错误地作为PAT放入PRIVATE-TOKEN头的长期不正确行为
+38354,0,FreeBSD 11已EOL且Go运行时放弃支持属于平台支持范围问题而非实现缺陷
+38551,0,请求pvc挂载路径等于cache_dir时按缓存处理属于新行为请求
+37439,0,请求Docker executor支持cpuset-mems选项属于新功能
+38645,0,docker executor集成方案的设计讨论无错误行为
+37509,0,在Karpenter环境测试runner并补文档属于测试与功能任务
+37947,0,为支持bundle URI提议改回git clone属于功能增强
+38506,1,Kubernetes executor的pod以137被杀但CI job却显示成功的非预期行为
+38508,1,apt安装指定旧版本runner时helper-images依赖约束导致可复现安装失败
+37450,0,Kubernetes executor接入Step Runner执行CI job属于新功能
+37390,0,缓存未变化时避免重复发布属于性能改进且现有结果无错误
+37491,1,Helm部署的runner在privileged=true下无法运行DinD的功能失败报告
+37333,0,移除已下线功能的残留文档属于文档清理维护
+37349,0,使Kubernetes API重试次数可配置属于新功能
+38895,0,请求runner manager pod高可用与故障容忍属于能力增强
+37934,0,修订Docker容器运行job的文档属于文档维护
+38777,0,期望job失败日志写入job专属pod而非主pod属于日志体验增强
+39047,1,持续429响应导致所有runner manager文件描述符耗尽的S1事故属资源泄漏缺陷
+38344,0,tag构建promoting的发布流程提案无错误行为
+39140,1,18.6.0的SSH executor后续流水线认证失败且降级18.5.0恢复
+38364,1,install的--init-user生成的systemd配置路径与register生成的config路径不匹配
+38721,1,同一Azure镜像的多台VM被分配相同system_id而预期各自唯一
+39156,1,dind服务镜像走dependency proxy后job无法连接docker服务报no such host
+38475,1,Azure SAS写权限token可通过缓存路径在job警告日志中非预期泄露的安全缺陷
+37860,0,期望docker+autoscaler与AWS fleeting支持交互式终端属于新能力请求与确认

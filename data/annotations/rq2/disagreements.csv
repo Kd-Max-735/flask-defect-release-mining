@@ -1,0 +1,219 @@
+﻿sample_id,iid,title,labels,description,label_a,reason_a,label_b,reason_b
+39,38237,Shared cache on NFS mount in Docker runner (cache_dir and workspace),"['Category:Runner Core', 'Category:Runner Core  [DEPRECATED]', 'devops::verify', 'group::runner core', 'primitives::runner functions runtime', 'priority::4', 'section::ci', 'severity::4', 'type::bug']","I have several runners as Docker containers running on different machines, each of them having a mount of an NFS server as cache, which I pass to the Docker container as `/cache`. I verified that each GitLab runner container has it mounted properly.
+
+Here is the configuration I am using in the runners:
+
+```toml
+[[runners]]
+  name = ""Swarm Runner 24""
+  url = ""...""
+  id = 27
+  token = ""...""
+  token_obtained_at = 2022-08-31T09:01:39Z
+  token_expires_at = 0001-01-01T00:00:00Z
+  executor = ""docker""
+  cache_dir = ""/cache""
+  [runners.custom_build_dir]
+  [runners.cache]
+    [runners.cache.s3]
+    [runners.cache.gcs]
+    [runners.cache.azure]
+  [runners.docker]
+    cpus = ""10""
+    memory = ""32g""
+    tls_verify = false
+    image = ""docker:latest""
+    privileged = false
+    disable_entrypoint_overwrite = false
+    oom_kill_disable = false
+    disable_cache = false
+    volumes = [""/var/run/docker.sock:/var/run/docker.sock"", ""/cache""]
+    shm_size = 0
+```
+
+As seen above, there is a `cache_dir = ""/cache""` option under `[[runners.docker]]` and the `""/cache""` path is also listed in `volumes`.
+
+However, a pipeline which should cache (and where the cache also works fine) shows the following output:
+
+```
+Creating cache build-main-protected...
+untracked: found 1 files                           
+No URL provided, cache will not be uploaded to shared cache server. Cache will be stored only locally. 
+Created cache
+```
+
+As you can see, no ""shared cache"" is uploaded (I assume this only works with S3 and other cloud storage services) but the problem is that nothing is stored in `/cache`, neither on the mounted NFS volume.
+
+This is on one of the runners (the NFS mount), completely empty:
+```
+root@74ea8f1be867:/# ls /cache
+lost+found
+```
+
+Why is this not working, what am I doing wrong? If I tell the Docker runner to use `cache_dir=""/cache""`, it should store everything there, right?
+
+I am running different runner versions, from v15 to v17, all of them configured the same way.
+
+**Just to make clear: the caching works in the sense that each runner has its own cache, but I have no idea where they store them. The main issue is that I want a shared cache on the mounted NFS volume under `/cache` but this is totally ignored**
+
+In the docs (https://docs.gitlab.com/runner/executors/docker.html#configure-directories-for-the-container-build-and-cache) it says:
+
+> By default, the Docker executor stores builds and caches in the following directories:
+> 
+> - Builds in /builds/<namespace>/<project-name>
+> - Caches in /cache inside the container.
+
+Which is clearly not the case, `/cache` is empty on every single runner I have. I assume it's a bug?
+
+<!-- template sourced from https://gitlab.com/gitlab-org/gitlab-runner/-/blob/main/.gitlab/issue_templates/Default.md -->",0,日志明确提示未提供共享缓存URL且正文是在排查NFS缓存配置,1,按文档将NFS挂载为/cache后缓存目录仍为空，与文档所述容器内缓存位置明显矛盾。
+67,39051,Docker Executor with gitlab does not work,"['Category:Runner Core', 'Category:Runner Core  [DEPRECATED]', 'SLO::Missed', 'automation:ml', 'backend', 'bug::functional', 'devops::verify', 'documentation', 'group::runner core', 'primitives::runner functions runtime', 'priority::2', 'reproduced on GitLab Self-Managed', 'section::ci', 'severity::2', 'type::bug']","Dear all
+
+### Problem to solve
+
+_I have a GitLab RUnner running in a rootless, debian13 podman environment. Today I’ve got the following error:_
+
+```
+Runtime platform                                    arch=amd64 os=linux pid=2 revision=139a0ac0 version=18.4.0
+Starting multi-runner from /.gitlab-runner/config.toml...  builds=0 max_builds=0
+WARNING: Running in user-mode.                     
+WARNING: Use sudo for system-mode:                 
+WARNING: $ sudo gitlab-runner...                   
+                                                   
+FATAL: Service run failed                           error=chdir /home/gitlab-runner: permission denied
+```
+
+The GitLab Runner is not picking up new jobs.
+
+I also get this error:
+
+```
+Getting source from Git repository 00:01
+error: could not lock config file //.gitconfig: Permission denied
+Retrying in 5s
+Cleaning up project directory and file based variables 00:01
+ERROR: Job failed: exit code 1
+```
+
+### Steps to reproduce
+
+_Which troubleshooting steps have you already taken? Can you link to any docs or other resources so we know where you have been?_
+
+### Configuration
+
+### Podman Socket
+
+```
+● podman.socket - Podman API Socket
+     Loaded: loaded (/usr/lib/systemd/user/podman.socket; enabled; preset: enabled)
+     Active: active (running) since Tue 2025-09-30 11:39:00 UTC; 8h ago
+   Triggers: ● podman.service
+       Docs: man:podman-system-service(1)
+     Listen: /run/user/1001/podman/podman.sock (Stream)
+     CGroup: /user.slice/user-1001.slice/user@1001.service/app.slice/podman.socket
+
+Sep 30 11:39:00 f4df2a8e-9045-472a-a375-9bd8eb003b8a systemd[632]: Listening on podman.socket - Podman API Socket.
+```
+
+### SUBGID / SUBUID
+
+```
+containers@host:~/infra/gitlab-runner$ grep containers /etc/subuid /etc/subgid
+/etc/subuid:containers:100000:65536
+
+
+/etc/subgid:containers:100000:65536
+
+
+```
+
+## Podman Compose
+
+```
+services:
+  runner-01:
+    image: docker.io/gitlab/gitlab-runner:v18.4.0
+    container_name: runner-01
+    volumes:
+      - ./config:/etc/gitlab-runner
+      - /run/user/1001/podman/podman.sock:/var/run/podman.sock
+    environment:
+      - DOCKER_TLS_CERTDIR=
+      - DOCKER_HOST=unix:///var/run/podman.sock
+      - CI_SERVER_TRACE=false
+    networks:
+      - gitlab-network
+      - monitoring
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: ""10m""
+        max-file: ""3""
+
+networks:
+  gitlab-network:
+    name: gitlab-network
+    external: true
+  monitoring:
+    external: true
+```
+
+Please I’ll need help. Our CI / CD is not working anymore. I’m in a really bad position
+
+This here is also related: https://gitlab.com/gitlab-org/gitlab-runner/-/issues/37408
+
+<!--template sourced from https://gitlab.com/gitlab-org/gitlab-runner/-/blob/main/.gitlab/issue_templates/Default.md-->",0,正文仅展示rootless Podman环境中的目录与gitconfig权限拒绝并请求帮助，未指向Runner实现错误。,1,runner启动FATAL chdir权限拒绝且无法接收job报exit code 1的功能失败
+95,37802,"gitlab-runner host-aliases is not documented, and thus all tries result in a invalid flag.","['automation:ml', 'automation:self-triage-encouraged', 'bug::functional', 'devops::verify', 'documentation', 'group::runner core', 'section::ci', 'type::bug']","
+Gitlab runner `register` command allows the `--kubernetes-host_aliases value` to be specified. The command itself is documented briefly here: https://docs.gitlab.com/runner/executors/kubernetes/#add-extra-host-aliases
+
+The documentation only specifies the go language type variables that are used. What is truly missing is an example of the usage of the flag.
+
+ChatGPT recommended trying these two sample command lines:
+- `gitlab-runner register ... --kubernetes-host_aliases '[{""ip"":""192.168.1.100"",""host"":""myservice.local""},{""ip"":""192.168.1.101"",""host"":""otherservice.local""}]'`
+- `gitlab-runner register ... --kubernetes-host_aliases '[{""ip"":""192.168.1.100"",""hostnames"":[""myservice.local""]},{""ip"":""192.168.1.101"",""hostnames"":[""otherservice.local""]}]'`
+
+But both commands result in the following `config.toml`:
+
+```
+[[runners]]
+  ...
+  [runners.kubernetes]
+    ...
+    [runners.kubernetes.host_aliases]
+      [[runners.kubernetes.host_aliases]]
+        ip = """"
+```
+
+As you can see, the **config.toml is invalid**.
+
+**How do we specify the `--kubernetes-host_aliases` argument? Can it be added to the documentation?**",0,主要询问host_aliases参数的正确写法并请求补示例，未证明文档与实现相矛盾。,1,按文档使用host_aliases flag生成的config.toml中ip为空属无效配置且文档缺示例
+108,37333,"Docs: Remove docs for removed feature ""Off Peak time mode configuration (Deprecated)""","['Category:Runner Core  [DEPRECATED]', 'Technical Writing', 'devops::verify', 'docs-only', 'documentation', 'group::runner core', 'section::ci', 'type::maintenance']","<!--
+
+* Use this issue template for suggesting new docs or updates to existing docs.
+
+* For issues related to features of the docs.gitlab.com site, see
+     https://gitlab.com/gitlab-org/gitlab-docs/issues/
+
+* For information about documentation content and process, see
+     https://docs.gitlab.com/ee/development/documentation/ -->
+
+### Problem to solve
+
+https://docs.gitlab.com/runner/configuration/autoscale.html#off-peak-time-mode-configuration-deprecated was removed in GitLab 14.0 but the documentation is still in place. As per the removal policy, this should be removed from the documentation:
+https://docs.gitlab.com/ee/development/documentation/versions.html#remove-a-topic
+
+### Further details
+
+https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/4594
+
+### Proposal
+
+<!-- Further specifics for how can we solve the problem. -->
+
+### Who can address the issue
+
+<!-- What if any special expertise is required to resolve this issue? -->
+
+### Other links/references
+
+<!-- E.g. related GitLab issues/MRs -->",1,已在GitLab14.0移除的功能仍保留配置文档，文档与实现明显不一致。,0,移除已下线功能的残留文档属于文档清理维护
