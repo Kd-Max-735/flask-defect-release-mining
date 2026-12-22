@@ -1,17 +1,20 @@
 {
   "table": "rq3_release_type_summary",
-  "stage": "D6 R2",
-  "status": "descriptive",
-  "descriptive_only": true,
-  "contains_intervals": false,
+  "stage": "D7 R2",
+  "status": "exploratory_95ci",
+  "descriptive_only": false,
+  "exploratory_only": true,
+  "contains_intervals": true,
   "contains_contrasts": false,
-  "inference_status": "not_for_inference",
-  "description": "RQ3 D6 三类发布描述性汇总 v0（descriptive）：按 release 等权汇总 Pre/Post/Δ 点估计；尚未计算 95% 区间、两两差值或 p 值，不作推断。",
+  "inference_status": "exploratory_not_causal",
+  "description": "RQ3 D7 R2 三类发布汇总：按 release 等权的 Pre/Post/Δ 点估计与组内百分位 95% bootstrap CI（按 kind 分层、release 级有放回重采样，seed=20261216，B=10,000）。区间仅作探索性不确定性描述；两两 Δ 差值在 rq3_type_contrasts.csv 单独报告，本表不计算 p 值、不宣称确认性显著或因果。",
   "protocol_version": "v1.3",
-  "generated_at": "2026-12-21T04:44:46+00:00",
+  "generated_at": "2026-12-22T04:50:49+00:00",
   "generator": "python -m scripts.build_rq3_release_type_summary",
   "functions": {
-    "summarize_release_types": "analysis.rq3_release_metrics:summarize_release_types"
+    "summarize_groups_with_ci": "analysis.rq3_release_bootstrap:summarize_groups_with_ci",
+    "summarize_release_types": "analysis.rq3_release_metrics:summarize_release_types",
+    "resampling": "analysis.rq3_release_bootstrap:stratified_bootstrap"
   },
   "inputs": {
     "release_level_metrics": {
@@ -24,8 +27,8 @@
     },
     "release_level_metrics_meta": {
       "path": "data/processed/rq3_release_level_metrics_meta.json",
-      "sha256": "96cca6d0ef13f4206e779583aab1cc5cf25474152925a66c0f7d3de0165391ce",
-      "bytes": 6312,
+      "sha256": "1cde5b0c65f97569b25444fa61844506d03d628f682273818d7d5225e4a65e96",
+      "bytes": 6147,
       "included_releases": 44
     }
   },
@@ -34,6 +37,32 @@
       "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068"
     ],
     "note": "输入快照哈希转录自 release 级指标表；完整快照/覆盖/分类器信息见 rq3_release_level_metrics_meta.json。"
+  },
+  "bootstrap": {
+    "seed": 20261216,
+    "n_bootstrap": 10000,
+    "ci_level": 0.95,
+    "ci_method": "percentile",
+    "lower_quantile": 0.025,
+    "upper_quantile": 0.975,
+    "quantile_method": "linear",
+    "rng_algorithm": "PCG64",
+    "numpy_version": "2.2.5",
+    "unit": "release（每个被抽中的 release 带完整 Pre/Post/Δ 三元组）",
+    "stratification": "kind（major / minor / patch）；类型间不混抽、不重分配样本",
+    "group_order": [
+      "major",
+      "minor",
+      "patch"
+    ],
+    "within_group_order": "release_date（UTC 升序），tag（升序）",
+    "sampling": "每个第 b 次重采样依次对每个非空类型 g 抽 n_g 个位置索引，rng.integers(0, n_g, size=n_g)",
+    "point_estimate": "原始完整样本的组内 release 等权算术平均；不由 bootstrap 均值替代",
+    "degenerate": {
+      "n_g=0": "不抽样；点估计与 CI 均 NA；ci_status=empty_group",
+      "n_g=1": "点估计照报；CI 记 NA，不报 [x,x] 假窄区间；ci_status=single_release",
+      "n_g>=2": "按 2.5%/97.5% 经验分位数报告；即使离散/大量相同也照实报端点"
+    }
   },
   "method": {
     "unit": "release",
@@ -44,18 +73,21 @@
     ],
     "aggregation": "先在各 release 内对 8 个周的 ratio 等权平均得到 Pre_r/Post_r/Δ_r；再在每个类型内对 release 级 Pre/Post/Δ 做等权算术平均。",
     "n_definition": "n_releases 是该类型 release 数，不是周数或 issue 数；不按周或 issue 合池加权。",
-    "empty_group": "若某类型 n=0，三列点估计记 NA（CSV 空值），不写 0、不插值。",
-    "rounding": "CSV 浮点列写出 10 位小数；审计使用读入值，显示层才四舍五入。",
-    "inference": "本表只有描述性点估计；待 D7 用分层 release 级 bootstrap（seed 20261216，10,000 次）补 95% CI 与两两 Δ 差值。"
+    "empty_group": "若某类型 n=0，三列点估计记 NA（CSV 空值），CI 亦为 NA，不写 0、不插值。",
+    "rounding": "CSV 浮点列写出 10 位小数；计算与区间使用未舍入的 release 级指标。",
+    "interval": "按 kind 分层、release 级非参数 bootstrap；组内百分位 95% CI 为经验分布的2.5%/97.5% 分位数（numpy.quantile method=linear）；与 D7 R3 的两两差值及 D7 R4 的周曲线区间来自同一 seed/顺序/次数的主重采样。",
+    "no_p_values": "不计算 p 值、不做普通周级 t 检验、不宣称确认性显著；三项对比为预设探索性描述。"
   },
-  "descriptive_marking": {
+  "status_marking": {
     "csv_column": "estimate_status",
-    "csv_value": "descriptive",
-    "meta_status": "descriptive",
+    "csv_value": "exploratory_95ci",
+    "csv_ci_status_column": "ci_status",
+    "meta_status": "exploratory_95ci",
     "meta_flags": [
-      "descriptive_only",
-      "contains_intervals=false",
-      "contains_contrasts=false"
+      "exploratory_only",
+      "contains_intervals=true",
+      "contains_contrasts=false",
+      "inference_status=exploratory_not_causal"
     ]
   },
   "summary": {
@@ -89,15 +121,93 @@
         "delta": 0.22557531853235305
       }
     },
+    "interval_estimates": {
+      "major": {
+        "n_releases": 3,
+        "ci_status": "estimable",
+        "pre": {
+          "ci_low": 1.031507877,
+          "ci_high": 1.5581717452,
+          "estimable": true
+        },
+        "post": {
+          "ci_low": 0.5193905817,
+          "ci_high": 4.7212230216,
+          "estimable": true
+        },
+        "delta": {
+          "ci_low": -1.0387811634,
+          "ci_high": 3.3723021583,
+          "estimable": true
+        }
+      },
+      "minor": {
+        "n_releases": 7,
+        "ci_status": "estimable",
+        "pre": {
+          "ci_low": 0.4674672262142857,
+          "ci_high": 1.456936024514286,
+          "estimable": true
+        },
+        "post": {
+          "ci_low": 1.2241091768828583,
+          "ci_high": 1.9390340005142856,
+          "estimable": true
+        },
+        "delta": {
+          "ci_low": 0.35655921637142857,
+          "ci_high": 0.9311355615571429,
+          "estimable": true
+        }
+      },
+      "patch": {
+        "n_releases": 34,
+        "ci_status": "estimable",
+        "pre": {
+          "ci_low": 1.2173582666858087,
+          "ci_high": 1.7604556917976468,
+          "estimable": true
+        },
+        "post": {
+          "ci_low": 1.3899499801796322,
+          "ci_high": 2.0495648784146323,
+          "estimable": true
+        },
+        "delta": {
+          "ci_low": -0.01948137653345584,
+          "ci_high": 0.4723186964169117,
+          "estimable": true
+        }
+      }
+    },
+    "ci_status_by_kind": {
+      "major": "estimable",
+      "minor": "estimable",
+      "patch": "estimable"
+    },
+    "estimable_interval_groups": 3,
+    "all_estimable": true,
     "audit_max_abs_difference_vs_groupby": 2.220446049250313e-16,
-    "audit_rule": "直接从 release 级指标表按 kind 分组求均值与计数，最大绝对差须 ≤ 1e-9。"
+    "audit_rule": "直接从 release 级指标表按 kind 分组求均值与计数，最大绝对差须 ≤ 1e-9。",
+    "interval_audit_rule": "estimable 组三段点估计/CI 端点必须有限且 ci_low<=ci_high；single_release/empty_group 的 CI 必须全为 NA；seed/次数/水平/方法必须等于冻结值。"
   },
   "columns": {
     "kind": "发布类型：major / minor / patch，每类固定一行",
     "n_releases": "该类型的 release 数（不是周数、不是 issue 数）",
     "pre": "该类型内各 release 的 Pre_r 等权算术平均（辅助水平描述）",
     "post": "该类型内各 release 的 Post_r 等权算术平均（辅助水平描述）",
-    "delta": "该类型内各 release 的 Δ_r 等权算术平均；Δ_r = Post_r − Pre_r",
-    "estimate_status": "固定为 descriptive：表示仅有描述性点估计，尚无区间或推断"
+    "delta": "该类型内各 release 的 Δ_r 等权算术平均；Δ_r = Post_r − Pre_r（主对比的组内分量）",
+    "estimate_status": "固定为 exploratory_95ci：探索性点估计 + 百分位 95% bootstrap 区间，不作因果/确认性显著解读",
+    "pre_ci_low": "Pre 的百分位 95% CI 下端点（2.5% 分位数）；不可估计时为 NA",
+    "pre_ci_high": "Pre 的百分位 95% CI 上端点（97.5% 分位数）；不可估计时为 NA",
+    "post_ci_low": "Post 的百分位 95% CI 下端点（2.5% 分位数）；不可估计时为 NA",
+    "post_ci_high": "Post 的百分位 95% CI 上端点（97.5% 分位数）；不可估计时为 NA",
+    "delta_ci_low": "Δ 的百分位 95% CI 下端点（2.5% 分位数）；不可估计时为 NA",
+    "delta_ci_high": "Δ 的百分位 95% CI 上端点（97.5% 分位数）；不可估计时为 NA",
+    "ci_status": "区间状态：estimable（n>=2，按百分位报告）；single_release（n=1，点估计保留但 CI 为 NA，不报假窄区间）；empty_group（n=0，点估计与 CI 均为 NA）",
+    "ci_level": "置信水平，固定 0.95",
+    "ci_method": "区间方法，固定 percentile（经验分布的 2.5%/97.5% 分位数）",
+    "ci_seed": "bootstrap 随机种子，固定 20261216",
+    "ci_n_bootstrap": "bootstrap 重采样次数，固定 10000"
   }
 }

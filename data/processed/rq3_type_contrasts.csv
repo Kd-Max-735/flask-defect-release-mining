@@ -1,0 +1,4 @@
+﻿contrast,metric,kind_a,kind_b,n_a,n_b,delta_a,delta_b,estimate,ci_low,ci_high,ci_status,ci_level,ci_method,ci_seed,ci_n_bootstrap
+major-minor,delta,major,minor,3,7,1.3092231773,0.6535139836,0.6557091937,-1.6288468878,2.6653591715,estimable,0.9500000000,percentile,20261216,10000
+major-patch,delta,major,patch,3,34,1.3092231773,0.2255753185,1.0836478588,-1.2208273254,3.0954804743,estimable,0.9500000000,percentile,20261216,10000
+minor-patch,delta,minor,patch,7,34,0.6535139836,0.2255753185,0.4279386651,0.0482972475,0.8003161270,estimable,0.9500000000,percentile,20261216,10000
