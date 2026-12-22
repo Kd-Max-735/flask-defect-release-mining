@@ -163,9 +163,9 @@
 
 计算不提前舍入：`ratio = bug_count / baseline_weekly_bugs`，CSV 浮点列写出 10 位小数。不完整窗口、零/负基线等排除由 D3 逐条留痕，本表不重新纳入、不静默删除；低基线（`<1`）与窗口重叠不是排除理由。伴随 `rq3_release_level_metrics_meta.json` 记录输入文件哈希、源快照（`MANIFEST`/上游 HEAD/issues 采集时间/覆盖/分类器/`is_bug` 规则）、纳入与不计入说明、计算口径、列说明，以及直接由周级计数/基线独立复算的最大绝对差（当前 `8.882e-16`，阈值 `1e-12`）。
 
-### `rq3_release_type_summary.csv` — RQ3 三类发布描述性汇总 v0（D6 R2）
+### `rq3_release_type_summary.csv` — RQ3 三类发布汇总与 95% bootstrap 区间（D7 R2）
 
-由 `python -m scripts.build_rq3_release_type_summary` 读取 D6 R1 `rq3_release_level_metrics.csv`，调用 D5 纯函数 `analysis.rq3_release_metrics.summarize_release_types` 生成；固定 `major -> minor -> patch` 每类一行（当前 3 / 7 / 34，n 合计 44 = 纳入 release 数），按 release 等权。**本表是 `descriptive` 点估计 v0：没有 95% 区间、两两差值或 p 值，不作推断**（D7 再补 bootstrap CI 与类型对比）。
+由 `python -m scripts.build_rq3_release_type_summary` 读取 D6 R1 `rq3_release_level_metrics.csv`，先用 `analysis.rq3_release_metrics.summarize_release_types` 得到三组 `Pre/Post/Δ` 的 release 等权算术平均，再用 `analysis.rq3_release_bootstrap.summarize_groups_with_ci` 补百分位 95% CI。固定 `major -> minor -> patch` 每类一行（当前 3 / 7 / 34，n 合计 44 = 纳入 release 数）。**区间来自按 kind 分层、类型内有放回重采样 release 的非参数 bootstrap（seed=`20261216`、B=10,000、2.5%/97.5% 分位、`numpy.quantile(method="linear")`），定位为探索性不确定性描述**；点估计仍是原始完整样本的组内均值，不由 bootstrap 均值替代。两两 `Δ` 差值见 `rq3_type_contrasts.csv`；本表不计算 p 值，不宣称确认性显著或因果。
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
@@ -173,10 +173,18 @@
 | `n_releases` | int | 该类型的 release 数（不是周数或 issue 数） |
 | `pre` | float | 该类型内各 release `Pre_r` 的等权算术平均 |
 | `post` | float | 该类型内各 release `Post_r` 的等权算术平均 |
-| `delta` | float | 该类型内各 release `Δ_r` 的等权算术平均；恒等于 `post - pre` |
-| `estimate_status` | str | 固定 `descriptive`，提示仅有描述性点估计、尚无区间/推断 |
+| `delta` | float | 该类型内各 release `Δ_r` 的等权算术平均；恒等于 `post - pre`（主对比的组内分量） |
+| `estimate_status` | str | 固定 `exploratory_95ci`：点估计 + 百分位 95% CI 的探索性汇总 |
+| `pre_ci_low` / `pre_ci_high` | float | `Pre` 的百分位 95% CI 下/上端点（2.5% / 97.5% 分位）；不可估计时为 NA |
+| `post_ci_low` / `post_ci_high` | float | `Post` 的百分位 95% CI 下/上端点；不可估计时为 NA |
+| `delta_ci_low` / `delta_ci_high` | float | `Δ` 的百分位 95% CI 下/上端点；不可估计时为 NA |
+| `ci_status` | str | `estimable`（n≥2，有限区间）；`single_release`（n=1，点估计保留但 CI 为 NA，不报假窄区间）；`empty_group`（n=0，点估计与 CI 均 NA） |
+| `ci_level` | float | 置信水平，固定 `0.95` |
+| `ci_method` | str | 固定 `percentile`（经验分布百分位，不做正态近似/偏差校正） |
+| `ci_seed` | int | bootstrap 种子，固定 `20261216` |
+| `ci_n_bootstrap` | int | 重采样次数，固定 `10000` |
 
-当前快照（release 等权，10 位小数见 CSV）：major `n=3, Pre=1.3128668285, Post=2.6220900058, Δ=1.3092231773`；minor `n=7, Pre=0.9282629692, Post=1.5817769528, Δ=0.6535139836`；patch `n=34, Pre=1.4770257512, Post=1.7026010697, Δ=0.2255753185`。伴随 `rq3_release_type_summary_meta.json` 记录 `status=descriptive`、`descriptive_only=true`、`contains_intervals=false`、`contains_contrasts=false`、输入指标表哈希、等权汇总口径、三组点估计与 `groupby` 独立复算差（当前 `2.220e-16`，阈值 `1e-9`）。空组 `n=0` 时点估计写空值（NA），不写 0、不插值。
+当前快照（release 等权；点估计 10 位小数见 CSV，区间展示 6 位）：major `n=3, Pre=1.312867 [1.031508, 1.558172], Post=2.622090 [0.519391, 4.721223], Δ=1.309223 [-1.038781, 3.372302]`；minor `n=7, Pre=0.928263 [0.467467, 1.456936], Post=1.581777 [1.224109, 1.939034], Δ=0.653514 [0.356559, 0.931136]`；patch `n=34, Pre=1.477026 [1.217358, 1.760456], Post=1.702601 [1.389950, 2.049565], Δ=0.225575 [-0.019481, 0.472319]`。伴随 `rq3_release_type_summary_meta.json` 记录 `stage=D7 R2`、`status=exploratory_95ci`、`exploratory_only=true`、`descriptive_only=false`、`contains_intervals=true`、`contains_contrasts=false`、`inference_status=exploratory_not_causal`、输入指标表哈希、等权汇总口径、三组点估计与区间、`bootstrap` 算法/顺序/库版本/退化规则、`groupby` 独立复算差（当前 `2.220e-16`，阈值 `1e-9`）及区间列内部一致性审计。空组 `n=0` 时点估计写空值（NA），不写 0、不插值；单例组 `n=1` 点估计照报但 CI 写 NA。
 
 ### `rq3_release_type_profiles.csv` — RQ3 三型周对齐曲线初稿底表（D6 R3）
 
