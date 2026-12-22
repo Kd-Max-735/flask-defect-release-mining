@@ -186,6 +186,29 @@
 
 当前快照（release 等权；点估计 10 位小数见 CSV，区间展示 6 位）：major `n=3, Pre=1.312867 [1.031508, 1.558172], Post=2.622090 [0.519391, 4.721223], Δ=1.309223 [-1.038781, 3.372302]`；minor `n=7, Pre=0.928263 [0.467467, 1.456936], Post=1.581777 [1.224109, 1.939034], Δ=0.653514 [0.356559, 0.931136]`；patch `n=34, Pre=1.477026 [1.217358, 1.760456], Post=1.702601 [1.389950, 2.049565], Δ=0.225575 [-0.019481, 0.472319]`。伴随 `rq3_release_type_summary_meta.json` 记录 `stage=D7 R2`、`status=exploratory_95ci`、`exploratory_only=true`、`descriptive_only=false`、`contains_intervals=true`、`contains_contrasts=false`、`inference_status=exploratory_not_causal`、输入指标表哈希、等权汇总口径、三组点估计与区间、`bootstrap` 算法/顺序/库版本/退化规则、`groupby` 独立复算差（当前 `2.220e-16`，阈值 `1e-9`）及区间列内部一致性审计。空组 `n=0` 时点估计写空值（NA），不写 0、不插值；单例组 `n=1` 点估计照报但 CI 写 NA。
 
+### `rq3_type_contrasts.csv` — RQ3 类型间两两 Δ 均值差与 95% 区间（D7 R3）
+
+由 `python -m scripts.build_rq3_type_contrasts` 读取 D6 R1 `rq3_release_level_metrics.csv` 与 D7 R2 `rq3_release_type_summary.csv`，调用 `analysis.rq3_release_bootstrap.bootstrap_inference` 生成。固定三个预设对比（前者减后者）：`major-minor`、`major-patch`、`minor-patch`，每行一个。**主对比 = 两组 `Δ̄` 的差（`Δ_r = Post_r − Pre_r`），不是 `Post` 的组间差**；点估计是原始完整样本的 `delta_a − delta_b`，不由 bootstrap 均值替代。95% CI 来自与 D7 R2 组内区间**同一套**按 kind 分层、类型内有放回重采样 release 的主 bootstrap（seed=`20261216`、B=10,000）：每次取 `Δ̄_a^(b) − Δ̄_b^(b)` 的 2.5%/97.5% 经验分位数。仅探索性不确定性描述，不计算 p 值、不做周级 t 检验、不宣称确认性显著或因果。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `contrast` | str | 预设对比标签：`major-minor` / `major-patch` / `minor-patch`，固定顺序每行一个 |
+| `metric` | str | 固定 `delta`：对比量是 `Δ̄` 的组间差，不是 `Post` 或 `Pre` 的组间差 |
+| `kind_a` | str | 被减数类型（前者）；正估计表示该类型 `Δ̄` 更高 |
+| `kind_b` | str | 减数类型（后者） |
+| `n_a` / `n_b` | int | 两组的 release 数（不是周数或 issue 数） |
+| `delta_a` / `delta_b` | float | 两组各自的 `Δ̄` 点估计（各类型 release 的 `Δ_r` 等权均值；与汇总表一致） |
+| `estimate` | float | 主对比点估计 = `delta_a − delta_b`；正=前者的 `Δ̄` 更高 |
+| `ci_low` | float | 差值的百分位 95% CI 下端点（同一套重采样的 2.5% 分位）；不可估计时为 NA |
+| `ci_high` | float | 差值的百分位 95% CI 上端点（同一套重采样的 97.5% 分位）；不可估计时为 NA |
+| `ci_status` | str | `estimable`（两组 n 均≥2）；`single_release`（至少一组 n=1：点估计可算但 CI 为 NA，不报假窄区间）；`empty_group`（至少一组 n=0：点估计与 CI 均 NA） |
+| `ci_level` | float | 置信水平，固定 `0.95` |
+| `ci_method` | str | 固定 `percentile`（与 D7 R2 组内 CI 同一套重采样） |
+| `ci_seed` | int | bootstrap 种子，固定 `20261216` |
+| `ci_n_bootstrap` | int | 重采样次数，固定 `10000` |
+
+当前快照（6 位展示，完整 10 位见 CSV）：`major-minor` n=3 vs 7，estimate `+0.655709`，95% CI `[-1.628847, +2.665359]`；`major-patch` n=3 vs 34，estimate `+1.083648`，95% CI `[-1.220827, +3.095480]`；`minor-patch` n=7 vs 34，estimate `+0.427939`，95% CI `[+0.048297, +0.800316]`；三行 `ci_status=estimable`。伴随 `rq3_type_contrasts_meta.json` 记录输入指标表/汇总表哈希、三组对比点估计与区间、`bootstrap` 同套重采样证据、`stage=D7 R3`、`status=exploratory_95ci`、`exploratory_only=true`、`inference_status=exploratory_not_causal`，以及审计：`estimate == delta_a − delta_b` 且与三组 `Δ̄` 一致（不是 `Post` 差）、`(major-patch) = (major-minor) + (minor-patch)` 点估计代数残差 `0.0`、与 D7 R2 汇总表区间复算最大差 `4.286e-11`（容差 `1e-8`）。代数恒等式只用于点估计核对，不对 CI 端点要求可加；多重组对比只作探索性依次报告。
+
 ### `rq3_release_type_profiles.csv` — RQ3 三型周对齐曲线初稿底表（D6 R3）
 
 由 `python analysis/03_release_type_compare.py`（等价 `python -m analysis.03_release_type_compare`）读取 D3 `rq3_release_windows.csv`，调用纯函数 `analysis.rq3_release_metrics.weekly_ratio_profiles` 生成；固定 `kind = major -> minor -> patch` × `week_offset = -8…+7`，共 **48 行**（每类 16 行）。它是协议 §4.4 的辅助描述量，**只有描述性点估计，无 95% 区间、无两两差值、不作推断**。
