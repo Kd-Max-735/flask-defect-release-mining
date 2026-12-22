@@ -33,7 +33,7 @@ RQ4 是本项目的方法论支点：只有把 **Git 本地历史**（tag、提�
 | Git 数据 | 本地完整 clone；tag 列表、提交清单、提交可达集 |
 | 发布时间口径 | 正式版本 tag（`x.y` / `x.y.z`，排除 `rc`/`dev`/`b`），取 **tag 创建时间** |
 | 时区 | 全部归一化为 **UTC** |
-| 快照 | 采集日期与 clone HEAD 写入 `data/raw/MANIFEST.json` |
+| 快照 | 采集日期与 clone HEAD 写入 `data/raw/MANIFEST.json`；可公开的冻结副本写入仓库根 `MANIFEST.json` |
 
 **可复现性约定**：`data/raw/` 不入库（体积大、且 GitHub 用户内容的再分发存在许可灰区），入库的是**采集脚本 + 派生小表**。任何人 `git clone` 后按第 5 节跑一遍，应得到相同的图。
 
@@ -90,6 +90,7 @@ python -m scripts.collect_git         # clone + tag/commit 抽取
 python -m scripts.link_issue_to_release  # 修复提交 → 首个包含它的发布版本
 python -m scripts.build_dataset       # 归一化、缺陷识别、生成 processed 表
 python -m scripts.validate            # 数据自检（--strict 用于结题）
+python -m scripts.freeze_snapshot     # 校验 raw/processed 并写冻结清单 MANIFEST.json
 python -m analysis.01_overview        # 生成 RQ1 图
 python -m analysis.02_release_event_study
 python -m analysis.03_release_type_compare
