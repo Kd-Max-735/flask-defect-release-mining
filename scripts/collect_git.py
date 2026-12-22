@@ -118,7 +118,7 @@ def collect_commits() -> list[dict]:
 def write_csv(path: Path, rows: list[dict], fields: list[str]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8-sig", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
+        writer = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore", lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -163,7 +163,7 @@ def main() -> int:
         "cloned_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     (RAW / "git_meta.json").write_text(
-        json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
 
     print(f"tag {len(tags)} 个，提交 {len(commits)} 条，HEAD {head[:10]}")

@@ -95,7 +95,7 @@ def main() -> int:
     started = time.time()
     failed = 0
 
-    with out.open("a", encoding="utf-8") as fh:
+    with out.open("a", encoding="utf-8", newline="\n") as fh:
         for i, number in enumerate(todo, 1):
             events: list[dict] = []
             try:

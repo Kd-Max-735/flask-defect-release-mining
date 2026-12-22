@@ -120,7 +120,7 @@ def main() -> int:
 
     PROCESSED.mkdir(parents=True, exist_ok=True)
     issues_path = PROCESSED / "issues.csv"
-    issues.to_csv(issues_path, index=False, encoding="utf-8-sig")
+    issues.to_csv(issues_path, index=False, encoding="utf-8-sig", lineterminator="\n")
 
     # ---- RQ3 输入表：缺陷 issue + 发布关联 ----
     link_path = PROCESSED / "issue_fix_release.csv"
@@ -154,7 +154,7 @@ def main() -> int:
     bugs["has_release"] = bugs["first_tag"].notna() & (bugs["first_tag"].astype(str).str.len() > 0)
 
     lifecycle_path = PROCESSED / "issue_lifecycle.csv"
-    bugs.to_csv(lifecycle_path, index=False, encoding="utf-8-sig")
+    bugs.to_csv(lifecycle_path, index=False, encoding="utf-8-sig", lineterminator="\n")
 
     summary = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -171,7 +171,9 @@ def main() -> int:
         "label_coverage": round(float(issues.loc[issues["kind"] == "issue", "label_count"].gt(0).mean()), 4),
     }
     (PROCESSED / "dataset_summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
 
     if not args.quiet:

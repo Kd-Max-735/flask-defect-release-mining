@@ -26,6 +26,7 @@ STAGES: list[tuple[str, list[str], bool]] = [
     ("link", [sys.executable, "-m", "scripts.link_issue_to_release"], False),
     ("dataset", [sys.executable, "-m", "scripts.build_dataset"], False),
     ("validate", [sys.executable, "-m", "scripts.validate"], False),
+    ("snapshot-manifest", [sys.executable, "-m", "scripts.freeze_snapshot"], False),
     ("figure-rq1", [sys.executable, str(ROOT / "analysis" / "01_overview.py")], False),
     ("figure-rq2", [sys.executable, str(ROOT / "analysis" / "02_release_event_study.py")], False),
     ("figure-rq3", [sys.executable, str(ROOT / "analysis" / "03_lifecycle_survival.py")], False),
