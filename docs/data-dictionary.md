@@ -391,3 +391,7 @@ RQ4 生命周期表每个唯一非 PR Issue 一行。`created_at`、`closed_at`�
 ### RQ4 生存分析输出
 
 `survival_cohort.csv` 为按 P2 `is_bug=True` 分类连接后进入生存分析的缺陷队列，保留生命周期字段并仅包括已观察发布和右删失状态。`survival_summary.json` 与 `survival_summary.csv` 保存样本数、事件数、删失数、已发布样本的上报至发布/上报至修复/修复至发布描述统计、KM 中位生存时间及可支持时间点的估计。`km_at_days` 中生存概率表示仍未发布概率，累计发布概率为其补数，两者的 95% 区间均为 Greenwood 对数-对数区间。图表写入 `figures/rq4/survival_curve.png` 和 `figures/rq4/lifecycle_distribution.png`。
+
+### RQ4 影响因素与修复 AST 输出
+
+`factor_effects.csv` 和 `factor_summary.json` 保存 Cox 模型使用的上报年份、上报时距离上次正式发布天数分层、样本数、事件数、HR、95% 区间、显著性和比例风险诊断。模型仅使用上报时间可得的上报年份和距离上次正式发布时间；后者按三分位分层以允许其基线风险不同。作者当前身份与评论、关闭、修复后等待时间及 AST 变量不作为基线协变量。`ast_summary.csv` 按缺陷记录已确认修复提交的 Python AST 变化、修复后正式发布等待时间和解析覆盖；`ast_group_summary.json` 保存按变更 Python 文件数中位数分组的样本数、事件数及 log-rank 探索性检验。`factor_effects.png` 与 `survival_groups.png` 分别展示影响因素 HR 和修复后的分组 KM 曲线。
