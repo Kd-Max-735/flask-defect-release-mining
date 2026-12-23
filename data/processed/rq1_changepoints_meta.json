@@ -2,7 +2,7 @@
   "table": "rq1_timeseries",
   "stage": "RQ1",
   "status": "descriptive_exploratory",
-  "generated_at": "2026-12-22T08:56:56+00:00",
+  "generated_at": "2026-12-23T04:01:11+00:00",
   "generator": "python -m analysis.01_overview",
   "snapshot": {
     "snapshot_id": "2026-12-22T08:19:31Z",
@@ -42,6 +42,16 @@
     "rolling": "12 个月滚动均值；仅用完整月，min_periods=12",
     "analysis_window": "完整月且 >= 2015-01",
     "complete_month": "完全落在根 MANIFEST.coverage 的 UTC 半开区间 [C_start, C_end) 内"
+  },
+  "weekly_diagnostic": {
+    "week_definition": "周一 00:00 UTC 起的 7 天半开周桶",
+    "weeks": 621,
+    "start": "2015-01-05",
+    "end": "2026-11-30",
+    "rolling": "13 周滚动均值/合计（min_periods=13）；计数为周均，占比为 13 周合计 bugs / total",
+    "zero_issue_week_ratio": 0.098229,
+    "zero_defect_week_ratio": 0.47504,
+    "usage": "描述性分辨率补充，不输入 PELT；PELT 仍使用月度计数"
   },
   "behavior_drift_diagnostics": {
     "activity_normalization": "用 bug_share = bugs / total 校正 issue 总量变化；同时展示 issue 与 PR 的 12 月滚动活动",
