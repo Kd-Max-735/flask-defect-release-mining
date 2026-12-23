@@ -160,10 +160,11 @@ def build_lifecycle(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work-dir", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, default=PROCESSED / "rq4")
     args = parser.parse_args()
     work = args.work_dir.resolve()
     issues = [row for row in rows_from(work / "issues.jsonl") if "pull_request" not in row]
-    base = PROCESSED / "rq4"
+    base = args.output_dir
     links = [
         {**row, "issue_number": int(row["issue_number"])}
         for row in rows_from(base / "issue_fix_links.csv")

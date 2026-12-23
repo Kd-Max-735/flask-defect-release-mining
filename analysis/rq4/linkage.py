@@ -366,6 +366,7 @@ def main() -> int:
     parser.add_argument("--work-dir", type=Path, required=True)
     parser.add_argument("--defects-file", type=Path, help="可选正式缺陷编号 JSON 数组，尚未提供时分析全部 Issue")
     parser.add_argument("--fetch-pr-details", action="store_true", help="按需读取已交叉引用 PR 的合并状态及关闭语句")
+    parser.add_argument("--output-dir", type=Path, default=PROCESSED / "rq4")
     args = parser.parse_args()
     work = args.work_dir.resolve()
     if args.fetch_pr_details:
@@ -385,8 +386,8 @@ def main() -> int:
         issues = {number: row for number, row in issues.items() if number in numbers}
     candidates = collect_candidates(issues, timelines, commits, prs, git_dir=work / "upstream")
     links = select_links(issues, candidates, sample_scope=scope, timelines=timelines)
-    output = PROCESSED / "rq4"
-    output.mkdir(exist_ok=True)
+    output = args.output_dir
+    output.mkdir(parents=True, exist_ok=True)
     _write_csv(output / "issue_fix_candidates.csv", candidates, list(candidates[0]) if candidates else [
         "issue_number", "fix_sha", "fix_time", "pr_number", "evidence_type", "confidence", "candidate_status", "evidence_time", "reason",
     ])
