@@ -4,7 +4,9 @@
   figures/rq1_monthly_activity.png         月度 issue/缺陷量与活动对比
   figures/rq1_bug_share.png                缺陷占比与标签覆盖率
   figures/rq1_changepoint_sensitivity.png  PELT 惩罚系数敏感性
+  figures/rq1_weekly_activity.png          周粒度描述性诊断（13 周滚动）
   data/processed/rq1_monthly.csv           月度明细
+  data/processed/rq1_weekly.csv            周粒度诊断明细（周一 UTC 周桶）
   data/processed/rq1_changepoints.csv      PELT 检出变点（long 表，含未检出记录）
   data/processed/rq1_shift_summary.csv     主口径候选变点前后的均值对比
   data/processed/rq1_changepoints_meta.json 输入、窗口、参数与结果审计
@@ -37,6 +39,7 @@ from analysis.rq1_timeseries import (
     PELT_MODEL,
     PELT_SERIES,
     build_monthly_table,
+    build_weekly_table,
     default_breaks,
     load_major_releases,
     pelt_changepoints,
@@ -182,12 +185,12 @@ def _mark_candidates(
                 )
 
 
-def _setup_x_axis(ax: plt.Axes) -> None:
+def _setup_x_axis(ax: plt.Axes, label: str = "时间（月，UTC；完整月）") -> None:
     ax.xaxis.set_major_locator(mdates.YearLocator(2))
     ax.xaxis.set_minor_locator(mdates.MonthLocator(bymonth=[1, 7]))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     ax.grid(True, axis="y", alpha=0.25)
-    ax.set_xlabel("时间（月，UTC；完整月）")
+    ax.set_xlabel(label)
 
 
 def _plot_activity(
@@ -380,6 +383,85 @@ def _plot_share(
     save(fig, "rq1_bug_share.png")
 
 
+def _plot_weekly_diagnostic(
+    weekly: pd.DataFrame,
+    releases: pd.DataFrame,
+    candidate_months: list[str],
+    *,
+    snapshot_id: str,
+    primary_pen: float,
+    zero_bug_ratio: float,
+    zero_issue_ratio: float,
+) -> None:
+    plot = weekly.loc[weekly["in_analysis_window"]].copy()
+    if plot.empty:
+        raise ValueError("没有完整周可用于绘图")
+    dates = [_naive(value) for value in plot["week_start"]]
+
+    fig, (top, bottom) = plt.subplots(
+        2,
+        1,
+        figsize=(12.5, 7.0),
+        sharex=True,
+        gridspec_kw={"height_ratios": [1.45, 1.0]},
+    )
+    _mark_release_events([top, bottom], releases, label_axis=top)
+    _mark_candidates([top, bottom], candidate_months, label_axis=top)
+
+    top.plot(
+        dates,
+        plot["total_roll13"],
+        color=PALETTE[0],
+        linewidth=1.7,
+        label="全部 issue · 13 周滚动",
+    )
+    top.plot(
+        dates,
+        plot["bugs_roll13"],
+        color=PALETTE[1],
+        linewidth=1.7,
+        label="缺陷 issue · 13 周滚动",
+    )
+    top.set_ylabel("数量（条/周）")
+    top.set_title("RQ1-f  周粒度诊断：issue 与缺陷的 13 周滚动")
+    top.set_ylim(0, float(plot["total_roll13"].max()) * 1.16)
+    top.legend(loc="upper left", fontsize=8, framealpha=0.92)
+    top.grid(True, axis="y", alpha=0.25)
+
+    bottom.plot(
+        dates,
+        plot["bug_share_roll13"],
+        color=PALETTE[1],
+        linewidth=1.7,
+        label="缺陷占比（13 周合计 bugs / total）",
+    )
+    bottom.set_ylabel("比例")
+    bottom.set_title("RQ1-g  缺陷占比（13 周滚动，主口径）")
+    bottom.set_ylim(0, 1)
+    bottom.legend(loc="upper right", fontsize=8, framealpha=0.92)
+    _setup_x_axis(bottom, "时间（周，UTC；周一开始）")
+
+    for ax in (top, bottom):
+        ax.set_xlim(dates[0] - pd.Timedelta(days=7), dates[-1] + pd.Timedelta(days=7))
+
+    release_text = " / ".join(releases["tag"].tolist())
+    candidate_text = (
+        f"红虚线为主口径 PELT 在 pen={primary_pen:g} 下的候选点。"
+        if candidate_months
+        else f"主口径 PELT 在 pen={primary_pen:g} 下未检出候选点。"
+    )
+    footnote(
+        bottom,
+        f"样本：pallets/flask 根 MANIFEST.json（{str(snapshot_id)[:10]} 快照）；"
+        f"周桶为 UTC 周一开始的 7 天半开区间；13 周滚动只用完整周（min_periods=13）；"
+        f"周内无 issue {zero_issue_ratio:.1%}、无缺陷 {zero_bug_ratio:.1%}。\n"
+        "图中只画 13 周滚动（原始周值见 rq1_weekly.csv）；周粒度仅作描述性诊断，"
+        f"PELT 仍使用月度面板。灰虚线为 {release_text or '无'} major 发布。"
+        + candidate_text,
+    )
+    save(fig, "rq1_weekly_activity.png")
+
+
 def _plot_sensitivity_figure(
     monthly: pd.DataFrame,
     changepoints: pd.DataFrame,
@@ -474,14 +556,20 @@ def _build_meta(
     issues_path: Path,
     release_path: Path,
     monthly: pd.DataFrame,
+    weekly: pd.DataFrame,
+    weekly_zero_issue_ratio: float,
+    weekly_zero_bug_ratio: float,
     changepoints: pd.DataFrame,
     primary_candidates: list[str],
     penalties: tuple[float, ...],
     default_pen: float,
 ) -> dict:
     window = monthly.loc[monthly["in_analysis_window"]]
+    weekly_window = weekly.loc[weekly["in_analysis_window"]]
     if window.empty:
         raise ValueError("分析窗口为空")
+    if weekly_window.empty:
+        raise ValueError("周粒度分析窗口为空")
     release_events = load_major_releases(release_path)
     results = pelt_results_nested(changepoints)
     return {
@@ -522,6 +610,16 @@ def _build_meta(
                 f"完整月且 >= {window['created_at'].iloc[0].strftime('%Y-%m')}"
             ),
             "complete_month": "完全落在根 MANIFEST.coverage 的 UTC 半开区间 [C_start, C_end) 内",
+        },
+        "weekly_diagnostic": {
+            "week_definition": "周一 00:00 UTC 起的 7 天半开周桶",
+            "weeks": len(weekly_window),
+            "start": weekly_window["week_start"].iloc[0].strftime("%Y-%m-%d"),
+            "end": weekly_window["week_end"].iloc[-1].strftime("%Y-%m-%d"),
+            "rolling": "13 周滚动均值/合计（min_periods=13）；计数为周均，占比为 13 周合计 bugs / total",
+            "zero_issue_week_ratio": round(weekly_zero_issue_ratio, 6),
+            "zero_defect_week_ratio": round(weekly_zero_bug_ratio, 6),
+            "usage": "描述性分辨率补充，不输入 PELT；PELT 仍使用月度计数",
         },
         "behavior_drift_diagnostics": {
             "activity_normalization": "用 bug_share = bugs / total 校正 issue 总量变化；同时展示 issue 与 PR 的 12 月滚动活动",
@@ -591,6 +689,19 @@ def main() -> int:
         analysis_start=analysis_start,
     )
     window = monthly.loc[monthly["in_analysis_window"]]
+    weekly_limit = window["created_at"].iloc[-1] + pd.offsets.MonthBegin(1)
+    weekly = build_weekly_table(
+        issues,
+        coverage_start=snapshot["coverage"]["C_start"],
+        coverage_end=snapshot["coverage"]["C_end"],
+        analysis_start=window["created_at"].iloc[0],
+        analysis_end=weekly_limit,
+    )
+    weekly_window = weekly.loc[weekly["in_analysis_window"]]
+    if weekly_window.empty:
+        raise SystemExit("周粒度分析窗口为空")
+    weekly_zero_issue_ratio = float((weekly_window["total"] == 0).mean())
+    weekly_zero_bug_ratio = float((weekly_window["bugs"] == 0).mean())
     changepoints = pelt_changepoints(monthly, penalties=penalties)
     primary_candidates = default_breaks(changepoints, pen=args.pen)
     shift = shift_summary(monthly, primary_candidates)
@@ -602,6 +713,7 @@ def main() -> int:
     releases = load_major_releases(RELEASE_INVENTORY)
 
     monthly_path = _write_csv(monthly, "rq1_monthly.csv")
+    weekly_path = _write_csv(weekly, "rq1_weekly.csv")
     changepoints_path = _write_csv(changepoints, "rq1_changepoints.csv")
     shift_path = _write_csv(shift, "rq1_shift_summary.csv")
     meta = _build_meta(
@@ -609,6 +721,9 @@ def main() -> int:
         issues_path=PROCESSED / "issues.csv",
         release_path=RELEASE_INVENTORY,
         monthly=monthly,
+        weekly=weekly,
+        weekly_zero_issue_ratio=weekly_zero_issue_ratio,
+        weekly_zero_bug_ratio=weekly_zero_bug_ratio,
         changepoints=changepoints,
         primary_candidates=primary_candidates,
         penalties=penalties,
@@ -637,6 +752,15 @@ def main() -> int:
         primary_pen=args.pen,
     )
     _plot_sensitivity_figure(monthly, changepoints, releases, penalties=penalties)
+    _plot_weekly_diagnostic(
+        weekly,
+        releases,
+        primary_candidates,
+        snapshot_id=snapshot["snapshot_id"],
+        primary_pen=args.pen,
+        zero_bug_ratio=weekly_zero_bug_ratio,
+        zero_issue_ratio=weekly_zero_issue_ratio,
+    )
 
     print(f"快照 {snapshot['snapshot_id']}；分析窗口 {window['created_at'].iloc[0]:%Y-%m}"
           f"–{window['created_at'].iloc[-1]:%Y-%m}，{len(window)} 个完整月")
@@ -648,7 +772,13 @@ def main() -> int:
             months = subset.loc[subset["change_month"].notna(), "change_month"].tolist()
             print(f"  {series:12s} pen={pen:g}: {', '.join(months) if months else '未检出'}")
     print(f"主口径候选变点（pen={args.pen:g}）：{primary_candidates}")
+    print(
+        f"周粒度窗口 {weekly_window['week_start'].iloc[0]:%Y-%m-%d}–"
+        f"{weekly_window['week_end'].iloc[-1]:%Y-%m-%d}，{len(weekly_window)} 周；"
+        f"零 issue 周 {weekly_zero_issue_ratio:.1%}，零缺陷周 {weekly_zero_bug_ratio:.1%}"
+    )
     print(f"月度表 -> {monthly_path}")
+    print(f"周粒度表 -> {weekly_path}")
     print(f"变点表 -> {changepoints_path}")
     print(f"变点前后对照 -> {shift_path}")
     print(f"审计元数据 -> {meta_path}")

@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT))
 
 from analysis.rq1_timeseries import (  # noqa: E402
     build_monthly_table,
+    build_weekly_table,
     default_breaks,
     pelt_changepoints,
     pelt_results_nested,
@@ -22,6 +23,34 @@ def _issue_rows() -> pd.DataFrame:
     records = []
     for index, month in enumerate(months):
         created = month + pd.Timedelta(days=5)
+        records.append(
+            {
+                "number": 1000 + index,
+                "kind": "issue",
+                "created_at": created,
+                "is_bug": index % 2 == 0,
+                "is_bug_keyword": index % 3 == 0,
+                "label_count": 1 if index in (0, 1, 2) else 0,
+            }
+        )
+        records.append(
+            {
+                "number": 2000 + index,
+                "kind": "pr",
+                "created_at": created,
+                "is_bug": False,
+                "is_bug_keyword": False,
+                "label_count": 0,
+            }
+        )
+    return pd.DataFrame(records)
+
+
+def _weekly_rows() -> pd.DataFrame:
+    weeks = pd.date_range("2020-01-06", periods=24, freq="7D", tz="UTC")
+    records = []
+    for index, week in enumerate(weeks):
+        created = week + pd.Timedelta(days=2)
         records.append(
             {
                 "number": 1000 + index,
@@ -100,6 +129,73 @@ class MonthlyTableTest(unittest.TestCase):
         )
         zero = frame.loc[frame["total"] == 0]
         self.assertFalse(zero.empty)
+        self.assertTrue(zero["bug_share"].isna().all())
+        self.assertTrue(zero["label_coverage"].isna().all())
+
+
+class WeeklyTableTest(unittest.TestCase):
+    def test_week_buckets_flags_counts_and_13_week_rolling(self) -> None:
+        frame = build_weekly_table(
+            _weekly_rows(),
+            coverage_start="2020-01-10T00:00:00Z",
+            coverage_end="2020-06-17T00:00:00Z",
+            analysis_start="2020-01-13T00:00:00Z",
+            analysis_end="2020-06-15T00:00:00Z",
+        )
+        self.assertEqual(len(frame), 24)
+        self.assertEqual(frame.iloc[0]["week_start"].weekday(), 0)
+        self.assertEqual(
+            frame.iloc[0]["week_end"] - frame.iloc[0]["week_start"],
+            pd.Timedelta(days=7),
+        )
+        self.assertFalse(bool(frame.iloc[0]["is_complete_week"]))
+        self.assertTrue(bool(frame.iloc[1]["is_complete_week"]))
+        self.assertTrue(bool(frame.iloc[1]["in_analysis_window"]))
+        self.assertFalse(bool(frame.iloc[-1]["is_complete_week"]))
+        self.assertFalse(bool(frame.iloc[-1]["in_analysis_window"]))
+        self.assertEqual(int(frame["in_analysis_window"].sum()), 22)
+        self.assertEqual(int(frame.iloc[1]["total"]), 1)
+        self.assertEqual(int(frame.iloc[1]["prs"]), 1)
+        self.assertEqual(int(frame.iloc[1]["bugs"]), 0)
+        self.assertEqual(int(frame.iloc[2]["bugs"]), 1)
+        self.assertAlmostEqual(float(frame.iloc[1]["bug_share"]), 0.0)
+        self.assertAlmostEqual(float(frame.iloc[3]["label_coverage"]), 0.0)
+
+        self.assertTrue(pd.isna(frame.iloc[12]["total_roll13"]))
+        self.assertAlmostEqual(float(frame.iloc[13]["total_roll13"]), 1.0)
+        self.assertAlmostEqual(float(frame.iloc[13]["bugs_roll13"]), 0.461538, places=6)
+        self.assertAlmostEqual(float(frame.iloc[13]["bug_share_roll13"]), 0.461538, places=6)
+        self.assertTrue(pd.isna(frame.iloc[-1]["total_roll13"]))
+
+    def test_weighted_rolling_share_survives_zero_issue_week(self) -> None:
+        rows = _weekly_rows()
+        rows.loc[rows["number"] == 1010, "kind"] = "pr"
+        frame = build_weekly_table(
+            rows,
+            coverage_start="2020-01-06T00:00:00Z",
+            coverage_end="2020-06-22T00:00:00Z",
+            analysis_start="2020-01-06T00:00:00Z",
+            analysis_end="2020-06-22T00:00:00Z",
+        )
+        self.assertEqual(int(frame.iloc[10]["total"]), 0)
+        self.assertTrue(pd.isna(frame.iloc[10]["bug_share"]))
+        self.assertFalse(pd.isna(frame.iloc[22]["bug_share_roll13"]))
+        self.assertAlmostEqual(
+            float(frame.iloc[22]["bug_share_roll13"]),
+            float(frame.iloc[22]["bugs_roll13"]) / float(frame.iloc[22]["total_roll13"]),
+            places=5,
+        )
+
+    def test_zero_issue_week_has_missing_rate(self) -> None:
+        rows = _weekly_rows()
+        rows.loc[rows["number"] == 1000, "kind"] = "pr"
+        frame = build_weekly_table(
+            rows,
+            coverage_start="2020-01-06T00:00:00Z",
+            coverage_end="2020-01-27T00:00:00Z",
+        )
+        zero = frame.loc[frame["total"] == 0]
+        self.assertEqual(len(zero), 1)
         self.assertTrue(zero["bug_share"].isna().all())
         self.assertTrue(zero["label_coverage"].isna().all())
 
