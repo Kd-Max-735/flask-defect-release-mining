@@ -1,0 +1,11 @@
+﻿metric,value
+population,P2 is_bug=True Flask issues with unique confirmed fix links and valid lifecycle observations
+observation_cutoff_utc,2026-12-15T13:27:15+00:00
+sample_count,67
+event_count,64
+right_censored_count,3
+event_fraction,0.9552238805970149
+max_observed_followup_days,2291.1835300925927
+km_median_days,106.11619212962962
+km_median_status,estimated
+tail_note,置信区间反映 KM 估计不确定性；尾部风险集较小时需谨慎解释。
