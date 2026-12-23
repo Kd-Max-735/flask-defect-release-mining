@@ -1,0 +1,51 @@
+{
+  "population": "P2 rule-classified bug issues with verified fix and observable release/censoring",
+  "event_definition": "first formal release containing the verified fix commit",
+  "sample_count": 67,
+  "event_count": 64,
+  "censored_count": 3,
+  "covariates": [
+    "created_year"
+  ],
+  "strata": "tertiles of days from previous formal release to issue report",
+  "post_report_fields_excluded": [
+    "comments",
+    "closed_at",
+    "final author_association",
+    "release_wait",
+    "AST metrics"
+  ],
+  "interpretation": "HR > 1 means a higher instantaneous formal-release rate under the model assumptions, not causation.",
+  "diagnostics": {
+    "proportional_hazards_rank_test": {
+      "created_year": {
+        "test_statistic": 0.01835902457321589,
+        "p_value": 0.8922201392786459
+      }
+    },
+    "penalizer": 0.01,
+    "ph_note": "Small exploratory sample; PH tests have limited power."
+  },
+  "effects": [
+    {
+      "variable": "created_year",
+      "coefficient": 0.018448025999896138,
+      "hazard_ratio": 1.0186192420771614,
+      "ci_lower": 0.9624121253146959,
+      "ci_upper": 1.0781089857846236,
+      "p_value": 0.5241133484067881
+    }
+  ],
+  "model_status": "fit_with_ridge_penalty_0.01",
+  "log_likelihood": -143.2199605708604,
+  "concordance": 0.5492857142857143,
+  "high_confidence_sensitivity": {
+    "criterion": "linkage confidence == high in committed RQ4 issue_fix_links.csv",
+    "sample_count": 67,
+    "event_count": 64,
+    "status": "refit",
+    "effects": {
+      "created_year": 1.0186192420771614
+    }
+  }
+}
