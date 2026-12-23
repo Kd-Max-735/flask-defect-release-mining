@@ -178,6 +178,7 @@ def main() -> int:
     parser.add_argument("--lifecycle", type=Path, default=Path("data/processed/rq4/lifecycle.csv"))
     parser.add_argument("--output", type=Path, default=Path("data/processed/rq4/ast_summary.csv"))
     parser.add_argument("--repo", type=Path, help="Local Flask Git repository")
+    parser.add_argument("--figure-dir", type=Path, default=Path("figures/rq4"))
     args = parser.parse_args()
     repo = args.repo or args.work_dir / "upstream"
     with args.cohort.open(encoding="utf-8-sig", newline="") as handle:
@@ -241,16 +242,10 @@ def main() -> int:
 
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
-        from matplotlib import font_manager
 
-        figure_dir = Path("figures/rq4")
+        figure_dir = args.figure_dir
         figure_dir.mkdir(parents=True, exist_ok=True)
-        font_path = Path("C:/Windows/Fonts/msyh.ttc")
-        if font_path.exists():
-            font_manager.fontManager.addfont(str(font_path))
-            plt.rcParams["font.sans-serif"] = [font_manager.FontProperties(fname=font_path).get_name()]
-        else:
-            plt.rcParams["font.sans-serif"] = ["DejaVu Sans"]
+        plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "Noto Sans CJK SC", "DejaVu Sans"]
         plt.rcParams["axes.unicode_minus"] = False
         fig, ax = plt.subplots(figsize=(7.8, 5), constrained_layout=True)
         for name, sample in groups.items():
