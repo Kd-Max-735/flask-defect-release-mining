@@ -149,12 +149,13 @@ def _write_csv(path: Path, rows: list[dict], columns: list[str]) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work-dir", type=Path, required=True, help="RQ4 独立快照目录")
+    parser.add_argument("--output-dir", type=Path, default=PROCESSED / "rq4")
     args = parser.parse_args()
     work = args.work_dir.resolve()
-    links = list(rows_from(PROCESSED / "rq4" / "issue_fix_links.csv"))
+    links = list(rows_from(args.output_dir / "issue_fix_links.csv"))
     tags = list(rows_from(work / "git_tags.csv"))
     mappings, candidates = map_releases(links, tags, work / "upstream")
-    output = PROCESSED / "rq4"
+    output = args.output_dir
     _write_csv(output / "issue_release_mapping.csv", mappings, MAPPING_COLUMNS)
     _write_csv(output / "release_candidates.csv", candidates, CANDIDATE_COLUMNS)
     status_counts = Counter(row["release_status"] for row in mappings)

@@ -92,7 +92,7 @@ def summarize(cohort: pd.DataFrame, cutoff: str) -> dict:
 
 def save_figures(cohort: pd.DataFrame, output_dir: Path) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
-    plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "Arial Unicode MS", "DejaVu Sans"]
+    plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "Noto Sans CJK SC", "Arial Unicode MS", "DejaVu Sans"]
     plt.rcParams["axes.unicode_minus"] = False
     km = KaplanMeierFitter(label="仍未进入正式发布")
     km.fit(cohort["duration_days"], cohort["event_observed"])
