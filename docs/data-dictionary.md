@@ -387,3 +387,7 @@ Cox 模型系数表（`lifelines` 输出），含 `coef`、`exp(coef)`、`p`。
 RQ4 生命周期表每个唯一非 PR Issue 一行。`created_at`、`closed_at`、`fix_time`、`release_time` 与 `observation_end` 是 ISO 8601 UTC 时间；`time_to_fix`、`time_to_close`、`time_to_release`、`release_wait` 和 `duration_days` 以实际经过秒数除以 86,400 计算，保留小数。`event_observed=1` 表示首次正式发布时间不晚于共同观察截止，`0` 表示确认修复后截至截止时间仍未观察到发布；空值表示该行未进入生存队列。`lifecycle_status` 区分已发布、右删失、缺失关联、未确认修复、异常和重复记录；`exclusion_reason` 记录排除原因。主要生存队列只包括确认修复的 Issue，不能外推到全部缺陷。
 
 `lifecycle_summary.json` 记录观察截止来源、UTC 时区、队列范围及可核对的状态计数。`rq4/linkage_summary.csv` 用 `metric,count,notes` 汇总输入、正式缺陷、修复、发布、删失和排除数量。P2 正式缺陷编号清单尚未提供时，正式缺陷数量留空。
+
+### RQ4 生存分析输出
+
+`survival_cohort.csv` 为按 P2 `is_bug=True` 分类连接后进入生存分析的缺陷队列，保留生命周期字段并仅包括已观察发布和右删失状态。`survival_summary.json` 与 `survival_summary.csv` 保存样本数、事件数、删失数、已发布样本的上报至发布/上报至修复/修复至发布描述统计、KM 中位生存时间及可支持时间点的估计。`km_at_days` 中生存概率表示仍未发布概率，累计发布概率为其补数，两者的 95% 区间均为 Greenwood 对数-对数区间。图表写入 `figures/rq4/survival_curve.png` 和 `figures/rq4/lifecycle_distribution.png`。
