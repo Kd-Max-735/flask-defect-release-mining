@@ -1,4 +1,4 @@
-"""RQ1 时序分析的纯函数：月度面板、PELT、惩罚敏感性与漂移诊断。
+"""RQ1 时序分析的纯函数：月度面板、周粒度诊断、PELT 与漂移分析。
 
 这些函数不写文件、不读全局数据，方便在测试里用小型 DataFrame 复核。
 数据与图的入口在 ``analysis/01_overview.py``。
@@ -43,6 +43,32 @@ ROLLING_COLUMNS = {
     "label_coverage": "label_coverage_roll12",
     "prs": "prs_roll12",
 }
+WEEKLY_ROLL_WINDOW = 13
+WEEKLY_ROLLING_COLUMNS = {
+    "total": "total_roll13",
+    "bugs": "bugs_roll13",
+    "bugs_keyword": "bugs_keyword_roll13",
+    "prs": "prs_roll13",
+}
+WEEKLY_COLUMNS = [
+    "week_start",
+    "week_end",
+    "total",
+    "bugs",
+    "bug_share",
+    "bugs_keyword",
+    "bug_share_keyword",
+    "label_coverage",
+    "prs",
+    "total_roll13",
+    "bugs_roll13",
+    "bug_share_roll13",
+    "bugs_keyword_roll13",
+    "bug_share_keyword_roll13",
+    "prs_roll13",
+    "is_complete_week",
+    "in_analysis_window",
+]
 MONTHLY_COLUMNS = [
     "created_at",
     "total",
@@ -101,6 +127,11 @@ def _to_utc(value: str | pd.Timestamp) -> pd.Timestamp:
 
 def _month_floor(value: str | pd.Timestamp) -> pd.Timestamp:
     return _to_utc(value).floor("D").replace(day=1)
+
+
+def _week_floor(value: str | pd.Timestamp) -> pd.Timestamp:
+    timestamp = _to_utc(value).floor("D")
+    return timestamp - pd.Timedelta(days=timestamp.weekday())
 
 
 def build_monthly_table(
@@ -184,6 +215,116 @@ def build_monthly_table(
     if len(result) != len(months):
         raise AssertionError("月度面板行数异常")
     return result[MONTHLY_COLUMNS]
+
+
+def build_weekly_table(
+    issues: pd.DataFrame,
+    *,
+    coverage_start: str | pd.Timestamp,
+    coverage_end: str | pd.Timestamp,
+    analysis_start: str | pd.Timestamp = ANALYSIS_START,
+    analysis_end: str | pd.Timestamp | None = None,
+    roll_window: int = WEEKLY_ROLL_WINDOW,
+) -> pd.DataFrame:
+    """生成 RQ1 周粒度诊断面板（UTC 周一开始、半开周桶）。
+
+    周计数通常远小于月计数，且缺陷量常出现零周，因此这里只作为描述性
+    分辨率补充；PELT 推断仍以月度面板为准。无记录周补 0，周总量为 0 时
+    bug_share / label_coverage 留空，不把「没记录」写成 0 缺陷占比。
+    """
+    required = {
+        "kind",
+        "created_at",
+        "is_bug",
+        "is_bug_keyword",
+        "label_count",
+        "number",
+    }
+    missing = sorted(required - set(issues.columns))
+    if missing:
+        raise ValueError(f"issues 缺少字段：{missing}")
+    if roll_window < 2:
+        raise ValueError("roll_window 至少为 2")
+
+    frame = issues.copy()
+    frame["created_at"] = pd.to_datetime(frame["created_at"], utc=True, errors="raise")
+    if frame["created_at"].isna().any():
+        raise ValueError("created_at 存在无法解析的日期")
+    start = _to_utc(coverage_start)
+    end = _to_utc(coverage_end)
+    if end <= start:
+        raise ValueError("coverage_end 必须晚于 coverage_start")
+    limit = end if analysis_end is None else _to_utc(analysis_end)
+    if limit <= start:
+        raise ValueError("analysis_end 必须晚于 coverage_start")
+
+    frame["week_start"] = frame["created_at"].dt.normalize() - pd.to_timedelta(
+        frame["created_at"].dt.weekday, unit="D"
+    )
+    weeks = pd.date_range(
+        _week_floor(frame["week_start"].min()),
+        _week_floor(frame["week_start"].max()),
+        freq="7D",
+    )
+    week_ends = weeks + pd.Timedelta(days=7)
+
+    issue_part = frame[frame["kind"] == "issue"].copy()
+    if issue_part.empty:
+        raise ValueError("issues 中没有 kind == 'issue' 的记录")
+    issue_part["has_label"] = issue_part["label_count"].fillna(0).astype(int).gt(0)
+    issue_week = issue_part.groupby("week_start").agg(
+        total=("number", "count"),
+        bugs=("is_bug", "sum"),
+        bugs_keyword=("is_bug_keyword", "sum"),
+        label_coverage=("has_label", "mean"),
+    )
+    pr_part = frame[frame["kind"] == "pr"]
+    pr_week = (
+        pr_part.groupby("week_start").size().rename("prs")
+        if not pr_part.empty
+        else pd.Series(dtype="int64", name="prs")
+    )
+
+    panel = issue_week.reindex(weeks)
+    for column in ("total", "bugs", "bugs_keyword"):
+        panel[column] = panel[column].fillna(0).astype(int)
+    panel["label_coverage"] = panel["label_coverage"].where(panel["total"] > 0)
+    panel["prs"] = pr_week.reindex(weeks).fillna(0).astype(int)
+
+    denominator = panel["total"].where(panel["total"] > 0)
+    panel["bug_share"] = panel["bugs"] / denominator
+    panel["bug_share_keyword"] = panel["bugs_keyword"] / denominator
+
+    complete = (weeks >= start) & (week_ends <= end)
+    in_window = complete & (weeks >= _to_utc(analysis_start)) & (week_ends <= limit)
+    panel["is_complete_week"] = complete
+    panel["in_analysis_window"] = in_window
+    mask = pd.Series(complete, index=weeks)
+    for source, destination in WEEKLY_ROLLING_COLUMNS.items():
+        base = panel[source].where(mask)
+        panel[destination] = base.rolling(roll_window, min_periods=roll_window).mean()
+    # 周比率用 13 周合计的 bugs / total，避免零 issue 周把整段滚动占比变成缺失；
+    # 这与月度面板对"月度占比再平均"的口径不同，故在字段名/文档中明确区分。
+    rolling_denominator = panel["total_roll13"].where(panel["total_roll13"] > 0)
+    panel["bug_share_roll13"] = panel["bugs_roll13"] / rolling_denominator
+    panel["bug_share_keyword_roll13"] = panel["bugs_keyword_roll13"] / rolling_denominator
+
+    for column in (
+        "label_coverage",
+        "bug_share",
+        "bug_share_keyword",
+        "bug_share_roll13",
+        "bug_share_keyword_roll13",
+        *WEEKLY_ROLLING_COLUMNS.values(),
+    ):
+        panel[column] = panel[column].round(6)
+
+    panel.index.name = "week_start"
+    result = panel.reset_index()
+    result.insert(1, "week_end", week_ends)
+    if len(result) != len(weeks):
+        raise AssertionError("周面板行数异常")
+    return result[WEEKLY_COLUMNS]
 
 
 def pelt_changepoints(
