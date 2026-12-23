@@ -144,6 +144,31 @@
 所有滚动列均使用 `min_periods=12`；不完整月不参与滚动，但保留在表中便于复核边界。
 `total` 是 issue 量而非 PR 量；`bug_share` 是对整体 issue 上报活动的归一化，不是缺陷"概率"。
 
+### `rq1_weekly.csv` — RQ1 周粒度诊断面板
+
+由同一入口生成，只作描述性分辨率补充，不输入 PELT。周定义为 **UTC 周一 00:00 起、7 天半开周桶**
+（`[week_start, week_end)`）；范围内无记录的周补 0，分母为 0 时比率缺失。
+表包含观测范围内的全部周（含边界不完整周），用两个布尔列标识窗口。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `week_start` / `week_end` | datetime | 周一 00:00 UTC / 下一个周一 00:00 UTC |
+| `total` | int | 当周 `kind == issue` 的数量（不含 PR） |
+| `bugs` | int | 主口径缺陷 issue 数（`is_bug`） |
+| `bug_share` | float | `bugs / total`；`total == 0` 时为空 |
+| `bugs_keyword` | int | 仅标题关键词口径缺陷 issue 数 |
+| `bug_share_keyword` | float | `bugs_keyword / total`；`total == 0` 时为空 |
+| `label_coverage` | float | 当周至少有一个 label 的 issue 占比；`total == 0` 时为空 |
+| `prs` | int | 当周 PR 数 |
+| `total_roll13` / `bugs_roll13` | float | 13 周滚动均值，只用完整周，`min_periods=13` |
+| `bug_share_roll13` | float | 13 周滚动口径的缺陷占比：`bugs_roll13 / total_roll13`（加权，不是周占比的简单平均） |
+| `bugs_keyword_roll13` / `bug_share_keyword_roll13` | float | 仅关键词口径的 13 周滚动计数 / 加权占比 |
+| `prs_roll13` | float | PR 的 13 周滚动均值 |
+| `is_complete_week` | bool | 该周是否完整落在根 `MANIFEST.coverage` 的 `[C_start, C_end)` |
+| `in_analysis_window` | bool | 完整周且落在月度主窗口范围内（当前快照为 2015-01-05–2026-11-30，621 周） |
+
+周表不计算 `label_coverage` 的滚动列；月度标签覆盖率见 `rq1_monthly.csv`。
+
 ### `rq1_changepoints.csv` — PELT 变点 long 表
 
 由 `python -m analysis.01_overview` 生成。`series` 取 `bugs`（主口径）、`total`、`bugs_keyword`；
@@ -175,9 +200,10 @@
 ### `rq1_changepoints_meta.json` — RQ1 审计元数据
 
 记录根快照 ID、`MANIFEST.json` 和 `issues.csv` 的 SHA-256、输入 `rq3_release_inventory.csv`
-哈希、分析窗口、缺陷口径、12 个月滚动定义、行为漂移诊断说明、PELT 参数（`ruptures` 版本、
-rbf、`min_size=6`、pen 网格与主惩罚）、三个序列的检出结果、主候选月份、major 发布日期和
-解释边界。主候选只来自主口径 `bugs` 的默认 `pen`；没有检出的组合写成空列表，不写缺失。
+哈希、月度分析窗口、缺陷口径、12 个月滚动定义、行为漂移诊断说明、`weekly_diagnostic`
+（周定义、周数、起止、13 周滚动、零 issue/零缺陷周比例及“不输入 PELT”的说明）、PELT 参数
+（`ruptures` 版本、rbf、`min_size=6`、pen 网格与主惩罚）、三个序列的检出结果、主候选月份、
+major 发布日期和解释边界。主候选只来自主口径 `bugs` 的默认 `pen`；没有检出的组合写成空列表，不写缺失。
 
 ### `rq2_event_windows.csv`
 
