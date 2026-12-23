@@ -1,0 +1,101 @@
+{
+  "population": "P2 is_bug=True Flask issues with unique confirmed fix links and valid lifecycle observations",
+  "observation_cutoff_utc": "2026-12-15T13:27:15+00:00",
+  "sample_count": 67,
+  "event_count": 64,
+  "right_censored_count": 3,
+  "event_fraction": 0.9552238805970149,
+  "published_issue_release_days": {
+    "mean": 261.82128092447914,
+    "median": 102.31027199074074,
+    "p25": 9.433602430555556,
+    "p75": 316.7734606481481,
+    "p90": 649.3460868055557,
+    "min": 0.0233333333333333,
+    "max": 2291.1835300925927
+  },
+  "reported_to_fix_days": {
+    "mean": 100.58504774305555,
+    "median": 2.1550636574074074,
+    "p25": 0.27120081018518516,
+    "p75": 32.180723379629626,
+    "p90": 107.94780787037051,
+    "min": 0.0017708333333333,
+    "max": 1959.494224537037
+  },
+  "fix_to_release_days": {
+    "mean": 161.23623318142361,
+    "median": 59.50586226851852,
+    "p25": 6.774742476851852,
+    "p75": 195.3502488425926,
+    "p90": 405.0148842592593,
+    "min": 0.0004050925925925,
+    "max": 1316.694849537037
+  },
+  "max_observed_followup_days": 2291.1835300925927,
+  "km_median_days": 106.11619212962962,
+  "km_median_status": "estimated",
+  "km_at_days": {
+    "7": {
+      "survival_probability": 0.8358208955223887,
+      "cumulative_release_probability": 0.1641791044776113,
+      "survival_ci_95": [
+        0.7231825708032027,
+        0.9055250128220886
+      ],
+      "cumulative_release_ci_95": [
+        0.09447498717791136,
+        0.2768174291967973
+      ]
+    },
+    "30": {
+      "survival_probability": 0.6865671641791048,
+      "cumulative_release_probability": 0.3134328358208952,
+      "survival_ci_95": [
+        0.5608975822621768,
+        0.7830411707671369
+      ],
+      "cumulative_release_ci_95": [
+        0.21695882923286314,
+        0.4391024177378232
+      ]
+    },
+    "90": {
+      "survival_probability": 0.5820895522388061,
+      "cumulative_release_probability": 0.4179104477611939,
+      "survival_ci_95": [
+        0.4550768002764444,
+        0.6893969807725749
+      ],
+      "cumulative_release_ci_95": [
+        0.31060301922742506,
+        0.5449231997235555
+      ]
+    },
+    "180": {
+      "survival_probability": 0.35758706467661694,
+      "cumulative_release_probability": 0.6424129353233831,
+      "survival_ci_95": [
+        0.24521133110170296,
+        0.47124819001757623
+      ],
+      "cumulative_release_ci_95": [
+        0.5287518099824238,
+        0.754788668898297
+      ]
+    },
+    "365": {
+      "survival_probability": 0.24875621890547261,
+      "cumulative_release_probability": 0.7512437810945274,
+      "survival_ci_95": [
+        0.15236244277610816,
+        0.35743843264950753
+      ],
+      "cumulative_release_ci_95": [
+        0.6425615673504925,
+        0.8476375572238919
+      ]
+    }
+  },
+  "tail_note": "置信区间反映 KM 估计不确定性；尾部风险集较小时需谨慎解释。"
+}
