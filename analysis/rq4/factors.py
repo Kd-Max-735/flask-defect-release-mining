@@ -10,7 +10,6 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib import font_manager
 import pandas as pd
 from lifelines import CoxPHFitter
 from lifelines.statistics import proportional_hazard_test
@@ -113,12 +112,7 @@ def run(cohort_path: Path, issues_path: Path, tags_path: Path, output_dir: Path,
             results["diagnostics"]["penalizer"] = 0.01
             results["diagnostics"]["ph_note"] = "Small exploratory sample; PH tests have limited power."
             figure_dir.mkdir(parents=True, exist_ok=True)
-            font_path = Path("C:/Windows/Fonts/msyh.ttc")
-            if font_path.exists():
-                font_manager.fontManager.addfont(str(font_path))
-                plt.rcParams["font.sans-serif"] = [font_manager.FontProperties(fname=font_path).get_name()]
-            else:
-                plt.rcParams["font.sans-serif"] = ["DejaVu Sans"]
+            plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "Noto Sans CJK SC", "DejaVu Sans"]
             plt.rcParams["axes.unicode_minus"] = False
             effects = pd.DataFrame(results["effects"])
             fig, ax = plt.subplots(figsize=(7.5, 4.5), constrained_layout=True)

@@ -56,4 +56,40 @@ python -m analysis.rq4.release --work-dir $work
 python -m analysis.rq4.lifecycle --work-dir $work
 ```
 
-生命周期结果写入 `data/processed/rq4/lifecycle.csv`，筛选和观察截止统计写入 `lifecycle_summary.json`，样本流程计数写入 `linkage_summary.csv`。截止时间从 Issue、Git 和 Timeline 完整快照时间取最早值。样本仅为探索性非 PR Issue；P2 正式缺陷清单提供后，需先用该清单重跑修复关联和发布映射，再生成正式分析队列。
+生命周期结果写入 `data/processed/rq4/lifecycle.csv`，筛选和观察截止统计写入 `lifecycle_summary.json`，样本流程计数写入 `linkage_summary.csv`。截止时间从 Issue、Git 和 Timeline 完整快照时间取最早值。本层保留全部非 PR Issue，缺陷筛选在生存分析入口按 P2 分类进行。
+
+## 从冻结快照复现 RQ4
+
+在项目根目录激活 Python 3.11 环境，运行 `python -m pip install -r requirements-dev.txt`。绘图需安装微软雅黑、黑体或 Noto Sans CJK SC。以下 PowerShell 示例中，$work 指向已有的独立快照目录，$out 指向一个全新目录。省略输出参数时仍使用仓库默认路径。
+
+### 只用仓库内的派生表
+
+```powershell
+$out = Join-Path $env:TEMP ("rq4-" + [guid]::NewGuid())
+$d = Join-Path $out tables
+$f = Join-Path $out figures
+python -m analysis.04_lifecycle_survival --output-dir $d --figure-dir $f
+python -m unittest discover -s tests/rq4 -q
+```
+
+这一步从已提交的 lifecycle.csv、lifecycle_summary.json 和上一级 issues.csv 重算队列、KM 与分布图，不访问 GitHub。已有的 Cox 与 AST 输出可直接检查，重建它们另需标签表和上游 Git 对象库。
+
+### 从本地快照重建全部表和图
+
+另起一个空输出目录。准备 issues.jsonl、issues_snapshot.json、timeline.jsonl、pull_requests.jsonl、git_commits.csv、git_tags.csv、git_meta.json、MANIFEST.json 及完整 upstream/。首次采集需要 Git、网络和足够的 GitHub API 配额，按本文开头运行 git、issues、timeline 和 check，再用 linkage 的 --fetch-pr-details 补采 PR 详情，同时指定独立 --output-dir。已冻结快照不要重复联网更新。分类表沿用同一仓库版本的 data/processed/issues.csv。
+
+```powershell
+$work = Read-Host "已有快照目录"
+$out = Join-Path $work ("replay-" + [guid]::NewGuid())
+$d = Join-Path $out tables
+$f = Join-Path $out figures
+foreach ($m in 'linkage','release','lifecycle') {
+    python -m analysis.rq4.$m --work-dir $work --output-dir $d
+    if ($LASTEXITCODE) { throw $m }
+}
+python -m analysis.04_lifecycle_survival --lifecycle "$d/lifecycle.csv" --output-dir $d --figure-dir $f
+python -m analysis.rq4.factors --tags "$work/git_tags.csv" --cohort "$d/survival_cohort.csv" --links "$d/issue_fix_links.csv" --output-dir $d --figure-dir $f
+python -m analysis.rq4.ast_metrics --work-dir $work --cohort "$d/survival_cohort.csv" --lifecycle "$d/lifecycle.csv" --output "$d/ast_summary.csv" --figure-dir $f
+```
+
+对照 data/processed/rq4 和 figures/rq4。CSV 统一换行比较，JSON 只去掉顶层 generated_at 后比较，PNG 同环境可比 SHA-256，异机还要检查字体和坐标。联表前按 2,782 条 Issue 保留排除原因，联表后应得到 67 条记录、64 次发布、3 条删失。重新采集会改变历史状态和可见引用，不能保证复原冻结快照。
