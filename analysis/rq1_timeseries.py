@@ -15,6 +15,7 @@ import pandas as pd
 import ruptures as rpt
 
 ANALYSIS_START = "2015-01-01"
+SECONDARY_ANALYSIS_START = "2018-01-01"
 DEFAULT_PENALTIES = (5.0, 10.0, 20.0)
 DEFAULT_PEN = 10.0
 PELT_MODEL = "rbf"
@@ -89,6 +90,19 @@ MONTHLY_COLUMNS = [
     "in_analysis_window",
 ]
 CHANGEPOINT_COLUMNS = [
+    "series",
+    "pen",
+    "n_breaks",
+    "break_order",
+    "change_month",
+    "previous_month",
+    "break_index",
+]
+WINDOW_SENSITIVITY_COLUMNS = [
+    "window",
+    "window_start",
+    "window_end",
+    "n_months",
     "series",
     "pen",
     "n_breaks",
@@ -401,6 +415,59 @@ def pelt_changepoints(
     for column in ("n_breaks", "break_order", "break_index"):
         result[column] = result[column].astype("Int64")
     return result
+
+
+def restrict_analysis_window(
+    monthly: pd.DataFrame,
+    *,
+    analysis_start: str | pd.Timestamp,
+) -> pd.DataFrame:
+    """在完整月度面板上重新设定分析起点，不修改原表。"""
+    required = {"created_at", "is_complete_month"}
+    missing = sorted(required - set(monthly.columns))
+    if missing:
+        raise ValueError(f"monthly 缺少字段：{missing}")
+    result = monthly.copy()
+    start = _month_floor(analysis_start)
+    result["in_analysis_window"] = result["is_complete_month"].astype(bool) & (
+        result["created_at"] >= start
+    )
+    return result
+
+
+def pelt_window_sensitivity(
+    monthly: pd.DataFrame,
+    *,
+    windows: Sequence[tuple[str, str | pd.Timestamp]],
+    penalties: Sequence[float] = DEFAULT_PENALTIES,
+    model: str = PELT_MODEL,
+    min_size: int = PELT_MIN_SIZE,
+) -> pd.DataFrame:
+    """以不同起点重跑同一 PELT 设置，返回每个窗口的 long 变点表。
+
+    所有窗口使用相同的终点与 PELT 参数；``break_index`` 相对于各窗口自己的
+    月度序列。没有检出变点时同样保留 ``n_breaks == 0`` 的显式行。
+    """
+    if not windows:
+        raise ValueError("windows 不能为空")
+    frames: list[pd.DataFrame] = []
+    for label, analysis_start in windows:
+        restricted = restrict_analysis_window(monthly, analysis_start=analysis_start)
+        selected = restricted.loc[restricted["in_analysis_window"]]
+        if selected.empty:
+            raise ValueError(f"窗口 {label} 为空")
+        points = pelt_changepoints(
+            restricted,
+            penalties=penalties,
+            model=model,
+            min_size=min_size,
+        )
+        points["window"] = label
+        points["window_start"] = selected["created_at"].iloc[0].strftime("%Y-%m")
+        points["window_end"] = selected["created_at"].iloc[-1].strftime("%Y-%m")
+        points["n_months"] = len(selected)
+        frames.append(points[WINDOW_SENSITIVITY_COLUMNS])
+    return pd.concat(frames, ignore_index=True)[WINDOW_SENSITIVITY_COLUMNS]
 
 
 def pelt_results_nested(changepoints: pd.DataFrame) -> dict[str, dict[str, list[str]]]:

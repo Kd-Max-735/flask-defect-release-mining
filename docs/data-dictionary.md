@@ -183,6 +183,20 @@
 | `previous_month` | 旧段最后一个月；边界在两者之间 |
 | `break_index` | 该月在分析窗口月度序列中的 0 基位置 |
 
+### `rq1_window_sensitivity.csv` — 起窗口稳健性
+
+在相同终点与相同 PELT 设置下比较 2015-01 与 2018-01 两个起点（2018-01 对应 W1 的 2018 年后子集）。
+每行是某个窗口 × 序列 × 惩罚值的一个检出点；未检出时保留 `n_breaks=0` 的空字段行。
+`break_index` 相对于该窗口自己的月度序列，`window_start` / `window_end` 为该窗口的首末分析月。
+
+| 字段 | 说明 |
+|---|---|
+| `window` | 窗口标签，如 `2015-01`、`2018-01`（起点） |
+| `window_start` / `window_end` | 该窗口首末完整月（`YYYY-MM`） |
+| `n_months` | 该窗口的完整月数（当前为 143 / 107） |
+| `series` / `pen` / `n_breaks` / `break_order` | 同 `rq1_changepoints.csv` |
+| `change_month` / `previous_month` / `break_index` | 同 `rq1_changepoints.csv`，但索引相对本窗口 |
+
 ### `rq1_shift_summary.csv` — 候选变点前后的月度均值
 
 以主口径 `pen=10` 的候选变点为界，对完整分析窗口做描述性前后对比；不计算 p 值。
@@ -202,7 +216,8 @@
 记录根快照 ID、`MANIFEST.json` 和 `issues.csv` 的 SHA-256、输入 `rq3_release_inventory.csv`
 哈希、月度分析窗口、缺陷口径、12 个月滚动定义、行为漂移诊断说明、`weekly_diagnostic`
 （周定义、周数、起止、13 周滚动、零 issue/零缺陷周比例及“不输入 PELT”的说明）、PELT 参数
-（`ruptures` 版本、rbf、`min_size=6`、pen 网格与主惩罚）、三个序列的检出结果、主候选月份、
+（`ruptures` 版本、rbf、`min_size=6`、pen 网格与主惩罚）、三个序列的检出结果、
+`window_sensitivity`（2015-01 / 2018-01 起点的窗口信息与各窗口结果）、主候选月份、
 major 发布日期和解释边界。主候选只来自主口径 `bugs` 的默认 `pen`；没有检出的组合写成空列表，不写缺失。
 
 ### `rq2_event_windows.csv`

@@ -8,6 +8,7 @@
   data/processed/rq1_monthly.csv           月度明细
   data/processed/rq1_weekly.csv            周粒度诊断明细（周一 UTC 周桶）
   data/processed/rq1_changepoints.csv      PELT 检出变点（long 表，含未检出记录）
+  data/processed/rq1_window_sensitivity.csv 2015/2018 起点的 PELT 窗口稳健性
   data/processed/rq1_shift_summary.csv     主口径候选变点前后的均值对比
   data/processed/rq1_changepoints_meta.json 输入、窗口、参数与结果审计
 
@@ -38,12 +39,14 @@ from analysis.rq1_timeseries import (
     PELT_MIN_SIZE,
     PELT_MODEL,
     PELT_SERIES,
+    SECONDARY_ANALYSIS_START,
     build_monthly_table,
     build_weekly_table,
     default_breaks,
     load_major_releases,
     pelt_changepoints,
     pelt_results_nested,
+    pelt_window_sensitivity,
     sha256_file,
     shift_summary,
 )
@@ -560,6 +563,7 @@ def _build_meta(
     weekly_zero_issue_ratio: float,
     weekly_zero_bug_ratio: float,
     changepoints: pd.DataFrame,
+    window_sensitivity: pd.DataFrame,
     primary_candidates: list[str],
     penalties: tuple[float, ...],
     default_pen: float,
@@ -572,6 +576,15 @@ def _build_meta(
         raise ValueError("周粒度分析窗口为空")
     release_events = load_major_releases(release_path)
     results = pelt_results_nested(changepoints)
+    sensitivity_results = {
+        label: pelt_results_nested(group)
+        for label, group in window_sensitivity.groupby("window", sort=False)
+    }
+    window_rows = (
+        window_sensitivity[["window", "window_start", "window_end", "n_months"]]
+        .drop_duplicates()
+        .to_dict(orient="records")
+    )
     return {
         "table": "rq1_timeseries",
         "stage": "RQ1",
@@ -637,6 +650,22 @@ def _build_meta(
             "convention": "change_month 是新段第一个月，previous_month 是旧段最后一个月；边界在两者之间。",
         },
         "results": results,
+        "window_sensitivity": {
+            "definition": (
+                "同一终点、同一 PELT 设置下只改变分析起点；2018-01 对应 W1 的"
+                "2018 年后子集稳健性检查；break_index 相对于各窗口自己的序列。"
+            ),
+            "windows": [
+                {
+                    "window": str(row["window"]),
+                    "start": str(row["window_start"]),
+                    "end": str(row["window_end"]),
+                    "months": int(row["n_months"]),
+                }
+                for row in window_rows
+            ],
+            "results": sensitivity_results,
+        },
         "primary_candidates": primary_candidates,
         "major_releases": [
             {"tag": row["tag"], "release_date": _naive(row["release_date"]).strftime("%Y-%m-%d")}
@@ -704,6 +733,17 @@ def main() -> int:
     weekly_zero_bug_ratio = float((weekly_window["bugs"] == 0).mean())
     changepoints = pelt_changepoints(monthly, penalties=penalties)
     primary_candidates = default_breaks(changepoints, pen=args.pen)
+    sensitivity_windows: list[tuple[str, pd.Timestamp]] = [
+        (window["created_at"].iloc[0].strftime("%Y-%m"), window["created_at"].iloc[0])
+    ]
+    secondary_start = pd.Timestamp(SECONDARY_ANALYSIS_START, tz="UTC")
+    if secondary_start > window["created_at"].iloc[0]:
+        sensitivity_windows.append(("2018-01", secondary_start))
+    window_sensitivity = pelt_window_sensitivity(
+        monthly,
+        windows=sensitivity_windows,
+        penalties=penalties,
+    )
     shift = shift_summary(monthly, primary_candidates)
     if not RELEASE_INVENTORY.exists():
         raise SystemExit(
@@ -715,6 +755,7 @@ def main() -> int:
     monthly_path = _write_csv(monthly, "rq1_monthly.csv")
     weekly_path = _write_csv(weekly, "rq1_weekly.csv")
     changepoints_path = _write_csv(changepoints, "rq1_changepoints.csv")
+    window_sensitivity_path = _write_csv(window_sensitivity, "rq1_window_sensitivity.csv")
     shift_path = _write_csv(shift, "rq1_shift_summary.csv")
     meta = _build_meta(
         snapshot=snapshot,
@@ -725,6 +766,7 @@ def main() -> int:
         weekly_zero_issue_ratio=weekly_zero_issue_ratio,
         weekly_zero_bug_ratio=weekly_zero_bug_ratio,
         changepoints=changepoints,
+        window_sensitivity=window_sensitivity,
         primary_candidates=primary_candidates,
         penalties=penalties,
         default_pen=args.pen,
@@ -780,6 +822,12 @@ def main() -> int:
     print(f"月度表 -> {monthly_path}")
     print(f"周粒度表 -> {weekly_path}")
     print(f"变点表 -> {changepoints_path}")
+    print(f"窗口敏感性 -> {window_sensitivity_path}")
+    for window_label, group in window_sensitivity.groupby("window", sort=False):
+        for series in PELT_SERIES:
+            selected = group[(group["series"] == series) & group["change_month"].notna()]
+            detail = selected.groupby("pen")["change_month"].apply(list).to_dict()
+            print(f"  {window_label} {series:12s}: {detail or '未检出'}")
     print(f"变点前后对照 -> {shift_path}")
     print(f"审计元数据 -> {meta_path}")
     return 0
