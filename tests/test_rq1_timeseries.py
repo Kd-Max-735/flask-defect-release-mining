@@ -14,6 +14,8 @@ from analysis.rq1_timeseries import (  # noqa: E402
     default_breaks,
     pelt_changepoints,
     pelt_results_nested,
+    pelt_window_sensitivity,
+    restrict_analysis_window,
     shift_summary,
 )
 
@@ -82,6 +84,7 @@ def _pelt_input(values: np.ndarray) -> pd.DataFrame:
             "total": values,
             "bugs": values,
             "bugs_keyword": values,
+            "is_complete_month": True,
             "in_analysis_window": True,
         }
     )
@@ -245,6 +248,38 @@ class ChangepointTest(unittest.TestCase):
         self.assertEqual(nested["bugs"]["10"], ["2024-03"])
         self.assertEqual(nested["bugs"]["20"], [])
         self.assertEqual(nested["total"]["10"], ["2020-06"])
+
+
+class WindowSensitivityTest(unittest.TestCase):
+    def test_restrict_analysis_window_flags_without_mutating_input(self) -> None:
+        monthly = _pelt_input(np.array([1.0] * 12))
+        restricted = restrict_analysis_window(monthly, analysis_start="2020-07-15")
+        self.assertTrue(bool(monthly["in_analysis_window"].all()))
+        self.assertFalse(bool(restricted["in_analysis_window"].iloc[:6].any()))
+        self.assertTrue(bool(restricted["in_analysis_window"].iloc[6:].all()))
+        self.assertEqual(restricted["created_at"].iloc[6].strftime("%Y-%m"), "2020-07")
+
+    def test_pelt_window_sensitivity_keeps_window_metadata(self) -> None:
+        values = np.array([10.0] * 15 + [30.0] * 15)
+        result = pelt_window_sensitivity(
+            _pelt_input(values),
+            windows=[("all", "2020-01-01"), ("late", "2020-07-01")],
+            penalties=(5.0,),
+        )
+        self.assertEqual(set(result["window"]), {"all", "late"})
+        all_rows = result.loc[result["window"] == "all"]
+        late_rows = result.loc[result["window"] == "late"]
+        self.assertEqual(int(all_rows["n_months"].iloc[0]), 30)
+        self.assertEqual(int(late_rows["n_months"].iloc[0]), 24)
+        self.assertEqual(all_rows["window_start"].iloc[0], "2020-01")
+        self.assertEqual(late_rows["window_start"].iloc[0], "2020-07")
+        self.assertEqual(all_rows["window_end"].iloc[0], "2022-06")
+        self.assertEqual(late_rows["window_end"].iloc[0], "2022-06")
+        self.assertIn("break_index", result.columns)
+
+    def test_empty_windows_are_rejected(self) -> None:
+        with self.assertRaisesRegex(ValueError, "windows 不能为空"):
+            pelt_window_sensitivity(_pelt_input(np.ones(12)), windows=[])
 
 
 class ShiftSummaryTest(unittest.TestCase):
