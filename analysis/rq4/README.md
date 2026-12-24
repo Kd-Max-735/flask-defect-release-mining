@@ -71,7 +71,9 @@ $out = Join-Path $env:TEMP ("rq4-" + [guid]::NewGuid())
 $d = Join-Path $out tables
 $f = Join-Path $out figures
 python -m analysis.04_lifecycle_survival --output-dir $d --figure-dir $f
-python -m analysis.rq4.coverage --output-dir $d --figure-dir $f
+python -m analysis.rq4.coverage --input-dir data/processed/rq4 --output-dir $d --figure-dir $f
+python -m analysis.rq4.evidence_survival --input-dir data/processed/rq4 --output-dir $d --figure-dir $f
+python -m analysis.rq4.reporter_groups --input-dir data/processed/rq4 --output-dir $d
 python -m unittest discover -s tests/rq4 -q
 ```
 
@@ -79,9 +81,11 @@ python -m unittest discover -s tests/rq4 -q
 
 ### 从本地快照重建全部表和图
 
-另起一个空输出目录。准备 issues.jsonl、issues_snapshot.json、timeline.jsonl、pull_requests.jsonl、git_commits.csv、git_tags.csv、git_meta.json、MANIFEST.json 及完整 upstream/。首次采集需要 Git、网络和足够的 GitHub API 配额，按本文开头运行 git、issues、timeline 和 check，再用 linkage 的 --fetch-pr-details 补采 PR 详情，同时指定独立 --output-dir。已冻结快照不要重复联网更新。分类表沿用同一仓库版本的 data/processed/issues.csv。
+另起一个空输出目录。可先设置 PowerShell 7 的终止策略，任一步失败即停止。准备 issues.jsonl、issues_snapshot.json、timeline.jsonl、pull_requests.jsonl、git_commits.csv、git_tags.csv、git_meta.json、MANIFEST.json 及完整 upstream/。首次采集需要 Git、网络和足够的 GitHub API 配额，按本文开头运行 git、issues、timeline 和 check，再用 linkage 的 --fetch-pr-details 补采 PR 详情，同时指定独立 --output-dir。已冻结快照不要重复联网更新。分类表沿用同一仓库版本的 data/processed/issues.csv。
 
 ```powershell
+$ErrorActionPreference = "Stop"
+$PSNativeCommandUseErrorActionPreference = $true
 $work = Read-Host "已有快照目录"
 $out = Join-Path $work ("replay-" + [guid]::NewGuid())
 $d = Join-Path $out tables
@@ -90,12 +94,15 @@ foreach ($m in 'linkage','release','lifecycle') {
     python -m analysis.rq4.$m --work-dir $work --output-dir $d
     if ($LASTEXITCODE) { throw $m }
 }
-python -m analysis.04_lifecycle_survival --lifecycle "$d/lifecycle.csv" --output-dir $d --figure-dir $f
+python -m analysis.04_lifecycle_survival --lifecycle "$d/lifecycle.csv" --issues data/processed/issues.csv --output-dir $d --figure-dir $f
 if ($LASTEXITCODE) { throw 'survival' }
 python -m analysis.rq4.coverage --issues data/processed/issues.csv --input-dir $d --output-dir $d --figure-dir $f
 if ($LASTEXITCODE) { throw 'coverage' }
 python -m analysis.rq4.factors --tags "$work/git_tags.csv" --cohort "$d/survival_cohort.csv" --links "$d/issue_fix_links.csv" --output-dir $d --figure-dir $f
 python -m analysis.rq4.ast_metrics --work-dir $work --cohort "$d/survival_cohort.csv" --lifecycle "$d/lifecycle.csv" --output "$d/ast_summary.csv" --figure-dir $f
+python -m analysis.rq4.evidence_survival --input-dir $d --output-dir $d --figure-dir $f
+python -m analysis.rq4.reporter_groups --issues data/processed/issues.csv --input-dir $d --output-dir $d
+python -m analysis.rq4.case_audit --work-dir $work --issues data/processed/issues.csv --input-dir $d --output-dir $d
 ```
 
 对照 data/processed/rq4 和 figures/rq4。CSV 统一换行比较，JSON 只去掉顶层 generated_at 后比较，PNG 同环境可比 SHA-256，异机还要检查字体和坐标。联表前按 2,782 条 Issue 保留排除原因，联表后应得到 67 条记录、64 次发布、3 条删失。重新采集会改变历史状态和可见引用，不能保证复原冻结快照。
@@ -109,3 +116,9 @@ python -m analysis.rq4.ast_metrics --work-dir $work --cohort "$d/survival_cohort
 - `coverage_missing_evidence.csv` 只统计筛选结果为 `missing_data` 的缺陷。每个候选状态按 Issue 编号去重，同一 Issue 可以出现在多个状态。两个汇总行分别给出至少有一种、至少有两种未验证状态的缺陷数。
 - `coverage_unmatched.csv` 按 Issue 标记缺关联行、缺生命周期行或两者都缺。原始快照没有此类记录，文件仅含表头。
 - `coverage_by_year.png` 用上下两栏展示年度分母和队列纳入比例。CSV 比例均以 0 到 1 表示。
+
+## 分组分析与案例核验
+
+- `evidence_survival` 将正式队列逐编号连到最终修复关联，校验高可信状态及 SHA。终点仍是首次正式发布，绘图使用 lifelines KM，使用风险集乘积精确判断何时首次到达 0.5。超出该组随访范围的 90/365 天概率留空。图中风险人数含该时点发生事件或删失的记录。
+- `reporter_groups` 对规则缺陷使用分类快照中的上报者字段。显式解析布尔值，缺失或未知身份单列。输出匿名计数，不在小样本中拟合速度差异。
+- `case_audit` 用冻结 Issue、Timeline 和 PR 缓存回查案例。独立对全部队列执行 `git cat-file`、`git tag --contains`，核验正式标签时间及观察时长。此模块需冻结快照。其余两个入口只需要已提交的派生表和分类表。

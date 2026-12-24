@@ -472,3 +472,10 @@ RQ4 生命周期表每个唯一非 PR Issue 一行。`created_at`、`closed_at`�
 ### RQ4 影响因素与修复 AST 输出
 
 `factor_effects.csv` 和 `factor_summary.json` 保存 Cox 模型使用的上报年份、上报时距离上次正式发布天数分层、样本数、事件数、HR、95% 区间、显著性和比例风险诊断。模型仅使用上报时间可得的上报年份和距离上次正式发布时间；后者按三分位分层以允许其基线风险不同。作者当前身份与评论、关闭、修复后等待时间及 AST 变量不作为基线协变量。`ast_summary.csv` 按缺陷记录已确认修复提交的 Python AST 变化、修复后正式发布等待时间和解析覆盖；`ast_group_summary.json` 保存按变更 Python 文件数中位数分组的样本数、事件数及 log-rank 探索性检验。`factor_effects.png` 与 `survival_groups.png` 分别展示影响因素 HR 和修复后的分组 KM 曲线。
+
+### RQ4 证据分组、身份和案例
+
+- `evidence_survival.csv` 按唯一的最终 `evidence_type` 分组，记录 `cohort_count`、`event_count`、`censored_count`、`km_median_days`、`max_followup_days`、`release_probability_90d` 和 `release_probability_365d`。概率范围为 0–1。中位点未达到、组为空或估计日超出组内随访时，相应字段留空。
+- `evidence_logrank.json` 记录三组总体检验的方法、事件数、样本量、统计量、自由度、p 值和估计状态。
+- `reporter_groups.csv` 按 `reporter_group` 聚合，含规则缺陷数、队列数、覆盖率、发布数和删失数。核心、其他和未知互斥。分母为零时覆盖率留空。
+- `case_audit.json` 记录案例选择类别、正式缺陷和队列标志、证据链接、时间源、冻结 Timeline 证据及逐条生命周期字段。包含通过独立 Git 核验的队列条数。
