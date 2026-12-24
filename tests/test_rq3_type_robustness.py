@@ -19,11 +19,16 @@ from analysis.rq3_release_bootstrap import (
 )
 from analysis.rq3_release_metrics import summarize_release_types
 from analysis.rq3_type_robustness import (
+    BASELINE_METRIC_COLUMNS,
     ROBUSTNESS_COLUMNS,
     SCENARIO_LABELS,
     SCENARIO_ORDER,
+    annotate_baseline_inclusion,
+    baseline_offsets,
     build_tidy_table,
+    count_weekly_bugs_from_issues,
     median_inference,
+    recompute_metrics_for_baseline,
 )
 
 
@@ -214,6 +219,167 @@ class MedianInferenceTests(unittest.TestCase):
         self.assertTrue(all(kind in SCENARIO_ORDER for kind in table["scenario"]))
         with self.assertRaises(ValueError):
             build_tidy_table(summary, contrasts, scenario="not_a_scenario")
+
+
+def _counts_row(tag, date, kind, offset, count):
+    return {
+        "tag": tag,
+        "release_date": date,
+        "kind": kind,
+        "week_offset": offset,
+        "bug_count": count,
+    }
+
+
+def baseline_fixture():
+    """两个 release 的 -52…+7 逐周计数。
+
+    tag ``1.0.0``（major）：-13 周 1 条、-52 周 43 条，事件前 8 周 0 条、后 8 周各 1 条；
+      L=13 时 B=1、分母 5、baseline=0.2、Post=1/0.2=5、Δ=5；
+      L=52 时 B=44、分母 44、baseline=1.0、Post=1、Δ=1。
+    tag ``1.1.0``（minor）：只在 -52 周有 1 条（-13…-9 为 0），事件周全 0；
+      L=13 时基线为 0（须排除），L=52 时 baseline=1/44、ratio 全 0、Δ=0。
+    """
+
+    rows = []
+    anchor_a = "2020-01-01T00:00:00Z"
+    anchor_b = "2020-06-01T00:00:00Z"
+    for offset in range(-52, 8):
+        if offset == -13:
+            count_a = 1
+        elif offset == -52:
+            count_a = 43
+        elif offset >= 0:
+            count_a = 1
+        else:
+            count_a = 0
+        rows.append(_counts_row("1.0.0", anchor_a, "major", offset, count_a))
+        rows.append(
+            _counts_row(
+                "1.1.0", anchor_b, "minor", offset, 1 if offset == -52 else 0
+            )
+        )
+    return pd.DataFrame.from_records(rows)
+
+
+class BaselineSensitivityTests(unittest.TestCase):
+    def test_baseline_offsets_follow_lookback_minus_event_window(self):
+        self.assertEqual(baseline_offsets(13), tuple(range(-13, -8)))
+        self.assertEqual(len(baseline_offsets(13)), 5)
+        self.assertEqual(baseline_offsets(52), tuple(range(-52, -8)))
+        self.assertEqual(len(baseline_offsets(52)), 44)
+        for bad in (8, 0, -13, True, 13.5, "13"):
+            with self.assertRaises(ValueError):
+                baseline_offsets(bad)  # type: ignore[arg-type]
+
+    def test_count_weekly_bugs_uses_half_open_utc_buckets_and_eligible_issues_only(self):
+        anchor = "2020-01-01T00:00:00Z"
+        issues = pd.DataFrame.from_records(
+            [
+                {"kind": "issue", "is_bug": True, "created_at": "2019-10-02T00:00:00Z"},  # -13 周整
+                {"kind": "issue", "is_bug": True, "created_at": "2019-11-06T00:00:00Z"},  # -8 周整
+                {"kind": "issue", "is_bug": True, "created_at": "2020-01-01T00:00:00Z"},  # offset 0
+                {"kind": "issue", "is_bug": True, "created_at": "2020-02-19T00:00:00Z"},  # +7 周整
+                {"kind": "issue", "is_bug": True, "created_at": "2020-02-26T00:00:00Z"},  # +8 周，窗外
+                {"kind": "issue", "is_bug": True, "created_at": "2019-10-01T23:59:59Z"},  # -14 周，窗外
+                {"kind": "issue", "is_bug": False, "created_at": "2020-01-02T00:00:00Z"},  # 非缺陷
+                {"kind": "pr", "is_bug": True, "created_at": "2020-01-03T00:00:00Z"},  # PR 不计
+            ]
+        )
+        anchors = pd.DataFrame(
+            [{"tag": "1.0.0", "release_date": anchor, "kind": "major"}]
+        )
+        counts = count_weekly_bugs_from_issues(
+            issues, anchors, min_offset=-13, max_offset=7
+        )
+        self.assertEqual(len(counts), 21)
+        self.assertEqual(counts["week_offset"].min(), -13)
+        self.assertEqual(counts["week_offset"].max(), 7)
+        by_offset = counts.set_index("week_offset")["bug_count"].to_dict()
+        self.assertEqual(by_offset[-13], 1)
+        self.assertEqual(by_offset[-8], 1)
+        self.assertEqual(by_offset[0], 1)
+        self.assertEqual(by_offset[7], 1)
+        self.assertEqual(sum(by_offset.values()), 4)
+        self.assertTrue((counts["tag"] == "1.0.0").all())
+        self.assertEqual(counts["kind"].unique().tolist(), ["major"])
+
+    def test_recompute_baseline_hand_calculation_and_zero_baseline(self):
+        counts = baseline_fixture()
+        result = recompute_metrics_for_baseline(counts, lookback_weeks=13)
+        self.assertEqual(tuple(result.columns), BASELINE_METRIC_COLUMNS)
+        self.assertEqual(len(result), 2)
+        by_tag = result.set_index("tag")
+        # L=13: 分母 5、基线 1/5=0.2；事件 Pre 全 0、Post 全 1 -> Post=5、Δ=5。
+        self.assertEqual(int(by_tag.loc["1.0.0", "baseline_buckets"]), 5)
+        self.assertEqual(int(by_tag.loc["1.0.0", "baseline_bug_count"]), 1)
+        self.assertAlmostEqual(float(by_tag.loc["1.0.0", "baseline_weekly_bugs"]), 0.2)
+        self.assertAlmostEqual(float(by_tag.loc["1.0.0", "pre"]), 0.0)
+        self.assertAlmostEqual(float(by_tag.loc["1.0.0", "post"]), 5.0)
+        self.assertAlmostEqual(float(by_tag.loc["1.0.0", "delta"]), 5.0)
+        # L=13: 第二个 release 基线为 0 -> 指标是 NaN，而不是沿用主基线或填 0。
+        self.assertEqual(int(by_tag.loc["1.1.0", "baseline_bug_count"]), 0)
+        self.assertTrue(math.isnan(float(by_tag.loc["1.1.0", "delta"])))
+
+        result_52 = recompute_metrics_for_baseline(counts, lookback_weeks=52)
+        by_tag_52 = result_52.set_index("tag")
+        # L=52: 分母 44、B=44、baseline=1.0；Post=1、Δ=1；第二个 release 也有基线。
+        self.assertEqual(int(by_tag_52.loc["1.0.0", "baseline_buckets"]), 44)
+        self.assertAlmostEqual(float(by_tag_52.loc["1.0.0", "baseline_weekly_bugs"]), 1.0)
+        self.assertAlmostEqual(float(by_tag_52.loc["1.0.0", "post"]), 1.0)
+        self.assertAlmostEqual(float(by_tag_52.loc["1.0.0", "delta"]), 1.0)
+        self.assertAlmostEqual(float(by_tag_52.loc["1.1.0", "baseline_weekly_bugs"]), 1 / 44)
+        self.assertAlmostEqual(float(by_tag_52.loc["1.1.0", "pre"]), 0.0)
+        self.assertAlmostEqual(float(by_tag_52.loc["1.1.0", "delta"]), 0.0)
+
+    def test_recompute_requires_complete_baseline_and_event_offsets(self):
+        counts = baseline_fixture()
+        missing_baseline = counts.loc[
+            ~((counts["tag"] == "1.0.0") & (counts["week_offset"] == -52))
+        ]
+        with self.assertRaisesRegex(ValueError, "缺少偏移"):
+            recompute_metrics_for_baseline(missing_baseline, lookback_weeks=52)
+        # L=13 时仅要求 -13…-9，额外更早的 -52 缺失/存在不影响。
+        result_13 = recompute_metrics_for_baseline(missing_baseline, lookback_weeks=13)
+        self.assertEqual(len(result_13), 2)
+        duplicate = pd.concat([counts, counts.iloc[[0]]], ignore_index=True)
+        with self.assertRaisesRegex(ValueError, "重复"):
+            recompute_metrics_for_baseline(duplicate, lookback_weeks=13)
+
+    def test_baseline_inclusion_excludes_zero_baseline_and_coverage_gap(self):
+        counts = baseline_fixture()
+        parsed = recompute_metrics_for_baseline(counts, lookback_weeks=13)
+        annotated = annotate_baseline_inclusion(
+            parsed,
+            lookback_weeks=13,
+            coverage_start="2019-01-01T00:00:00Z",
+            coverage_end="2025-01-01T00:00:00Z",
+        )
+        by_tag = annotated.set_index("tag")
+        self.assertTrue(bool(by_tag.loc["1.0.0", "included"]))
+        self.assertEqual(str(by_tag.loc["1.0.0", "exclusion_reason"]), "")
+        self.assertFalse(bool(by_tag.loc["1.1.0", "included"]))
+        self.assertIn("baseline_nonpositive", str(by_tag.loc["1.1.0", "exclusion_reason"]))
+
+        # 覆盖起点晚于第二个 release 的 a−13 周 -> coverage_start_ok=False。
+        late = annotate_baseline_inclusion(
+            parsed,
+            lookback_weeks=13,
+            coverage_start="2020-03-10T00:00:00Z",
+            coverage_end="2025-01-01T00:00:00Z",
+        ).set_index("tag")
+        self.assertFalse(bool(late.loc["1.1.0", "coverage_start_ok"]))
+        self.assertIn("coverage_incomplete", str(late.loc["1.1.0", "exclusion_reason"]))
+
+        # 52 周时第二个 release 有基线、覆盖也足够（2019-01 早于 2019-06-01−52 周）。
+        parsed_52 = recompute_metrics_for_baseline(counts, lookback_weeks=52)
+        ok_52 = annotate_baseline_inclusion(
+            parsed_52,
+            lookback_weeks=52,
+            coverage_start="2019-01-01T00:00:00Z",
+            coverage_end="2025-01-01T00:00:00Z",
+        )
+        self.assertTrue(bool(ok_52.loc[ok_52["tag"] == "1.1.0", "included"].iloc[0]))
 
 
 if __name__ == "__main__":

@@ -33,6 +33,7 @@ import numpy as np
 import pandas as pd
 
 from analysis.release_types import RELEASE_TYPES
+from analysis.release_windows import EXPECTED_OFFSETS, WINDOW_WEEKS
 from analysis.rq3_release_bootstrap import (
     BOOTSTRAP_SEED,
     CI_EMPTY_GROUP,
@@ -132,6 +133,51 @@ ROBUSTNESS_COLUMNS: Final[tuple[str, ...]] = (
     "replaces_main",
 )
 
+#: R2 两套预设的基线回看长度 L（协议 §6 R2：13 周与 52 周）。
+BASELINE_SENSITIVITY_LOOKBACKS: Final[tuple[int, ...]] = (13, 52)
+
+#: 从合格 issue 点算逐周计数时的默认偏移范围：覆盖 R2-52 的最长基线到 +7。
+WEEKLY_COUNT_MIN_OFFSET: Final[int] = -52
+WEEKLY_COUNT_MAX_OFFSET: Final[int] = 7
+
+#: ``recompute_metrics_for_baseline`` 的固定输出列。
+BASELINE_METRIC_COLUMNS: Final[tuple[str, ...]] = (
+    "tag",
+    "release_date",
+    "kind",
+    "lookback_weeks",
+    "baseline_offset_start",
+    "baseline_offset_end",
+    "baseline_buckets",
+    "baseline_bug_count",
+    "baseline_weekly_bugs",
+    "pre",
+    "post",
+    "delta",
+)
+
+#: R2 逐 release 审计表的固定输出列（含覆盖与纳入标记）。
+BASELINE_AUDIT_COLUMNS: Final[tuple[str, ...]] = (
+    "scenario",
+    "lookback_weeks",
+    "tag",
+    "release_date",
+    "kind",
+    "baseline_offset_start",
+    "baseline_offset_end",
+    "baseline_buckets",
+    "baseline_bug_count",
+    "baseline_weekly_bugs",
+    "pre",
+    "post",
+    "delta",
+    "coverage_start_ok",
+    "coverage_end_ok",
+    "baseline_positive",
+    "included",
+    "exclusion_reason",
+)
+
 
 #: 最终长表各列的中文口径说明（写入元数据，供 D9 报告/字典同步）。
 ROBUSTNESS_COLUMN_DESCRIPTIONS: Final[dict[str, str]] = {
@@ -182,6 +228,349 @@ def _ci_status_for_n(n_releases: int) -> str:
     if n_releases == 1:
         return CI_SINGLE_RELEASE
     return CI_ESTIMABLE
+
+
+def _is_missing(value: object) -> bool:
+    try:
+        missing = pd.isna(value)
+    except (TypeError, ValueError):
+        return False
+    return bool(missing) if isinstance(missing, (bool, np.bool_)) else False
+
+
+def _as_integer(value: object, *, field: str, context: str) -> int:
+    if isinstance(value, (bool, np.bool_)) or _is_missing(value):
+        raise RobustnessInputError(f"{context}：{field} 缺失或为布尔值，必须是整数，实际为 {value!r}")
+    try:
+        number = float(value)
+    except (TypeError, ValueError) as exc:
+        raise RobustnessInputError(
+            f"{context}：{field} 必须是整数，实际为 {value!r}"
+        ) from exc
+    if not math.isfinite(number) or not number.is_integer():
+        raise RobustnessInputError(f"{context}：{field} 必须是整数，实际为 {value!r}")
+    return int(number)
+
+
+def _as_utc_timestamp(value: object, *, label: str) -> pd.Timestamp:
+    if _is_missing(value):
+        raise RobustnessInputError(f"{label} 缺失，不能参与计算：{value!r}")
+    try:
+        timestamp = pd.Timestamp(value)
+    except (TypeError, ValueError) as exc:
+        raise RobustnessInputError(f"{label} 不是可解析的时间：{value!r}") from exc
+    if pd.isna(timestamp):
+        raise RobustnessInputError(f"{label} 缺失，不能参与计算：{value!r}")
+    if timestamp.tzinfo is None or timestamp.utcoffset() is None:
+        raise RobustnessInputError(
+            f"{label} 必须带时区（Z 或 ±HH:MM），不能擅自当作 UTC：{value!r}"
+        )
+    return timestamp.tz_convert("UTC")
+
+
+def _normalise_is_bug(series: pd.Series) -> pd.Series:
+    if pd.api.types.is_bool_dtype(series):
+        return series.astype(bool)
+    normalised = series.astype(str).str.strip().str.lower()
+    mapping = {"true": True, "false": False, "1": True, "0": False}
+    unknown = normalised[~normalised.isin(mapping)]
+    if not unknown.empty:
+        raise RobustnessInputError(
+            f"is_bug 含无法识别的取值（只接受 bool/True/False/1/0）：{unknown.unique().tolist()}"
+        )
+    return normalised.map(mapping).astype(bool)
+
+
+def baseline_offsets(lookback_weeks: int) -> tuple[int, ...]:
+    """R2 的有效基线偏移：回看 L 周再剔除事件窗 ``[-8, 0)``，即 ``-L…-9``。
+
+    L=13 时为 ``-13…-9`` 共 5 桶（分母 5）；L=52 时为 ``-52…-9`` 共 44 桶
+    （分母 44）。这是协议 §6 R2 的 P3 可执行解释（回看长度 L 而非有效桶数）。
+    """
+
+    if isinstance(lookback_weeks, (bool, np.bool_)) or not isinstance(
+        lookback_weeks, (int, np.integer)
+    ):
+        raise RobustnessInputError(f"lookback_weeks 必须是整数，实际为 {lookback_weeks!r}")
+    value = int(lookback_weeks)
+    if value <= WINDOW_WEEKS:
+        raise RobustnessInputError(
+            f"lookback_weeks 必须大于事件窗前 8 周（否则有效基线桶 <=0），实际为 {value}"
+        )
+    return tuple(range(-value, -WINDOW_WEEKS))
+
+
+def count_weekly_bugs_from_issues(
+    issues: pd.DataFrame,
+    anchors: pd.DataFrame,
+    *,
+    min_offset: int = WEEKLY_COUNT_MIN_OFFSET,
+    max_offset: int = WEEKLY_COUNT_MAX_OFFSET,
+) -> pd.DataFrame:
+    """从冻结的合格 issue 点算每个 release 的逐周 ``bug_count``（R2 输入底表）。
+
+    与主口径同一套计数语义（协议 §3.4–§3.6）：只计 ``kind == "issue"`` 且
+    ``is_bug`` 为真的记录，按 ``created_at``（UTC）落入
+    ``[anchor + k 周, anchor + (k+1) 周)`` 的半开周桶；PR、非缺陷与缺失时间
+    都不计/报错。输出 ``tag, release_date, kind, week_offset, bug_count``，
+    覆盖 ``min_offset…max_offset`` 的每个整数偏移（默认 -52…+7，共 60 个）。
+    不按 release 类型或日期过滤 anchors；由调用方传入主分析纳入的 anchors。
+    """
+
+    for name, value in (("min_offset", min_offset), ("max_offset", max_offset)):
+        if isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, np.integer)):
+            raise RobustnessInputError(f"{name} 必须是整数，实际为 {value!r}")
+    low = int(min_offset)
+    high = int(max_offset)
+    if low > -WINDOW_WEEKS or high < WINDOW_WEEKS - 1:
+        raise RobustnessInputError(
+            f"count_weekly_bugs_from_issues 需覆盖事件窗 -8…+7 且 min_offset<=max_offset；"
+            f"实际 min_offset={low}, max_offset={high}"
+        )
+    if low > high:
+        raise RobustnessInputError(f"min_offset={low} 不能大于 max_offset={high}")
+
+    missing_issues = [
+        column for column in ("kind", "is_bug", "created_at") if column not in issues.columns
+    ]
+    if missing_issues:
+        raise RobustnessInputError(f"issues 输入缺少必需列：{missing_issues}")
+    missing_anchors = [
+        column for column in ("tag", "release_date", "kind") if column not in anchors.columns
+    ]
+    if missing_anchors:
+        raise RobustnessInputError(f"anchors 缺少必需列：{missing_anchors}")
+
+    kind_mask = issues["kind"].astype(str) == "issue"
+    is_bug = _normalise_is_bug(issues["is_bug"])
+    created = pd.to_datetime(issues["created_at"], utc=True, errors="coerce")
+    if bool(created.isna().any()):
+        raise RobustnessInputError(
+            f"issues.created_at 含 {int(created.isna().sum())} 个缺失/无法解析的值，不能重算"
+        )
+    times = created.loc[kind_mask & is_bug]
+
+    parsed_anchors: list[tuple[str, pd.Timestamp, str]] = []
+    seen_tags: set[str] = set()
+    for row in anchors.itertuples(index=False):
+        tag = row.tag
+        if _is_missing(tag) or not isinstance(tag, str) or not tag.strip():
+            raise RobustnessInputError(f"anchors 存在缺失、空白或非字符串 tag：{tag!r}")
+        if tag in seen_tags:
+            raise RobustnessInputError(f"anchors 中 tag={tag!r} 重复，无法唯一重算")
+        seen_tags.add(tag)
+        kind = row.kind
+        if _is_missing(kind) or kind not in RELEASE_TYPES:
+            raise RobustnessInputError(
+                f"anchors tag={tag!r}：kind 必须是 {list(RELEASE_TYPES)} 之一，实际为 {kind!r}"
+            )
+        anchor = _as_utc_timestamp(row.release_date, label=f"tag={tag!r} 的 release_date")
+        parsed_anchors.append((tag, anchor, str(kind)))
+    parsed_anchors.sort(key=lambda item: (item[1], item[0]))
+
+    week = pd.Timedelta(weeks=1)
+    records: list[dict[str, object]] = []
+    for tag, anchor, kind in parsed_anchors:
+        for offset in range(low, high + 1):
+            start = anchor + offset * week
+            count = int(((times >= start) & (times < start + week)).sum())
+            records.append(
+                {
+                    "tag": tag,
+                    "release_date": anchor,
+                    "kind": kind,
+                    "week_offset": offset,
+                    "bug_count": count,
+                }
+            )
+    frame = pd.DataFrame.from_records(
+        records, columns=["tag", "release_date", "kind", "week_offset", "bug_count"]
+    )
+    if not frame.empty:
+        frame["release_date"] = pd.to_datetime(frame["release_date"], utc=True)
+        frame["week_offset"] = frame["week_offset"].astype("int64")
+        frame["bug_count"] = frame["bug_count"].astype("int64")
+    return frame
+
+
+def recompute_metrics_for_baseline(
+    weekly_counts: pd.DataFrame,
+    *,
+    lookback_weeks: int,
+) -> pd.DataFrame:
+    """R2：用替代基线长度重算每个 release 的基线、ratio 与 Pre/Post/Δ。
+
+    ``weekly_counts`` 至少含 ``tag, release_date, kind, week_offset, bug_count``。
+    每个 release 必须恰好有事件窗 ``-8…+7`` 与替代基线 ``-L…-9`` 的唯一条目；
+    更长的基线偏移（例如把 -52…+7 的底表用于 L=13）允许存在但被忽略。
+    基线计数 ``B_r^(L)`` 为 ``-L…-9`` 的 ``bug_count`` 之和，分母为
+    ``L−8``（L=13→5，L=52→44），**不是** L；``ratio = bug_count / (B_r^(L)/(L−8))``。
+    只有基线 >0 时 ratio 有定义；基线为 0 的 release 仍保留一行、其
+    ``pre/post/delta`` 为 NaN，由上层按协议逐条记 ``baseline_nonpositive`` 排除，
+    绝不补零或沿用主口径基线。
+    """
+
+    offsets = baseline_offsets(lookback_weeks)
+    required = ("tag", "release_date", "kind", "week_offset", "bug_count")
+    missing = [column for column in required if column not in weekly_counts.columns]
+    if missing:
+        raise RobustnessInputError(f"逐周计数表缺少 R2 重算必需列：{missing}")
+    if weekly_counts.empty:
+        raise RobustnessInputError("逐周计数表没有数据行，无法重算 R2 基线")
+
+    metadata: dict[str, tuple[pd.Timestamp, str]] = {}
+    counts: dict[str, dict[int, int]] = {}
+    for _, row in weekly_counts.iterrows():
+        raw_tag = row["tag"]
+        if _is_missing(raw_tag) or not isinstance(raw_tag, str) or not raw_tag.strip():
+            raise RobustnessInputError(f"逐周计数表存在缺失、空白或非字符串 tag：{raw_tag!r}")
+        tag = raw_tag
+        raw_offset = row["week_offset"]
+        context = f"tag={tag!r}, week_offset={raw_offset!r}"
+        offset = _as_integer(raw_offset, field="week_offset", context=context)
+        count = _as_integer(row["bug_count"], field="bug_count", context=context)
+        if count < 0:
+            raise RobustnessInputError(f"{context}：bug_count 不能为负，实际为 {row['bug_count']!r}")
+        raw_kind = row["kind"]
+        if _is_missing(raw_kind) or raw_kind not in RELEASE_TYPES:
+            raise RobustnessInputError(
+                f"{context}：kind 必须是 {list(RELEASE_TYPES)} 之一，实际为 {raw_kind!r}"
+            )
+        kind = str(raw_kind)
+        anchor = _as_utc_timestamp(row["release_date"], label=f"{context} 的 release_date")
+        if tag in metadata:
+            previous_anchor, previous_kind = metadata[tag]
+            if anchor != previous_anchor:
+                raise RobustnessInputError(
+                    f"tag={tag!r}：release_date 在同一 release 的行间不一致"
+                )
+            if kind != previous_kind:
+                raise RobustnessInputError(f"tag={tag!r}：kind 在同一 release 的行间不一致")
+        else:
+            metadata[tag] = (anchor, kind)
+            counts[tag] = {}
+        if offset in counts[tag]:
+            raise RobustnessInputError(f"{context}：同一 tag 的 week_offset 重复")
+        counts[tag][offset] = count
+
+    required_offsets = tuple(offsets) + tuple(EXPECTED_OFFSETS)
+    buckets = len(offsets)
+    records: list[dict[str, object]] = []
+    for tag in sorted(counts, key=lambda item: (metadata[item][0], item)):
+        present = counts[tag]
+        absent = [offset for offset in required_offsets if offset not in present]
+        if absent:
+            raise RobustnessInputError(
+                f"tag={tag!r}：R2 L={lookback_weeks} 要求基线 {offsets[0]}…{offsets[-1]} 与事件窗 "
+                f"-8…+7 完整，缺少偏移 {absent}"
+            )
+        baseline_count = sum(present[offset] for offset in offsets)
+        baseline_weekly = baseline_count / buckets
+        if baseline_count > 0:
+            pre = (
+                sum(present[offset] / baseline_weekly for offset in range(-8, 0)) / 8.0
+            )
+            post = sum(present[offset] / baseline_weekly for offset in range(0, 8)) / 8.0
+            delta = post - pre
+        else:
+            pre = post = delta = math.nan
+        anchor, kind = metadata[tag]
+        records.append(
+            {
+                "tag": tag,
+                "release_date": anchor,
+                "kind": kind,
+                "lookback_weeks": int(lookback_weeks),
+                "baseline_offset_start": int(offsets[0]),
+                "baseline_offset_end": int(offsets[-1]),
+                "baseline_buckets": int(buckets),
+                "baseline_bug_count": int(baseline_count),
+                "baseline_weekly_bugs": float(baseline_weekly),
+                "pre": float(pre),
+                "post": float(post),
+                "delta": float(delta),
+            }
+        )
+    result = pd.DataFrame.from_records(records, columns=list(BASELINE_METRIC_COLUMNS))
+    result["release_date"] = pd.to_datetime(result["release_date"], utc=True)
+    return result
+
+
+def annotate_baseline_inclusion(
+    metrics_with_baseline: pd.DataFrame,
+    *,
+    lookback_weeks: int,
+    coverage_start: pd.Timestamp | str,
+    coverage_end: pd.Timestamp | str,
+) -> pd.DataFrame:
+    """R2 纳入/覆盖标记：替代基线覆盖到 ``a−L 周`` 且基线 >0 才参与该 L 情景。
+
+    从主分析纳入集合出发（事件窗完整、同一 is_bug、快照覆盖到事件窗末），
+    仍逐 release 检查 ``C_start <= a−L 周``、``C_end >= a+8 周`` 与
+    ``baseline_weekly_bugs^(L) > 0``；不满足者保留在审计表并写明原因，
+    不补零、不硬算。返回副本，追加 ``coverage_start_ok, coverage_end_ok,
+    baseline_positive, included, exclusion_reason`` 五列。
+    """
+
+    required = (
+        "tag",
+        "release_date",
+        "kind",
+        "baseline_bug_count",
+        "baseline_weekly_bugs",
+    )
+    missing = [column for column in required if column not in metrics_with_baseline.columns]
+    if missing:
+        raise RobustnessInputError(f"R2 基线指标缺少纳入判定所需列：{missing}")
+    baseline_offsets(lookback_weeks)  # validation
+    lookback_weeks = int(lookback_weeks)
+    cover_start = _as_utc_timestamp(coverage_start, label="coverage_start")
+    cover_end = _as_utc_timestamp(coverage_end, label="coverage_end")
+    if cover_start > cover_end:
+        raise RobustnessInputError(
+            f"coverage_start={cover_start.isoformat()} 晚于 coverage_end={cover_end.isoformat()}"
+        )
+
+    week = pd.Timedelta(weeks=1)
+    records: list[dict[str, object]] = []
+    for row in metrics_with_baseline.to_dict("records"):
+        anchor = _as_utc_timestamp(row["release_date"], label=f"tag={row['tag']!r} 的 release_date")
+        required_start = anchor - lookback_weeks * week
+        required_end = anchor + WINDOW_WEEKS * week
+        baseline_count = float(row["baseline_bug_count"])
+        baseline_weekly = float(row["baseline_weekly_bugs"])
+        if not math.isfinite(baseline_count) or baseline_count < 0:
+            raise RobustnessInputError(f"tag={row['tag']!r}：baseline_bug_count 非法：{baseline_count!r}")
+        if not math.isfinite(baseline_weekly) or baseline_weekly < 0:
+            raise RobustnessInputError(f"tag={row['tag']!r}：baseline_weekly_bugs 非法：{baseline_weekly!r}")
+        coverage_start_ok = bool(cover_start <= required_start)
+        coverage_end_ok = bool(cover_end >= required_end)
+        baseline_positive = bool(baseline_count > 0 and baseline_weekly > 0)
+        reasons: list[str] = []
+        if not coverage_start_ok:
+            reasons.append(
+                f"coverage_incomplete:C_start={cover_start.strftime('%Y-%m-%dT%H:%M:%SZ')}"
+                f">a-{lookback_weeks}w={required_start.strftime('%Y-%m-%dT%H:%M:%SZ')}"
+            )
+        if not coverage_end_ok:
+            reasons.append(
+                f"coverage_incomplete:C_end={cover_end.strftime('%Y-%m-%dT%H:%M:%SZ')}"
+                f"<a+8w={required_end.strftime('%Y-%m-%dT%H:%M:%SZ')}"
+            )
+        if not baseline_positive:
+            reasons.append(f"baseline_nonpositive:B_r^(L)={int(baseline_count)}")
+        record = dict(row)
+        record.update(
+            {
+                "coverage_start_ok": coverage_start_ok,
+                "coverage_end_ok": coverage_end_ok,
+                "baseline_positive": baseline_positive,
+                "included": bool(coverage_start_ok and coverage_end_ok and baseline_positive),
+                "exclusion_reason": ";".join(reasons),
+            }
+        )
+        records.append(record)
+    return pd.DataFrame.from_records(records)
 
 
 def median_inference(
@@ -380,6 +769,9 @@ def build_tidy_table(
 
 
 __all__ = [
+    "BASELINE_AUDIT_COLUMNS",
+    "BASELINE_METRIC_COLUMNS",
+    "BASELINE_SENSITIVITY_LOOKBACKS",
     "ROBUSTNESS_COLUMN_DESCRIPTIONS",
     "ROBUSTNESS_COLUMNS",
     "SCENARIO_CLASSIFICATIONS",
@@ -388,6 +780,12 @@ __all__ = [
     "SCENARIO_ORDER",
     "SCENARIO_PRESETS",
     "RobustnessInputError",
+    "WEEKLY_COUNT_MAX_OFFSET",
+    "WEEKLY_COUNT_MIN_OFFSET",
+    "annotate_baseline_inclusion",
+    "baseline_offsets",
     "build_tidy_table",
+    "count_weekly_bugs_from_issues",
     "median_inference",
+    "recompute_metrics_for_baseline",
 ]

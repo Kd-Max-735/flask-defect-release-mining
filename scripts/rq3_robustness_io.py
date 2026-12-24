@@ -67,7 +67,8 @@ def write_csv(frame: pd.DataFrame, path: Path, *, float_format: str = "%.10f") -
 
 def write_json(payload: dict[str, object], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    path.write_bytes(text.encode("utf-8"))
 
 
 def load_main_metrics(metrics_path: Path, meta_path: Path) -> tuple[pd.DataFrame, dict[str, object]]:
