@@ -1,0 +1,12 @@
+outcome,issue_count,fraction
+observed_release,64,0.09169054
+right_censored_unreleased,3,0.00429799
+missing_data,577,0.82664756
+unlinked,25,0.03581662
+reopened,22,0.03151862
+ambiguous,6,0.00859599
+unverified_candidate,1,0.00143266
+issue_open,0,0.0
+excluded_invalid_data,0,0.0
+excluded_duplicate,0,0.0
+unmatched,0,0.0
