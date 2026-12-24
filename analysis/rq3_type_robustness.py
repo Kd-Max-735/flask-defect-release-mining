@@ -34,6 +34,7 @@ import pandas as pd
 
 from analysis.release_types import RELEASE_TYPES
 from analysis.release_windows import EXPECTED_OFFSETS, WINDOW_WEEKS
+from analysis.rq3_diagnostics import LOW_BASELINE_THRESHOLD
 from analysis.rq3_release_bootstrap import (
     BOOTSTRAP_SEED,
     CI_EMPTY_GROUP,
@@ -174,6 +175,21 @@ BASELINE_AUDIT_COLUMNS: Final[tuple[str, ...]] = (
     "coverage_start_ok",
     "coverage_end_ok",
     "baseline_positive",
+    "included",
+    "exclusion_reason",
+)
+
+#: R3/R4 子集成员审计表列：每个情景 × 每个主分析纳入 release 一行。
+SUBSET_MEMBER_COLUMNS: Final[tuple[str, ...]] = (
+    "scenario",
+    "tag",
+    "release_date",
+    "kind",
+    "baseline_weekly_bugs",
+    "overlap_count",
+    "overlap_fraction",
+    "greedy_nonoverlap",
+    "low_baseline",
     "included",
     "exclusion_reason",
 )
@@ -573,6 +589,100 @@ def annotate_baseline_inclusion(
     return pd.DataFrame.from_records(records)
 
 
+def _normalise_bool_series(series: pd.Series, *, field: str) -> pd.Series:
+    if pd.api.types.is_bool_dtype(series):
+        return series.astype(bool)
+    normalised = series.astype(str).str.strip().str.lower()
+    mapping = {"true": True, "false": False, "1": True, "0": False}
+    unknown = normalised[~normalised.isin(mapping)]
+    if not unknown.empty:
+        raise RobustnessInputError(
+            f"{field} 含无法识别的取值（只接受 bool/True/False/1/0）："
+            f"{unknown.unique().tolist()}"
+        )
+    return normalised.map(mapping).astype(bool)
+
+
+def split_low_baseline(
+    metrics: pd.DataFrame,
+    *,
+    threshold: float = LOW_BASELINE_THRESHOLD,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """R3：从主分析纳入集合按主基线周均 ``< threshold`` 排除（严格小于）。
+
+    阈值按协议预定义为 1.0：``baseline_weekly_bugs == 1.0`` 不排除。主口径的
+    baseline、周 ratio 与逐 release ``Pre/Post/Δ`` 不重算，只改变参与组内汇总
+    的 release 集合。返回 ``(retained, excluded)``，两份都保留原指标列并各含
+    一行一个 release；``excluded`` 可按 tag 查询被排除对象。空集返回 0 行。
+    """
+
+    prepare_group_metrics(metrics)  # 复用主口径指标校验（tag/kind/日期/三元组）
+    if "baseline_weekly_bugs" not in metrics.columns:
+        raise RobustnessInputError("R3 需要主口径的 baseline_weekly_bugs 列，不能沿用别的基线")
+    if isinstance(threshold, (bool, np.bool_)) or not isinstance(
+        threshold, (int, float, np.number)
+    ):
+        raise RobustnessInputError(f"R3 low-baseline threshold 必须是数值，实际为 {threshold!r}")
+    limit = float(threshold)
+    if not math.isfinite(limit) or limit < 0:
+        raise RobustnessInputError(f"R3 low-baseline threshold 必须是非负有限数，实际为 {threshold!r}")
+
+    frame = metrics.copy().reset_index(drop=True)
+    baselines = pd.to_numeric(frame["baseline_weekly_bugs"], errors="coerce")
+    if bool(baselines.isna().any()) or not bool(np.isfinite(baselines.to_numpy(dtype=float)).all()):
+        raise RobustnessInputError("R3 baseline_weekly_bugs 存在缺失或非有限值，不能判定低基线")
+    if bool((baselines < 0).any()):
+        raise RobustnessInputError("R3 baseline_weekly_bugs 不能为负")
+    low = baselines < limit
+    retained = frame.loc[~low].reset_index(drop=True)
+    excluded = frame.loc[low].reset_index(drop=True)
+    return retained, excluded
+
+
+def select_greedy_nonoverlap(
+    metrics: pd.DataFrame,
+    diagnostics: pd.DataFrame,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """R4：按 D4 诊断中预定义的贪心非重叠标记筛选主分析纳入集合。
+
+    ``diagnostics`` 至少含 ``tag, greedy_nonoverlap``，且 tag 集合必须与
+    ``metrics`` 完全一致（一对一）。返回 ``(selected, not_selected)``：
+    selected 即 ``S``，保持主口径的 ``Pre/Post/Δ`` 与主基线不变，不重算、
+    不按类型分别贪心、不按结果替换已接受窗口。未选中对象可按 tag 查询。
+    """
+
+    prepare_group_metrics(metrics)
+    missing = [
+        column for column in ("tag", "greedy_nonoverlap") if column not in diagnostics.columns
+    ]
+    if missing:
+        raise RobustnessInputError(f"R4 诊断表缺少列：{missing}")
+    diag = diagnostics.loc[:, ["tag", "greedy_nonoverlap"]].copy()
+    if diag["tag"].isna().any():
+        raise RobustnessInputError("R4 诊断表存在缺失 tag")
+    diag["tag"] = diag["tag"].astype(str)
+    if diag["tag"].duplicated().any():
+        raise RobustnessInputError("R4 诊断表 tag 重复，无法唯一确定贪心子集")
+    flags = _normalise_bool_series(diag["greedy_nonoverlap"], field="greedy_nonoverlap")
+    diag["greedy_nonoverlap"] = flags
+    lookup = dict(zip(diag["tag"].tolist(), flags.tolist(), strict=True))
+
+    frame = metrics.copy().reset_index(drop=True)
+    frame["tag"] = frame["tag"].astype(str)
+    metric_tags = set(frame["tag"])
+    if metric_tags != set(lookup):
+        missing_in_diag = sorted(metric_tags - set(lookup))
+        extra_in_diag = sorted(set(lookup) - metric_tags)
+        raise RobustnessInputError(
+            "R4 诊断表与 release 级指标的 tag 集合不一致："
+            f"诊断缺少 {missing_in_diag}，诊断多出 {extra_in_diag}"
+        )
+    keep = frame["tag"].map(lookup).astype(bool)
+    selected = frame.loc[keep].reset_index(drop=True)
+    not_selected = frame.loc[~keep].reset_index(drop=True)
+    return selected, not_selected
+
+
 def median_inference(
     metrics: pd.DataFrame,
     *,
@@ -779,6 +889,7 @@ __all__ = [
     "SCENARIO_LABELS",
     "SCENARIO_ORDER",
     "SCENARIO_PRESETS",
+    "SUBSET_MEMBER_COLUMNS",
     "RobustnessInputError",
     "WEEKLY_COUNT_MAX_OFFSET",
     "WEEKLY_COUNT_MIN_OFFSET",
@@ -788,4 +899,6 @@ __all__ = [
     "count_weekly_bugs_from_issues",
     "median_inference",
     "recompute_metrics_for_baseline",
+    "select_greedy_nonoverlap",
+    "split_low_baseline",
 ]
