@@ -1,0 +1,1016 @@
+{
+  "table": "rq3_type_robustness",
+  "stage": "D8 R4",
+  "status": "preset_robustness_summary",
+  "exploratory_only": true,
+  "inference_status": "exploratory_not_causal",
+  "protocol_version": "v1.3",
+  "description": "RQ3 D8 预设稳健性汇总长表：main 参考 + R1 中位数、R2 基线 13/52 周、R3 排除低基线、R4 贪心非重叠子集、R5 旧 release_kind 替代分类，全部预先固定并如实报告。每情景 3 个 group 行（各组 n、Pre/Post/Δ 与 95% CI）和 3 个 contrast 行（两两 Δ 差值/ R1 为 Δ 中位数差与 95% CI）。主口径始终保留、未被替换；全部为探索性描述，不计算 p 值、不作因果或确认性显著表述。",
+  "generated_at": "2026-12-24T04:06:42+00:00",
+  "generator": "python -m scripts.build_rq3_type_robustness",
+  "primary_design": {
+    "scenario": "main",
+    "estimator": "mean",
+    "classification": "shared",
+    "sample": "主分析纳入集合 M（44 个 release，主基线 -26…-9 共 18 桶）",
+    "unchanged_in_d8": true,
+    "replaced_by_any_scenario": false,
+    "note": "R1–R5 全部 is_primary_design=False 且 replaces_main=False；主口径只作并列参考。"
+  },
+  "scenarios": [
+    "main",
+    "R1_median",
+    "R2_baseline_13",
+    "R2_baseline_52",
+    "R3_baseline_ge_1",
+    "R4_greedy_nonoverlap",
+    "R5_legacy_kind"
+  ],
+  "presets_covered": [
+    "main",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "scenario_details": {
+    "main": {
+      "scenario": "main",
+      "preset": "main",
+      "scenario_label": "主口径：release 等权均值 + 共享分类 + 主基线 -26…-9（全部纳入）",
+      "estimator": "mean",
+      "classification": "shared",
+      "is_primary_design": true,
+      "replaces_main": false,
+      "rows": 6,
+      "total_n_releases": 44,
+      "n_change_vs_main": 0,
+      "counts_by_kind": {
+        "major": 3,
+        "minor": 7,
+        "patch": 34
+      },
+      "degenerate_group_ci": [],
+      "degenerate_contrast_ci": []
+    },
+    "R1_median": {
+      "scenario": "R1_median",
+      "preset": "R1",
+      "scenario_label": "R1：类型内样本中位数替代算术均值（同一样本与 release 级指标）",
+      "estimator": "median",
+      "classification": "shared",
+      "is_primary_design": false,
+      "replaces_main": false,
+      "rows": 6,
+      "total_n_releases": 44,
+      "n_change_vs_main": 0,
+      "counts_by_kind": {
+        "major": 3,
+        "minor": 7,
+        "patch": 34
+      },
+      "degenerate_group_ci": [],
+      "degenerate_contrast_ci": []
+    },
+    "R2_baseline_13": {
+      "scenario": "R2_baseline_13",
+      "preset": "R2",
+      "scenario_label": "R2-13：回看 13 周并剔除事件窗，有效基线 -13…-9 共 5 周",
+      "estimator": "mean",
+      "classification": "shared",
+      "is_primary_design": false,
+      "replaces_main": false,
+      "rows": 6,
+      "total_n_releases": 40,
+      "n_change_vs_main": -4,
+      "counts_by_kind": {
+        "major": 3,
+        "minor": 6,
+        "patch": 31
+      },
+      "degenerate_group_ci": [],
+      "degenerate_contrast_ci": []
+    },
+    "R2_baseline_52": {
+      "scenario": "R2_baseline_52",
+      "preset": "R2",
+      "scenario_label": "R2-52：回看 52 周并剔除事件窗，有效基线 -52…-9 共 44 周",
+      "estimator": "mean",
+      "classification": "shared",
+      "is_primary_design": false,
+      "replaces_main": false,
+      "rows": 6,
+      "total_n_releases": 44,
+      "n_change_vs_main": 0,
+      "counts_by_kind": {
+        "major": 3,
+        "minor": 7,
+        "patch": 34
+      },
+      "degenerate_group_ci": [],
+      "degenerate_contrast_ci": []
+    },
+    "R3_baseline_ge_1": {
+      "scenario": "R3_baseline_ge_1",
+      "preset": "R3",
+      "scenario_label": "R3：从主分析纳入集合排除主基线周均 <1 的 release（保留 ≥1）",
+      "estimator": "mean",
+      "classification": "shared",
+      "is_primary_design": false,
+      "replaces_main": false,
+      "rows": 6,
+      "total_n_releases": 16,
+      "n_change_vs_main": -28,
+      "counts_by_kind": {
+        "major": 1,
+        "minor": 4,
+        "patch": 11
+      },
+      "degenerate_group_ci": [
+        "major"
+      ],
+      "degenerate_contrast_ci": [
+        "major-minor",
+        "major-patch"
+      ]
+    },
+    "R4_greedy_nonoverlap": {
+      "scenario": "R4_greedy_nonoverlap",
+      "preset": "R4",
+      "scenario_label": "R4：主分析纳入集合上的预定义贪心非重叠子集",
+      "estimator": "mean",
+      "classification": "shared",
+      "is_primary_design": false,
+      "replaces_main": false,
+      "rows": 6,
+      "total_n_releases": 16,
+      "n_change_vs_main": -28,
+      "counts_by_kind": {
+        "major": 1,
+        "minor": 3,
+        "patch": 12
+      },
+      "degenerate_group_ci": [
+        "major"
+      ],
+      "degenerate_contrast_ci": [
+        "major-minor",
+        "major-patch"
+      ]
+    },
+    "R5_legacy_kind": {
+      "scenario": "R5_legacy_kind",
+      "preset": "R5",
+      "scenario_label": "R5：旧 release_kind 替代分类（样本、计数、基线、ratio 不变）",
+      "estimator": "mean",
+      "classification": "legacy",
+      "is_primary_design": false,
+      "replaces_main": false,
+      "rows": 6,
+      "total_n_releases": 44,
+      "n_change_vs_main": 0,
+      "counts_by_kind": {
+        "major": 3,
+        "minor": 5,
+        "patch": 36
+      },
+      "degenerate_group_ci": [],
+      "degenerate_contrast_ci": []
+    }
+  },
+  "functions": {
+    "build_tidy_table": "analysis.rq3_type_robustness:build_tidy_table",
+    "main_reference": "analysis.rq3_release_bootstrap:bootstrap_inference（D7 产物）",
+    "parts": {
+      "R1": "scripts.build_rq3_robustness_median",
+      "R2": "scripts.build_rq3_robustness_baseline",
+      "R3_R4": "scripts.build_rq3_robustness_subsets",
+      "R5": "scripts.build_rq3_robustness_legacy"
+    }
+  },
+  "inputs": {
+    "release_level_metrics": {
+      "path": "data/processed/rq3_release_level_metrics.csv",
+      "sha256": "4dea2eac5a0e99606389cb9f3d3a3772aa166bec09e06186095f34a107b04e38",
+      "bytes": 6925,
+      "rows": 44,
+      "included_releases": 44
+    },
+    "release_level_metrics_meta": {
+      "path": "data/processed/rq3_release_level_metrics_meta.json",
+      "sha256": "1cde5b0c65f97569b25444fa61844506d03d628f682273818d7d5225e4a65e96",
+      "bytes": 6147
+    },
+    "main_summary": {
+      "path": "data/processed/rq3_release_type_summary.csv",
+      "sha256": "5b8c6383fc42d124fb47c440c6531bfd218656e95603144e22b1c6e316dc2b25",
+      "bytes": 753,
+      "rows": 3
+    },
+    "main_contrasts": {
+      "path": "data/processed/rq3_type_contrasts.csv",
+      "sha256": "e654d7709e69a19474964a0b3c041a4685fc8916bf83f6ab1785a13f8381db7e",
+      "bytes": 581,
+      "rows": 3
+    },
+    "part_R1": {
+      "path": "data/processed/rq3_type_robustness_r1_median.csv",
+      "sha256": "f649a70d5c02c9259a7221313cf34ec6b1ef146bc177044db0d49579a86b0dbb",
+      "bytes": 2148,
+      "rows": 6
+    },
+    "part_R1_meta": {
+      "path": "data/processed/rq3_type_robustness_r1_median_meta.json",
+      "sha256": "01e7edd689927c343b2c33a405ed79bf3f52320adde4fee1aba7bb4e19dd27b5",
+      "bytes": 12237
+    },
+    "part_R2": {
+      "path": "data/processed/rq3_type_robustness_r2_baseline.csv",
+      "sha256": "ca662a67d6189420b4ddff4a608ffc5e72380a4442b4e9166a17c714b0ac783b",
+      "bytes": 3853,
+      "rows": 12
+    },
+    "part_R2_meta": {
+      "path": "data/processed/rq3_type_robustness_r2_baseline_meta.json",
+      "sha256": "bdfce0ded2613ec2de4ce58d8e4188b9e00af26534dc3eb78a64a24a0f46860b",
+      "bytes": 18282
+    },
+    "part_R3_R4": {
+      "path": "data/processed/rq3_type_robustness_r3_r4_subsets.csv",
+      "sha256": "1d1b8dacb8fbc95b03999fa8d75ab1c993958f824414a0e39818599987ff0285",
+      "bytes": 3669,
+      "rows": 12
+    },
+    "part_R3_R4_meta": {
+      "path": "data/processed/rq3_type_robustness_r3_r4_subsets_meta.json",
+      "sha256": "5f5f4d6cb68f0bfb4c3386b92e7080c93b2bba4186b3f2abb764d47ff8d40664",
+      "bytes": 22253
+    },
+    "part_R5": {
+      "path": "data/processed/rq3_type_robustness_r5_legacy.csv",
+      "sha256": "df913af5331fc88db285afeaeb13fae3f0aca5fe60a249ff959de9550d46fc3d",
+      "bytes": 2123,
+      "rows": 6
+    },
+    "part_R5_meta": {
+      "path": "data/processed/rq3_type_robustness_r5_legacy_meta.json",
+      "sha256": "f8a97f67d724a1d7b2506c87015f15b1b9673a9d22c6281273ad574a7f7d4111",
+      "bytes": 11849
+    }
+  },
+  "source_snapshot": {
+    "input_windows_sha256": [
+      "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068"
+    ],
+    "note": "与 D3/D6/D7 同一冻结输入；R2 额外读取 issues.csv 点算替代基线（哈希见分轮 meta）。"
+  },
+  "method": {
+    "primary_family": "main 的三个两两 Δ 均值差（major−minor、major−patch、minor−patch）是唯一主对比族",
+    "r1_alternative_estimator": "R1 的 group 为样本中位数、contrast 为 Δ 中位数差（替代估计量/替代对比量，不称主对比）",
+    "r2_sensitivity": "R2-13 / R2-52 按 P3 可执行解释重算替代基线与指标；实际 n 与排除见 rq3_type_robustness_r2_baseline_meta.json",
+    "r3_sensitivity": "R3 严格排除主基线周均 <1（=1 保留），不重算逐 release 指标",
+    "r4_sensitivity": "R4 为主分析集合上的预定义贪心非重叠子集；不能称非重叠即独立",
+    "r5_sensitivity": "R5 仅在 M 上把 kind 替换为冻结旧 release_kind；样本与 Pre/Post/Δ 不变",
+    "interval": "每个情景独立重新初始化 PCG64(20261216)、B=10,000、百分位 95% CI (numpy.quantile linear)；按 kind 分层、类型内有放回抽 n_g 个 release 的完整三元组；组内与两两差值用同一批 draws",
+    "degenerate": "n_g=0 -> empty_group（NA）；n_g=1 -> 点估计照报但 CI NA（single_release），不报假窄区间",
+    "no_p_values": "不计算 p 值、不宣称显著或因果；不按结果选择性报告，不替换主口径"
+  },
+  "bootstrap": {
+    "seed": 20261216,
+    "n_bootstrap": 10000,
+    "ci_level": 0.95,
+    "ci_method": "percentile",
+    "lower_quantile": 0.025,
+    "upper_quantile": 0.975,
+    "quantile_method": "linear",
+    "rng_algorithm": "PCG64",
+    "numpy_version": "2.2.5",
+    "per_scenario_fresh_generator": true,
+    "unit": "release（完整 Pre/Post/Δ 三元组）",
+    "stratification": "kind（共享或 R5 的旧 kind），类型内各自有放回抽 n_g 个",
+    "group_order": [
+      "major",
+      "minor",
+      "patch"
+    ],
+    "within_group_order": "release_date（UTC 升序），tag（升序）"
+  },
+  "summary": {
+    "rows": 42,
+    "group_rows": 21,
+    "contrast_rows": 21,
+    "scenario_count": 7,
+    "scenario_details": {
+      "main": {
+        "scenario": "main",
+        "preset": "main",
+        "scenario_label": "主口径：release 等权均值 + 共享分类 + 主基线 -26…-9（全部纳入）",
+        "estimator": "mean",
+        "classification": "shared",
+        "is_primary_design": true,
+        "replaces_main": false,
+        "rows": 6,
+        "total_n_releases": 44,
+        "n_change_vs_main": 0,
+        "counts_by_kind": {
+          "major": 3,
+          "minor": 7,
+          "patch": 34
+        },
+        "degenerate_group_ci": [],
+        "degenerate_contrast_ci": []
+      },
+      "R1_median": {
+        "scenario": "R1_median",
+        "preset": "R1",
+        "scenario_label": "R1：类型内样本中位数替代算术均值（同一样本与 release 级指标）",
+        "estimator": "median",
+        "classification": "shared",
+        "is_primary_design": false,
+        "replaces_main": false,
+        "rows": 6,
+        "total_n_releases": 44,
+        "n_change_vs_main": 0,
+        "counts_by_kind": {
+          "major": 3,
+          "minor": 7,
+          "patch": 34
+        },
+        "degenerate_group_ci": [],
+        "degenerate_contrast_ci": []
+      },
+      "R2_baseline_13": {
+        "scenario": "R2_baseline_13",
+        "preset": "R2",
+        "scenario_label": "R2-13：回看 13 周并剔除事件窗，有效基线 -13…-9 共 5 周",
+        "estimator": "mean",
+        "classification": "shared",
+        "is_primary_design": false,
+        "replaces_main": false,
+        "rows": 6,
+        "total_n_releases": 40,
+        "n_change_vs_main": -4,
+        "counts_by_kind": {
+          "major": 3,
+          "minor": 6,
+          "patch": 31
+        },
+        "degenerate_group_ci": [],
+        "degenerate_contrast_ci": []
+      },
+      "R2_baseline_52": {
+        "scenario": "R2_baseline_52",
+        "preset": "R2",
+        "scenario_label": "R2-52：回看 52 周并剔除事件窗，有效基线 -52…-9 共 44 周",
+        "estimator": "mean",
+        "classification": "shared",
+        "is_primary_design": false,
+        "replaces_main": false,
+        "rows": 6,
+        "total_n_releases": 44,
+        "n_change_vs_main": 0,
+        "counts_by_kind": {
+          "major": 3,
+          "minor": 7,
+          "patch": 34
+        },
+        "degenerate_group_ci": [],
+        "degenerate_contrast_ci": []
+      },
+      "R3_baseline_ge_1": {
+        "scenario": "R3_baseline_ge_1",
+        "preset": "R3",
+        "scenario_label": "R3：从主分析纳入集合排除主基线周均 <1 的 release（保留 ≥1）",
+        "estimator": "mean",
+        "classification": "shared",
+        "is_primary_design": false,
+        "replaces_main": false,
+        "rows": 6,
+        "total_n_releases": 16,
+        "n_change_vs_main": -28,
+        "counts_by_kind": {
+          "major": 1,
+          "minor": 4,
+          "patch": 11
+        },
+        "degenerate_group_ci": [
+          "major"
+        ],
+        "degenerate_contrast_ci": [
+          "major-minor",
+          "major-patch"
+        ]
+      },
+      "R4_greedy_nonoverlap": {
+        "scenario": "R4_greedy_nonoverlap",
+        "preset": "R4",
+        "scenario_label": "R4：主分析纳入集合上的预定义贪心非重叠子集",
+        "estimator": "mean",
+        "classification": "shared",
+        "is_primary_design": false,
+        "replaces_main": false,
+        "rows": 6,
+        "total_n_releases": 16,
+        "n_change_vs_main": -28,
+        "counts_by_kind": {
+          "major": 1,
+          "minor": 3,
+          "patch": 12
+        },
+        "degenerate_group_ci": [
+          "major"
+        ],
+        "degenerate_contrast_ci": [
+          "major-minor",
+          "major-patch"
+        ]
+      },
+      "R5_legacy_kind": {
+        "scenario": "R5_legacy_kind",
+        "preset": "R5",
+        "scenario_label": "R5：旧 release_kind 替代分类（样本、计数、基线、ratio 不变）",
+        "estimator": "mean",
+        "classification": "legacy",
+        "is_primary_design": false,
+        "replaces_main": false,
+        "rows": 6,
+        "total_n_releases": 44,
+        "n_change_vs_main": 0,
+        "counts_by_kind": {
+          "major": 3,
+          "minor": 5,
+          "patch": 36
+        },
+        "degenerate_group_ci": [],
+        "degenerate_contrast_ci": []
+      }
+    },
+    "contrasts_overview": {
+      "major-minor": {
+        "main": {
+          "estimate": 0.6557091937,
+          "ci_low": -1.6288468878,
+          "ci_high": 2.6653591715,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "reference",
+          "n_a": 3,
+          "n_b": 7,
+          "estimator": "mean",
+          "classification": "shared"
+        },
+        "R1_median": {
+          "estimate": 0.8441485371,
+          "ci_low": -2.1628818828,
+          "ci_high": 3.0654281812,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "same",
+          "n_a": 3,
+          "n_b": 7,
+          "estimator": "median",
+          "classification": "shared"
+        },
+        "R2_baseline_13": {
+          "estimate": 0.2643849206,
+          "ci_low": -2.4156746032,
+          "ci_high": 1.8576388889,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "same",
+          "n_a": 3,
+          "n_b": 6,
+          "estimator": "mean",
+          "classification": "shared"
+        },
+        "R2_baseline_52": {
+          "estimate": 0.3933948547,
+          "ci_low": -1.9330012251,
+          "ci_high": 1.9506397992,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "same",
+          "n_a": 3,
+          "n_b": 7,
+          "estimator": "mean",
+          "classification": "shared"
+        },
+        "R3_baseline_ge_1": {
+          "estimate": 0.8440692636,
+          "ci_low": null,
+          "ci_high": null,
+          "ci_status": "single_release",
+          "ci_vs_zero": "not_estimable",
+          "direction_vs_main": "same",
+          "n_a": 1,
+          "n_b": 4,
+          "estimator": "mean",
+          "classification": "shared"
+        },
+        "R4_greedy_nonoverlap": {
+          "estimate": 2.6453105928,
+          "ci_low": null,
+          "ci_high": null,
+          "ci_status": "single_release",
+          "ci_vs_zero": "not_estimable",
+          "direction_vs_main": "same",
+          "n_a": 1,
+          "n_b": 3,
+          "estimator": "mean",
+          "classification": "shared"
+        },
+        "R5_legacy_kind": {
+          "estimate": 0.6056783957,
+          "ci_low": -1.6688981967,
+          "ci_high": 2.5951323289,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "same",
+          "n_a": 3,
+          "n_b": 5,
+          "estimator": "mean",
+          "classification": "legacy"
+        }
+      },
+      "major-patch": {
+        "main": {
+          "estimate": 1.0836478588,
+          "ci_low": -1.2208273254,
+          "ci_high": 3.0954804743,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "reference",
+          "n_a": 3,
+          "n_b": 34,
+          "estimator": "mean",
+          "classification": "shared"
+        },
+        "R1_median": {
+          "estimate": 1.4256495843,
+          "ci_low": -1.4718235805,
+          "ci_high": 3.3723021583,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "same",
+          "n_a": 3,
+          "n_b": 34,
+          "estimator": "median",
+          "classification": "shared"
+        },
+        "R2_baseline_13": {
+          "estimate": 0.5371543779,
+          "ci_low": -2.1103206605,
+          "ci_high": 2.1798423099,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "same",
+          "n_a": 3,
+          "n_b": 31,
+          "estimator": "mean",
+          "classification": "shared"
+        },
+        "R2_baseline_52": {
+          "estimate": 0.7790399376,
+          "ci_low": -1.564767105,
+          "ci_high": 2.3237437705,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "same",
+          "n_a": 3,
+          "n_b": 34,
+          "estimator": "mean",
+          "classification": "shared"
+        },
+        "R3_baseline_ge_1": {
+          "estimate": 1.2386617846,
+          "ci_low": null,
+          "ci_high": null,
+          "ci_status": "single_release",
+          "ci_vs_zero": "not_estimable",
+          "direction_vs_main": "same",
+          "n_a": 1,
+          "n_b": 11,
+          "estimator": "mean",
+          "classification": "shared"
+        },
+        "R4_greedy_nonoverlap": {
+          "estimate": 3.1099654453,
+          "ci_low": null,
+          "ci_high": null,
+          "ci_status": "single_release",
+          "ci_vs_zero": "not_estimable",
+          "direction_vs_main": "same",
+          "n_a": 1,
+          "n_b": 12,
+          "estimator": "mean",
+          "classification": "shared"
+        },
+        "R5_legacy_kind": {
+          "estimate": 1.0668222105,
+          "ci_low": -1.237295366,
+          "ci_high": 3.0883354939,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "same",
+          "n_a": 3,
+          "n_b": 36,
+          "estimator": "mean",
+          "classification": "legacy"
+        }
+      },
+      "minor-patch": {
+        "main": {
+          "estimate": 0.4279386651,
+          "ci_low": 0.0482972475,
+          "ci_high": 0.800316127,
+          "ci_status": "estimable",
+          "ci_vs_zero": "excludes_zero_positive",
+          "direction_vs_main": "reference",
+          "n_a": 7,
+          "n_b": 34,
+          "estimator": "mean",
+          "classification": "shared"
+        },
+        "R1_median": {
+          "estimate": 0.5815010472,
+          "ci_low": -0.0970012728,
+          "ci_high": 1.1241007194,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "same",
+          "n_a": 7,
+          "n_b": 34,
+          "estimator": "median",
+          "classification": "shared"
+        },
+        "R2_baseline_13": {
+          "estimate": 0.2727694572,
+          "ci_low": -0.254484287,
+          "ci_high": 0.7398029474,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "same",
+          "n_a": 6,
+          "n_b": 31,
+          "estimator": "mean",
+          "classification": "shared"
+        },
+        "R2_baseline_52": {
+          "estimate": 0.3856450829,
+          "ci_low": 0.0359940357,
+          "ci_high": 0.7267632204,
+          "ci_status": "estimable",
+          "ci_vs_zero": "excludes_zero_positive",
+          "direction_vs_main": "same",
+          "n_a": 7,
+          "n_b": 34,
+          "estimator": "mean",
+          "classification": "shared"
+        },
+        "R3_baseline_ge_1": {
+          "estimate": 0.394592521,
+          "ci_low": -0.091660163,
+          "ci_high": 0.8971610293,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "same",
+          "n_a": 4,
+          "n_b": 11,
+          "estimator": "mean",
+          "classification": "shared"
+        },
+        "R4_greedy_nonoverlap": {
+          "estimate": 0.4646548525,
+          "ci_low": -0.1135529041,
+          "ci_high": 1.0311736808,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "same",
+          "n_a": 3,
+          "n_b": 12,
+          "estimator": "mean",
+          "classification": "shared"
+        },
+        "R5_legacy_kind": {
+          "estimate": 0.4611438148,
+          "ci_low": 0.0052403199,
+          "ci_high": 0.8822048946,
+          "ci_status": "estimable",
+          "ci_vs_zero": "excludes_zero_positive",
+          "direction_vs_main": "same",
+          "n_a": 5,
+          "n_b": 36,
+          "estimator": "mean",
+          "classification": "legacy"
+        }
+      }
+    },
+    "group_delta_overview": {
+      "major": {
+        "main": {
+          "n_releases": 3,
+          "delta": 1.3092231773,
+          "delta_ci_low": -1.0387811634,
+          "delta_ci_high": 3.3723021583,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "reference",
+          "estimator": "mean"
+        },
+        "R1_median": {
+          "n_releases": 3,
+          "delta": 1.5941485371,
+          "delta_ci_low": -1.0387811634,
+          "delta_ci_high": 3.3723021583,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "same",
+          "estimator": "median"
+        },
+        "R2_baseline_13": {
+          "n_releases": 3,
+          "delta": 0.8645833333,
+          "delta_ci_low": -1.875,
+          "delta_ci_high": 2.34375,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "same",
+          "estimator": "mean"
+        },
+        "R2_baseline_52": {
+          "n_releases": 3,
+          "delta": 1.0121527778,
+          "delta_ci_low": -1.375,
+          "delta_ci_high": 2.578125,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "same",
+          "estimator": "mean"
+        },
+        "R3_baseline_ge_1": {
+          "n_releases": 1,
+          "delta": 1.5941485371,
+          "delta_ci_low": null,
+          "delta_ci_high": null,
+          "ci_status": "single_release",
+          "ci_vs_zero": "not_estimable",
+          "direction_vs_main": "same",
+          "estimator": "mean"
+        },
+        "R4_greedy_nonoverlap": {
+          "n_releases": 1,
+          "delta": 3.3723021583,
+          "delta_ci_low": null,
+          "delta_ci_high": null,
+          "ci_status": "single_release",
+          "ci_vs_zero": "not_estimable",
+          "direction_vs_main": "same",
+          "estimator": "mean"
+        },
+        "R5_legacy_kind": {
+          "n_releases": 3,
+          "delta": 1.3092231773,
+          "delta_ci_low": -1.0387811634,
+          "delta_ci_high": 3.3723021583,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "same",
+          "estimator": "mean"
+        }
+      },
+      "minor": {
+        "main": {
+          "n_releases": 7,
+          "delta": 0.6535139836,
+          "delta_ci_low": 0.3565592164,
+          "delta_ci_high": 0.9311355616,
+          "ci_status": "estimable",
+          "ci_vs_zero": "excludes_zero_positive",
+          "direction_vs_main": "reference",
+          "estimator": "mean"
+        },
+        "R1_median": {
+          "n_releases": 7,
+          "delta": 0.75,
+          "delta_ci_low": 0.3068739771,
+          "delta_ci_high": 1.1241007194,
+          "ci_status": "estimable",
+          "ci_vs_zero": "excludes_zero_positive",
+          "direction_vs_main": "same",
+          "estimator": "median"
+        },
+        "R2_baseline_13": {
+          "n_releases": 6,
+          "delta": 0.6001984127,
+          "delta_ci_low": 0.2976190476,
+          "delta_ci_high": 0.9027777778,
+          "ci_status": "estimable",
+          "ci_vs_zero": "excludes_zero_positive",
+          "direction_vs_main": "same",
+          "estimator": "mean"
+        },
+        "R2_baseline_52": {
+          "n_releases": 7,
+          "delta": 0.6187579231,
+          "delta_ci_low": 0.338339541,
+          "delta_ci_high": 0.8819663423,
+          "ci_status": "estimable",
+          "ci_vs_zero": "excludes_zero_positive",
+          "direction_vs_main": "same",
+          "estimator": "mean"
+        },
+        "R3_baseline_ge_1": {
+          "n_releases": 4,
+          "delta": 0.7500792735,
+          "delta_ci_low": 0.4347381342,
+          "delta_ci_high": 1.0313343835,
+          "ci_status": "estimable",
+          "ci_vs_zero": "excludes_zero_positive",
+          "direction_vs_main": "same",
+          "estimator": "mean"
+        },
+        "R4_greedy_nonoverlap": {
+          "n_releases": 3,
+          "delta": 0.7269915655,
+          "delta_ci_low": 0.3068739771,
+          "delta_ci_high": 1.1241007194,
+          "ci_status": "estimable",
+          "ci_vs_zero": "excludes_zero_positive",
+          "direction_vs_main": "same",
+          "estimator": "mean"
+        },
+        "R5_legacy_kind": {
+          "n_releases": 5,
+          "delta": 0.7035447817,
+          "delta_ci_low": 0.3148561583,
+          "delta_ci_high": 1.0633514134,
+          "ci_status": "estimable",
+          "ci_vs_zero": "excludes_zero_positive",
+          "direction_vs_main": "same",
+          "estimator": "mean"
+        }
+      },
+      "patch": {
+        "main": {
+          "n_releases": 34,
+          "delta": 0.2255753185,
+          "delta_ci_low": -0.0194813765,
+          "delta_ci_high": 0.4723186964,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "reference",
+          "estimator": "mean"
+        },
+        "R1_median": {
+          "n_releases": 34,
+          "delta": 0.1684989528,
+          "delta_ci_low": 0.0,
+          "delta_ci_high": 0.5622188906,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "same",
+          "estimator": "median"
+        },
+        "R2_baseline_13": {
+          "n_releases": 31,
+          "delta": 0.3274289555,
+          "delta_ci_low": -0.0085637481,
+          "delta_ci_high": 0.7581653226,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "same",
+          "estimator": "mean"
+        },
+        "R2_baseline_52": {
+          "n_releases": 34,
+          "delta": 0.2331128402,
+          "delta_ci_low": 0.019825333,
+          "delta_ci_high": 0.4582535282,
+          "ci_status": "estimable",
+          "ci_vs_zero": "excludes_zero_positive",
+          "direction_vs_main": "same",
+          "estimator": "mean"
+        },
+        "R3_baseline_ge_1": {
+          "n_releases": 11,
+          "delta": 0.3554867525,
+          "delta_ci_low": -0.0549629643,
+          "delta_ci_high": 0.7422665304,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "same",
+          "estimator": "mean"
+        },
+        "R4_greedy_nonoverlap": {
+          "n_releases": 12,
+          "delta": 0.262336713,
+          "delta_ci_low": -0.1754197275,
+          "delta_ci_high": 0.7024311912,
+          "ci_status": "estimable",
+          "ci_vs_zero": "includes_zero",
+          "direction_vs_main": "same",
+          "estimator": "mean"
+        },
+        "R5_legacy_kind": {
+          "n_releases": 36,
+          "delta": 0.2424009669,
+          "delta_ci_low": 0.0045399297,
+          "delta_ci_high": 0.4681945523,
+          "ci_status": "estimable",
+          "ci_vs_zero": "excludes_zero_positive",
+          "direction_vs_main": "same",
+          "estimator": "mean"
+        }
+      }
+    },
+    "main_retained_and_unchanged": true,
+    "all_presets_reported": true
+  },
+  "audits": {
+    "row_count": 42,
+    "expected_row_count": 42,
+    "scenario_order": [
+      "main",
+      "R1_median",
+      "R2_baseline_13",
+      "R2_baseline_52",
+      "R3_baseline_ge_1",
+      "R4_greedy_nonoverlap",
+      "R5_legacy_kind"
+    ],
+    "all_presets_present": true,
+    "main_point_vs_d6_recomputed_max_abs_diff": 4.285705124118522e-11,
+    "main_point_tolerance": 1e-09,
+    "only_main_is_primary_design": true,
+    "no_scenario_replaces_main": true,
+    "ci_seed_all_20261216": true,
+    "ci_n_bootstrap_all_10000": true,
+    "ci_level_all_0.95": true,
+    "ci_method_all_percentile": true,
+    "direction_vs_main_values": {
+      "same": 36,
+      "reference": 6
+    },
+    "ci_vs_zero_values": {
+      "includes_zero": 24,
+      "excludes_zero_positive": 12,
+      "not_estimable": 6
+    },
+    "row_counts_by_scenario_type": {
+      "main/group": 3,
+      "main/contrast": 3,
+      "R1_median/group": 3,
+      "R1_median/contrast": 3,
+      "R2_baseline_13/group": 3,
+      "R2_baseline_13/contrast": 3,
+      "R2_baseline_52/group": 3,
+      "R2_baseline_52/contrast": 3,
+      "R3_baseline_ge_1/group": 3,
+      "R3_baseline_ge_1/contrast": 3,
+      "R4_greedy_nonoverlap/group": 3,
+      "R4_greedy_nonoverlap/contrast": 3,
+      "R5_legacy_kind/group": 3,
+      "R5_legacy_kind/contrast": 3
+    },
+    "contrast_point_direction_changes_vs_main": []
+  },
+  "columns": {
+    "scenario": "情景标识：main（主口径参考）、R1_median、R2_baseline_13、R2_baseline_52、R3_baseline_ge_1、R4_greedy_nonoverlap、R5_legacy_kind",
+    "preset": "协议 §6 的预设编号：main / R1 / R2 / R2 / R3 / R4 / R5",
+    "scenario_label": "情景的一句话口径说明",
+    "row_type": "group（三组 Pre/Post/Δ 汇总）或 contrast（两两 Δ 差；R1 为 Δ 中位数差）",
+    "estimator": "类型内汇总估计量：mean（release 等权算术均值）或 median（样本中位数，仅 R1）",
+    "classification": "分类规则：shared（共享 classify_release）或 legacy（冻结旧 release_kind，仅 R5）",
+    "kind": "group 行的发布类型 major / minor / patch；contrast 行为空",
+    "contrast": "contrast 行的对比标签 major-minor / major-patch / minor-patch；group 行为空",
+    "kind_a": "contrast 行前者类型（被减数）；group 行为空",
+    "kind_b": "contrast 行后者类型（减数）；group 行为空",
+    "n_releases": "group 行该类型实际参与汇总的 release 数（不是周数或 issue 数）；contrast 行为空",
+    "n_a": "contrast 行 kind_a 的 release 数；group 行为空",
+    "n_b": "contrast 行 kind_b 的 release 数；group 行为空",
+    "pre": "group 行 Pre 点估计：各 release Pre_r 的类型内均值（main/R2–R5）或中位数（R1）",
+    "post": "group 行 Post 点估计：各 release Post_r 的类型内均值（main/R2–R5）或中位数（R1）",
+    "delta": "group 行 Δ 点估计：各 release Δ_r = Post_r − Pre_r 的类型内均值或中位数（R1）",
+    "pre_ci_low": "group 行 Pre 的百分位 95% CI 下端点（2.5% 分位）；退化时为空",
+    "pre_ci_high": "group 行 Pre 的百分位 95% CI 上端点（97.5% 分位）；退化时为空",
+    "post_ci_low": "group 行 Post 的百分位 95% CI 下端点；退化时为空",
+    "post_ci_high": "group 行 Post 的百分位 95% CI 上端点；退化时为空",
+    "delta_ci_low": "group 行 Δ 的百分位 95% CI 下端点；退化时为空",
+    "delta_ci_high": "group 行 Δ 的百分位 95% CI 上端点；退化时为空",
+    "delta_a": "contrast 行 kind_a 的 Δ 汇总点估计（主口径与 R2–R5 为均值；R1 为 Δ 中位数）",
+    "delta_b": "contrast 行 kind_b 的 Δ 汇总点估计（主口径与 R2–R5 为均值；R1 为 Δ 中位数）",
+    "estimate": "contrast 行点估计 = delta_a − delta_b（R1 为替代量“Δ 中位数差”，不称主对比）",
+    "ci_low": "contrast 行差值的百分位 95% CI 下端点（同一情景同一套重采样的 2.5% 分位）；退化时为空",
+    "ci_high": "contrast 行差值的百分位 95% CI 上端点（同一情景同一套重采样的 97.5% 分位）；退化时为空",
+    "ci_status": "estimable（涉及组 n 均 >=2，CI 可估计）；single_release（至少一组 n=1，点估计可算但 CI 为空）；empty_group（至少一组 n=0，点估计与 CI 均为空）",
+    "ci_level": "置信水平，固定 0.95",
+    "ci_method": "区间方法，固定 percentile（百分位法）",
+    "ci_seed": "该情景独立重新初始化的 bootstrap 种子，固定 20261216",
+    "ci_n_bootstrap": "每个情景的重采样次数，固定 10000",
+    "is_primary_design": "只有 main 行为 True（主口径设计）；所有 R1–R5 替代口径均为 False",
+    "replaces_main": "恒为 False：稳健性情景只并列呈现，不替换主口径",
+    "direction_vs_main": "派生列：group 行按 delta、contrast 行按 estimate 与 main 同键点估计的符号比较：same（同号）/ opposite（反号）/ zero（本情景为 0）/ NA（不可算或 main 为 0 而本情景非 0）/ reference（main 自身）。只描述点估计符号，不判断 CI 或显著性。",
+    "ci_vs_zero": "派生列：group 行用 delta 的 95% CI，contrast 行用差值的 95% CI；excludes_zero_positive（低端>0）、excludes_zero_negative（高端<0）、includes_zero（跨 0 或端点含 0）、not_estimable（CI 为 NA）。仅描述区间位置，不等同于确认性显著或因果关系。"
+  }
+}
