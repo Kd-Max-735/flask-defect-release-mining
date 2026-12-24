@@ -32,7 +32,7 @@ from typing import Final
 import numpy as np
 import pandas as pd
 
-from analysis.release_types import RELEASE_TYPES
+from analysis.release_types import RELEASE_TYPES, legacy_release_kind
 from analysis.release_windows import EXPECTED_OFFSETS, WINDOW_WEEKS
 from analysis.rq3_diagnostics import LOW_BASELINE_THRESHOLD
 from analysis.rq3_release_bootstrap import (
@@ -192,6 +192,13 @@ SUBSET_MEMBER_COLUMNS: Final[tuple[str, ...]] = (
     "low_baseline",
     "included",
     "exclusion_reason",
+)
+
+#: R5 被改判 tag 清单的固定输出列：共享分类 → 旧 release_kind。
+RECLASSIFICATION_COLUMNS: Final[tuple[str, ...]] = (
+    "tag",
+    "kind_shared",
+    "kind_legacy",
 )
 
 
@@ -683,6 +690,43 @@ def select_greedy_nonoverlap(
     return selected, not_selected
 
 
+def apply_legacy_release_kind(
+    metrics: pd.DataFrame,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """R5：在主分析纳入集合上只把 ``kind`` 替换为冻结旧 ``release_kind``。
+
+    逐 release 的周计数、主基线、ratio、``Pre_r/Post_r/Δ_r`` 与样本集合完全
+    不变；只调用 :func:`analysis.release_types.legacy_release_kind` 重新贴标签
+    （两段式 ``x.y (y>0)`` 旧实现判 patch，共享分类判 minor）。返回
+    ``(legacy_metrics, reclassifications)``：前者列与主指标相同（``kind`` 已替换，
+    不修改入参），后者列出所有被改判 ``tag, kind_shared, kind_legacy``（无改判时
+    为 0 行）。旧分类只作替代分类敏感性，绝不写回主指标或 ``analysis/02``。
+    """
+
+    prepare_group_metrics(metrics)  # 先按主口径校验 tag/kind/日期/三元组
+    frame = metrics.copy().reset_index(drop=True)
+    new_kinds: list[str] = []
+    records: list[dict[str, object]] = []
+    for _, row in frame.iterrows():
+        tag = str(row["tag"])
+        shared_kind = str(row["kind"])
+        legacy_kind = legacy_release_kind(tag)
+        new_kinds.append(legacy_kind)
+        if shared_kind != legacy_kind:
+            records.append(
+                {
+                    "tag": tag,
+                    "kind_shared": shared_kind,
+                    "kind_legacy": legacy_kind,
+                }
+            )
+    frame["kind"] = new_kinds
+    reclassifications = pd.DataFrame.from_records(
+        records, columns=list(RECLASSIFICATION_COLUMNS)
+    )
+    return frame, reclassifications
+
+
 def median_inference(
     metrics: pd.DataFrame,
     *,
@@ -866,7 +910,7 @@ def build_tidy_table(
                 "ci_method": CI_METHOD,
                 "ci_seed": int(seed),
                 "ci_n_bootstrap": int(n_bootstrap),
-                "is_primary_design": False,
+                "is_primary_design": is_primary,
                 "replaces_main": False,
             }
         )
@@ -882,6 +926,7 @@ __all__ = [
     "BASELINE_AUDIT_COLUMNS",
     "BASELINE_METRIC_COLUMNS",
     "BASELINE_SENSITIVITY_LOOKBACKS",
+    "RECLASSIFICATION_COLUMNS",
     "ROBUSTNESS_COLUMN_DESCRIPTIONS",
     "ROBUSTNESS_COLUMNS",
     "SCENARIO_CLASSIFICATIONS",
@@ -894,6 +939,7 @@ __all__ = [
     "WEEKLY_COUNT_MAX_OFFSET",
     "WEEKLY_COUNT_MIN_OFFSET",
     "annotate_baseline_inclusion",
+    "apply_legacy_release_kind",
     "baseline_offsets",
     "build_tidy_table",
     "count_weekly_bugs_from_issues",

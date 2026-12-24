@@ -24,6 +24,7 @@ from analysis.rq3_type_robustness import (
     SCENARIO_LABELS,
     SCENARIO_ORDER,
     annotate_baseline_inclusion,
+    apply_legacy_release_kind,
     baseline_offsets,
     build_tidy_table,
     count_weekly_bugs_from_issues,
@@ -470,6 +471,55 @@ class SubsetRobustnessTests(unittest.TestCase):
         as_text["greedy_nonoverlap"] = as_text["greedy_nonoverlap"].map({True: "True", False: "False"})
         selected_text, _ = select_greedy_nonoverlap(metrics, as_text)
         self.assertEqual(set(selected_text["tag"]), set(selected["tag"]))
+
+
+class LegacyKindTests(unittest.TestCase):
+    def test_legacy_kind_only_relabels_and_lists_reclassified_tags(self):
+        metrics = metrics_from_specs(
+            [
+                ("0.11", "2016-05-01T00:00:00Z", "minor", 1.0, 2.0),
+                ("0.12", "2016-12-01T00:00:00Z", "minor", 2.0, 2.5),
+                ("1.0", "2017-01-01T00:00:00Z", "major", 1.0, 3.0),
+                ("1.1.0", "2018-01-01T00:00:00Z", "minor", 1.5, 2.0),
+                ("1.0.1", "2018-02-01T00:00:00Z", "patch", 1.0, 1.1),
+                ("2.0.0", "2019-01-01T00:00:00Z", "major", 2.0, 4.0),
+                ("2.1", "2019-06-01T00:00:00Z", "minor", 0.5, 0.7),
+            ]
+        )
+        original = metrics.copy()
+        legacy, reclass = apply_legacy_release_kind(metrics)
+        pd.testing.assert_frame_equal(metrics, original)
+        self.assertEqual(tuple(reclass.columns), ("tag", "kind_shared", "kind_legacy"))
+        self.assertEqual(reclass["tag"].tolist(), ["0.11", "0.12", "2.1"])
+        self.assertTrue((reclass["kind_shared"] == "minor").all())
+        self.assertTrue((reclass["kind_legacy"] == "patch").all())
+        mapped = legacy.set_index("tag")["kind"].to_dict()
+        self.assertEqual(mapped["0.11"], "patch")
+        self.assertEqual(mapped["0.12"], "patch")
+        self.assertEqual(mapped["2.1"], "patch")
+        self.assertEqual(mapped["1.0"], "major")
+        self.assertEqual(mapped["2.0.0"], "major")
+        self.assertEqual(mapped["1.1.0"], "minor")
+        self.assertEqual(mapped["1.0.1"], "patch")
+        # 除 kind 外全部列完全不变（计数、基线、Pre/Post/Δ）。
+        pd.testing.assert_frame_equal(metrics.drop(columns=["kind"]), legacy.drop(columns=["kind"]))
+        self.assertEqual(
+            {kind: int((legacy["kind"] == kind).sum()) for kind in RELEASE_TYPES},
+            {"major": 2, "minor": 1, "patch": 4},
+        )
+
+    def test_no_reclassified_tags_returns_empty_table_with_columns(self):
+        metrics = metrics_from_specs(
+            [
+                ("1.0", "2017-01-01T00:00:00Z", "major", 1.0, 3.0),
+                ("1.1.0", "2018-01-01T00:00:00Z", "minor", 1.5, 2.0),
+                ("1.0.1", "2018-02-01T00:00:00Z", "patch", 1.0, 1.1),
+            ]
+        )
+        legacy, reclass = apply_legacy_release_kind(metrics)
+        self.assertTrue(reclass.empty)
+        self.assertEqual(tuple(reclass.columns), ("tag", "kind_shared", "kind_legacy"))
+        self.assertEqual(legacy["kind"].tolist(), metrics["kind"].tolist())
 
 
 if __name__ == "__main__":
