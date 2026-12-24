@@ -1,0 +1,421 @@
+{
+  "table": "rq3_type_robustness_r2_baseline",
+  "stage": "D8 R2",
+  "status": "preset_robustness_result",
+  "exploratory_only": true,
+  "inference_status": "exploratory_not_causal",
+  "protocol_version": "v1.3",
+  "description": "RQ3 D8 R2 基线回看长度敏感性（协议 §6 R2）：按 P3 可执行解释，R2-13 回看 13 周并剔除事件窗，有效基线 -13…-9 共 5 桶（分母 5）；R2-52 为 -52…-9 共 44 桶（分母 44）。同一 is_bug、同一合格 issue 与事件计数，重新点算替代基线、ratio、Pre/Post/Δ、三组均值与两两 Δ 均值差及分层 bootstrap 区间；实际 n 按每个 L 重算。",
+  "generated_at": "2026-12-24T04:04:12+00:00",
+  "generator": "python -m scripts.build_rq3_robustness_baseline",
+  "interpretation_status": "P3 协议 v1.3 §6 R2 的可执行解释（回看 L 周再剔除事件窗，分母 L−8）；P1/P2 的书面确认未取得，不声称 R2 偏移已由团队冻结；按用户指示的自解阻口径执行。",
+  "scenarios": [
+    "R2_baseline_13",
+    "R2_baseline_52"
+  ],
+  "scenario_order_in_table": [
+    "R2_baseline_13",
+    "R2_baseline_52"
+  ],
+  "functions": {
+    "count_weekly_bugs_from_issues": "analysis.rq3_type_robustness:count_weekly_bugs_from_issues",
+    "recompute_metrics_for_baseline": "analysis.rq3_type_robustness:recompute_metrics_for_baseline",
+    "annotate_baseline_inclusion": "analysis.rq3_type_robustness:annotate_baseline_inclusion",
+    "build_tidy_table": "analysis.rq3_type_robustness:build_tidy_table"
+  },
+  "inputs": {
+    "issues": {
+      "path": "data/processed/issues.csv",
+      "sha256": "099b3b66aa53693057845c4dfd64b0928a63fa7f7c7759d955e465621974f7aa",
+      "bytes": 874447,
+      "rows": 5658
+    },
+    "rq3_release_windows": {
+      "path": "data/processed/rq3_release_windows.csv",
+      "sha256": "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068",
+      "bytes": 33875,
+      "rows": 704,
+      "tags": 44
+    },
+    "rq3_release_windows_meta": {
+      "path": "data/processed/rq3_release_windows_meta.json",
+      "sha256": "c4872a42e4d5e6e61c4cf06ee8bc215396cece66af944a265ba00640072e55f0",
+      "bytes": 8431,
+      "c_start": "2010-04-13T03:31:11Z",
+      "c_end": "2026-12-18T10:48:48Z"
+    },
+    "release_level_metrics": {
+      "path": "data/processed/rq3_release_level_metrics.csv",
+      "sha256": "4dea2eac5a0e99606389cb9f3d3a3772aa166bec09e06186095f34a107b04e38",
+      "bytes": 6925,
+      "rows": 44,
+      "snapshot_sha256": "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068"
+    },
+    "release_level_metrics_meta": {
+      "path": "data/processed/rq3_release_level_metrics_meta.json",
+      "sha256": "1cde5b0c65f97569b25444fa61844506d03d628f682273818d7d5225e4a65e96",
+      "bytes": 6147,
+      "included_releases": 44
+    }
+  },
+  "source_snapshot": {
+    "input_windows_sha256": [
+      "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068"
+    ],
+    "coverage_start": "2010-04-13T03:31:11Z",
+    "coverage_end": "2026-12-18T10:48:48Z",
+    "note": "与 D3/D7 同一冻结输入；原始 issues 快照不入库，哈希见 inputs。"
+  },
+  "method": {
+    "lookback_semantics": "从锚点 a 向前回看 L 周再剔除事件窗 [-8,0)：有效偏移 -L…-9，桶数/分母 = L−8",
+    "baseline_weekly_bugs": "B_r^(L) / (L−8)，其中 B_r^(L)=Σ_{k=-L}^{-9} bug_count[r,k]；分母不是 L",
+    "ratio": "bug_count[r,k] / baseline_weekly_bugs^(L)，事件周 k=-8…+7 的 bug_count 不变",
+    "release_metrics": "Pre_r/Post_r 为事件窗前/后 8 周 ratio 的等权均值；Δ_r = Post_r − Pre_r",
+    "aggregation": "类型内对 release 的 Pre/Post/Δ 等权算术平均；两两对比 = Δ̄_a − Δ̄_b（主式）",
+    "inclusion": "从主分析纳入集合出发（事件窗完整、同一 is_bug、C_end>=a+8 周已满足）；替代基线还须 C_start <= a−L 周且 baseline_weekly_bugs^(L) > 0；不满足者逐条写 excluded，不补零、不沿用主口径基线",
+    "point_estimate": "原始纳入样本的组内算术均值，不由 bootstrap 均值替代",
+    "interval": "每个 L 情景重新初始化 PCG64(20261216)、B=10,000；按 kind 分层、类型内有放回抽 n_g 个 release 的完整三元组；组内与两两差值同一批 draws 取 2.5%/97.5% 百分位",
+    "degenerate": "n_g=0 为 empty_group（NA）；n_g=1 点估计照报但 CI NA（single_release）；不补样本/不合并类型",
+    "no_p_values": "不计算 p 值、不宣称确认性显著或因果；主口径保留且不被替换"
+  },
+  "bootstrap": {
+    "seed": 20261216,
+    "n_bootstrap": 10000,
+    "ci_level": 0.95,
+    "ci_method": "percentile",
+    "lower_quantile": 0.025,
+    "upper_quantile": 0.975,
+    "quantile_method": "linear",
+    "rng_algorithm": "PCG64",
+    "numpy_version": "2.2.5",
+    "per_scenario_fresh_generator": true,
+    "unit": "release（完整 Pre/Post/Δ 三元组）",
+    "stratification": "kind（major / minor / patch），类型内各自有放回抽 n_g 个",
+    "group_order": [
+      "major",
+      "minor",
+      "patch"
+    ],
+    "within_group_order": "release_date（UTC 升序），tag（升序）"
+  },
+  "calibration_against_main": {
+    "event_rows_compared": 704,
+    "event_rows_unmatched": 0,
+    "event_bug_count_mismatches": 0,
+    "event_recount_matches_frozen": true,
+    "main_baseline_offsets": "-26…-9",
+    "main_baseline_buckets": 18,
+    "main_baseline_max_abs_diff_vs_frozen_3dp": 0.0004444444444444695,
+    "main_baseline_rounding_tolerance": 0.0005,
+    "main_baseline_tags_over_tolerance": 0
+  },
+  "summary": {
+    "rows": 12,
+    "group_rows": 6,
+    "contrast_rows": 6,
+    "scenarios": {
+      "R2_baseline_13": {
+        "scenario": "R2_baseline_13",
+        "lookback_weeks": 13,
+        "baseline_offset_start": -13,
+        "baseline_offset_end": -9,
+        "baseline_buckets": 5,
+        "denominator": 5,
+        "counts_by_kind_included": {
+          "major": 3,
+          "minor": 6,
+          "patch": 31
+        },
+        "counts_by_kind_excluded": {
+          "major": 0,
+          "minor": 1,
+          "patch": 3
+        },
+        "n_included": 40,
+        "n_excluded": 4,
+        "excluded": [
+          {
+            "tag": "0.11",
+            "release_date": "2016-05-29T09:02:23Z",
+            "kind": "minor",
+            "baseline_bug_count": 0,
+            "baseline_weekly_bugs": 0.0,
+            "reason": "baseline_nonpositive:B_r^(L)=0"
+          },
+          {
+            "tag": "0.11.1",
+            "release_date": "2016-06-07T16:22:43Z",
+            "kind": "patch",
+            "baseline_bug_count": 0,
+            "baseline_weekly_bugs": 0.0,
+            "reason": "baseline_nonpositive:B_r^(L)=0"
+          },
+          {
+            "tag": "3.0.1",
+            "release_date": "2024-01-18T19:57:54Z",
+            "kind": "patch",
+            "baseline_bug_count": 0,
+            "baseline_weekly_bugs": 0.0,
+            "reason": "baseline_nonpositive:B_r^(L)=0"
+          },
+          {
+            "tag": "3.1.2",
+            "release_date": "2025-08-19T20:57:58Z",
+            "kind": "patch",
+            "baseline_bug_count": 0,
+            "baseline_weekly_bugs": 0.0,
+            "reason": "baseline_nonpositive:B_r^(L)=0"
+          }
+        ],
+        "counts_actual_n": {
+          "major": 3,
+          "minor": 6,
+          "patch": 31
+        },
+        "group_estimates": {
+          "major": {
+            "n_releases": 3,
+            "pre": 1.7083333333333333,
+            "post": 2.5729166666666665,
+            "delta": 0.8645833333333334,
+            "pre_ci_low": 0.9375,
+            "pre_ci_high": 2.8125,
+            "post_ci_low": 0.9375,
+            "post_ci_high": 3.5,
+            "delta_ci_low": -1.875,
+            "delta_ci_high": 2.34375,
+            "ci_status": "estimable"
+          },
+          "minor": {
+            "n_releases": 6,
+            "pre": 0.8612351190476191,
+            "post": 1.4614335317460316,
+            "delta": 0.6001984126984127,
+            "pre_ci_low": 0.376984126984127,
+            "pre_ci_high": 1.451512896825397,
+            "post_ci_low": 1.1173115079365081,
+            "post_ci_high": 1.847718253968254,
+            "delta_ci_low": 0.2976190476190476,
+            "delta_ci_high": 0.9027777777777777,
+            "ci_status": "estimable"
+          },
+          "patch": {
+            "n_releases": 31,
+            "pre": 1.5481710829493087,
+            "post": 1.8756000384024578,
+            "delta": 0.327428955453149,
+            "pre_ci_low": 1.2781051987327188,
+            "pre_ci_high": 1.8601220478110598,
+            "post_ci_low": 1.4244803667434718,
+            "post_ci_high": 2.3957469278033794,
+            "delta_ci_low": -0.008563748079876933,
+            "delta_ci_high": 0.7581653225806451,
+            "ci_status": "estimable"
+          }
+        },
+        "contrast_estimates": {
+          "major-minor": {
+            "n_a": 3,
+            "n_b": 6,
+            "delta_a": 0.8645833333333334,
+            "delta_b": 0.6001984126984127,
+            "estimate": 0.2643849206349207,
+            "ci_low": -2.4156746031746033,
+            "ci_high": 1.8576388888888888,
+            "ci_status": "estimable"
+          },
+          "major-patch": {
+            "n_a": 3,
+            "n_b": 31,
+            "delta_a": 0.8645833333333334,
+            "delta_b": 0.327428955453149,
+            "estimate": 0.5371543778801844,
+            "ci_low": -2.1103206605222726,
+            "ci_high": 2.179842309907834,
+            "ci_status": "estimable"
+          },
+          "minor-patch": {
+            "n_a": 6,
+            "n_b": 31,
+            "delta_a": 0.6001984126984127,
+            "delta_b": 0.327428955453149,
+            "estimate": 0.2727694572452637,
+            "ci_low": -0.2544842869943676,
+            "ci_high": 0.7398029473886325,
+            "ci_status": "estimable"
+          }
+        }
+      },
+      "R2_baseline_52": {
+        "scenario": "R2_baseline_52",
+        "lookback_weeks": 52,
+        "baseline_offset_start": -52,
+        "baseline_offset_end": -9,
+        "baseline_buckets": 44,
+        "denominator": 44,
+        "counts_by_kind_included": {
+          "major": 3,
+          "minor": 7,
+          "patch": 34
+        },
+        "counts_by_kind_excluded": {
+          "major": 0,
+          "minor": 0,
+          "patch": 0
+        },
+        "n_included": 44,
+        "n_excluded": 0,
+        "excluded": [],
+        "counts_actual_n": {
+          "major": 3,
+          "minor": 7,
+          "patch": 34
+        },
+        "group_estimates": {
+          "major": {
+            "n_releases": 3,
+            "pre": 1.4266748366013073,
+            "post": 2.438827614379085,
+            "delta": 1.0121527777777777,
+            "pre_ci_low": 1.03125,
+            "pre_ci_high": 2.0625,
+            "post_ci_low": 0.6875,
+            "post_ci_high": 3.609375,
+            "delta_ci_low": -1.375,
+            "delta_ci_high": 2.578125,
+            "ci_status": "estimable"
+          },
+          "minor": {
+            "n_releases": 7,
+            "pre": 0.7198578836238189,
+            "post": 1.3386158067137568,
+            "delta": 0.6187579230899379,
+            "pre_ci_low": 0.4166850615693693,
+            "pre_ci_high": 0.9946525575909666,
+            "post_ci_low": 0.9945804225811435,
+            "post_ci_high": 1.7028554230216524,
+            "delta_ci_low": 0.33833954103087854,
+            "delta_ci_high": 0.881966342346142,
+            "ci_status": "estimable"
+          },
+          "patch": {
+            "n_releases": 34,
+            "pre": 1.2023784587701218,
+            "post": 1.4354912989282522,
+            "delta": 0.23311284015813033,
+            "pre_ci_low": 1.0201911791166385,
+            "pre_ci_high": 1.3840492538709825,
+            "post_ci_low": 1.1857929479556473,
+            "post_ci_high": 1.6994158035058562,
+            "delta_ci_low": 0.019825332987111786,
+            "delta_ci_high": 0.45825352817918785,
+            "ci_status": "estimable"
+          }
+        },
+        "contrast_estimates": {
+          "major-minor": {
+            "n_a": 3,
+            "n_b": 7,
+            "delta_a": 1.0121527777777777,
+            "delta_b": 0.6187579230899379,
+            "estimate": 0.39339485468783975,
+            "ci_low": -1.9330012250905408,
+            "ci_high": 1.9506397991970916,
+            "ci_status": "estimable"
+          },
+          "major-patch": {
+            "n_a": 3,
+            "n_b": 34,
+            "delta_a": 1.0121527777777777,
+            "delta_b": 0.23311284015813033,
+            "estimate": 0.7790399376196473,
+            "ci_low": -1.5647671050332885,
+            "ci_high": 2.3237437705122606,
+            "ci_status": "estimable"
+          },
+          "minor-patch": {
+            "n_a": 7,
+            "n_b": 34,
+            "delta_a": 0.6187579230899379,
+            "delta_b": 0.23311284015813033,
+            "estimate": 0.3856450829318076,
+            "ci_low": 0.03599403570505753,
+            "ci_high": 0.7267632203699756,
+            "ci_status": "estimable"
+          }
+        }
+      }
+    },
+    "all_scenarios_have_both_lengths": true,
+    "main_reference_unchanged": true,
+    "main_retained_alongside_r2": true
+  },
+  "audits": {
+    "event_counts_compared": 704,
+    "event_counts_all_match_frozen": true,
+    "main_baseline_max_abs_diff_vs_frozen_3dp": 0.0004444444444444695,
+    "main_baseline_rounding_tolerance": 0.0005,
+    "audit_release_rows": 88,
+    "audit_rows_per_scenario": {
+      "R2_baseline_13": 44,
+      "R2_baseline_52": 44
+    },
+    "point_estimate_vs_included_release_mean_tolerance": 1e-12,
+    "n_counts_match_tidy_table": true,
+    "scenario_row_count": {
+      "R2_baseline_13": 6,
+      "R2_baseline_52": 6
+    }
+  },
+  "columns": {
+    "scenario": "情景标识：main（主口径参考）、R1_median、R2_baseline_13、R2_baseline_52、R3_baseline_ge_1、R4_greedy_nonoverlap、R5_legacy_kind",
+    "preset": "协议 §6 的预设编号：main / R1 / R2 / R2 / R3 / R4 / R5",
+    "scenario_label": "情景的一句话口径说明",
+    "row_type": "group（三组 Pre/Post/Δ 汇总）或 contrast（两两 Δ 差；R1 为 Δ 中位数差）",
+    "estimator": "类型内汇总估计量：mean（release 等权算术均值）或 median（样本中位数，仅 R1）",
+    "classification": "分类规则：shared（共享 classify_release）或 legacy（冻结旧 release_kind，仅 R5）",
+    "kind": "group 行的发布类型 major / minor / patch；contrast 行为空",
+    "contrast": "contrast 行的对比标签 major-minor / major-patch / minor-patch；group 行为空",
+    "kind_a": "contrast 行前者类型（被减数）；group 行为空",
+    "kind_b": "contrast 行后者类型（减数）；group 行为空",
+    "n_releases": "group 行该类型实际参与汇总的 release 数（不是周数或 issue 数）；contrast 行为空",
+    "n_a": "contrast 行 kind_a 的 release 数；group 行为空",
+    "n_b": "contrast 行 kind_b 的 release 数；group 行为空",
+    "pre": "group 行 Pre 点估计：各 release Pre_r 的类型内均值（main/R2–R5）或中位数（R1）",
+    "post": "group 行 Post 点估计：各 release Post_r 的类型内均值（main/R2–R5）或中位数（R1）",
+    "delta": "group 行 Δ 点估计：各 release Δ_r = Post_r − Pre_r 的类型内均值或中位数（R1）",
+    "pre_ci_low": "group 行 Pre 的百分位 95% CI 下端点（2.5% 分位）；退化时为空",
+    "pre_ci_high": "group 行 Pre 的百分位 95% CI 上端点（97.5% 分位）；退化时为空",
+    "post_ci_low": "group 行 Post 的百分位 95% CI 下端点；退化时为空",
+    "post_ci_high": "group 行 Post 的百分位 95% CI 上端点；退化时为空",
+    "delta_ci_low": "group 行 Δ 的百分位 95% CI 下端点；退化时为空",
+    "delta_ci_high": "group 行 Δ 的百分位 95% CI 上端点；退化时为空",
+    "delta_a": "contrast 行 kind_a 的 Δ 汇总点估计（主口径与 R2–R5 为均值；R1 为 Δ 中位数）",
+    "delta_b": "contrast 行 kind_b 的 Δ 汇总点估计（主口径与 R2–R5 为均值；R1 为 Δ 中位数）",
+    "estimate": "contrast 行点估计 = delta_a − delta_b（R1 为替代量“Δ 中位数差”，不称主对比）",
+    "ci_low": "contrast 行差值的百分位 95% CI 下端点（同一情景同一套重采样的 2.5% 分位）；退化时为空",
+    "ci_high": "contrast 行差值的百分位 95% CI 上端点（同一情景同一套重采样的 97.5% 分位）；退化时为空",
+    "ci_status": "estimable（涉及组 n 均 >=2，CI 可估计）；single_release（至少一组 n=1，点估计可算但 CI 为空）；empty_group（至少一组 n=0，点估计与 CI 均为空）",
+    "ci_level": "置信水平，固定 0.95",
+    "ci_method": "区间方法，固定 percentile（百分位法）",
+    "ci_seed": "该情景独立重新初始化的 bootstrap 种子，固定 20261216",
+    "ci_n_bootstrap": "每个情景的重采样次数，固定 10000",
+    "is_primary_design": "只有 main 行为 True（主口径设计）；所有 R1–R5 替代口径均为 False",
+    "replaces_main": "恒为 False：稳健性情景只并列呈现，不替换主口径",
+    "r2_releases_columns": {
+      "scenario": "R2_baseline_13 / R2_baseline_52",
+      "lookback_weeks": "回看长度 L∈{13,52} 周",
+      "baseline_offset_start": "有效基线首桶偏移 = -L",
+      "baseline_offset_end": "有效基线末桶偏移 = -9（不含事件窗 -8…-1）",
+      "baseline_buckets": "有效基线桶数/分母 = L−8（5 或 44）",
+      "baseline_bug_count": "B_r^(L)：替代基线各周 bug_count 之和（整数）",
+      "baseline_weekly_bugs": "B_r^(L) / (L−8)，未提前舍入",
+      "pre/post/delta": "用替代 baseline/ratio 重算的 release 级指标；基线为 0 时为空",
+      "coverage_start_ok": "C_start <= a−L 周",
+      "coverage_end_ok": "C_end >= a+8 周",
+      "baseline_positive": "B_r^(L) > 0（等价于 baseline_weekly_bugs^(L)>0）",
+      "included": "该 L 情景是否参与类型汇总与 bootstrap",
+      "exclusion_reason": "未纳入原因（coverage_incomplete / baseline_nonpositive）；纳入行为空"
+    }
+  }
+}
