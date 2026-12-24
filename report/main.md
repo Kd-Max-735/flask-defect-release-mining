@@ -219,6 +219,12 @@ python scripts/run_all.py
 |---|---|---|
 | 图 1 | `figures/rq1_monthly_activity.png` | RQ1 |
 | 图 2 | `figures/rq2_event_window.png` | RQ2 |
-| 图 3 | `figures/rq3_km.png` | RQ3 |
+| 图 RQ3-1 | `figures/rq3_release_type_profiles.png` | RQ3 |
+| 图 RQ3-2 | `figures/rq3_type_contrasts.png` | RQ3 |
+| 图 RQ3-3 | `figures/rq3_type_robustness.png` | RQ3 稳健性 |
+| 表 RQ3-1 样本流程来源 | `data/processed/rq3_release_windows_meta.json`、`data/processed/rq3_release_diagnostics.csv` | RQ3 |
+| 表 RQ3-2 底表 | `data/processed/rq3_release_type_summary.csv` | RQ3 |
+| 表 RQ3-3 底表 | `data/processed/rq3_type_contrasts.csv` | RQ3 |
+| 表 RQ3-4 底表 | `data/processed/rq3_type_robustness.csv` | RQ3 稳健性 |
 | 表 1 | `data/processed/dataset_summary.json` | 数据概览 |
 | 表 2 | `data/processed/link_report.json` | 关联质量 |
