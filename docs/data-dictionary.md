@@ -103,9 +103,9 @@
 | `created_at` / `closed_at` | datetime | issue 时间 |
 | `author_association` | str | 上报者身份 |
 
-### `issue_lifecycle.csv` — RQ3 输入（缺陷 issue + 关联）
+### `issue_lifecycle.csv` — 生命周期输入（旧三问编号遗留；现归 RQ4）
 
-在 `issues.csv` 基础上去掉 PR、只留 `is_bug`，并合并上表字段，新增：
+旧三问编号时期该表曾标为“RQ3 输入”；现行 RQ3 是发布类型异质性（输入为 `rq3_release_windows.csv`），生命周期/生存分析归 RQ4。该表在 `issues.csv` 基础上去掉 PR、只留 `is_bug`，并合并上表字段，新增：
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
@@ -245,6 +245,26 @@ major 发布日期和解释边界。主候选只来自主口径 `bugs` 的默认
 
 伴随文件 `rq3_release_windows_meta.json` 记录输入 `rq2_event_windows.csv`、`issues.csv`、`rq3_release_inventory.csv` 与 `data/raw/MANIFEST.json` 的 SHA-256/行数、观测覆盖 `C_start = issues.first_created_at` 与 `C_end = issues.collected_at`、纳入/排除名单与原因、三类 release 数与缺陷数、共享分类对 P2 旧 `kind` 的改判，以及独立重算的对账结果（总 `bug_count` 与分类型合计）。2015 前正式标签只记为 `background`，不属于主分析排除；`baseline < 1` 的 release 主分析仍纳入（D8 R3 才做敏感性排除）。
 
+### `rq3_release_diagnostics.csv` — RQ3 发布窗口重叠、低基线与覆盖诊断（D4 R2）
+
+由 `python -m scripts.build_rq3_release_diagnostics` 读取 D3 `rq3_release_windows.csv` 与伴随元数据生成，每个纳入主分析的 release 一行（44 行，按 release 顺序）；**只做诊断、不删主样本、不改主口径**。当前快照汇总：44 个 release 均覆盖/窗口完整；`overlaps_any=true` 41 个（41/44 = 93.18%，即至少与另一个 release 的 16 周事件窗口有正时长交集）；`low_baseline=true` 28 个（28/44 = 63.64%，`baseline_weekly_bugs < 1`）；贪心非重叠子集 16 个（major 1 / minor 3 / patch 12）。伴随 `rq3_release_diagnostics_meta.json` 记录输入哈希、规则、按类型汇总、`overlapping_tags`、`low_baseline_tags`、`greedy_nonoverlap_tags`、未选中 tags 与列说明。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `tag` / `release_date` / `kind` | str / datetime / str | 纳入主分析的发布标识、UTC 锚点与共享分类 |
+| `baseline_weekly_bugs` | float | 主基线周均（`-26…-9` 18 桶，沿用底表） |
+| `window_start` / `window_end` | datetime | 16 周事件窗 `[anchor−8周, anchor+8周)` 的 UTC 起止 |
+| `required_coverage_start` / `required_coverage_end` | datetime | 完整覆盖所需区间起点 `anchor−26周` 与终点 `anchor+8周` |
+| `coverage_start_ok` / `coverage_end_ok` / `coverage_complete` | bool | 快照覆盖是否满足基线起点/事件终点/两者；当前均 true |
+| `window_rows` / `window_complete` | int / bool | 该 release 在底表中的行数与是否恰有 16 个唯一合法偏移；当前均 16 / true |
+| `low_baseline` | bool | 主基线周均严格 `<1`（`=1.0` 为 false）；主口径仍纳入 |
+| `overlap_count` | int | 与其它 release 的 16 周事件窗有正时长交叠的 release 个数（不含自己） |
+| `overlaps_any` | bool | `overlap_count > 0` |
+| `overlap_tags` | str | 重叠对象标签，`;` 分隔；无重叠为空 |
+| `overlap_fraction` | float | 与所有重叠对象窗口并集的交集时长 / 本人 16 周窗口时长（0–1） |
+| `greedy_nonoverlap` | bool | 按预定义贪心 `(anchor UTC 升序, tag 升序)` 是否被接受；边界相接允许接受 |
+| `greedy_accepted_order` | int | 被接受时的 1 基接受顺序；未被选中为 0 |
+
 ### `rq3_release_level_metrics.csv` — RQ3 release 级 Pre/Post/Δ 指标（D6 R1）
 
 由 `python -m scripts.build_rq3_release_level_metrics` 读取 D3 `rq3_release_windows.csv`，调用 D5 纯函数 `analysis.rq3_release_metrics.release_level_metrics` 生成；只含主分析纳入 release，每个 release 一行（按 `release_date` UTC 升序、`tag` 升序），44 行；**只有描述性点估计，没有区间/两两对比/推断**。
@@ -324,7 +344,38 @@ major 发布日期和解释边界。主候选只来自主口径 `bugs` 的默认
 
 `ratio = bug_count / baseline_weekly_bugs` 用未提前舍入的计数与基线重新相除，不直接使用存储的 3 位小数列；不按周数或原始 issue 数合池加权。CSV 浮点列写出 10 位小数。当前快照三类 `ci_status` 均为 `estimable`：offset 0 处 major `6.870441 [2.770083, 12.589928]`（n=3）、minor `4.202893 [1.867412, 6.852865]`（n=7）、patch `2.746242 [1.852089, 3.714917]`（n=34）；全部 48 行点估计与 `groupby(kind, week_offset).mean()` 的最大绝对差为 `8.882e-16`（阈值 `1e-12`）。伴随 `rq3_release_type_profiles_meta.json` 记录 `stage=D7 R4`、`status=exploratory_95ci`、输入窗口表与 D7 R3 对比表哈希、`bootstrap` 算法/顺序/库版本/退化规则、等权口径、三类 n、最小/最大周均值及区间范围、区间内部一致性审计与 `figures` 输出路径。同入口输出两张最终主图：`figures/rq3_release_type_profiles.png`（三组周曲线 + 95% CI 阴影带；标题/图例/脚注写明 n、单位、ratio 口径、UTC 周桶、CI 类型、seed、B 与探索性边界）与 `figures/rq3_type_contrasts.png`（森林图；直接读取 D7 R3 `rq3_type_contrasts.csv` 的 `estimate`/`ci_low`/`ci_high`/`n_a`/`n_b`，保证图值逐行对表；不写“显著”，不作因果解读）。
 
-### `rq3_survival_input.csv`
+### `rq3_type_robustness.csv` — RQ3 预设稳健性汇总长表（D8 R4）
+
+由 `python -m scripts.build_rq3_type_robustness` 汇总 D8 各分轮结果与主口径参考生成；**42 行 = 7 个情景 ×（3 个 group 行 + 3 个 contrast 行）**，情景固定顺序为 `main`、`R1_median`、`R2_baseline_13`、`R2_baseline_52`、`R3_baseline_ge_1`、`R4_greedy_nonoverlap`、`R5_legacy_kind`。**仅 `main` 的 6 行 `is_primary_design=True`，全部 42 行 `replaces_main=False`**；各替代情景只作预设敏感性，不替换主口径、不写回主表。每个情景独立初始化 `PCG64(20261216)`、`B=10,000`、`ci_level=0.95`、`percentile`；`n_g=0` 为 `empty_group`（NA），`n_g=1` 点估计保留但 CI 为 NA（`single_release`）。当前审计：`direction_vs_main` 为 `same` 36 行、`reference` 6 行；`ci_vs_zero` 为 `includes_zero` 24 行、`excludes_zero_positive` 12 行、`not_estimable` 6 行。伴随 `rq3_type_robustness_meta.json` 记录 `stage=D8 R4`、`status=preset_robustness_summary`、`scenario_details`（各情景 estimator/classification/n 与退化）、`bootstrap`、`audits`、输入哈希及完整 `columns`。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `scenario` / `preset` / `scenario_label` | str | 情景标识、预设编号（`main`/`R1`/`R2`/`R3`/`R4`/`R5`）与中文标签 |
+| `row_type` | str | `group`（类型内汇总）或 `contrast`（两两差值） |
+| `estimator` / `classification` | str | `mean` 或 `median`；`shared`（共享分类）或 `legacy`（旧分类，仅 R5） |
+| `kind` | str | `group` 行的类型（major/minor/patch）；`contrast` 行为空 |
+| `contrast` / `kind_a` / `kind_b` | str | `contrast` 行的对比标签（如 `minor-patch`）与被减数/减数类型；`group` 行为空 |
+| `n_releases` / `n_a` / `n_b` | int | 实际参与的 release 数：`group` 行用 `n_releases`，`contrast` 行用 `n_a`/`n_b`（不是周数或 issue 数） |
+| `pre` / `post` / `delta` 及 `pre_ci_low` / `pre_ci_high` / `post_ci_low` / `post_ci_high` / `delta_ci_low` / `delta_ci_high` | float | `group` 行的类型内汇总与 95% CI（R1 为样本中位数；其余为 release 等权均值；group 行才有值） |
+| `delta_a` / `delta_b` | float | `contrast` 行两组的 `Δ` 汇总点估计（R1 为中位数）；与组内表一致 |
+| `estimate` / `ci_low` / `ci_high` | float | `contrast` 行的两两差值点估计（前者减后者；R1 为 `Δ` 中位数差，属替代对比量）与 95% CI；`group` 行为空 |
+| `ci_status` | str | `estimable` / `single_release` / `empty_group`；不可估计时 CI 为 NA |
+| `ci_level` / `ci_method` / `ci_seed` / `ci_n_bootstrap` | float/str/int/int | 固定 0.95、`percentile`、20261216、10000 |
+| `is_primary_design` / `replaces_main` | bool | 仅 main 的 6 行为 True/False；全部 `replaces_main=False` |
+| `direction_vs_main` | str | 派生：点估计符号相对 main 为 `same`，main 为 `reference` |
+| `ci_vs_zero` | str | 派生：CI 相对 0 的位置 `includes_zero` / `excludes_zero_positive` / `not_estimable` |
+
+**D8 分轮表与元数据**
+
+- `rq3_type_robustness_r1_median.csv`（6 行）：R1 中位数汇总；字段与最终长表相同，但没有派生列 `direction_vs_main`/`ci_vs_zero`；伴随 `rq3_type_robustness_r1_median_meta.json`。
+- `rq3_type_robustness_r2_baseline.csv`（12 行 = R2-13/R2-52 各 6 行）：R2 两种基线长度的组内与对比结果，字段同分轮表；伴随 `rq3_type_robustness_r2_baseline_meta.json`（同时记录逐 release 审计文件 `rq3_type_robustness_r2_releases.csv` 的输入与汇总）。`rq3_type_robustness_r2_releases.csv`（88 行 = 2 种 L × 44 release）逐 release 审计替代基线：`scenario, lookback_weeks, tag, release_date, kind, baseline_offset_start, baseline_offset_end, baseline_buckets, baseline_bug_count, baseline_weekly_bugs, pre, post, delta, coverage_start_ok, coverage_end_ok, baseline_positive, included, exclusion_reason`；`exclusion_reason` 当前把 4 个零基线 tag 标为 `baseline_nonpositive:B_r^(L)=0`。
+- `rq3_type_robustness_r3_r4_subsets.csv`（12 行 = R3/R4 各 6 行）：子集情景组内与对比结果，字段同分轮表；`rq3_type_robustness_subset_members.csv`（88 行 = 2 情景 × 44 release）逐 release 标记 `scenario, tag, release_date, kind, baseline_weekly_bugs, overlap_count, overlap_fraction, greedy_nonoverlap, low_baseline, included, exclusion_reason`（R3 排除原因为 `low_baseline_lt_1`；R4 未选中原因为 `not_selected_by_greedy_nonoverlap`）；伴随 `rq3_type_robustness_r3_r4_subsets_meta.json`（记录上述两个子集表与成员表）。
+- `rq3_type_robustness_r5_legacy.csv`（6 行）：旧 `release_kind` 替代分类结果（n=3/5/36），字段同分轮表；`rq3_type_robustness_r5_reclassified.csv`（2 行：`0.11`、`0.12`）字段为 `tag, kind_shared, kind_legacy, release_date, baseline_weekly_bugs, pre, post, delta`，记录 `minor→patch` 改判及其未变的 release 指标；伴随 `rq3_type_robustness_r5_legacy_meta.json`。
+- 方向对照图 `figures/rq3_type_robustness.png` 由 `python -m analysis.03_rq3_type_robustness` 从最终表生成，图值逐点来自 `rq3_type_robustness.csv`，空心点表示 CI 不可估计（NA）；各分轮/汇总 `*_meta.json` 均记录生成入口、输入 SHA-256、算法、样本 n、汇总与审计。
+
+### `rq3_survival_input.csv`（旧 RQ3 生存分析遗留；现归 RQ4）
+
+> 以下两项是旧三问编号时期的 RQ3 生存分析输出，不属于现行 RQ3“发布类型异质性”；现行 RQ4 生存分析产物见 `data/processed/rq4/`、`figures/rq4/` 与报告 §5.4（P4 报告文件 `report/p4_rq4.md`）。
 
 | 字段 | 说明 |
 |---|---|
@@ -334,7 +385,7 @@ major 发布日期和解释边界。主候选只来自主口径 `bugs` 的默认
 | `group` | `核心成员` / `外部贡献者` |
 | `comments` / `title_len` / `body_len` | 协变量 |
 
-### `rq3_cox_summary.csv`
+### `rq3_cox_summary.csv`（旧 RQ3 生存分析遗留；现归 RQ4）
 
 Cox 模型系数表（`lifelines` 输出），含 `coef`、`exp(coef)`、`p`。
 
