@@ -1,0 +1,11 @@
+candidate_status,issue_count,fraction_of_missing_data
+commit_from_external_repository,1,0.0017331
+invalid_or_missing_sha,576,0.9982669
+invalid_sha_format,0,0.0
+pr_details_missing,22,0.03812825
+pr_details_unavailable,0,0.0
+pr_not_merged,34,0.05892548
+pr_targets_external_repository,0,0.0
+sha_absent_from_upstream_history,12,0.02079723
+any_unverified_status,577,1.0
+multiple_unverified_statuses,60,0.10398614
