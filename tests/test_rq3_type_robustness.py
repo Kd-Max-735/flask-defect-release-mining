@@ -29,6 +29,8 @@ from analysis.rq3_type_robustness import (
     count_weekly_bugs_from_issues,
     median_inference,
     recompute_metrics_for_baseline,
+    select_greedy_nonoverlap,
+    split_low_baseline,
 )
 
 
@@ -380,6 +382,94 @@ class BaselineSensitivityTests(unittest.TestCase):
             coverage_end="2025-01-01T00:00:00Z",
         )
         self.assertTrue(bool(ok_52.loc[ok_52["tag"] == "1.1.0", "included"].iloc[0]))
+
+
+def subset_metrics_fixture():
+    metrics = median_fixture()
+    baselines = {
+        "1.0.0": 1.0,  # 等于 1.0：R3 保留
+        "2.0.0": 2.0,
+        "3.0.0": 0.5,  # 低基线：R3 排除
+        "1.1.0": 1.0,
+        "1.2.0": 1.5,
+        "1.3.0": 0.167,
+        "1.4.0": 2.0,
+        "1.0.1": 1.0,
+        "1.0.2": 1.0,
+        "1.0.3": 0.944,
+        "1.0.4": 1.0,
+        "1.0.5": 1.0,
+    }
+    metrics["baseline_weekly_bugs"] = metrics["tag"].map(baselines).astype(float)
+    return metrics
+
+
+class SubsetRobustnessTests(unittest.TestCase):
+    def test_split_low_baseline_is_strictly_less_than_one_and_keeps_metrics(self):
+        metrics = subset_metrics_fixture()
+        retained, excluded = split_low_baseline(metrics)
+        self.assertEqual(
+            set(excluded["tag"]), {"3.0.0", "1.3.0", "1.0.3"}
+        )
+        self.assertEqual(len(retained) + len(excluded), len(metrics))
+        self.assertTrue((retained["baseline_weekly_bugs"] >= 1.0).all())
+        self.assertTrue((excluded["baseline_weekly_bugs"] < 1.0).all())
+        # 恰好等于 1.0 的 release 必须保留。
+        self.assertIn("1.0.0", set(retained["tag"]))
+        self.assertNotIn("1.0.0", set(excluded["tag"]))
+        original = metrics.set_index("tag")
+        for _, row in pd.concat([retained, excluded]).iterrows():
+            source = original.loc[row["tag"]]
+            for column in ("pre", "post", "delta", "baseline_weekly_bugs"):
+                self.assertEqual(row[column], source[column])
+        self.assertEqual(
+            {kind: int((retained["kind"] == kind).sum()) for kind in RELEASE_TYPES},
+            {"major": 2, "minor": 3, "patch": 4},
+        )
+        with self.assertRaises(ValueError):
+            split_low_baseline(metrics, threshold=-1)
+        with self.assertRaises(ValueError):
+            split_low_baseline(metrics.drop(columns=["baseline_weekly_bugs"]))
+
+    def test_select_greedy_nonoverlap_uses_flags_and_rejects_tag_mismatch(self):
+        metrics = subset_metrics_fixture()
+        flags = {
+            "1.0.0": True,
+            "2.0.0": False,
+            "3.0.0": False,
+            "1.1.0": True,
+            "1.2.0": False,
+            "1.3.0": False,
+            "1.4.0": False,
+            "1.0.1": True,
+            "1.0.2": False,
+            "1.0.3": False,
+            "1.0.4": False,
+            "1.0.5": False,
+        }
+        diagnostics = pd.DataFrame(
+            {"tag": list(flags), "greedy_nonoverlap": list(flags.values())}
+        )
+        selected, not_selected = select_greedy_nonoverlap(metrics, diagnostics)
+        self.assertEqual(set(selected["tag"]), {"1.0.0", "1.1.0", "1.0.1"})
+        self.assertEqual(len(selected) + len(not_selected), len(metrics))
+        original = metrics.set_index("tag")
+        for _, row in selected.iterrows():
+            for column in ("pre", "post", "delta", "baseline_weekly_bugs", "kind"):
+                self.assertEqual(row[column], original.loc[row["tag"], column])
+        missing = diagnostics.iloc[:-1]
+        with self.assertRaises(ValueError):
+            select_greedy_nonoverlap(metrics, missing)
+        with self.assertRaises(ValueError):
+            select_greedy_nonoverlap(metrics, diagnostics.drop(columns=["greedy_nonoverlap"]))
+        duplicated = pd.concat([diagnostics, diagnostics.iloc[[0]]], ignore_index=True)
+        with self.assertRaises(ValueError):
+            select_greedy_nonoverlap(metrics, duplicated)
+        # 字符串布尔值也能被识别（CSV 读取可能出现 object 列）。
+        as_text = diagnostics.copy()
+        as_text["greedy_nonoverlap"] = as_text["greedy_nonoverlap"].map({True: "True", False: "False"})
+        selected_text, _ = select_greedy_nonoverlap(metrics, as_text)
+        self.assertEqual(set(selected_text["tag"]), set(selected["tag"]))
 
 
 if __name__ == "__main__":
