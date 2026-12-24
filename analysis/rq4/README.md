@@ -71,10 +71,11 @@ $out = Join-Path $env:TEMP ("rq4-" + [guid]::NewGuid())
 $d = Join-Path $out tables
 $f = Join-Path $out figures
 python -m analysis.04_lifecycle_survival --output-dir $d --figure-dir $f
+python -m analysis.rq4.coverage --output-dir $d --figure-dir $f
 python -m unittest discover -s tests/rq4 -q
 ```
 
-这一步从已提交的 lifecycle.csv、lifecycle_summary.json 和上一级 issues.csv 重算队列、KM 与分布图，不访问 GitHub。已有的 Cox 与 AST 输出可直接检查，重建它们另需标签表和上游 Git 对象库。
+这一步从已提交的 lifecycle.csv、lifecycle_summary.json 和上一级 issues.csv 重算队列、KM 与分布图，并从仓库内对应版本的关联表、生命周期表和生存队列复算覆盖率。全程离线。已有的 Cox 与 AST 输出可直接检查，重建它们另需标签表和上游 Git 对象库。
 
 ### 从本地快照重建全部表和图
 
@@ -90,8 +91,21 @@ foreach ($m in 'linkage','release','lifecycle') {
     if ($LASTEXITCODE) { throw $m }
 }
 python -m analysis.04_lifecycle_survival --lifecycle "$d/lifecycle.csv" --output-dir $d --figure-dir $f
+if ($LASTEXITCODE) { throw 'survival' }
+python -m analysis.rq4.coverage --issues data/processed/issues.csv --input-dir $d --output-dir $d --figure-dir $f
+if ($LASTEXITCODE) { throw 'coverage' }
 python -m analysis.rq4.factors --tags "$work/git_tags.csv" --cohort "$d/survival_cohort.csv" --links "$d/issue_fix_links.csv" --output-dir $d --figure-dir $f
 python -m analysis.rq4.ast_metrics --work-dir $work --cohort "$d/survival_cohort.csv" --lifecycle "$d/lifecycle.csv" --output "$d/ast_summary.csv" --figure-dir $f
 ```
 
 对照 data/processed/rq4 和 figures/rq4。CSV 统一换行比较，JSON 只去掉顶层 generated_at 后比较，PNG 同环境可比 SHA-256，异机还要检查字体和坐标。联表前按 2,782 条 Issue 保留排除原因，联表后应得到 67 条记录、64 次发布、3 条删失。重新采集会改变历史状态和可见引用，不能保证复原冻结快照。
+
+## 规则缺陷筛选与年度覆盖率
+
+`python -m analysis.rq4.coverage` 以共享 `issues.csv` 中 `kind=issue` 且 `is_bug=True` 的唯一 Issue 为分母，从左表按编号寻找关联和生命周期记录。缺行留在分母并进入 `unmatched`，重复键、非法状态或与生存队列的成员和事件对不上时会报错。
+
+- `coverage_screening.csv` 每个互斥结果一行。发布、右删失和各类排除条数合计为分母。
+- `coverage_by_year.csv` 按分类表 `created_at` 转 UTC 后取上报年。队列数为发布数加右删失数，覆盖率为队列数除以当年缺陷数。无分母时比例留空。时间无法解析时上报年留空。共同观察截止所在年标记为不完整年度，本快照为 2026 年。
+- `coverage_missing_evidence.csv` 只统计筛选结果为 `missing_data` 的缺陷。每个候选状态按 Issue 编号去重，同一 Issue 可以出现在多个状态。两个汇总行分别给出至少有一种、至少有两种未验证状态的缺陷数。
+- `coverage_unmatched.csv` 按 Issue 标记缺关联行、缺生命周期行或两者都缺。原始快照没有此类记录，文件仅含表头。
+- `coverage_by_year.png` 用上下两栏展示年度分母和队列纳入比例。CSV 比例均以 0 到 1 表示。
