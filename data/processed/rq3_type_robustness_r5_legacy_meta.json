@@ -1,0 +1,271 @@
+{
+  "table": "rq3_type_robustness_r5_legacy",
+  "stage": "D8 R4（R5）",
+  "status": "preset_robustness_result",
+  "exploratory_only": true,
+  "inference_status": "exploratory_not_causal",
+  "protocol_version": "v1.3",
+  "description": "RQ3 D8 R5 旧 release_kind 替代分类敏感性：在主分析纳入集合 M 上仅将 kind 替换为冻结旧实现 legacy_release_kind（main@be5215a 的 release_kind），逐 release 的周计数、主基线、ratio、Pre/Post/Δ 完全不变；按旧分类重做三组均值、n、两两 Δ 均值差与分层 bootstrap CI，并列出全部改判 tag。",
+  "generated_at": "2026-12-24T04:06:02+00:00",
+  "generator": "python -m scripts.build_rq3_robustness_legacy",
+  "scenario": "R5_legacy_kind",
+  "scenario_label": "R5：旧 release_kind 替代分类（样本、计数、基线、ratio 不变）",
+  "scenario_order_in_table": [
+    "R5_legacy_kind"
+  ],
+  "functions": {
+    "legacy_release_kind": "analysis.release_types:legacy_release_kind",
+    "apply_legacy_release_kind": "analysis.rq3_type_robustness:apply_legacy_release_kind",
+    "build_tidy_table": "analysis.rq3_type_robustness:build_tidy_table"
+  },
+  "inputs": {
+    "release_level_metrics": {
+      "path": "data/processed/rq3_release_level_metrics.csv",
+      "sha256": "4dea2eac5a0e99606389cb9f3d3a3772aa166bec09e06186095f34a107b04e38",
+      "bytes": 6925,
+      "rows": 44,
+      "snapshot_sha256": "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068"
+    },
+    "release_level_metrics_meta": {
+      "path": "data/processed/rq3_release_level_metrics_meta.json",
+      "sha256": "1cde5b0c65f97569b25444fa61844506d03d628f682273818d7d5225e4a65e96",
+      "bytes": 6147,
+      "included_releases": 44
+    }
+  },
+  "source_snapshot": {
+    "input_windows_sha256": [
+      "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068"
+    ],
+    "note": "来自 D6 R1 release 级指标表；R5 不改周计数/基线/ratio，只替换 kind。"
+  },
+  "method": {
+    "unit": "release；n_releases 是旧分类下该类型 release 数，不是周数或 issue 数",
+    "legacy_rule": "冻结旧实现（main@be5215a 的 analysis/02_release_event_study.py::release_kind）：三段式 x.0.0 -> major；两段式 x.0 -> major；其余 x.y.0 (y>0) -> minor；其余落 patch。因此两段式 x.y (y>0) 旧判 patch，共享分类判 minor。",
+    "what_changes": "仅 kind 列（改用 legacy_release_kind）；周计数、主基线、ratio、Pre/Post/Δ、样本 M 不变",
+    "what_does_not_change": "不写回 rq3_release_level_metrics.csv；不修改 analysis/02 或 P2 输出；不替换主口径",
+    "aggregation": "旧分类下类型内 release 等权算术均值；两两对比 = Δ̄_a − Δ̄_b（主式）",
+    "interval": "每情景新建 PCG64(20261216)、B=10,000；按旧 kind 分层、类型内有放回抽 n_g 个 release 的完整 Pre/Post/Δ 三元组；组内与两两差值同一批 draws 的 2.5%/97.5% 百分位",
+    "degenerate": "n_g=0 -> empty_group（NA）；n_g=1 -> 点估计照报但 CI NA（single_release）",
+    "no_p_values": "不计算 p 值、不宣称显著或因果；R5 只作分类敏感性，主口径与共享分类保留"
+  },
+  "bootstrap": {
+    "seed": 20261216,
+    "n_bootstrap": 10000,
+    "ci_level": 0.95,
+    "ci_method": "percentile",
+    "lower_quantile": 0.025,
+    "upper_quantile": 0.975,
+    "quantile_method": "linear",
+    "rng_algorithm": "PCG64",
+    "numpy_version": "2.2.5",
+    "per_scenario_fresh_generator": true,
+    "unit": "release（完整 Pre/Post/Δ 三元组）",
+    "stratification": "legacy kind（major / minor / patch），类型内各自有放回抽 n_g 个",
+    "group_order": [
+      "major",
+      "minor",
+      "patch"
+    ],
+    "within_group_order": "release_date（UTC 升序），tag（升序）"
+  },
+  "classification_sensitivity": {
+    "shared_rule": "analysis.release_types.classify_release",
+    "legacy_rule": "analysis.release_types.legacy_release_kind（冻结 main@be5215a）",
+    "counts_by_kind_shared": {
+      "major": 3,
+      "minor": 7,
+      "patch": 34
+    },
+    "counts_by_kind_legacy": {
+      "major": 3,
+      "minor": 5,
+      "patch": 36
+    },
+    "n_reclassified": 2,
+    "reclassified": [
+      {
+        "tag": "0.11",
+        "kind_shared": "minor",
+        "kind_legacy": "patch"
+      },
+      {
+        "tag": "0.12",
+        "kind_shared": "minor",
+        "kind_legacy": "patch"
+      }
+    ],
+    "transition_matrix_shared_to_legacy": [
+      {
+        "kind_shared": "major",
+        "kind_legacy": "major",
+        "n": 3
+      },
+      {
+        "kind_shared": "minor",
+        "kind_legacy": "minor",
+        "n": 5
+      },
+      {
+        "kind_shared": "minor",
+        "kind_legacy": "patch",
+        "n": 2
+      },
+      {
+        "kind_shared": "patch",
+        "kind_legacy": "patch",
+        "n": 34
+      }
+    ],
+    "n_reclassified_minor_to_patch": 2
+  },
+  "summary": {
+    "rows": 6,
+    "group_rows": 3,
+    "contrast_rows": 3,
+    "rows_in_reclassified_table": 2,
+    "counts_by_kind_shared": {
+      "major": 3,
+      "minor": 7,
+      "patch": 34
+    },
+    "counts_by_kind_legacy": {
+      "major": 3,
+      "minor": 5,
+      "patch": 36
+    },
+    "n_main_total": 44,
+    "n_legacy_total": 44,
+    "sample_unchanged": true,
+    "group_estimates": {
+      "major": {
+        "n_releases": 3,
+        "pre": 1.3128668285,
+        "post": 2.6220900058,
+        "delta": 1.3092231773333334,
+        "pre_ci_low": 1.031507877,
+        "pre_ci_high": 1.5581717452,
+        "post_ci_low": 0.5193905817,
+        "post_ci_high": 4.7212230216,
+        "delta_ci_low": -1.0387811634,
+        "delta_ci_high": 3.3723021583,
+        "ci_status": "estimable"
+      },
+      "minor": {
+        "n_releases": 5,
+        "pre": 0.97227683122,
+        "post": 1.67582161286,
+        "delta": 0.70354478166,
+        "pre_ci_low": 0.3600360036,
+        "pre_ci_high": 1.6334256743154785,
+        "post_ci_low": 1.31168723418,
+        "post_ci_high": 2.0399559915400003,
+        "delta_ci_low": 0.31485615827999996,
+        "delta_ci_high": 1.0633514134,
+        "ci_status": "estimable"
+      },
+      "patch": {
+        "n_releases": 36,
+        "pre": 1.440425893552778,
+        "post": 1.6828268604166665,
+        "delta": 0.2424009668666668,
+        "pre_ci_low": 1.189997841688542,
+        "pre_ci_high": 1.7133104545997222,
+        "post_ci_low": 1.3814606149925,
+        "post_ci_high": 2.0128912159706247,
+        "delta_ci_low": 0.004539929662222234,
+        "delta_ci_high": 0.4681945523111805,
+        "ci_status": "estimable"
+      }
+    },
+    "contrast_estimates": {
+      "major-minor": {
+        "n_a": 3,
+        "n_b": 5,
+        "delta_a": 1.3092231773333334,
+        "delta_b": 0.70354478166,
+        "estimate": 0.6056783956733334,
+        "ci_low": -1.6688981967199998,
+        "ci_high": 2.5951323288795,
+        "ci_status": "estimable"
+      },
+      "major-patch": {
+        "n_a": 3,
+        "n_b": 36,
+        "delta_a": 1.3092231773333334,
+        "delta_b": 0.2424009668666668,
+        "estimate": 1.0668222104666665,
+        "ci_low": -1.2372953660343056,
+        "ci_high": 3.0883354939084025,
+        "ci_status": "estimable"
+      },
+      "minor-patch": {
+        "n_a": 5,
+        "n_b": 36,
+        "delta_a": 0.70354478166,
+        "delta_b": 0.2424009668666668,
+        "estimate": 0.4611438147933332,
+        "ci_low": 0.005240319944139092,
+        "ci_high": 0.8822048946233747,
+        "ci_status": "estimable"
+      }
+    },
+    "main_reference_unchanged": true,
+    "main_retained_alongside_r5": true,
+    "r5_not_primary": true
+  },
+  "audits": {
+    "only_kind_column_changed": true,
+    "sample_tag_order_unchanged": true,
+    "max_abs_delta_change": 0.0,
+    "reclassified_tags_equal_kind_changes": true,
+    "point_estimate_vs_legacy_release_mean_tolerance": 1e-12,
+    "counts_sum_to_main_total": {
+      "shared": 44,
+      "legacy": 44
+    },
+    "scenario_row_count": 6
+  },
+  "columns": {
+    "scenario": "情景标识：main（主口径参考）、R1_median、R2_baseline_13、R2_baseline_52、R3_baseline_ge_1、R4_greedy_nonoverlap、R5_legacy_kind",
+    "preset": "协议 §6 的预设编号：main / R1 / R2 / R2 / R3 / R4 / R5",
+    "scenario_label": "情景的一句话口径说明",
+    "row_type": "group（三组 Pre/Post/Δ 汇总）或 contrast（两两 Δ 差；R1 为 Δ 中位数差）",
+    "estimator": "类型内汇总估计量：mean（release 等权算术均值）或 median（样本中位数，仅 R1）",
+    "classification": "分类规则：shared（共享 classify_release）或 legacy（冻结旧 release_kind，仅 R5）",
+    "kind": "group 行的发布类型 major / minor / patch；contrast 行为空",
+    "contrast": "contrast 行的对比标签 major-minor / major-patch / minor-patch；group 行为空",
+    "kind_a": "contrast 行前者类型（被减数）；group 行为空",
+    "kind_b": "contrast 行后者类型（减数）；group 行为空",
+    "n_releases": "group 行该类型实际参与汇总的 release 数（不是周数或 issue 数）；contrast 行为空",
+    "n_a": "contrast 行 kind_a 的 release 数；group 行为空",
+    "n_b": "contrast 行 kind_b 的 release 数；group 行为空",
+    "pre": "group 行 Pre 点估计：各 release Pre_r 的类型内均值（main/R2–R5）或中位数（R1）",
+    "post": "group 行 Post 点估计：各 release Post_r 的类型内均值（main/R2–R5）或中位数（R1）",
+    "delta": "group 行 Δ 点估计：各 release Δ_r = Post_r − Pre_r 的类型内均值或中位数（R1）",
+    "pre_ci_low": "group 行 Pre 的百分位 95% CI 下端点（2.5% 分位）；退化时为空",
+    "pre_ci_high": "group 行 Pre 的百分位 95% CI 上端点（97.5% 分位）；退化时为空",
+    "post_ci_low": "group 行 Post 的百分位 95% CI 下端点；退化时为空",
+    "post_ci_high": "group 行 Post 的百分位 95% CI 上端点；退化时为空",
+    "delta_ci_low": "group 行 Δ 的百分位 95% CI 下端点；退化时为空",
+    "delta_ci_high": "group 行 Δ 的百分位 95% CI 上端点；退化时为空",
+    "delta_a": "contrast 行 kind_a 的 Δ 汇总点估计（主口径与 R2–R5 为均值；R1 为 Δ 中位数）",
+    "delta_b": "contrast 行 kind_b 的 Δ 汇总点估计（主口径与 R2–R5 为均值；R1 为 Δ 中位数）",
+    "estimate": "contrast 行点估计 = delta_a − delta_b（R1 为替代量“Δ 中位数差”，不称主对比）",
+    "ci_low": "contrast 行差值的百分位 95% CI 下端点（同一情景同一套重采样的 2.5% 分位）；退化时为空",
+    "ci_high": "contrast 行差值的百分位 95% CI 上端点（同一情景同一套重采样的 97.5% 分位）；退化时为空",
+    "ci_status": "estimable（涉及组 n 均 >=2，CI 可估计）；single_release（至少一组 n=1，点估计可算但 CI 为空）；empty_group（至少一组 n=0，点估计与 CI 均为空）",
+    "ci_level": "置信水平，固定 0.95",
+    "ci_method": "区间方法，固定 percentile（百分位法）",
+    "ci_seed": "该情景独立重新初始化的 bootstrap 种子，固定 20261216",
+    "ci_n_bootstrap": "每个情景的重采样次数，固定 10000",
+    "is_primary_design": "只有 main 行为 True（主口径设计）；所有 R1–R5 替代口径均为 False",
+    "replaces_main": "恒为 False：稳健性情景只并列呈现，不替换主口径",
+    "r5_reclassified_columns": {
+      "tag": "被改判的正式发布标签",
+      "kind_shared": "共享 classify_release 的分类（主口径）",
+      "kind_legacy": "冻结旧 release_kind 的分类（R5 替代口径）",
+      "release_date / baseline_weekly_bugs / pre / post / delta": "原样保留的主指标，便于核对只换 kind 未改数值"
+    }
+  }
+}

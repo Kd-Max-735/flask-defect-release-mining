@@ -100,11 +100,75 @@ RQ1 关注缺陷上报量如何随时间变化，变化的形态是持续的结�
 必须回答：发布后是否高于基线、幅度多大、major/minor/patch 差异、
 归一化前后结论是否不同（这一条很关键，说明为什么必须归一化）。 -->
 
-### 5.3 RQ3 缺陷从上报到进入正式版本的时延
+### 5.3 RQ3 发布类型异质性：三类正式发布前后的缺陷 issue 上报变化
 
-<!-- TODO（组员四）：图 figures/rq3_km.png + Cox 表
-必须回答：中位时延、核心成员与外部贡献者的差异、删失比例、
-关联来源不同的子集时延是否不同（选择性偏差的检验）。 -->
+RQ3 关注的是：在统一的事件窗口与归一化口径下，patch、minor、major 三类正式发布前后，经 `is_bug` 规则识别出的缺陷 issue 上报变化是否不同。它估计的是三类发布之间的差异，不重复估计 RQ2 的总体发布前后效应；其因变量只是被规则识别为缺陷的 issue 上报量，不是潜在缺陷总数，也不是发布造成缺陷的因果效应。本节全部结果为**探索性描述**，不计算 p 值、不使用“显著”“导致”等确认性或因果措辞。
+
+**数据与口径。** RQ3 使用 P3 按用户指示以共享采集/派生脚本在 2026-12-18 本地重建并冻结的 `pallets/flask` 快照：2,784 个 issue、2,875 个 PR，`issues.csv` 5,659 行，采集完成于 2026-12-18T10:48:48Z，上游 Git HEAD `49943b5a…`。该快照不是 P1/P2 的正式交付，且与前文 RQ1 使用的 2026-12-22 快照不同；`is_bug` 沿用仓库既有规则（有标签时按标签，否则按标题关键词），尚未经 P2 正式确认。正式发布沿用 `^\d+(?:\.\d+){1,2}$`，锚点为 tag 的 `creator_date`（UTC）；类型规则先把两段式 `x.y` 补为 `x.y.0`，再按 `y=0 且 z=0` → major、`z=0 且 y>0` → minor、`z>0` → patch 判定。对每个 release，以锚点为起点定义 `week_offset=k` 的 UTC 半开周桶 `[anchor+k周, anchor+(k+1)周)`，主事件窗口为 `-8…+7` 共 16 桶；基线为发布前 `-26…-9` 共 18 桶的周均缺陷 issue 数（窗口内合计 / 18），周 `ratio = 该周 bug_count / baseline_weekly_bugs`。只计 `kind == issue` 且 `is_bug` 为真的记录，按 `created_at` 的 UTC 时刻归桶，不计 PR。完整口径见 `docs/methodology.md` 与 `docs/rq3-release-type-plan.md`（协议 v1.3）。
+
+**样本流程。** 69 个原始标签中 60 个为正式发布；其中 16 个早于 2015-01-01，仅作背景，不进入主分析。2015-01-01 起的 44 个候选 release 全部通过窗口完整、覆盖完整与基线可归一校验并纳入主分析（排除 0 个），其中 major 3 个、minor 7 个、patch 34 个；窗口底表共 44 × 16 = 704 行。样本流程见表 RQ3-1；发布清单见 `data/processed/rq3_release_inventory.csv`，输入哈希、逐条排除记录（本快照为空）与独立对账见 `data/processed/rq3_release_windows_meta.json`。
+
+<div align="center">表 RQ3-1  RQ3 样本流程与发布类型构成</div>
+
+| 步骤 | 数量 | 依据 |
+|---|---:|---|
+| 原始标签 → 正式发布标签 | 69 → 60 | 共享 `RELEASE_TAG_RE`（`rq3_release_inventory_meta.json`） |
+| 锚点早于 2015-01-01，仅作背景 | 16 | 不计入主分析，也不计入排除分母 |
+| 2015-01-01 起的候选 release | 44 | 有效 UTC 锚点的正式发布 |
+| 通过完整性、覆盖与基线校验并纳入 | **44** | major 3 / minor 7 / patch 34；排除 0 |
+| 主分析窗口底表 | **704 行** | 44 release × 16 个周桶（`rq3_release_windows.csv`） |
+
+**主估计量与区间。** 对每个 release，`Pre_r` 是 `-8…-1` 八个周桶 `ratio` 的等权均值，`Post_r` 是 `0…+7` 八个周桶 `ratio` 的等权均值，`Δ_r = Post_r − Pre_r`；类型汇总为组内各 release 的等权算术平均。主对比固定为三个两两 `Δ` 均值差（前者减后者）：major−minor、major−patch、minor−patch，**不是 `Post` 的组间差**。95% 区间来自按发布类型分层的 release 级非参数 bootstrap：在类型内有放回重采样 release 的完整 `(Pre, Post, Δ)` 三元组，`B=10,000`，种子 `20261216`（PCG64），取 2.5%/97.5% 百分位；两两差值与组内区间使用同一套重采样。分析单位为 release，`n` 指 release 数而非周数或 issue 数。
+
+<div align="center">表 RQ3-2  三类正式发布的 Pre、Post 与 Δ（release 等权均值，括号内为 95% bootstrap 区间）</div>
+
+| 类型 | n（release） | Pre [95% CI] | Post [95% CI] | Δ = Post − Pre [95% CI] |
+|---|---:|---:|---:|---:|
+| major | 3 | 1.312867 [1.031508, 1.558172] | 2.622090 [0.519391, 4.721223] | 1.309223 [−1.038781, 3.372302] |
+| minor | 7 | 0.928263 [0.467467, 1.456936] | 1.581777 [1.224109, 1.939034] | 0.653514 [0.356559, 0.931136] |
+| patch | 34 | 1.477026 [1.217358, 1.760456] | 1.702601 [1.389950, 2.049565] | 0.225575 [−0.019481, 0.472319] |
+
+表 RQ3-2 中三组 `Δ` 的点估计均为正，样本内大小顺序为 major（1.309223）> minor（0.653514）> patch（0.225575），但这是组内均值，不能当作类型效应排序。major 仅 3 个 release，其 `Δ` 的 95% 区间 `[−1.038781, 3.372302]` 很宽且跨 0；minor 的组内 `Δ` 为 0.653514、区间 `[0.356559, 0.931136]` 在本样本中位于 0 上方，但它是发布前后的组内变化、不是类型间主对比；patch 的 `Δ` 为 0.225575、区间 `[−0.019481, 0.472319]` 跨 0。跨 0 只表示本样本的探索性区间未能与 0 区分，不等于“没有差异/没有影响”。数值来源：`data/processed/rq3_release_type_summary.csv`（点估计与区间保留 10 位小数，这里展示 6 位）。
+
+<div align="center">表 RQ3-3  主对比：两两发布类型的 Δ 均值差（前者 − 后者，95% bootstrap 区间）</div>
+
+| 主对比 | n_a vs n_b | Δ̄_a | Δ̄_b | Δ 均值差 [95% CI] |
+|---|---:|---:|---:|---:|
+| major − minor | 3 vs 7 | 1.309223 | 0.653514 | +0.655709 [−1.628847, +2.665359] |
+| major − patch | 3 vs 34 | 1.309223 | 0.225575 | +1.083648 [−1.220827, +3.095480] |
+| minor − patch | 7 vs 34 | 0.653514 | 0.225575 | +0.427939 [+0.048297, +0.800316] |
+
+涉及 major 的两个主对比——major−minor 为 +0.655709（95% CI `[−1.628847, +2.665359]`，3 vs 7），major−patch 为 +1.083648（95% CI `[−1.220827, +3.095480]`，3 vs 34）——区间都很宽且跨 0；以当前样本不能可靠区分 major 与 minor/patch 的 `Δ`。minor−patch 点估计为 +0.427939（95% CI `[+0.048297, +0.800316]`，7 vs 34），在主口径下区间位于 0 上方，但幅度不大，且只是探索性描述，仍需结合下文预设稳健性检验解读。三个点估计满足代数关系 `(major−patch) = (major−minor) + (minor−patch)`，残差 0.0（仅用于核对点估计，不要求区间端点可加）。数值来源：`data/processed/rq3_type_contrasts.csv`。
+
+**分组周曲线与森林图。** 图 RQ3-1 给出三类发布的周对齐 `ratio` 曲线：每个点是在该 `week_offset` 上组内各 release `ratio` 的等权均值，阴影为同一套分层 release 级 bootstrap 的百分位 95% 区间带，三类均可估计（n=3/7/34），纵轴未截断。作为辅助描述，三组周均值的最高点都落在 `week_offset=0`（发布当周，UTC 桶 `[anchor, anchor+1周)`）：major 6.870441 `[2.770083, 12.589928]`、minor 4.202893 `[1.867412, 6.852865]`、patch 2.746242 `[1.852089, 3.714917]`；但周曲线不是主对比，峰值本身不能说明发布导致更多缺陷，且 major 的区间带很宽（上界 12.589928）。图 RQ3-2 是三个主对比的森林图，逐行直接读取表 RQ3-3 的点估计、95% CI 与两组 `n`；0 参考线只用于读取位置，不代表显著性判断。
+
+![图 RQ3-1 三类正式发布的周对齐缺陷 issue 上报曲线（探索性）](../figures/rq3_release_type_profiles.png)
+
+*图 RQ3-1：三类正式发布的周对齐缺陷 issue 上报曲线。点为组内 release 等权平均 `ratio`，阴影为百分位 95% 分层 release 级 bootstrap 区间带；n 为 release 数。来源：`data/processed/rq3_release_type_profiles.csv`、`figures/rq3_release_type_profiles.png`。*
+
+![图 RQ3-2 发布类型间 Δ 均值差与 95% CI 森林图](../figures/rq3_type_contrasts.png)
+
+*图 RQ3-2：三类发布两两 `Δ` 均值差（前者 − 后者）与百分位 95% 分层 release 级 bootstrap 区间；点旁标注两组 release 数。来源：`data/processed/rq3_type_contrasts.csv`、`figures/rq3_type_contrasts.png`。*
+
+两张主图与周曲线底表由 `python -m analysis.03_release_type_compare` 生成；周曲线点估计对窗口底表直接 `groupby(kind, week_offset).mean()` 的最大绝对差为 `8.882e-16`，森林图逐行与表 RQ3-3 一致，审计记录见 `data/processed/rq3_release_type_profiles_meta.json` 与 `data/processed/rq3_type_contrasts_meta.json`。
+
+**预设稳健性检验（R1–R5）。** 在看结果前即固定了五个替代口径，全部如实报告；主口径始终保留在最终稳健性长表 `data/processed/rq3_type_robustness.csv` 的 `main` 行中，没有被替换或改样本。R1 在类型内用样本中位数代替均值汇总（对比量相应改为 `Δ` 的中位数差，属替代估计量，不称主对比）；R2 改基线回看长度为 13/52 周并剔除事件窗，按协议 v1.3 §6 的 P3 可执行解释，有效基线分别为 `-13…-9` 的 5 桶与 `-52…-9` 的 44 桶（分母 5/44），该解释未取得 P2 书面确认；R3 从主分析的 44 个 release 中严格排除主基线周均 `<1` 的 28 个；R4 按 D4 预定义的贪心规则取日历窗口不重叠的子集（主分析中 41/44 = 93.18% 的 release 至少与另一个 16 周窗口重叠）；R5 仅在主样本上把共享分类替换为旧 `release_kind`，把 `0.11`、`0.12` 从共享规则的 minor 改判为 patch。表 RQ3-4 汇总各情景的实际 `n` 与最关键的 minor−patch 对比（R1 行为替代估计量），完整 42 行（7 情景 × 3 组 + 3 对比）及方向对照见 `data/processed/rq3_type_robustness.csv`、`data/processed/rq3_type_robustness_meta.json` 与 `figures/rq3_type_robustness.png`。
+
+<div align="center">表 RQ3-4  预设稳健性情景的实际 n 与 minor−patch 对比（95% bootstrap 区间）</div>
+
+| 情景 | n（major / minor / patch） | minor−patch 估计 [95% CI] | 说明 |
+|---|---:|---:|---|
+| main：主口径 | 44（3 / 7 / 34） | +0.427939 [+0.048297, +0.800316] | 主对比参考；minor−patch 区间位于 0 上方 |
+| R1：中位数替代均值 | 44（3 / 7 / 34） | +0.581501 [−0.097001, +1.124101] | `Δ` 中位数差（替代估计量）；跨 0 |
+| R2-13：回看 13 周 | 40（3 / 6 / 31） | +0.272769 [−0.254484, +0.739803] | 排除 4 个替代基线为 0 的 tag（0.11、0.11.1、3.0.1、3.1.2）；跨 0 |
+| R2-52：回看 52 周 | 44（3 / 7 / 34） | +0.385645 [+0.035994, +0.726763] | 无排除；区间下端接近 0 |
+| R3：排除低基线 `<1` | 16（1 / 4 / 11） | +0.394593 [−0.091660, +0.897161] | major 仅剩 1 个，相关区间不可估计；跨 0 |
+| R4：贪心非重叠子集 | 16（1 / 3 / 12） | +0.464655 [−0.113553, +1.031174] | major 仅剩 1 个，相关区间不可估计；跨 0 |
+| R5：旧 `release_kind` 分类 | 44（3 / 5 / 36） | +0.461144 [+0.005240, +0.882205] | 旧分类；区间下端接近 0 |
+
+表 RQ3-4 与完整 42 行长表显示：所有 36 个非主参考行的点估计符号均与主口径相同为正（`direction_vs_main=same`），但区间并不一致——42 行中 24 行为 `includes_zero`、12 行为 `excludes_zero_positive`、6 行为 `not_estimable`（major 单例）。涉及 major 的主对比在 main、R1、R2、R5 均宽且跨 0，在 R3、R4 因 major 仅剩 1 个 release 而 CI 为 NA；major 组内 `Δ` 的均值也明显受单个 release 影响（3 个 `Δ` 为 −1.038781、+1.594149、+3.372302，逐一剔除一个 release 后均值范围 0.277684…2.483225）。**主口径下唯一区间位于 0 上方的 minor−patch 并不稳健**：它在 R1（中位数差）、R2-13、R3、R4 的 95% CI 均跨 0，只在 R2-52 与 R5 仍勉强位于 0 上方（下端分别仅 +0.035994、+0.005240）。按协议预设的表述规则，应写为：**探索性点估计在各预设口径下方向一致为正，但区间与量级随汇总估计量、基线长度、样本子集与分类规则变化；当前样本不足以可靠区分三类发布前后缺陷 issue 上报变化的差异**。因此不能称为稳健、确认性显著或类型因果排序；区间跨 0 也不写成“无影响/无差异”。全部数值来源：`data/processed/rq3_type_robustness.csv` 与 `docs/findings.md` 的 D8 节。
+
+**解释边界与效度威胁。** 第一，本节因变量只是 `is_bug` 规则识别出的 issue 上报量，不是缺陷真值；`is_bug` 为仓库既有规则、尚未获 P2 人工标注或冻结版本确认，误判、标签覆盖变化或关键词漂移都会改变三组 `ratio` 与差值，方向不确定。RQ3 的输入是 P3 于 2026-12-18 按用户指示本地重建的真实快照，不是 P1/P2 正式交付，且不同于 RQ1 的 2026-12-22 快照；下游产物冻结于 `rq3_release_windows.csv`（SHA-256 `a8299099…`），若正式冻结输入到达，需核对哈希并重跑全部 RQ3 派生结果。第二，44 个纳入 release 中 41 个（93.18%）的事件窗口与其它 release 重叠，28 个（63.64%）的主基线周均 `<1`，主口径按协议保留它们：窗口重叠使同一个 issue 可进入多个窗口、release 不独立，release 级 bootstrap 不修复时间依赖，可能低估不确定性；低基线会放大 `ratio` 的分子与方差，可能夸大发布前后变化和组间差异，方向无法先验确定。D4 诊断表与 R3/R4 敏感性都不能消除这些威胁：R3、R4 各只剩 16 个 release 且 major 仅 1 个，minor−patch 区间均跨 0；R4 的日历窗口不交叠也不等于观测独立。第三，major 仅 3 个、minor 7 个、patch 34 个 release，major 的均值由一两个 release 主导，其宽区间或 NA 表明当前样本不足以区分类型差异；三个主对比属于同一探索性主对比族，未做多重比较校正、不计算 p 值，也不以 CI 是否跨 0 筛选或改写结论。R5 中仅两个 tag 改判就使 minor−patch 区间下端由 +0.048297 降到 +0.005240，R1 与 R2 也显示估计量和基线长度会改变区间，说明结论对口径敏感。第四，结论仅限 Flask 在该快照、该分类规则和这些局部基线下观察到的 issue 上报模式，不能推断潜在缺陷数量、发布导致缺陷或推广到其它项目；发布后上报活动还可能受用户升级、维护者集中清理积压、标签与上报渠道变化等混淆影响。具体威胁分解与缓解见 `docs/threats-to-validity.md` 第 6 节。
 
 ## 6. 讨论
 
@@ -155,6 +219,12 @@ python scripts/run_all.py
 |---|---|---|
 | 图 1 | `figures/rq1_monthly_activity.png` | RQ1 |
 | 图 2 | `figures/rq2_event_window.png` | RQ2 |
-| 图 3 | `figures/rq3_km.png` | RQ3 |
+| 图 RQ3-1 | `figures/rq3_release_type_profiles.png` | RQ3 |
+| 图 RQ3-2 | `figures/rq3_type_contrasts.png` | RQ3 |
+| 图 RQ3-3 | `figures/rq3_type_robustness.png` | RQ3 稳健性 |
+| 表 RQ3-1 样本流程来源 | `data/processed/rq3_release_windows_meta.json`、`data/processed/rq3_release_diagnostics.csv` | RQ3 |
+| 表 RQ3-2 底表 | `data/processed/rq3_release_type_summary.csv` | RQ3 |
+| 表 RQ3-3 底表 | `data/processed/rq3_type_contrasts.csv` | RQ3 |
+| 表 RQ3-4 底表 | `data/processed/rq3_type_robustness.csv` | RQ3 稳健性 |
 | 表 1 | `data/processed/dataset_summary.json` | 数据概览 |
 | 表 2 | `data/processed/link_report.json` | 关联质量 |
