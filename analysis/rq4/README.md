@@ -38,6 +38,8 @@ python -m analysis.rq4.linkage --work-dir $work --defects-file path/to/defect_is
 
 候选表保留所有证据和 SHA 验证状态。最终表对多项不同的高可信 SHA 标记歧义，且不选择 Issue 当前仍打开或重新打开后缺少新修复证据的旧候选。
 
+`candidate_status` 区分 `invalid_or_missing_sha`（未提供 SHA）、`invalid_sha_format`（提供但格式无效）、`sha_absent_from_upstream_history`（格式有效但上游历史中不存在）、`verified_upstream_commit`（已通过 Git 对象检查）以及 PR 详情缺失、未合并或外仓引用。`reason` 始终对应最终状态。最终链接在存在多个候选时按状态、证据优先级、时间和 SHA 稳定选择解释，不依赖输入行顺序。
+
 ## 修复提交 → 首次正式发布
 
 ```powershell
