@@ -4,7 +4,7 @@
 
 | 脚本 | 研究问题 | 输出 |
 |---|---|---|
-| `01_overview.py` | RQ1 上报率演化 + 变点 + 漂移诊断 + 周粒度诊断 | `rq1_monthly_activity.png`、`rq1_bug_share.png`、`rq1_changepoint_sensitivity.png`、`rq1_weekly_activity.png`、`rq1_monthly.csv`、`rq1_weekly.csv`、`rq1_changepoints.csv`、`rq1_shift_summary.csv`、`rq1_changepoints_meta.json` |
+| `01_overview.py` | RQ1 上报率演化 + 变点 + 漂移诊断 + 周粒度诊断 + 窗口稳健性 | `rq1_monthly_activity.png`、`rq1_bug_share.png`、`rq1_changepoint_sensitivity.png`、`rq1_weekly_activity.png`、`rq1_monthly.csv`、`rq1_weekly.csv`、`rq1_changepoints.csv`、`rq1_window_sensitivity.csv`、`rq1_shift_summary.csv`、`rq1_changepoints_meta.json` |
 | `02_release_event_study.py` | RQ2 发布事件窗口 | `rq2_event_window.png`、`rq2_event_windows.csv` |
 | `03_release_type_compare.py` | RQ3 发布类型异质性（D7 最终分组周曲线 + 95% CI 区间带；并绘制类型差值森林图） | `rq3_release_type_profiles.png`、`rq3_type_contrasts.png`、`rq3_release_type_profiles.csv`、`rq3_release_type_profiles_meta.json` |
 | `03_lifecycle_survival.py` | RQ3 缺陷到发布的时延（旧编号，待迁移 RQ4） | `rq3_km.png`、`rq3_survival_input.csv`、`rq3_cox_summary.csv` |
@@ -36,9 +36,11 @@ python -m analysis.01_overview
 默认分析窗口为 `2015-01` 至最后一个完整月（当前快照 2026-11），PELT 惩罚网格为
 `pen=5/10/20`、主报告值为 `10`。脚本先核对 `data/processed/issues.csv` 与根
 `MANIFEST.json` 的哈希，再生成 4 张图、月度面板、周粒度诊断表（周一 UTC 周桶）、变点 long 表、
-候选变点前后均值和审计元数据；纯函数在 `analysis/rq1_timeseries.py`，测试在
-`tests/test_rq1_timeseries.py`。`--pen` 必须在 `--penalties` 中。周粒度只作描述性诊断，
-13 周滚动的占比重采样为 13 周合计 `bugs / total`，不输入 PELT（PELT 仍用月度计数）。
+`rq1_window_sensitivity.csv`（2018-01 起点的窗口稳健性）、候选变点前后均值和审计元数据；纯函数在
+`analysis/rq1_timeseries.py`，测试在 `tests/test_rq1_timeseries.py`。`--pen` 必须在
+`--penalties` 中。周粒度只作描述性诊断，13 周滚动的占比重采样为 13 周合计 `bugs / total`，
+不输入 PELT（PELT 仍用月度计数）；窗口敏感性只比较 2015-01 与 2018-01 两个起点，
+其余设置（终点、模型、`min_size`、`pen`）不变。
 
 ## RQ3（D7）推断表的生成入口
 
