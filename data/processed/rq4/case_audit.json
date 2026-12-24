@@ -1,0 +1,193 @@
+{
+  "verified_cohort_count": 67,
+  "observation_cutoff_utc": "2026-12-15T13:27:15+00:00",
+  "scope": "automated frozen-record and Git verification; fix semantics and package upload time are not determined",
+  "cases": [
+    {
+      "category": "published",
+      "preferred_issue": 24,
+      "issue_number": 24,
+      "selection_reason": "preferred",
+      "rule_defined_defect": true,
+      "in_survival_cohort": true,
+      "issue_url": "https://github.com/pallets/flask/issues/24",
+      "issue_title": "None return values from functions fail with wrong error",
+      "pr_url": null,
+      "commit_url": "https://github.com/pallets/flask/commit/9248a7baca5bc616a60f9b63b525e872fbfddef2",
+      "tag_url": "https://github.com/pallets/flask/tree/0.2",
+      "tag_time_source": "creator_date_commit_time_proxy",
+      "evidence_type": "commit_message_closes_issue",
+      "linkage_reason": "上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。",
+      "commit_subject": "None responses fail properly now.  This fixes #24",
+      "timeline_evidence": [],
+      "lifecycle": {
+        "issue_number": "24",
+        "created_at": "2010-05-02T19:26:43+00:00",
+        "closed_at": "2010-05-03T11:07:53+00:00",
+        "fix_sha": "9248a7baca5bc616a60f9b63b525e872fbfddef2",
+        "fix_time": "2010-05-03T11:07:30+00:00",
+        "first_release": "0.2",
+        "release_time": "2010-05-11T23:30:10+00:00",
+        "time_to_fix": "0.6533217592592593",
+        "time_to_close": "0.653587962962963",
+        "time_to_release": "9.1690625",
+        "release_wait": "8.51574074074074",
+        "duration_days": "9.1690625",
+        "event_observed": "1",
+        "linkage_status": "linked",
+        "lifecycle_status": "observed_release",
+        "observation_end": "2026-12-15T13:27:15+00:00",
+        "exclusion_reason": ""
+      }
+    },
+    {
+      "category": "right_censored",
+      "preferred_issue": 6071,
+      "issue_number": 6071,
+      "selection_reason": "preferred",
+      "rule_defined_defect": true,
+      "in_survival_cohort": true,
+      "issue_url": "https://github.com/pallets/flask/issues/6071",
+      "issue_title": "Tests fail with pytest 9.1: _pytest.monkeypatch.notset removed",
+      "pr_url": "https://github.com/pallets/flask/pull/6095",
+      "commit_url": "https://github.com/pallets/flask/commit/548994ea0c61465574cbfdd636a894a692f54b94",
+      "tag_url": null,
+      "tag_time_source": "",
+      "evidence_type": "merged_pr_closes_issue",
+      "linkage_reason": "同仓库 PR #6095 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。",
+      "commit_subject": "Replace the use of private `monkeypatch` fixture API (#6095)",
+      "timeline_evidence": [
+        {
+          "event": "cross-referenced",
+          "created_at": "2026-07-14T10:21:32+00:00",
+          "commit_id": null,
+          "source_number": 6095,
+          "source_url": "https://github.com/pallets/flask/pull/6095"
+        },
+        {
+          "event": "closed",
+          "created_at": "2026-07-30T17:05:19+00:00",
+          "commit_id": null,
+          "source_number": null,
+          "source_url": null
+        }
+      ],
+      "lifecycle": {
+        "issue_number": "6071",
+        "created_at": "2026-07-02T07:37:53+00:00",
+        "closed_at": "2026-07-30T17:05:18+00:00",
+        "fix_sha": "548994ea0c61465574cbfdd636a894a692f54b94",
+        "fix_time": "2026-07-30T17:05:04+00:00",
+        "first_release": "",
+        "release_time": "",
+        "time_to_fix": "28.393877314814816",
+        "time_to_close": "28.394039351851852",
+        "time_to_release": "",
+        "release_wait": "",
+        "duration_days": "166.24261574074075",
+        "event_observed": "0",
+        "linkage_status": "linked",
+        "lifecycle_status": "right_censored_unreleased",
+        "observation_end": "2026-12-15T13:27:15+00:00",
+        "exclusion_reason": ""
+      }
+    },
+    {
+      "category": "missing_sha",
+      "preferred_issue": 33,
+      "issue_number": 33,
+      "selection_reason": "preferred",
+      "rule_defined_defect": false,
+      "in_survival_cohort": false,
+      "issue_url": "https://github.com/pallets/flask/issues/33",
+      "issue_title": "Variable Module Prefix",
+      "pr_url": null,
+      "commit_url": null,
+      "tag_url": null,
+      "tag_time_source": "",
+      "evidence_type": "",
+      "linkage_reason": "候选未提供修复 SHA，无法验证。",
+      "commit_subject": "",
+      "timeline_evidence": [
+        {
+          "event": "closed",
+          "created_at": "2011-08-07T08:54:06+00:00",
+          "commit_id": null,
+          "source_number": null,
+          "source_url": null
+        }
+      ],
+      "lifecycle": {
+        "issue_number": "33",
+        "created_at": "2010-05-06T10:24:27+00:00",
+        "closed_at": "2011-08-07T08:54:06+00:00",
+        "fix_sha": "",
+        "fix_time": "",
+        "first_release": "",
+        "release_time": "",
+        "time_to_fix": "",
+        "time_to_close": "457.93725694444447",
+        "time_to_release": "",
+        "release_wait": "",
+        "duration_days": "",
+        "event_observed": "",
+        "linkage_status": "missing_data",
+        "lifecycle_status": "excluded_missing_data",
+        "observation_end": "2026-12-15T13:27:15+00:00",
+        "exclusion_reason": "fix_linkage_data_missing"
+      }
+    },
+    {
+      "category": "published_merged_pr",
+      "preferred_issue": null,
+      "issue_number": 382,
+      "selection_reason": "smallest_eligible_issue_number",
+      "rule_defined_defect": true,
+      "in_survival_cohort": true,
+      "issue_url": "https://github.com/pallets/flask/issues/382",
+      "issue_title": "Set TRAP_BAD_REQUEST_ERRORS to True as the default when debugging is enabled",
+      "pr_url": "https://github.com/pallets/flask/pull/2348",
+      "commit_url": "https://github.com/pallets/flask/commit/9049755e3fac192d5c0cca5092a74a67e562cdc6",
+      "tag_url": "https://github.com/pallets/flask/tree/1.0",
+      "tag_time_source": "creator_date_commit_time_proxy",
+      "evidence_type": "merged_pr_closes_issue",
+      "linkage_reason": "同仓库 PR #2348 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。",
+      "commit_subject": "Merge pull request #2348 from davidism/bad-request",
+      "timeline_evidence": [
+        {
+          "event": "cross-referenced",
+          "created_at": "2017-05-30T02:11:10+00:00",
+          "commit_id": null,
+          "source_number": 2348,
+          "source_url": "https://github.com/pallets/flask/pull/2348"
+        },
+        {
+          "event": "closed",
+          "created_at": "2017-05-30T02:53:19+00:00",
+          "commit_id": null,
+          "source_number": null,
+          "source_url": null
+        }
+      ],
+      "lifecycle": {
+        "issue_number": "382",
+        "created_at": "2012-01-17T15:01:37+00:00",
+        "closed_at": "2017-05-30T02:53:19+00:00",
+        "fix_sha": "9049755e3fac192d5c0cca5092a74a67e562cdc6",
+        "fix_time": "2017-05-30T02:53:18+00:00",
+        "first_release": "1.0",
+        "release_time": "2018-04-26T19:25:54+00:00",
+        "time_to_fix": "1959.494224537037",
+        "time_to_close": "1959.4942361111111",
+        "time_to_release": "2291.1835300925927",
+        "release_wait": "331.68930555555556",
+        "duration_days": "2291.1835300925927",
+        "event_observed": "1",
+        "linkage_status": "linked",
+        "lifecycle_status": "observed_release",
+        "observation_end": "2026-12-15T13:27:15+00:00",
+        "exclusion_reason": ""
+      }
+    }
+  ]
+}
