@@ -1,0 +1,270 @@
+{
+  "table": "rq3_type_robustness_r1_median",
+  "stage": "D8 R1",
+  "status": "preset_robustness_result",
+  "exploratory_only": true,
+  "inference_status": "exploratory_not_causal",
+  "protocol_version": "v1.3",
+  "description": "RQ3 D8 R1 中位数替代均值（协议 §6 R1）：逐 release 的 Pre/Post/Δ 不变，只把类型内汇总改为样本中位数；区间仍按 kind 分层的 release 级有放回 bootstrap，每次重新计算中位数；两两差值为 Δ 中位数差（替代对比量，非主对比）。主口径均值保留，未被替换。",
+  "generated_at": "2026-12-24T04:02:34+00:00",
+  "generator": "python -m scripts.build_rq3_robustness_median",
+  "scenario": "R1_median",
+  "scenario_label": "R1：类型内样本中位数替代算术均值（同一样本与 release 级指标）",
+  "estimator": "median",
+  "classification": "shared",
+  "functions": {
+    "median_inference": "analysis.rq3_type_robustness:median_inference",
+    "build_tidy_table": "analysis.rq3_type_robustness:build_tidy_table"
+  },
+  "inputs": {
+    "release_level_metrics": {
+      "path": "data/processed/rq3_release_level_metrics.csv",
+      "sha256": "4dea2eac5a0e99606389cb9f3d3a3772aa166bec09e06186095f34a107b04e38",
+      "bytes": 6925,
+      "rows": 44,
+      "snapshot_sha256": "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068"
+    },
+    "release_level_metrics_meta": {
+      "path": "data/processed/rq3_release_level_metrics_meta.json",
+      "sha256": "1cde5b0c65f97569b25444fa61844506d03d628f682273818d7d5225e4a65e96",
+      "bytes": 6147,
+      "included_releases": 44
+    },
+    "main_mean_summary": {
+      "path": "data/processed/rq3_release_type_summary.csv",
+      "sha256": "5b8c6383fc42d124fb47c440c6531bfd218656e95603144e22b1c6e316dc2b25",
+      "bytes": 753,
+      "rows": 3,
+      "note": "D7 R2 均值主口径表；只读核对仍等于 release 级指标的组内算术均值，未被中位数替换。"
+    }
+  },
+  "source_snapshot": {
+    "input_windows_sha256": [
+      "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068"
+    ],
+    "note": "来自 D6 R1 release 级指标表；快照/对账/分类细节见 rq3_release_level_metrics_meta.json。"
+  },
+  "method": {
+    "unit": "release；n_releases 是该类型 release 数，不是周数或 issue 数",
+    "release_metrics": "逐 release 的 Pre_r/Post_r/Δ_r 保持 §4.1 主口径不变；不重新定义 ratio 或窗口",
+    "aggregation": "类型内对 release 的 Pre/Post/Δ 分别取常规样本中位数（偶数个取中间两值平均）；空组 NA",
+    "contrast": "两两 Δ 中位数差 = Median_g1(Δ) − Median_g2(Δ)，是 R1 替代对比量，不称主对比",
+    "point_estimate": "原始完整样本的组内中位数，不由 bootstrap 均值/中位数替代",
+    "interval": "每次重采样按 kind 分层、类型内有放回抽 n_g 个 release 的完整 (Pre,Post,Δ) 三元组，重新计算各组中位数与两两 Δ 中位数差；取 2.5%/97.5% 百分位（numpy.quantile method=linear）",
+    "seed_policy": "每个情景独立重新初始化 numpy.random.Generator(numpy.random.PCG64(20261216))；类型顺序 major→minor→patch，组内顺序 release_date UTC 升序、tag 升序",
+    "degenerate": {
+      "n_g=0": "不抽样；组内点估计与 CI 均 NA，ci_status=empty_group；涉及该组的差值为 NA",
+      "n_g=1": "该唯一 release 的 Pre/Post/Δ 点估计照报；组内/涉及该组的差值 CI 为 NA，ci_status=single_release，不报假窄区间",
+      "n_g>=2": "按重采样中位数的 2.5%/97.5% 百分位报告；大量相同或离散也照实报告，不宣称精确"
+    },
+    "no_p_values": "不计算 p 值、不宣称确认性显著或因果；主口径与所有预设稳健性并列、全部报告"
+  },
+  "bootstrap": {
+    "seed": 20261216,
+    "n_bootstrap": 10000,
+    "ci_level": 0.95,
+    "ci_method": "percentile",
+    "lower_quantile": 0.025,
+    "upper_quantile": 0.975,
+    "quantile_method": "linear",
+    "rng_algorithm": "PCG64",
+    "numpy_version": "2.2.5",
+    "estimator": "median",
+    "unit": "release（完整 Pre/Post/Δ 三元组）",
+    "stratification": "kind（major / minor / patch），类型内各自有放回抽 n_g 个",
+    "group_order": [
+      "major",
+      "minor",
+      "patch"
+    ],
+    "within_group_order": "release_date（UTC 升序），tag（升序）",
+    "same_resampling_for_group_and_contrast": true
+  },
+  "summary": {
+    "rows": 6,
+    "group_rows": 3,
+    "contrast_rows": 3,
+    "counts_by_kind": {
+      "major": 3,
+      "minor": 7,
+      "patch": 34
+    },
+    "n_equals_main": true,
+    "mean_vs_median": {
+      "major": {
+        "n_releases": 3,
+        "mean_reference": {
+          "pre": 1.3128668285,
+          "post": 2.6220900058,
+          "delta": 1.3092231773333334
+        },
+        "median": {
+          "pre": 1.3489208633,
+          "post": 2.6256564141,
+          "delta": 1.5941485371
+        },
+        "median_minus_mean": {
+          "pre": 0.03605403480000002,
+          "post": 0.003566408299999768,
+          "delta": 0.28492535976666655
+        },
+        "median_ci": {
+          "pre": {
+            "low": 1.031507877,
+            "high": 1.5581717452
+          },
+          "post": {
+            "low": 0.5193905817,
+            "high": 4.7212230216
+          },
+          "delta": {
+            "low": -1.0387811634,
+            "high": 3.3723021583
+          }
+        }
+      },
+      "minor": {
+        "n_releases": 7,
+        "mean_reference": {
+          "pre": 0.9282629692285714,
+          "post": 1.5817769528428571,
+          "delta": 0.6535139836285714
+        },
+        "median": {
+          "pre": 0.900090009,
+          "post": 1.6506602641,
+          "delta": 0.75
+        },
+        "median_minus_mean": {
+          "pre": -0.02817296022857141,
+          "post": 0.06888331125714298,
+          "delta": 0.09648601637142862
+        },
+        "median_ci": {
+          "pre": {
+            "low": 0.5114566285,
+            "high": 1.2004801921
+          },
+          "post": {
+            "low": 1.1241007194,
+            "high": 2.0252025203
+          },
+          "delta": {
+            "low": 0.3068739771,
+            "high": 1.1241007194
+          }
+        }
+      },
+      "patch": {
+        "n_releases": 34,
+        "mean_reference": {
+          "pre": 1.4770257511588238,
+          "post": 1.7026010696882352,
+          "delta": 0.22557531853235305
+        },
+        "median": {
+          "pre": 1.4085600554500002,
+          "post": 1.57383312605,
+          "delta": 0.1684989528
+        },
+        "median_minus_mean": {
+          "pre": -0.06846569570882366,
+          "post": -0.12876794363823518,
+          "delta": -0.05707636573235306
+        },
+        "median_ci": {
+          "pre": {
+            "low": 1.1251125113,
+            "high": 1.5407838983
+          },
+          "post": {
+            "low": 1.25,
+            "high": 1.8209083119
+          },
+          "delta": {
+            "low": 0.0,
+            "high": 0.5622188906
+          }
+        }
+      }
+    },
+    "r1_alternative_contrasts": {
+      "major-minor": {
+        "estimate": 0.8441485370999999,
+        "ci_low": -2.1628818828,
+        "ci_high": 3.0654281812,
+        "ci_status": "estimable",
+        "n_a": 3,
+        "n_b": 7,
+        "note": "R1 替代对比量：两组 Δ 中位数之差；不是主口径的 Δ 均值差"
+      },
+      "major-patch": {
+        "estimate": 1.4256495842999999,
+        "ci_low": -1.471823580539998,
+        "ci_high": 3.3723021583,
+        "ci_status": "estimable",
+        "n_a": 3,
+        "n_b": 34,
+        "note": "R1 替代对比量：两组 Δ 中位数之差；不是主口径的 Δ 均值差"
+      },
+      "minor-patch": {
+        "estimate": 0.5815010472,
+        "ci_low": -0.09700127280000004,
+        "ci_high": 1.1241007194,
+        "ci_status": "estimable",
+        "n_a": 7,
+        "n_b": 34,
+        "note": "R1 替代对比量：两组 Δ 中位数之差；不是主口径的 Δ 均值差"
+      }
+    },
+    "main_mean_reference_unchanged": true,
+    "main_retained_alongside_median": true
+  },
+  "audits": {
+    "max_abs_mean_reference_point_vs_recomputed": 4.285705124118522e-11,
+    "mean_reference_tolerance": 1e-09,
+    "max_abs_median_point_vs_numpy_median": 0.0,
+    "median_recompute_tolerance": 1e-12,
+    "n_equals_main": true,
+    "scenario_row_count": 6,
+    "scenario_order": [
+      "R1_median"
+    ]
+  },
+  "columns": {
+    "scenario": "情景标识：main（主口径参考）、R1_median、R2_baseline_13、R2_baseline_52、R3_baseline_ge_1、R4_greedy_nonoverlap、R5_legacy_kind",
+    "preset": "协议 §6 的预设编号：main / R1 / R2 / R2 / R3 / R4 / R5",
+    "scenario_label": "情景的一句话口径说明",
+    "row_type": "group（三组 Pre/Post/Δ 汇总）或 contrast（两两 Δ 差；R1 为 Δ 中位数差）",
+    "estimator": "类型内汇总估计量：mean（release 等权算术均值）或 median（样本中位数，仅 R1）",
+    "classification": "分类规则：shared（共享 classify_release）或 legacy（冻结旧 release_kind，仅 R5）",
+    "kind": "group 行的发布类型 major / minor / patch；contrast 行为空",
+    "contrast": "contrast 行的对比标签 major-minor / major-patch / minor-patch；group 行为空",
+    "kind_a": "contrast 行前者类型（被减数）；group 行为空",
+    "kind_b": "contrast 行后者类型（减数）；group 行为空",
+    "n_releases": "group 行该类型实际参与汇总的 release 数（不是周数或 issue 数）；contrast 行为空",
+    "n_a": "contrast 行 kind_a 的 release 数；group 行为空",
+    "n_b": "contrast 行 kind_b 的 release 数；group 行为空",
+    "pre": "group 行 Pre 点估计：各 release Pre_r 的类型内均值（main/R2–R5）或中位数（R1）",
+    "post": "group 行 Post 点估计：各 release Post_r 的类型内均值（main/R2–R5）或中位数（R1）",
+    "delta": "group 行 Δ 点估计：各 release Δ_r = Post_r − Pre_r 的类型内均值或中位数（R1）",
+    "pre_ci_low": "group 行 Pre 的百分位 95% CI 下端点（2.5% 分位）；退化时为空",
+    "pre_ci_high": "group 行 Pre 的百分位 95% CI 上端点（97.5% 分位）；退化时为空",
+    "post_ci_low": "group 行 Post 的百分位 95% CI 下端点；退化时为空",
+    "post_ci_high": "group 行 Post 的百分位 95% CI 上端点；退化时为空",
+    "delta_ci_low": "group 行 Δ 的百分位 95% CI 下端点；退化时为空",
+    "delta_ci_high": "group 行 Δ 的百分位 95% CI 上端点；退化时为空",
+    "delta_a": "contrast 行 kind_a 的 Δ 汇总点估计（主口径与 R2–R5 为均值；R1 为 Δ 中位数）",
+    "delta_b": "contrast 行 kind_b 的 Δ 汇总点估计（主口径与 R2–R5 为均值；R1 为 Δ 中位数）",
+    "estimate": "contrast 行点估计 = delta_a − delta_b（R1 为替代量“Δ 中位数差”，不称主对比）",
+    "ci_low": "contrast 行差值的百分位 95% CI 下端点（同一情景同一套重采样的 2.5% 分位）；退化时为空",
+    "ci_high": "contrast 行差值的百分位 95% CI 上端点（同一情景同一套重采样的 97.5% 分位）；退化时为空",
+    "ci_status": "estimable（涉及组 n 均 >=2，CI 可估计）；single_release（至少一组 n=1，点估计可算但 CI 为空）；empty_group（至少一组 n=0，点估计与 CI 均为空）",
+    "ci_level": "置信水平，固定 0.95",
+    "ci_method": "区间方法，固定 percentile（百分位法）",
+    "ci_seed": "该情景独立重新初始化的 bootstrap 种子，固定 20261216",
+    "ci_n_bootstrap": "每个情景的重采样次数，固定 10000",
+    "is_primary_design": "只有 main 行为 True（主口径设计）；所有 R1–R5 替代口径均为 False",
+    "replaces_main": "恒为 False：稳健性情景只并列呈现，不替换主口径"
+  }
+}
