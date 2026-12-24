@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
+from fractions import Fraction
 from pathlib import Path
 
 from lifelines import KaplanMeierFitter
@@ -48,6 +48,18 @@ def group_cohort(cohort, links) -> dict[str, list[tuple[float, int]]]:
     return groups
 
 
+def exact_km_median(model: KaplanMeierFitter) -> float | None:
+    """Use exact products at the 0.5 boundary to avoid a floating-point step delay."""
+    survival = Fraction(1)
+    for time, row in model.event_table.iterrows():
+        risk, observed = int(row["at_risk"]), int(row["observed"])
+        if observed:
+            survival *= Fraction(risk - observed, risk)
+            if survival <= Fraction(1, 2):
+                return float(time)
+    return None
+
+
 def analyze(groups):
     summary, models = [], {}
     durations, sources, events = [], [], []
@@ -59,8 +71,7 @@ def analyze(groups):
             time, event = zip(*data)
             model = KaplanMeierFitter(label=f"{SOURCES[source]}（n={len(data)}）").fit(time, event)
             models[source] = model
-            median = model.median_survival_time_
-            row["km_median_days"] = float(median) if math.isfinite(median) else None
+            row["km_median_days"] = exact_km_median(model)
             row["max_followup_days"] = max(time)
             for day in (90, 365):
                 if day <= max(time):

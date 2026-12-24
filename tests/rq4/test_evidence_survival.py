@@ -42,6 +42,11 @@ class EvidenceSurvivalTests(unittest.TestCase):
         self.assertEqual(test["degrees_of_freedom"], 2)
         self.assertEqual(test["sample_count"], 4)
 
+    def test_exact_half_boundary(self):
+        a, b, c = SOURCES
+        rows, _, _ = analyze({a: [(day, 1) for day in range(1, 15)], b: [], c: []})
+        self.assertEqual(rows[0]["km_median_days"], 7)
+
     def test_empty_group_and_no_events(self):
         a, b, c = SOURCES
         rows, test, _ = analyze({a: [(120, 0)], b: [], c: []})
