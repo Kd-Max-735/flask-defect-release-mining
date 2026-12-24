@@ -108,6 +108,47 @@ def _commit_refs(text: str | None) -> tuple[set[int], set[int]]:
     return closes, references
 
 
+def _candidate_reason(row: dict) -> str:
+    """Return a reason that matches the candidate's verification status."""
+    if row.get("reason"):
+        return row["reason"]
+    status = row.get("candidate_status")
+    if status == "invalid_or_missing_sha":
+        return "候选未提供修复 SHA，无法验证。"
+    if status == "invalid_sha_format":
+        return "候选 SHA 格式无效，无法验证。"
+    if status == "sha_absent_from_upstream_history":
+        return "候选 SHA 格式有效，但不在 Flask 上游完整 Git 历史中。"
+    if status == "verified_upstream_commit":
+        return "上游提交 SHA 已验证。"
+    return "候选证据未完成上游验证。"
+
+
+def _best_unselected_candidate(options: list[dict]) -> dict:
+    """Choose a deterministic explanation for an unselected candidate."""
+    status_priority = {
+        "pr_details_missing": 0,
+        "pr_details_unavailable": 1,
+        "pr_not_merged": 2,
+        "pr_targets_external_repository": 3,
+        "commit_from_external_repository": 4,
+        "invalid_or_missing_sha": 5,
+        "invalid_sha_format": 6,
+        "sha_absent_from_upstream_history": 7,
+        "verified_upstream_commit": 8,
+    }
+    return min(
+        options,
+        key=lambda row: (
+            status_priority.get(row.get("candidate_status"), 99),
+            EVIDENCE_PRIORITY.get(row.get("evidence_type"), 99),
+            row.get("evidence_time") or "",
+            row.get("fix_sha") or "",
+            row.get("pr_number") or 0,
+        ),
+    )
+
+
 def collect_candidates(
     issues: dict[int, dict],
     timelines: dict[int, list[dict]],
@@ -126,7 +167,8 @@ def collect_candidates(
         sha = _sha(sha_value)
         if number not in issue_numbers:
             return
-        exists = bool(sha and sha in commit_by_sha)
+        valid_format = bool(sha)
+        exists = bool(valid_format and sha in commit_by_sha)
         if exists and sha not in existence:
             existence[sha] = subprocess.run(
                 ["git", "cat-file", "-e", f"{sha}^{{commit}}"],
@@ -139,9 +181,14 @@ def collect_candidates(
         commit = commit_by_sha.get(sha, {}) if sha else {}
         status = detail.get("candidate_status") or (
             "verified_upstream_commit" if exists else (
-                "invalid_or_missing_sha" if not sha else "sha_absent_from_upstream_history"
+                "invalid_or_missing_sha" if not sha_value else
+                "invalid_sha_format" if not valid_format else
+                "sha_absent_from_upstream_history"
             )
         )
+        supplied_reason = detail.get("reason", "")
+        if status != "verified_upstream_commit" and evidence == "timeline_closed_commit":
+            supplied_reason = ""
         candidates.setdefault(key, {
             "issue_number": number,
             "fix_sha": sha or str(sha_value or ""),
@@ -153,9 +200,7 @@ def collect_candidates(
             ),
             "candidate_status": status,
             "evidence_time": detail.get("evidence_time", ""),
-            "reason": detail.get("reason", "") or (
-                "上游提交 SHA 已验证。" if exists else "候选 SHA 缺失、格式无效或无法在 Flask 上游完整 Git 历史中验证。"
-            ),
+            "reason": supplied_reason or _candidate_reason({"candidate_status": status}),
         })
 
     for number, events in timelines.items():
@@ -295,7 +340,7 @@ def select_links(
         elif options:
             missing = any(row["candidate_status"] != "verified_upstream_commit" for row in options)
             status = "missing_data" if missing else "unverified_candidate"
-            reason = options[0]["reason"] if missing else "只有普通引用证据，不能据此认定修复提交。"
+            reason = _candidate_reason(_best_unselected_candidate(options)) if missing else "只有普通引用证据，不能据此认定修复提交。"
         else:
             status = "unlinked"
             reason = "没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。"

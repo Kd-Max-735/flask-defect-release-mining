@@ -95,6 +95,17 @@ class LinkageTests(unittest.TestCase):
         rows = self.candidates({7: [{"event": "closed", "commit_id": "f" * 40}]})
         self.assertEqual(rows[0]["candidate_status"], "sha_absent_from_upstream_history")
         self.assertEqual(rows[0]["confidence"], "none")
+        self.assertIn("不在 Flask 上游", rows[0]["reason"])
+
+    def test_missing_sha_has_missing_reason(self):
+        rows = self.candidates({7: [{"event": "closed"}]})
+        self.assertEqual(rows[0]["candidate_status"], "invalid_or_missing_sha")
+        self.assertIn("未提供修复 SHA", rows[0]["reason"])
+
+    def test_malformed_sha_has_format_reason(self):
+        rows = self.candidates({7: [{"event": "closed", "commit_id": "not-a-sha"}]})
+        self.assertEqual(rows[0]["candidate_status"], "invalid_sha_format")
+        self.assertIn("格式无效", rows[0]["reason"])
 
     def test_duplicate_close_events_are_deduplicated(self):
         event = {"event": "closed", "commit_id": self.shas[2]}
@@ -143,6 +154,17 @@ class LinkageTests(unittest.TestCase):
         links = select_links(issue, candidates, sample_scope="exploratory_all_issues", timelines=timeline)
         self.assertEqual(candidates[0]["candidate_status"], "pr_details_missing")
         self.assertEqual(links[0]["linkage_status"], "missing_data")
+        self.assertIn("没有该 PR 详情", links[0]["reason"])
+
+    def test_missing_reason_does_not_depend_on_candidate_order(self):
+        issue = {7: {"number": 7, "state": "closed"}}
+        timelines = {7: [{"event": "closed"}, {"event": "closed", "commit_id": "not-a-sha"}]}
+        candidates = self.candidates(timelines)
+        first = select_links(issue, candidates, sample_scope="exploratory_all_issues")[0]
+        second = select_links(issue, list(reversed(candidates)), sample_scope="exploratory_all_issues")[0]
+        self.assertEqual(first["linkage_status"], "missing_data")
+        self.assertEqual(first["reason"], second["reason"])
+        self.assertIn("未提供修复 SHA", first["reason"])
 
 
 if __name__ == "__main__":
