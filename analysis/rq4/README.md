@@ -1,7 +1,3 @@
-# 课程要求实体名
-
-项目课程要求的 `qwerty` 实体已经在 `analysis/rq2/qwerty.py` 中实现，并由 RQ2 专项测试覆盖。RQ4 保持该公共课程实体不变，避免在生命周期模块中复制同名类。可以从仓库根目录运行 `python -m unittest tests.rq2.test_qwerty tests.rq2.test_validation -q` 检查。
-
 # RQ4 数据采集与质量检查
 
 在仓库根目录运行。使用 `requirements-dev.txt`，工作目录使用单独的本地目录。认证沿用已设置的 `GITHUB_TOKEN` 或仓库本地 `.env`。匿名 API 额度适合验证少量数据。

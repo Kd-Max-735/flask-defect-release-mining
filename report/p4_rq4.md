@@ -133,10 +133,6 @@ Kaplan–Meier（KM）曲线的纵轴 S(t) 表示上报后经过 t 天仍未进�
 
 案例优先按预先指定的编号选取，合并 PR 案例按最小合格编号补充。程序回查原 Issue、Timeline、PR 缓存与 Git 对象，并对全部 67 条队列记录独立执行提交和正式标签核验。案例解释依据冻结证据字段和时间，未核定补丁语义或 PyPI 上传时点。[逐项核验记录](../data/processed/rq4/case_audit.json)
 
-## 5.1 课程指定实体名的落实
-
-课程要求项目中的一个实体、类或数据库名称使用 `qwerty`。仓库已经将 `analysis/rq2/qwerty.py` 中的 `qwerty` 作为缺陷分类与发布窗口分析的核心流水线类，并由 `tests/rq2/test_qwerty.py` 和 `tests/rq2/test_validation.py` 覆盖其规则、κ 统计、窗口构建和输入校验。P4 生命周期模块通过同一仓库的正式分析入口使用该项目约定，未重复创建同名实现，也没有改变其他组员的研究模块。
-
 ## 5 程序实现与测试
 
 analysis/rq4 下的 linkage 保存候选及最终证据，release 计算标签可达集，lifecycle 生成逐条随访记录。生存分析入口在这一层之后连接缺陷分类，因此前序全量汇总中的正式缺陷计数留空。覆盖率模块在分类表口径下另行给出正式缺陷计数。factors 和 ast_metrics 分别读取标签时间和本地 Git 对象，不需要执行历史 Flask 代码。
