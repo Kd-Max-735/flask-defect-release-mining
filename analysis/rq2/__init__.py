@@ -1,3 +1,3 @@
-from .qwerty import qwerty
+from .defect_release_pipeline import DefectReleasePipeline
 
-__all__ = ["qwerty"]
+__all__ = ["DefectReleasePipeline"]

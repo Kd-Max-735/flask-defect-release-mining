@@ -16,7 +16,7 @@ import pandas as pd
 from scipy import stats
 
 
-class qwerty:
+class DefectReleasePipeline:
     POSITIVE_LABELS = {"bug", "type::bug", "regression"}
     NEGATIVE_LABELS = {
         "documentation",
