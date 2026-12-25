@@ -9,11 +9,11 @@ from docx.oxml.ns import qn
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from analysis.rq2 import qwerty
+from analysis.rq2 import DefectReleasePipeline
 
 
 def main() -> None:
-    pipeline = qwerty(ROOT)
+    pipeline = DefectReleasePipeline(ROOT)
     required = [
         pipeline.raw / "issues_2024_2025.json",
         pipeline.raw / "releases_2024_2025.json",
@@ -55,7 +55,7 @@ def main() -> None:
     assert len(report.inline_shapes) == 4
     assert len(report.tables) >= 7
     text = "\n".join(p.text for p in report.paragraphs)
-    for phrase in ("需求分析", "系统设计", "系统实现", "测试", "实验结果与分析", "Cohen’s κ", "qwerty"):
+    for phrase in ("需求分析", "系统设计", "系统实现", "测试", "实验结果与分析", "Cohen’s κ", "DefectReleasePipeline"):
         assert phrase in text, phrase
     normal = report.styles["Normal"]
     assert normal.font.size.pt == 12

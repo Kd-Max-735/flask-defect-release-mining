@@ -10,7 +10,7 @@ from scipy import stats
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from analysis.rq2 import qwerty
+from analysis.rq2 import DefectReleasePipeline
 
 
 def save_json(path: Path, value: dict) -> None:
@@ -25,7 +25,7 @@ def bootstrap_kappa(first: pd.Series, second: pd.Series) -> tuple[float, float]:
     values = []
     for _ in range(5000):
         index = rng.integers(0, len(a), len(a))
-        value = qwerty.cohen_kappa(a[index], b[index])["kappa"]
+        value = DefectReleasePipeline.cohen_kappa(a[index], b[index])["kappa"]
         if np.isfinite(value):
             values.append(value)
     return tuple(np.percentile(values, [2.5, 97.5]))
@@ -127,7 +127,7 @@ def make_figures(
 
 
 def main() -> None:
-    pipeline = qwerty(ROOT)
+    pipeline = DefectReleasePipeline(ROOT)
     raw_issues = pipeline.read_json(pipeline.raw / "issues_2024_2025.json")
     issues = pd.DataFrame(raw_issues)
     issues["defect"] = [pipeline.rule_label(issue) for issue in raw_issues]

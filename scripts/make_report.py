@@ -12,7 +12,7 @@ from docx.shared import Cm, Pt, RGBColor
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from analysis.rq2 import qwerty
+from analysis.rq2 import DefectReleasePipeline
 
 
 def load(path: Path) -> dict:
@@ -171,7 +171,7 @@ def add_toc(document: Document) -> None:
 
 
 def main() -> None:
-    pipeline = qwerty(ROOT)
+    pipeline = DefectReleasePipeline(ROOT)
     tables = pipeline.processed
     summary = load(tables / "summary.json")
     kappa = load(tables / "cohen_kappa.json")
@@ -258,13 +258,13 @@ def main() -> None:
         ["F6", "报告与复现", "生成图表、统计表、Word 报告并通过自动校验"],
     ])
     document.add_heading("2.3 非功能需求", level=2)
-    paragraph(document, "可复现性要求固定随机种子、保留缓存并记录 API 查询；可维护性要求采集、标注、分析和报告分脚本组织；可靠性要求对分页、重复 IID、非法标签、空样本和窗口边界进行测试；课程约束要求核心实体类命名为 qwerty。")
+    paragraph(document, "可复现性要求固定随机种子、保留缓存并记录 API 查询；可维护性要求采集、标注、分析和报告分脚本组织；可靠性要求对分页、重复 IID、非法标签、空样本和窗口边界进行测试；核心实体类统一命名为 DefectReleasePipeline。")
     document.add_heading("2.4 可行性分析", level=2)
     paragraph(document, "GitLab API 提供公开议题和版本数据；pandas、NumPy、SciPy、Matplotlib 与 python-docx 均为开源或自由使用工具。项目规模约一千条议题，能够在本地完成。GitHub 未认证接口额度不是必要条件，因此改用 GitLab 不会降低研究问题的有效性。")
 
     document.add_heading("3 研究设计与系统设计", level=1)
     document.add_heading("3.1 总体设计", level=2)
-    paragraph(document, "系统采用“公开 API—原始缓存—标注样本—独立标注—仲裁金标准—规则评价—发布配对窗口—统计与图表—Word 报告”的单向流水线。核心类 qwerty 封装请求、规则、事件构建和统计函数，脚本只负责编排，避免数据获取与结果解释耦合。")
+    paragraph(document, "系统采用“公开 API—原始缓存—标注样本—独立标注—仲裁金标准—规则评价—发布配对窗口—统计与图表—Word 报告”的单向流水线。核心类 DefectReleasePipeline 封装请求、规则、事件构建和统计函数，脚本只负责编排，避免数据获取与结果解释耦合。")
     document.add_heading("3.2 数据采集与筛选", level=2)
     paragraph(document, f"研究区间为 2024-01-01 至 2025-12-31。API 查询初始命中 1,059 条记录，按公开性、issue_type=ISSUE 与研究期筛选后得到 {summary['issue_count']} 条 issue；获得 {summary['release_count']} 条 release，其中 {stable_count} 条为符合 vX.Y.Z 形式的稳定版本。数据来源为 {provenance['api']}，缓存检索时间为 {provenance['retrieved_at']}。")
     document.add_heading("3.3 缺陷判定规则", level=2)
@@ -289,7 +289,7 @@ def main() -> None:
 
     document.add_heading("4 系统实现", level=1)
     document.add_heading("4.1 实现环境与课程约束", level=2)
-    paragraph(document, "实现语言为 Python 3.11，主要依赖 pandas、NumPy、SciPy、Matplotlib 和 python-docx，网络访问使用标准库 urllib。核心流水线类命名为 qwerty，满足课程对实体命名的约束。所有脚本位于 scripts，核心逻辑位于 analysis/rq2，测试位于 tests/rq2。")
+    paragraph(document, "实现语言为 Python 3.11，主要依赖 pandas、NumPy、SciPy、Matplotlib 和 python-docx，网络访问使用标准库 urllib。核心流水线类命名为 DefectReleasePipeline，体现采集、分析与报告编排之间的职责边界。所有脚本位于 scripts，核心逻辑位于 analysis/rq2，测试位于 tests/rq2。")
     document.add_heading("4.2 采集与缓存实现", level=2)
     paragraph(document, "采集器对 GitLab 分页参数统一设置 per_page=100，并依据 X-Next-Page 请求后续页面。实现中将响应头转换为小写键，避免 HTTP 大小写差异造成只采集第一页。原始缓存只保留研究所需字段，provenance.json 记录项目、接口、时间范围、检索时间和筛选条件。")
     document.add_heading("4.3 标注与仲裁实现", level=2)
@@ -389,7 +389,7 @@ def main() -> None:
     document.add_heading("附录 B 交付文件与复现说明", level=1)
     caption(document, "表 B-1 主要交付物")
     table(document, ["路径", "内容"], [
-        ["analysis/rq2/qwerty.py", "采集、规则、κ、窗口与统计核心类"],
+        ["analysis/rq2/defect_release_pipeline.py", "采集、规则、κ、窗口与统计核心类"],
         ["scripts/", "采集、抽样、合并、分析、报告和验证脚本"],
         ["data/rq2/raw/", "裁剪后的公开原始数据缓存与 provenance"],
         ["data/annotations/rq2/", "规范、样本、A/B 原始标注、分歧、仲裁与金标准"],
