@@ -4,11 +4,11 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from analysis.rq2 import qwerty
+from analysis.rq2 import DefectReleasePipeline
 
 
 def main() -> None:
-    pipeline = qwerty(ROOT)
+    pipeline = DefectReleasePipeline(ROOT)
     pipeline.collect()
     issues = pipeline.read_json(pipeline.raw / "issues_2024_2025.json")
     releases = pipeline.read_json(pipeline.raw / "releases_2024_2025.json")
