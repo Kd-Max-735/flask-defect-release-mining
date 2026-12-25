@@ -7,11 +7,11 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from analysis.rq2 import qwerty
+from analysis.rq2 import DefectReleasePipeline
 
 
 def main() -> None:
-    pipeline = qwerty(ROOT)
+    pipeline = DefectReleasePipeline(ROOT)
     sample = pd.read_csv(pipeline.annotations / "annotation_sample.csv")
     for name in ("a", "b"):
         parts = [

@@ -8,7 +8,7 @@ python -m pip install -r requirements.txt
 
 ## 目录位置
 
-- `analysis/rq2/qwerty.py`：核心流水线类 `qwerty`。
+- `analysis/rq2/defect_release_pipeline.py`：核心流水线类 `DefectReleasePipeline`。
 - `scripts/`：RQ2 采集、抽样、合并、分析、报告和验证脚本。
 - `data/rq2/raw/`：裁剪后的 GitLab 公开 API 缓存与 `provenance.json`；按仓库 CI 规则不放入顶层 `data/raw/`。
 - `data/annotations/rq2/`：标注规范、样本、A/B 原始标注、分歧、仲裁与金标准。
@@ -36,4 +36,4 @@ python -m unittest discover -s tests/rq2 -v
 python scripts/verify_outputs.py
 ```
 
-说明：`qwerty` 是课程要求指定的核心流水线类名。采集不需要令牌；网络不可用时可直接使用随仓库提交的缓存复现分析。
+说明：`DefectReleasePipeline` 是核心流水线类名。采集不需要令牌；网络不可用时可直接使用随仓库提交的缓存复现分析。
