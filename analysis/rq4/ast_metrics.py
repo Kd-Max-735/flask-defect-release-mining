@@ -259,7 +259,11 @@ def main() -> int:
         fig.savefig(figure_dir / "survival_groups.png", dpi=300)
         plt.close(fig)
     summary_path = args.output.with_name("ast_group_summary.json")
-    summary_path.write_text(json.dumps(group_stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    summary_path.write_text(
+        json.dumps(group_stats, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     print(json.dumps({"analyzed_fixes": len(rows), "output": str(args.output)}, ensure_ascii=False))
     return 0
 

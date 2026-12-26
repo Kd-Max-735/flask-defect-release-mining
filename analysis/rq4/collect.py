@@ -33,7 +33,7 @@ def now() -> str:
 def write_text(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(
-        mode="w", dir=path.parent, encoding="utf-8", delete=False
+        mode="w", dir=path.parent, encoding="utf-8", newline="\n", delete=False
     ) as handle:
         temp = Path(handle.name)
         try:

@@ -240,7 +240,9 @@ def main() -> int:
     }
     args.meta_output.parent.mkdir(parents=True, exist_ok=True)
     args.meta_output.write_text(
-        json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
 
     print(f"原始标签 {summary['raw_tag_count']} 个，正式标签 {summary['formal_tag_count']} 条")

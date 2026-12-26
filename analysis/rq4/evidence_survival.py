@@ -145,7 +145,9 @@ def main() -> int:
     args.figure_dir.mkdir(parents=True, exist_ok=True)
     write_table(args.output_dir / "evidence_survival.csv", summary, FIELDS)
     (args.output_dir / "evidence_logrank.json").write_text(
-        json.dumps(test, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
+        json.dumps(test, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     save_figure(models, args.figure_dir / "evidence_survival.png")
     return 0
