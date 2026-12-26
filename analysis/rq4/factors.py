@@ -132,7 +132,9 @@ def run(cohort_path: Path, issues_path: Path, tags_path: Path, output_dir: Path,
             results["reason"] = str(error)
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "factor_summary.json").write_text(
-        json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(results, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     pd.DataFrame(results["effects"]).to_csv(output_dir / "factor_effects.csv", index=False)
 
@@ -159,7 +161,9 @@ def run(cohort_path: Path, issues_path: Path, tags_path: Path, output_dir: Path,
             results["high_confidence_sensitivity"]["status"] = "unreliable_fit"
             results["high_confidence_sensitivity"]["reason"] = str(error)
     (output_dir / "factor_summary.json").write_text(
-        json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(results, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     pd.DataFrame(results["effects"]).to_csv(output_dir / "factor_effects.csv", index=False)
     return results

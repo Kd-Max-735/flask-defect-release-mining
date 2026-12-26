@@ -187,7 +187,9 @@ def main() -> int:
         "sample_mappings": [row for row in mappings if row["release_status"] == "published"][:5],
     }
     (output / "release_mapping_summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0

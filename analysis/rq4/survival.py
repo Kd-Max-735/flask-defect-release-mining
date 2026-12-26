@@ -132,7 +132,9 @@ def run(
     output_dir.mkdir(parents=True, exist_ok=True)
     cohort.to_csv(output_dir / "survival_cohort.csv", index=False, encoding="utf-8-sig")
     (output_dir / "survival_summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     save_figures(cohort, figure_dir)
     with (output_dir / "survival_summary.csv").open("w", newline="", encoding="utf-8-sig") as handle:

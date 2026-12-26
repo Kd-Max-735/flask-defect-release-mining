@@ -178,7 +178,9 @@ def main() -> int:
     result = run(args.work_dir, args.issues, args.input_dir)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "case_audit.json").write_text(
-        json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
+        json.dumps(result, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     return 0
 
