@@ -3,14 +3,13 @@
 > Temporal Patterns of Defect Reporting and Release in Flask:
 > Mining Local Git History and GitHub Issues
 
-**课程**：开源软件基础 · 小组大作业 &nbsp;|&nbsp; **组员**：4 人  
-**当前状态**：RQ1–RQ4 的分析代码、派生表、图表与可复现主链已补齐；**最终整合报告与答辩材料仍待完成**（主报告保留 RQ1/RQ3 正文，其余章节尚未整合）。
+本项目包含 RQ1–RQ4 的数据分析代码、派生表、图表与可复现入口。
 
 ---
 
 ## 1. 研究问题
 
-本项目以 `pallets/flask` 为对象，研究缺陷上报与版本发布的时间关系。现行口径是四个研究问题，四名成员分别负责一个：
+本项目以 `pallets/flask` 为对象，研究缺陷上报与版本发布的时间关系。现行口径包括四个研究问题：
 
 | 编号 | 研究问题 | 方法 | 现行交付 |
 |---|---|---|---|
@@ -19,7 +18,7 @@
 | **RQ3** | patch/minor/major 三类发布的发布前后变化是否不同？ | 同一窗口底表、三组 Pre/Post/Δ、分层 bootstrap、R1–R5 | `analysis/03_release_type_compare.py`、`report/main.md` §5.3 |
 | **RQ4** | 缺陷从上报到进入首个正式版本要多久？受何影响？ | 修复证据核验、Git 可达性、KM/Cox、AST、覆盖率与案例 | `analysis/04_lifecycle_survival.py`、`report/p4_rq4.md` |
 
-**重要说明**：原 P2 的 GitLab Runner 数据、120 条标注、Word 报告及其代码已于 2026-12-26 移除。它们不是 Flask 的证据，不能用于任何 RQ。现行 RQ2 已改在 Flask 冻结数据上重建；缺陷分类仍是共享 `is_bug` 规则，**没有完成 Flask 双人独立人工标注和人工 κ**，详见第 4 节。
+**口径说明**：GitLab Runner 的旧数据、120 条标注、Word 报告及其代码已于 2026-12-26 移除，不能用于任何 Flask 研究问题。现行 RQ2 使用 Flask 冻结数据；缺陷分类仍是共享 `is_bug` 规则，**没有完成 Flask 双人独立人工标注和人工 κ**，详见第 4 节。
 
 ## 2. 数据版本与口径
 
@@ -47,8 +46,8 @@
 ```
 .
 ├── README.md
-├── MANIFEST.json                    # 公开冻结清单（P1 快照）
-├── docs/                            # 方法、字段、局限、贡献、RQ2/RQ3/RQ4 说明
+├── MANIFEST.json                    # 公开冻结清单
+├── docs/                            # 方法、字段、局限与 RQ2/RQ3/RQ4 说明
 ├── scripts/                         # 采集、建表、共享发布清单、RQ3 构建器、校验与 run_all
 ├── analysis/
 │   ├── 01_overview.py               # RQ1 入口；仅依赖 tracked issues + MANIFEST
@@ -61,7 +60,7 @@
 │   └── rq4/                         # RQ4 采集/关联/发布/生命周期/覆盖率/因素/审计
 ├── data/processed/                  # 当前 RQ1–RQ4 小表（入库）
 ├── figures/                         # RQ1–RQ4 报告用图（入库）
-├── report/                          # 中间稿（待整合）与 RQ4 独立报告
+├── report/                          # 研究文档
 └── tests/                           # 281 项单元/集成测试（2026-12-26 实跑通过）
 ```
 
@@ -128,23 +127,16 @@ python -m scripts.validate --strict
 
 这些限制是研究结论的边界，不是待删除的 TODO；报告中不得将其改写为因果结论。
 
-## 6. 分工与贡献
-
-现行实际分工见 `docs/contributions.md`：P1 负责 RQ1、数据冻结与复现工程；P2 负责 RQ2 总体事件研究与规则诊断；P3 负责 RQ3 发布类型异质性；P4 负责 RQ4 生命周期。每人贡献按已合入提交/PR 记录，不按旧提案的三问分工改写历史。
-
-**未完成事项**：本仓库当前没有答辩 slides；`report/main.md` 仍是待整合中间稿（摘要/引言/相关工作/方法/数据概览/RQ2 章节/讨论/效度威胁/结论/AI 声明/参考文献等尚需补写，RQ4 尚未并入），本阶段按用户要求不完成最终整合报告。
-
-## 7. 协作、数据纪律与许可
+## 6. 数据纪律与许可
 
 - 禁止直接提交 `.env`、`data/raw/`、`data/interim/` 或原始 issue 正文；派生表只保留结构化字段。
-- 原 P2 的 `data/rq2/raw`、`data/processed/rq2`、`data/annotations/rq2` 已删除，避免错误项目内容继续入库或造成隐私/许可问题。
+- 旧的 GitLab Runner 原始缓存、标注及处理结果已删除，避免无关项目内容继续入库或造成隐私/许可问题。
 - 代码 MIT；派生数据与报告 CC BY 4.0；上游 Flask BSD-3-Clause；只使用公开元数据，不对个人贡献者做负面排名。
-- 协作流程见 `docs/team-workflow.md`；旧的三问提案保留为历史文档，研究问题与交付以本 README、`docs/methodology.md` 与 `analysis/README.md` 为准。
 
-## 8. 已知限制
+## 7. 已知限制
 
 详见 `docs/threats-to-validity.md`。摘要：issue ≠ 缺陷且规则未经人工验证；发布窗口大量重叠（41/44）与低基线（28/44）；发布样本少且类型极不均衡；RQ4 关联覆盖率低且缺失非随机；GitHub 历史快照重采不能复原；标签/关键词稳定性和早期数据可比性有限。所有结论定位为**探索性描述**。
 
-## 9. 引用
+## 8. 引用
 
 见 `CITATION.cff`。
