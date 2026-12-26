@@ -30,7 +30,7 @@ python -m analysis.rq4.linkage --work-dir $work
 python -m analysis.rq4.linkage --work-dir $work --fetch-pr-details
 ```
 
-只补采被引用 PR 的状态、合并 SHA、目标仓库和从 PR 正文解析出的关闭 Issue 编号，不保存正文或用户信息。分析输出写入 `data/processed/rq4/`。缺少 P2 正式缺陷编号时，范围为探索性全体非 PR Issue；接入正式缺陷编号时使用 JSON 数组运行：
+只补采被引用 PR 的状态、合并 SHA、目标仓库和从 PR 正文解析出的关闭 Issue 编号，不保存正文或用户信息。分析输出写入 `data/processed/rq4/`。人工确认的 Flask 缺陷编号清单尚未提供，因此范围为探索性全体非 PR Issue；接入经确认的缺陷编号时使用 JSON 数组运行：
 
 ```powershell
 python -m analysis.rq4.linkage --work-dir $work --defects-file path/to/defect_issue_numbers.json
@@ -58,7 +58,7 @@ python -m analysis.rq4.release --work-dir $work
 python -m analysis.rq4.lifecycle --work-dir $work
 ```
 
-生命周期结果写入 `data/processed/rq4/lifecycle.csv`，筛选和观察截止统计写入 `lifecycle_summary.json`，样本流程计数写入 `linkage_summary.csv`。截止时间从 Issue、Git 和 Timeline 完整快照时间取最早值。本层保留全部非 PR Issue，缺陷筛选在生存分析入口按 P2 分类进行。
+生命周期结果写入 `data/processed/rq4/lifecycle.csv`，筛选和观察截止统计写入 `lifecycle_summary.json`，样本流程计数写入 `linkage_summary.csv`。截止时间从 Issue、Git 和 Timeline 完整快照时间取最早值。本层保留全部非 PR Issue，缺陷筛选在生存分析入口按共享 `is_bug` 规则进行；这一规则未经人工验证，不是原 P2 的错误项目分类。
 
 ## 从冻结快照复现 RQ4
 

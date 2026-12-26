@@ -3,159 +3,148 @@
 > Temporal Patterns of Defect Reporting and Release in Flask:
 > Mining Local Git History and GitHub Issues
 
-**课程**：开源软件基础 · 小组大作业 &nbsp;|&nbsp; **组员**：4 人 &nbsp;|&nbsp; **状态**：进行中（W0 脚手架）
+**课程**：开源软件基础 · 小组大作业 &nbsp;|&nbsp; **组员**：4 人  
+**当前状态**：RQ1–RQ4 的分析代码、派生表、图表与可复现主链已补齐；**最终整合报告与答辩材料仍待完成**（主报告保留 RQ1/RQ3 正文，其余章节尚未整合）。
 
 ---
 
-## 1. 我们在研究什么
+## 1. 研究问题
 
-Flask 是一个维护了 15 年以上、模型成熟的中小型开源项目。我们想知道：**它的缺陷上报和版本发布在时间上到底是什么关系**——是"发布引出缺陷"，还是"缺陷节奏被维护者带宽支配"？
+本项目以 `pallets/flask` 为对象，研究缺陷上报与版本发布的时间关系。现行口径是四个研究问题，四名成员分别负责一个：
 
-围绕这一主题，项目设置四个研究问题，四名成员各负责一个问题的分析、图表与报告章节，并通过共享数据口径和交叉复核保证结论可比较。
+| 编号 | 研究问题 | 方法 | 现行交付 |
+|---|---|---|---|
+| **RQ1** | 缺陷上报量随时间如何变化？是否有结构拐点？ | 月度计数、周粒度诊断、PELT 惩罚敏感性、2018 起窗口复核 | `analysis/01_overview.py`、`report/main.md` §5.1 |
+| **RQ2** | 正式发布前后总体缺陷上报是否变化？ | release 级局部基线事件研究、bootstrap、稳健性、负向时间安慰剂 | `analysis/02_release_event_study.py`、`docs/rq2-runbook.md` |
+| **RQ3** | patch/minor/major 三类发布的发布前后变化是否不同？ | 同一窗口底表、三组 Pre/Post/Δ、分层 bootstrap、R1–R5 | `analysis/03_release_type_compare.py`、`report/main.md` §5.3 |
+| **RQ4** | 缺陷从上报到进入首个正式版本要多久？受何影响？ | 修复证据核验、Git 可达性、KM/Cox、AST、覆盖率与案例 | `analysis/04_lifecycle_survival.py`、`report/p4_rq4.md` |
 
-四个研究问题：
+**重要说明**：原 P2 的 GitLab Runner 数据、120 条标注、Word 报告及其代码已于 2026-12-26 移除。它们不是 Flask 的证据，不能用于任何 RQ。现行 RQ2 已改在 Flask 冻结数据上重建；缺陷分类仍是共享 `is_bug` 规则，**没有完成 Flask 双人独立人工标注和人工 κ**，详见第 4 节。
 
-| 编号 | 研究问题 | 核心方法 | 主要产出 | 负责人 |
-|---|---|---|---|---|
-| **RQ1** | 缺陷上报率随时间如何演化？是否存在结构性拐点？ | 周/月粒度时间序列、变点检测（PELT）、上报行为漂移校正 | 时间序列图 + 拐点清单 | P1 |
-| **RQ2** | 发布事件前后，缺陷上报量是否存在系统性变化？ | 事件研究（±8 周窗口）、活跃度归一化、安慰剂/稳健性检验 | 事件窗口图 + 总体效应表 | P2 |
-| **RQ3** | patch、minor、major 三类发布对缺陷上报的影响是否不同？ | 按发布类型分层的事件研究、组间差异比较、置信区间估计 | 分组事件图 + 类型对比表 | P3 |
-| **RQ4** | 一条缺陷从被上报到"进入某个正式版本"要多久？受什么因素影响？ | issue → 修复提交 → 首个包含它的 tag 映射；Kaplan–Meier / Cox | 生存曲线 + 影响因素表 | P4 |
+## 2. 数据版本与口径
 
-RQ4 是本项目的方法论支点：只有把 **Git 本地历史**（tag、提交图）和 **GitHub Issue** 两边接起来，才能把"缺陷"和"发布"放进同一个时间轴。`git tag --contains` 是这个连接的技术核心。
+| 用途 | 版本/文件 | 说明 |
+|---|---|---|
+| RQ1、RQ2、RQ3 | `MANIFEST.json`：2026-12-22T08:19:31Z | 2,783 个 issue、2,875 个 PR，`issues.csv` 5,658 行；RQ1/RQ2 直接读它，RQ3 主链已于 2026-12-26 在该快照重跑，数值与原 12-18 版一致 |
+| 共享发布清单 | `data/processed/rq3_release_inventory.csv` | 69 个原始标签 → 60 个正式发布；2015 起 44 个纳入 RQ2/RQ3（major 3 / minor 7 / patch 34）；类型由 `analysis/release_types.py` 共享判定 |
+| RQ2/RQ3 周窗口 | `data/processed/rq2_event_windows.csv` | 44 release × 16 个 UTC 半开周桶；基线 `-26…-9` 共 18 桶，事件窗 `-8…+7`；`rq3_release_windows.csv` 与它的缺陷计数逐行一致 |
+| RQ4 | 2026-12-15 的修复/Timeline 快照 + 2026-12-22 的规则缺陷表 | 观察截止取 2026-12-15T13:27:15Z；698 条规则缺陷中 67 条入组（64 发布、3 右删失），其余为证据不足/未确认修复，不能当删失 |
 
-## 2. 数据来源与口径
+时间统一为 UTC；正式版本只取 `x.y` / `x.y.z` 标签，锚点为 `creator_date`（annotated 取 tagger 时间，lightweight 取目标提交时间）。完整定义见 `docs/methodology.md`、`docs/data-dictionary.md`。
 
-| 项 | 取值 |
-|---|---|
-| 上游仓库 | `pallets/flask`（GitHub） |
-| Issue 数据 | GitHub REST API：`/issues`（含 PR，需过滤）、`/issues/{n}/timeline` |
-| Git 数据 | 本地完整 clone；tag 列表、提交清单、提交可达集 |
-| 发布时间口径 | 正式版本 tag（`x.y` / `x.y.z`，排除 `rc`/`dev`/`b`），取 **tag 创建时间** |
-| 时区 | 全部归一化为 **UTC** |
-| 快照 | 采集日期与 clone HEAD 写入 `data/raw/MANIFEST.json`；可公开的冻结副本写入仓库根 `MANIFEST.json` |
+### 缺陷判定
 
-**可复现性约定**：`data/raw/` 不入库（体积大、且 GitHub 用户内容的再分发存在许可灰区），入库的是**采集脚本 + 派生小表**。任何人 `git clone` 后按第 5 节跑一遍，应得到相同的图。
+`is_bug` 是共享规则：有标签时用 `is_bug_label`（`bug`、`type: bug`、`defect`、`regression` 等），无标签时退回标题关键词。2026-12-26 新增可复现的规则诊断：
 
-## 3. 仓库结构
+- 2,783 条 issue 中 378 条至少有一个标签（覆盖 13.58%）；
+- 在有标签子集上，标签与标题关键词的 acc=0.7831、precision=0.2444、recall=0.6111、F1=0.3492、κ=0.2467；
+- 这里标签只是仓库参照，**不是人工金标准**，该 κ 也不是标注者间信度；未标注 issue 没有人工复核。
+
+详见 `docs/rq2-runbook.md`、`data/processed/rq2_rule_diagnostic.json`。所有“缺陷”结论都应理解为“规则识别出的缺陷 issue”，不能当作缺陷真值。
+
+## 3. 目录与主要交付
 
 ```
 .
-├── README.md                  # 本文件：研究问题、复现步骤、分工
-├── docs/
-│   ├── proposal.md            # 选题提案（给老师看的版本）
-│   ├── methodology.md         # 数据口径、指标定义、分析方法
-│   ├── data-dictionary.md     # 每张表的字段说明（改字段必须同步这里）
-│   ├── threats-to-validity.md # 效度威胁与缓解措施
-│   ├── contributions.md       # 分工与贡献记录
-│   └── meetings/              # 每周会议记录
-├── data/
-│   ├── raw/                   # 采集原始数据（git-ignored，脚本可重建）
-│   ├── interim/               # 中间结果（git-ignored）
-│   └── processed/             # 派生小表（入库，供分析与复核）
-├── scripts/                   # 数据管线：采集 → 关联 → 建表 → 校验
-├── analysis/                  # 分析脚本（RQ1/RQ2/RQ3/RQ4），输出到 figures/
-├── figures/                   # 报告用图（入库）
-├── report/                    # 报告正文
-└── .github/                   # Issue/PR 模板、CI、CODEOWNERS
+├── README.md
+├── MANIFEST.json                    # 公开冻结清单（P1 快照）
+├── docs/                            # 方法、字段、局限、贡献、RQ2/RQ3/RQ4 说明
+├── scripts/                         # 采集、建表、共享发布清单、RQ3 构建器、校验与 run_all
+├── analysis/
+│   ├── 01_overview.py               # RQ1 入口；仅依赖 tracked issues + MANIFEST
+│   ├── 02_release_event_study.py    # RQ2 总体事件研究
+│   ├── rq2_event_study.py           # RQ2 纯函数（窗口/指标/bootstrap）
+│   ├── rq2_defect_audit.py          # 规则 vs 标签诊断
+│   ├── 03_release_type_compare.py   # RQ3 主图
+│   ├── 03_rq3_type_robustness.py    # RQ3 稳健性图
+│   ├── 04_lifecycle_survival.py     # RQ4 KM 入口
+│   └── rq4/                         # RQ4 采集/关联/发布/生命周期/覆盖率/因素/审计
+├── data/processed/                  # 当前 RQ1–RQ4 小表（入库）
+├── figures/                         # RQ1–RQ4 报告用图（入库）
+├── report/                          # 中间稿（待整合）与 RQ4 独立报告
+└── tests/                           # 281 项单元/集成测试（2026-12-26 实跑通过）
 ```
 
-## 4. 快速开始
+旧 `issue_lifecycle.csv`、`issue_fix_release.csv`、`link_report.json` 与旧 `rq3_survival_*`/`rq3_cox_*` 不再是现行交付；现行 RQ4 表在 `data/processed/rq4/`。
 
-需要 Python 3.10+ 与 Git。
+## 4. 快速开始与复现
 
-```bash
+需要 Python 3.10+ 与 Git。建议在仓库根目录：
+
+```powershell
 python -m venv .venv
-# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-
-cp .env.example .env        # 填入 GITHUB_TOKEN（只读 public_repo 即可）
+.venv\Scripts\activate                 # macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+# 如需跑完整测试与 lint：
+python -m pip install -r requirements-dev.txt
 ```
 
-在 GitHub → Settings → Developer settings → Personal access tokens 生成 classic token，勾选 `public_repo` 即可；不要提交 `.env`。
+### 一键重放当前冻结主链（不需要网络）
 
-## 5. 复现流程
-
-```bash
-python scripts/run_all.py            # 全流程：采集 → Git 抽取 → 关联 → 建表 → 校验
-python scripts/run_all.py --skip-collect   # 已有 raw 数据时只重建派生表和图
+```powershell
+python scripts/run_all.py
 ```
 
-也可以逐段跑（Windows 无 `make` 时同样适用）：
+它从**已入库**的冻结输入离线重放：
 
-```bash
-python -m scripts.collect_issues      # Issue + PR 全量（约 90 次请求）
-python -m scripts.collect_timeline    # 每条 issue 的 timeline（约 1–2 小时，可断点续采）
-python -m scripts.collect_git         # clone + tag/commit 抽取
-python -m scripts.link_issue_to_release  # 修复提交 → 首个包含它的发布版本
-python -m scripts.build_dataset       # 归一化、缺陷识别、生成 processed 表
-python -m scripts.validate            # 数据自检（--strict 用于结题）
-python -m scripts.freeze_snapshot     # 校验 raw/processed 并写冻结清单 MANIFEST.json
-python -m analysis.01_overview        # 生成 RQ1 图
-python -m analysis.02_release_event_study
-python -m analysis.03_release_type_compare
-python -m analysis.04_lifecycle_survival
+1. RQ2 规则诊断、RQ1 全部表图；
+2. RQ2 总体事件研究及稳健性/安慰剂；
+3. RQ3 共享窗口、诊断、指标、三组/对比、R1–R5、图；
+4. RQ4 从已冻结 `lifecycle.csv` 重算 KM、覆盖率、证据分组、上报者身份；
+5. 最后运行 `python -m scripts.validate --strict`。
+
+`python scripts/run_all.py --list` 可看全部阶段；`--from rq2 --to rq3-type-contrasts` 可局部重跑。该入口**不会联网重新采集快照**；重新采集会产生新数据、需要单独重建与复核，不能保证得到相同哈希/数值。审计元数据的 `generated_at` 每次会更新，这是预期行为。
+
+逐段入口：
+
+```powershell
+python -m scripts.evaluate_defect_rule      # RQ2 规则诊断
+python -m analysis.01_overview              # RQ1
+python -m analysis.02_release_event_study   # RQ2
+# RQ3 完整顺序见 analysis/README.md（run_all 已包含）
+python -m analysis.04_lifecycle_survival    # RQ4 KM（从冻结派生表离线）
+python -m analysis.rq4.coverage
+python -m analysis.rq4.evidence_survival
+python -m analysis.rq4.reporter_groups
 ```
 
-有 GNU Make 时可用 `make all` / `make collect` / `make analyze`。
+RQ4 的**从原始快照全量重建**（关联、发布映射、Cox、AST、案例审计）需要独立 workdir 中的 issue/timeline/Git/PR 缓存，不随 tracked 仓库分发；步骤见 `analysis/rq4/README.md`。仓库能离线重算的是已冻结的生存/覆盖/证据分组/上报者结果。
 
-**结题前必须做的复现测试**：换一个全新目录 `git clone` 本仓库 → 按上面跑一遍 → 图与提交在 `figures/` 里的版本一致。复现失败比结论平淡扣分更多。
+### 测试与自检
 
-## 6. 分工与里程碑
+```powershell
+python -m pytest -q
+python -m scripts.validate --strict
+```
 
-| 角色 | 负责研究问题 | 研究任务 | 主要交付物 |
-|---|---|---|---|
-| **P1 数据与时序演化** | **RQ1** | 数据工程基线（API、限流/缓存、Git 抽取、复现）、缺陷上报率时间序列与变点检测 | `scripts/`、`MANIFEST.json`、`analysis/01`、第 5.1 节 |
-| **P2 缺陷识别与发布效应** | **RQ2** | 缺陷判定规则与人工标注（250 条 + Cohen's κ）、发布前后总体事件研究 | 判定规则、标注集、κ 报告、`analysis/02`、第 5.2 节 |
-| **P3 发布类型异质性** | **RQ3** | patch / minor / major 分层、组间差异比较与稳健性检验 | `analysis/03`、分组对比表、第 5.3 节 |
-| **P4 生命周期** | **RQ4** | issue→commit→tag 关联、生存分析与影响因素分析 | `analysis/04`、关联率报告、第 5.4 节 |
-| **全员** | 共同支撑 | 维护数据口径与效度威胁清单；各写本人负责章节；一人统筹整合与答辩 slides（建议 P1） | 报告、slides |
+2026-12-26 实跑：281 项测试通过；`ruff check scripts analysis tests` 通过；`scripts/run_all.py` 全链退出 0；严格自检 0 失败、0 警告。CI 同样运行 lint、编译、pytest、`run_all.py` 与严格自检。
 
-| 周 | 里程碑 | 出口标准 |
-|---|---|---|
-| W1 | 全链路小样本跑通 | 2018 年后子集端到端出图；**关联率试算完成**（<30% 则改用 PR 合并路径为主） |
-| W2 | 数据集 v1 冻结 | 全量 raw + `MANIFEST.json`；标注集与 κ；RQ1/RQ2/RQ3 初版 |
-| W3 | 分析收尾 | RQ4 完成；四个研究问题统一复核；图定稿；`threats-to-validity.md` 完稿 |
-| W4 | 整合与复现 | 报告定稿、slides、全新 clone 复现通过；留 3–4 天 buffer |
+## 5. 现行结果边界（简述，详见各报告节）
 
-## 7. 协作约定
+- **RQ1**：2015-01–2026-11 的 143 个完整月中，主口径 `is_bug` 在 `pen=5/10` 下候选变点为 2024-03，但 `pen=20` 未检出，不能称稳健结构断点；仅关键词口径的 2023-10 对起点窗口敏感。
+- **RQ2**：44 个正式发布等权，Pre=1.378530、Post=1.746071、Δ=+0.367542（95% release bootstrap CI [+0.118797, +0.624011]）；剔除发布当周后 Δ=+0.151384，CI 跨 0；负向安慰剂（伪锚点前移 26 周）Δ=−0.067213，CI 跨 0。结论是探索性关联，不是“发布导致缺陷”。
+- **RQ3**：三类 n=3/7/34；minor−patch 主对比 +0.427939（[+0.048297, +0.800316]），但在 R1、R2-13、R3、R4 的 CI 均跨 0；major 相关区间宽或不可估计。当前样本不足以可靠区分类型差异。
+- **RQ4**：67/698 条规则缺陷入组（9.60%），KM 中位 106.1 天；577 条因关联证据缺失未入组。结果只适用于有可核对修复证据的子群，选择偏差显著；上报年份/修复规模未发现稳健影响。
 
-- **分支**：`feat/<模块>`、`data/<数据集>`、`fix/<问题>`、`docs/<章节>`；禁止直接推 `main`。
-- **PR**：必须一名队友 approve 后自行合入（轮换合入人，不要固定一个人当 merger）。
-- **提交信息**：`<type>(<scope>): <subject>`，type 取 `feat|fix|data|analysis|docs|chore|refactor`。
-- **字段变更**：任何 processed 表字段改动，同一个 PR 内更新 `docs/data-dictionary.md`，否则 CI 会提醒。
-- **数据纪律**：`data/raw/`、`.env` 永不入库；大文件先用 `data/interim/` 过渡。
+这些限制是研究结论的边界，不是待删除的 TODO；报告中不得将其改写为因果结论。
 
-## 8. 数据、许可与伦理
+## 6. 分工与贡献
 
-- **代码**：MIT（见 `LICENSE`）。
-- **数据与报告**：CC BY 4.0。派生表可自由复用，请注明来源为本项目。
-- 上游 Flask 代码为 BSD-3-Clause，本项目不复制其源码，仅使用提交元数据（SHA、时间、作者名、提交信息）。
-- Issue 正文可能含用户邮箱、traceback 中的路径等个人信息。**入库的派生表不保留原文**，只保留长度、标签、时间等结构化指标。
-- 不对个人贡献者做负面排名；分析中以"核心成员 / 外部贡献者"聚合呈现。
+现行实际分工见 `docs/contributions.md`：P1 负责 RQ1、数据冻结与复现工程；P2 负责 RQ2 总体事件研究与规则诊断；P3 负责 RQ3 发布类型异质性；P4 负责 RQ4 生命周期。每人贡献按已合入提交/PR 记录，不按旧提案的三问分工改写历史。
 
-## 9. AI 使用声明
+**未完成事项**：本仓库当前没有答辩 slides；`report/main.md` 仍是待整合中间稿（摘要/引言/相关工作/方法/数据概览/RQ2 章节/讨论/效度威胁/结论/AI 声明/参考文献等尚需补写，RQ4 尚未并入），本阶段按用户要求不完成最终整合报告。
 
-本项目在**脚手架生成、绘图样式、文档润色、代码 review** 环节使用了 AI 辅助，所有分析口径、缺陷判定规则与研究结论由组员讨论决定并对内容负责。报告中不使用 AI 生成的虚构数据或虚构文献。若课程另有 AI 使用规定，以课程要求为准并在提交时补充声明。
+## 7. 协作、数据纪律与许可
 
-## 10. 从私有转为公开的检查清单
+- 禁止直接提交 `.env`、`data/raw/`、`data/interim/` 或原始 issue 正文；派生表只保留结构化字段。
+- 原 P2 的 `data/rq2/raw`、`data/processed/rq2`、`data/annotations/rq2` 已删除，避免错误项目内容继续入库或造成隐私/许可问题。
+- 代码 MIT；派生数据与报告 CC BY 4.0；上游 Flask BSD-3-Clause；只使用公开元数据，不对个人贡献者做负面排名。
+- 协作流程见 `docs/team-workflow.md`；旧的三问提案保留为历史文档，研究问题与交付以本 README、`docs/methodology.md` 与 `analysis/README.md` 为准。
 
-1. `.env`、`data/raw/`、`data/interim/` 未被跟踪：`git ls-files | findstr /i ".env data/raw"`（或 `grep`）。
-2. 提交历史里没有出现过 token：`git log -p --all | grep -i "ghp_\|github_pat_"`，有则**吊销 token**后重写历史。
-3. 报告与图表中不含个人隐私信息，无对个人贡献者的负面评价。
-4. 上游仓库许可与 GitHub ToS 允许你的使用方式（本项目只做元数据分析）。
-5. 助教已知仓库地址；若一直私有，需提前把助教加为 Read 权限协作者。
-6. 公开后补上 topics（`msr`、`mining-software-repositories`、`empirical-study`、`flask`、`release-engineering`）。
+## 8. 已知限制
 
-## 11. 引用
+详见 `docs/threats-to-validity.md`。摘要：issue ≠ 缺陷且规则未经人工验证；发布窗口大量重叠（41/44）与低基线（28/44）；发布样本少且类型极不均衡；RQ4 关联覆盖率低且缺失非随机；GitHub 历史快照重采不能复原；标签/关键词稳定性和早期数据可比性有限。所有结论定位为**探索性描述**。
+
+## 9. 引用
 
 见 `CITATION.cff`。
-
-## 12. 已知限制
-
-参见 [`docs/threats-to-validity.md`](docs/threats-to-validity.md)。摘要版：
-
-1. Issue 上报行为在 2010–2015 与之后不同，早期数据只作背景。
-2. 发布前有 feature freeze，发布后报告上升可能来自"升级才遇到"，需按活跃度归一。
-3. issue ≠ 缺陷：label 不全，需规则 + 人工标注双重判定，报告 κ。
-4. 正式发布仅约 50 个，统计功效有限，结论定位为**探索性**。
