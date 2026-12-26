@@ -1,17 +1,18 @@
-"""数据与仓库自检。
-
-两类检查：
-  硬错误（hard）—— 结果不可信或违反仓库纪律，必须修；
-  警告（warn）  —— 影响质量但可以解释，写进效度威胁。
+"""当前 Flask 项目的文档、仓库纪律、表格与跨 RQ 一致性自检。
 
 用法：
-  python -m scripts.validate            # 日常检查，警告不阻塞
-  python -m scripts.validate --strict   # 结题前：警告也算失败
+  python -m scripts.validate            # 必需交付缺失或口径不一致即失败
+  python -m scripts.validate --strict   # 另外把警告视为失败
+
+早期脚手架检查的 ``issue_lifecycle.csv``、``issue_fix_release.csv`` 与
+``link_report.json`` 已不再是现行主链交付；校验器改为检查 RQ2 总体事件研究、
+RQ3 发布类型异质性与 RQ4 生命周期/覆盖率产物。
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -26,29 +27,58 @@ from scripts.config import PROCESSED, ROOT, bootstrap
 REQUIRED_DOCS = [
     "README.md",
     "LICENSE",
+    "MANIFEST.json",
+    "analysis/README.md",
+    "analysis/rq4/README.md",
     "docs/proposal.md",
     "docs/methodology.md",
     "docs/data-dictionary.md",
     "docs/threats-to-validity.md",
     "docs/contributions.md",
+    "docs/rq2-runbook.md",
 ]
 
-REQUIRED_COLUMNS = {
+REQUIRED_COLUMNS: dict[str, list[str]] = {
     "issues.csv": [
         "number", "kind", "state", "created_at", "closed_at",
         "author_association", "labels", "is_bug", "is_bug_label",
         "is_bug_keyword", "title_len", "body_len", "time_to_close_days",
     ],
-    "issue_lifecycle.csv": [
-        "number", "is_bug", "first_tag", "days_to_first_release", "has_release",
+    "rq2_event_windows.csv": [
+        "tag", "release_date", "kind", "week_offset", "bug_count",
+        "baseline_weekly_bugs", "ratio",
     ],
-    "issue_fix_release.csv": [
-        "number", "link_source", "commit_sha", "first_tag",
+    "rq2_release_metrics.csv": [
+        "tag", "release_date", "kind", "baseline_weekly_bugs", "pre", "post", "delta",
+    ],
+    "rq2_overall_effect.csv": [
+        "scenario", "role", "n_releases", "estimator", "pre", "post", "delta",
+        "pre_ci_low", "pre_ci_high", "post_ci_low", "post_ci_high",
+        "delta_ci_low", "delta_ci_high", "ci_status",
+    ],
+    "rq3_release_windows.csv": [
+        "tag", "release_date", "kind", "week_offset", "bug_count",
+        "baseline_weekly_bugs", "ratio",
+    ],
+    "rq3_release_type_summary.csv": [
+        "kind", "n_releases", "pre", "post", "delta", "pre_ci_low", "pre_ci_high",
+        "post_ci_low", "post_ci_high", "delta_ci_low", "delta_ci_high", "ci_status",
+    ],
+    "rq3_type_contrasts.csv": [
+        "contrast", "estimate", "ci_low", "ci_high", "ci_status",
+    ],
+    "rq4/lifecycle.csv": [
+        "issue_number", "created_at", "duration_days", "event_observed",
+        "lifecycle_status", "observation_end",
+    ],
+    "rq4/survival_cohort.csv": [
+        "issue_number", "duration_days", "event_observed", "lifecycle_status",
+    ],
+    "rq4/coverage_screening.csv": ["outcome", "issue_count", "fraction"],
+    "rq4/evidence_survival.csv": [
+        "evidence_type", "cohort_count", "event_count", "censored_count",
     ],
 }
-
-MIN_LINK_RATE = 0.20
-
 
 class Report:
     def __init__(self, strict: bool) -> None:
@@ -74,6 +104,10 @@ class Report:
             self.fail(message)
         else:
             self.warn(message)
+
+
+def _load_json(path: Path) -> object:
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def is_git_repo() -> bool:
@@ -108,62 +142,159 @@ def check_hygiene(report: Report) -> None:
         ("data/raw", "data/raw 原始数据"),
         ("data/interim", "data/interim 中间数据"),
     ]:
-        # .gitkeep 是占位文件，本来就该被跟踪，不算违规
         found = [f for f in tracked_files(prefix) if not f.endswith(".gitkeep")]
         report.check(f"{label}未被跟踪", not found, hard=False)
         if found:
             report.warn(f"  被跟踪的路径：{', '.join(found[:5])}")
+    legacy = [
+        f
+        for f in tracked_files("data")
+        if f.startswith(("data/rq2/raw/", "data/processed/rq2/"))
+    ]
+    report.check("错误项目的 RQ2 原始/缓存文件未入库", not legacy, hard=False)
+    if legacy:
+        report.warn(f"  误入库路径：{', '.join(legacy[:5])}")
 
 
 def check_tables(report: Report) -> None:
     for filename, columns in REQUIRED_COLUMNS.items():
         path = PROCESSED / filename
         if not path.exists():
-            report.warn(f"缺少 {filename}（先跑 build_dataset）")
+            report.fail(f"缺少必需表：data/processed/{filename}")
             continue
         try:
             frame = pd.read_csv(path, encoding="utf-8-sig")
-        except Exception as exc:  # noqa: BLE001 - 报错信息要原样给组员看
+        except Exception as exc:  # noqa: BLE001 - 把原始解析错误给组员看
             report.fail(f"{filename} 无法解析：{exc}")
             continue
-
-        missing = [col for col in columns if col not in frame.columns]
-        report.check(f"{filename} 字段齐全", not missing, hard=False)
+        report.check(f"{filename} 非空", len(frame) > 0)
+        missing = [column for column in columns if column not in frame.columns]
+        report.check(f"{filename} 字段齐全", not missing)
         if missing:
-            report.warn(f"  缺字段：{missing}（对照 docs/data-dictionary.md）")
+            report.fail(f"  {filename} 缺字段：{missing}")
 
         if "number" in frame.columns:
-            duplicated = int(frame["number"].duplicated().sum())
-            report.check(f"{filename} 中 number 唯一", duplicated == 0)
-            report.check(f"{filename} 中 number 无空值", int(frame["number"].isna().sum()) == 0)
+            key = "number"
+        elif "issue_number" in frame.columns:
+            key = "issue_number"
+        else:
+            key = None
+        if key is not None:
+            duplicated = int(frame[key].duplicated().sum())
+            report.check(f"{filename} 中 {key} 唯一", duplicated == 0)
+            report.check(f"{filename} 中 {key} 无空值", int(frame[key].isna().sum()) == 0)
 
         if "created_at" in frame.columns:
             created = pd.to_datetime(frame["created_at"], utc=True, errors="coerce", format="ISO8601")
-            report.check(f"{filename} 中 created_at 可解析", int(created.isna().sum()) == 0, hard=False)
-            future = int((created > pd.Timestamp.now(tz="UTC")).sum())
-            report.check(f"{filename} 中无未来时间", future == 0)
+            report.check(f"{filename} 中 created_at 可解析", int(created.isna().sum()) == 0)
+            if created.notna().any():
+                future = int((created > pd.Timestamp.now(tz="UTC")).sum())
+                report.check(f"{filename} 中无未来时间", future == 0)
 
 
-def check_link_rate(report: Report) -> None:
-    path = PROCESSED / "link_report.json"
-    if not path.exists():
-        report.warn("缺少 link_report.json，跳过关联率检查")
+def check_release_windows(report: Report) -> None:
+    from analysis.release_windows import assert_event_windows_valid
+
+    frames: dict[str, pd.DataFrame] = {}
+    for filename in ("rq2_event_windows.csv", "rq3_release_windows.csv"):
+        path = PROCESSED / filename
+        if not path.exists():
+            continue
+        frame = pd.read_csv(path, encoding="utf-8-sig")
+        if "week_offset" not in frame.columns or "tag" not in frame.columns:
+            continue
+        try:
+            assert_event_windows_valid(frame)
+            report.ok(f"{filename} 通过共享窗口契约")
+        except Exception as exc:  # noqa: BLE001 - 原样呈现契约错误
+            report.fail(f"{filename} 未通过共享窗口契约：{exc}")
+            continue
+        counts = frame.groupby("tag")["week_offset"].nunique()
+        report.check(f"{filename} 每个 release 恰有 16 个周桶", bool((counts == 16).all()))
+        report.check(
+            f"{filename} 无重复 release×offset",
+            not frame.duplicated(["tag", "week_offset"]).any(),
+        )
+        frames[filename] = frame
+
+    if len(frames) == 2:
+        left = frames["rq2_event_windows.csv"].sort_values(["tag", "week_offset"]).reset_index(drop=True)
+        right = frames["rq3_release_windows.csv"].sort_values(["tag", "week_offset"]).reset_index(drop=True)
+        columns = ["tag", "week_offset", "bug_count", "baseline_weekly_bugs", "ratio"]
+        equal = len(left) == len(right) and left[columns].equals(right[columns])
+        report.check("RQ2 与 RQ3 共用同一份 44 release × 16 周缺陷计数", equal)
+
+
+def check_cross_outputs(report: Report) -> None:
+    issues_path = PROCESSED / "issues.csv"
+    effect_path = PROCESSED / "rq2_overall_effect.csv"
+    metrics_path = PROCESSED / "rq2_release_metrics.csv"
+    summary_path = PROCESSED / "rq3_release_type_summary.csv"
+    rq4_summary_path = PROCESSED / "rq4/lifecycle_summary.json"
+    screening_path = PROCESSED / "rq4/coverage_screening.csv"
+    rule_path = PROCESSED / "rq2_rule_diagnostic.json"
+    required = (issues_path, effect_path, metrics_path, summary_path, rq4_summary_path, screening_path, rule_path)
+    if not all(path.exists() for path in required):
+        report.warn("跨 RQ 核对跳过：有输入文件缺失（已在上方记为失败）")
         return
-    import json
+    issues = pd.read_csv(issues_path, encoding="utf-8-sig")
+    effect = pd.read_csv(effect_path, encoding="utf-8-sig")
+    metrics = pd.read_csv(metrics_path, encoding="utf-8-sig")
+    summary = pd.read_csv(summary_path, encoding="utf-8-sig")
+    rule = _load_json(rule_path)
+    screening = pd.read_csv(screening_path, encoding="utf-8-sig")
 
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    rate = float(payload.get("issues_with_fix_commit_rate", 0))
-    report.check(
-        f"issue→修复提交关联率 {rate:.1%}（阈值 {MIN_LINK_RATE:.0%}）",
-        rate >= MIN_LINK_RATE,
-        hard=False,
-    )
-    print("       关联率偏低不一定是错误，但必须在 threats-to-validity 中讨论选择性偏差。")
+    primary = effect.loc[effect["scenario"].eq("main")]
+    report.check("RQ2 总体效应恰有一行主口径", len(primary) == 1)
+    if len(primary) == 1:
+        row = primary.iloc[0]
+        report.check("RQ2 主口径只使用一个主设计", effect["role"].eq("primary").sum() == 1)
+        report.check("RQ2 主口径 n 与 release 指标行数一致", int(row["n_releases"]) == len(metrics))
+        for column in ("pre", "post", "delta"):
+            report.check(
+                f"RQ2 主口径 {column} 等于 release 等权均值",
+                abs(float(row[column]) - float(metrics[column].mean())) < 1e-8,
+            )
+        report.check(
+            "RQ2 主口径 delta 等于 post-pre",
+            abs(float(row["delta"]) - (float(row["post"]) - float(row["pre"]))) < 1e-8,
+        )
+        report.check(
+            "RQ2 主口径 95% 区间包含点估计",
+            float(row["delta_ci_low"]) <= float(row["delta"]) <= float(row["delta_ci_high"]),
+        )
+    report.check("RQ3 三组 n 之和等于纳入 release 数", int(summary["n_releases"].sum()) == len(metrics))
+    report.check("RQ3 只有三个类型组", set(summary["kind"]) == {"major", "minor", "patch"})
+
+    kind_issue = issues.loc[issues["kind"].eq("issue")]
+    report.check("规则诊断的 issue 数与主表一致", int(rule["overall"]["issue_count"]) == len(kind_issue))
+    bug_count = int(kind_issue["is_bug"].astype(str).str.lower().isin({"true", "1"}).sum())
+    report.check("规则诊断的选中缺陷数可复算", int(rule["overall"]["selected_rule_bug_count"]) == bug_count)
+
+    screening_total = int(screening["issue_count"].sum())
+    report.check("RQ4 互斥筛选合计等于规则缺陷数", screening_total == bug_count)
+    survival_path = PROCESSED / "rq4/survival_cohort.csv"
+    if survival_path.exists():
+        cohort = pd.read_csv(survival_path, encoding="utf-8-sig")
+        included = int(
+            screening.loc[
+                screening["outcome"].isin(["observed_release", "right_censored_unreleased"]),
+                "issue_count",
+            ].sum()
+        )
+        report.check("RQ4 survival_cohort 行数等于发布+右删失", len(cohort) == included)
+        report.check("RQ4 生存队列事件数等于 observed_release", int(cohort["event_observed"].sum()) == int(
+            screening.loc[screening["outcome"].eq("observed_release"), "issue_count"].sum()
+        ))
+        report.check(
+            "RQ4 survival_summary 的样本数与 survival_cohort 一致",
+            int(_load_json(PROCESSED / "rq4/survival_summary.json").get("sample_count", -1)) == len(cohort),
+        )
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="数据与仓库自检")
-    parser.add_argument("--strict", action="store_true", help="警告也视为失败（结题前用）")
+    parser = argparse.ArgumentParser(description="项目文档、仓库纪律与跨 RQ 数据自检")
+    parser.add_argument("--strict", action="store_true", help="警告也视为失败")
     args = parser.parse_args()
 
     bootstrap()
@@ -173,10 +304,12 @@ def main() -> int:
     check_docs(report)
     print("\n== 仓库纪律 ==")
     check_hygiene(report)
-    print("\n== 数据表 ==")
+    print("\n== 必需数据表 ==")
     check_tables(report)
-    print("\n== 关联质量 ==")
-    check_link_rate(report)
+    print("\n== 共享发布窗口 ==")
+    check_release_windows(report)
+    print("\n== 跨 RQ 一致性 ==")
+    check_cross_outputs(report)
 
     print(f"\n失败 {len(report.failures)} 项，警告 {len(report.warnings)} 项")
     if report.failures:
