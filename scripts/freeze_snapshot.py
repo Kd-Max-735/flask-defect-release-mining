@@ -311,17 +311,16 @@ def _rows_for_path(path: Path) -> int | None:
     return None
 
 
-def _git_blob(root: Path, relative: str) -> bytes | None:
-    """读取已跟踪内容的规范 LF 字节，避免 Windows 工作树 CRLF 造成伪差异。"""
+TEXT_SUFFIXES = {".csv", ".json", ".md", ".svg"}
 
-    if not (root / ".git").exists():
-        return None
-    proc = subprocess.run(
-        ["git", "-C", str(root), "show", f":{relative}"],
-        capture_output=True,
-        check=False,
-    )
-    return proc.stdout if proc.returncode == 0 else None
+
+def _canonical_content(path: Path) -> bytes:
+    """文本按 LF 规范字节哈希，避免 Windows 工作树 CRLF 造成伪差异。"""
+
+    content = path.read_bytes()
+    if path.suffix.lower() in TEXT_SUFFIXES:
+        content = content.replace(b"\r\n", b"\n")
+    return content
 
 
 def build_deliverable_manifest(root: Path = ROOT) -> dict[str, Any]:
@@ -335,9 +334,7 @@ def build_deliverable_manifest(root: Path = ROOT) -> dict[str, Any]:
     volatile_audit_files: list[str] = []
     for relative in _deliverable_paths(root):
         path = root / relative
-        content = _git_blob(root, relative)
-        if content is None:
-            content = path.read_bytes()
+        content = _canonical_content(path)
         if path.suffix.lower() == ".json":
             try:
                 payload = json.loads(content.decode("utf-8"))

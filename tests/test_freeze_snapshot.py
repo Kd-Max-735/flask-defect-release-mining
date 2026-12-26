@@ -241,11 +241,12 @@ class FreezeSnapshotTest(unittest.TestCase):
         self.assertNotIn("data/raw/issues.jsonl", processed)
         self.assertEqual(manifest["counts"]["bugs"], 1)
         self.assertTrue(manifest["provenance"]["raw_snapshot_included"] is False)
-        expected = hashlib.sha256((self.root / "data/processed/issues.csv").read_bytes()).hexdigest()
+        expected_bytes = (self.root / "data/processed/issues.csv").read_bytes().replace(b"\r\n", b"\n")
+        expected = hashlib.sha256(expected_bytes).hexdigest()
         self.assertEqual(processed["data/processed/issues.csv"]["sha256"], expected)
         self.assertEqual(render_manifest(manifest), render_manifest(build_deliverable_manifest(self.root)))
 
-    def test_deliverable_manifest_hashes_git_blob_independent_of_worktree_eol(self) -> None:
+    def test_deliverable_manifest_hashes_canonical_lf_independent_of_worktree_eol(self) -> None:
         self._fixture()
         self._write(
             "MANIFEST.json",
@@ -266,7 +267,7 @@ class FreezeSnapshotTest(unittest.TestCase):
             check=True,
         )
         canonical = (self.root / "data/processed/issues.csv").read_bytes()
-        # 工作树改成 CRLF 不应改变清单：它冻结的是 Git 跟踪的规范字节。
+        # 工作树改成 CRLF 不应改变清单：它冻结的是规范 LF 字节。
         (self.root / "data/processed/issues.csv").write_bytes(canonical.replace(b"\n", b"\r\n"))
         manifest = build_deliverable_manifest(self.root)
         entry = next(
