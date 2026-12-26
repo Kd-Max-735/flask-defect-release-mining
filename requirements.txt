@@ -12,6 +12,3 @@ lifelines>=0.27,<1
 
 # RQ1 changepoint detection (required by analysis.01_overview and its tests)
 ruptures>=1.1,<2
-
-# Legacy P2 report generator, kept for existing deliverables
-python-docx>=1.2
