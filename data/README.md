@@ -10,7 +10,7 @@ processed/  派生小表。入库，供分析脚本与复核使用。
 
 1. **体积**：全量 issue JSON + upstream clone 数百 MB。
 2. **许可**：GitHub 用户内容的再分发存在灰区，只做元数据分析更稳妥。
-3. **可重建**：`python scripts/run_all.py` 能从上游重新采集。
+3. **可重采但不能复原**：原始快照由 `python -m scripts.collect_issues` / `collect_git`（RQ4 用 `analysis.rq4.collect`）重新采集；`python scripts/run_all.py` 只离线重放冻结派生表，不联网。
 
 代价是"同一份代码在不同时间采集会得到不同快照"，所以：
 
@@ -20,17 +20,15 @@ processed/  派生小表。入库，供分析脚本与复核使用。
 
 ## 根目录 `MANIFEST.json`（公开冻结清单）
 
-`raw/MANIFEST.json` 只在本机使用；为了让队友、报告和复核者看到的是同一份快照，P1 用
-`python -m scripts.freeze_snapshot` 生成并校验仓库根目录的 `MANIFEST.json`。它记录：
+`raw/MANIFEST.json` 只描述本机那次采集；当前工作区的本地 raw 可能是另一次采集，不能当成公开冻结快照。`python -m scripts.freeze_snapshot` 现在只对已跟踪的稳定交付物构建和校验仓库根清单：
 
 - `snapshot_id`、`C_start` / `C_end` 与 `[C_start, C_end)` 覆盖契约；
 - issue、PR、Git tag、commit 的数量与上游 HEAD；
-- `data/raw/` 下的原始文件及 `data/processed/` 派生表的 SHA-256 和行数；
+- `data/processed/` 稳定派生表、`figures/` 图、`report/` 与 `docs/` 的 SHA-256 和行数；
 - 明确标注 `scope.timeline`：P1 的冻结快照目前覆盖 issue 列表与 Git 元数据，
   timeline 由 RQ4 自己的数据流程负责，不在这里冒充完整。
 
-清单不含 issue 正文、token 或 raw 文件本身；重新采集后若行数、首末时间或哈希不一致，
-`freeze_snapshot` 会报错并拒绝写出。
+清单不含 issue 正文、token 或 raw 文件本身；原始快照未分发时，根清单不能证明原始 API/Git 内容，只证明入库交付物之间的字节一致。本地 raw 不参与当前清单，不再将其误记为当前快照；`--from-raw` 是需完整 raw 的显式旧接口。
 
 ## processed 里放什么
 
@@ -43,7 +41,7 @@ processed/  派生小表。入库，供分析脚本与复核使用。
 - `rq4/` 下的关联、发布映射、生命周期、生存/覆盖/因素/审计表
 - P1 的冻结公开清单在仓库根 `MANIFEST.json`，不放在 `processed/`，避免与采集工作清单混淆
 
-旧三问脚手架的 `issue_lifecycle.csv`、`issue_fix_release.csv`、`link_report.json` 已不再属于现行交付；原 P2 的 `data/rq2/`、`data/processed/rq2/` 与 `data/annotations/rq2/` 已删除。
+旧三问脚手架的 `issue_lifecycle.csv`、`issue_fix_release.csv`、`link_report.json` 已不再属于现行交付；原 P2 的 `data/rq2/`、`data/processed/rq2/` 与 `data/annotations/rq2/` 已从当前树删除，但 Git 历史仍可访问，未完成历史重写。
 
 体积控制在 10 MB 以内；超过就说明放错了位置，应该去 `interim/`。
 

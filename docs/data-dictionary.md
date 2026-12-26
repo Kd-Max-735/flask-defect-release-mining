@@ -2,7 +2,7 @@
 
 **改字段必须同步本文档**，否则 CI 与 `scripts/validate.py` 会对不上。
 
-所有 CSV 均为 UTF-8（带 BOM，方便 Excel 直接打开）；时间字段为 ISO 8601 UTC。
+CSV 为 UTF-8，多数派生表带 BOM 方便 Excel 打开，部分分析输出不带 BOM；读取统一使用 `utf-8-sig`。时间字段为 ISO 8601 UTC。
 
 ---
 
@@ -40,15 +40,15 @@
 | `is_merge` | 0/1 | 是否合并提交 |
 | `parents` | str | 父提交 SHA，空格分隔 |
 | `subject` | str | 提交信息首行 |
+| `message` | str | 完整提交信息（subject 与正文，用于识别正文中的关闭语句）；旧快照缺失此列时质量检查会标记不完整 |
 
 ## 根目录 `MANIFEST.json`（P1 公开冻结清单，入库）
 
-由 `python -m scripts.freeze_snapshot` 从 `data/raw/` 与 `data/processed/` 生成，用于把一次
-采集冻结成可核对的快照。它不包含 issue 原文或 token；raw 文件本身仍不入库。
+由 `python -m scripts.freeze_snapshot` 从已跟踪的稳定交付物生成，用于校验入库 CSV、图和文档的字节一致性。它不包含 issue 原文、token，也不声称本地 `data/raw` 与该快照一致；原始数据需另行采集且不入库。
 
 | 字段 | 说明 |
 |---|---|
-| `manifest_schema` | 清单结构版本，当前为 1 |
+| `manifest_schema` | 清单结构版本，当前为 2 |
 | `dataset` | 数据集名 |
 | `snapshot_id` | 本次 issue 列表采集完成时间（UTC），与 `coverage.C_end` 相同 |
 | `scope` | 是否为 `issues` / `pull_requests` / `git_tags` / `git_commits` / `timeline` 冻结；P1 当前不冻结 timeline |
@@ -58,13 +58,12 @@
 | `source` | 上游仓库、issue 接口、Git remote 与 clone HEAD SHA |
 | `counts` | issue、PR、Git tag、commit、缺陷 issue 与标签覆盖率；`timeline_issues` 不在范围内时为 null |
 | `release_tag_pattern` | 正式发布标签正则（与 `scripts.config.RELEASE_TAG_RE` 一致） |
-| `files.raw[]` | 原始文件路径、SHA-256、字节数、行数、`tracked=false` |
-| `files.processed[]` | 公开派生表路径、SHA-256、字节数、行数、`tracked=true` |
+| `files.processed[]` / `figures[]` / `reports[]` | 已跟踪稳定交付物的路径、SHA-256、字节数、CSV 行数与 `tracked=true` |
+| `provenance.raw_snapshot_included` | 固定为 false：raw 不随仓库分发，本地 raw 不属于此清单 |
+| `provenance.volatile_audit_files` | 含 `generated_at`、每次重放都会变化的审计 JSON；不进入内容冻结 |
 | `notes` | 冻结范围与使用注意事项 |
 
-清单写出前会独立重数 `issues.jsonl`（含 PR）、`git_tags.csv`、`git_commits.csv`、
-`issues.csv` 的行数，并核对 `dataset_summary.json` 的 issue/PR 计数；任何一项不一致都会拒绝写出。
-`--check` 只比较现有清单，不写入。
+清单从 `issues.csv` 重新计算 issue/PR/缺陷数和标签覆盖率，并对每个已跟踪稳定交付物取 SHA-256；`--check` 只比较现有清单，不写入。旧 raw 清单构建函数保留为 `--from-raw` 显式入口，不用于公开检出。
 
 ## data/processed/（入库）
 
@@ -254,7 +253,7 @@ major 发布日期和解释边界。主候选只来自主口径 `bugs` 的默认
 
 ### `rq3_release_diagnostics.csv` — RQ3 发布窗口重叠、低基线与覆盖诊断（D4 R2）
 
-由 `python -m scripts.build_rq3_release_diagnostics` 读取 D3 `rq3_release_windows.csv` 与伴随元数据生成，每个纳入主分析的 release 一行（44 行，按 release 顺序）；**只做诊断、不删主样本、不改主口径**。当前快照汇总：44 个 release 均覆盖/窗口完整；`overlaps_any=true` 41 个（41/44 = 93.18%，即至少与另一个 release 的 16 周事件窗口有正时长交集）；`low_baseline=true` 28 个（28/44 = 63.64%，`baseline_weekly_bugs < 1`）；贪心非重叠子集 16 个（major 1 / minor 3 / patch 12）。伴随 `rq3_release_diagnostics_meta.json` 记录输入哈希、规则、按类型汇总、`overlapping_tags`、`low_baseline_tags`、`greedy_nonoverlap_tags`、未选中 tags 与列说明。
+由 `python -m scripts.build_rq3_release_diagnostics` 读取 D3 `rq3_release_windows.csv` 与伴随元数据生成，每个纳入主分析的 release 一行（44 行，按 release 顺序）；**只做诊断、不删主样本、不改主口径**。当前快照汇总：44 个 release 均覆盖/窗口完整；`overlaps_any=true` 41 个（41/44 = 93.18%）；`low_baseline=true` 30 个（30/44 = 68.18%，`baseline_weekly_bugs < 1`）；贪心非重叠子集 16 个（major 1 / minor 3 / patch 12）。伴随 `rq3_release_diagnostics_meta.json` 记录输入哈希、规则、按类型汇总、`overlapping_tags`、`low_baseline_tags`、`greedy_nonoverlap_tags`、未选中 tags 与列说明。
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
@@ -311,7 +310,7 @@ major 发布日期和解释边界。主候选只来自主口径 `bugs` 的默认
 | `ci_seed` | int | bootstrap 种子，固定 `20261216` |
 | `ci_n_bootstrap` | int | 重采样次数，固定 `10000` |
 
-当前快照（release 等权；点估计 10 位小数见 CSV，区间展示 6 位）：major `n=3, Pre=1.312867 [1.031508, 1.558172], Post=2.622090 [0.519391, 4.721223], Δ=1.309223 [-1.038781, 3.372302]`；minor `n=7, Pre=0.928263 [0.467467, 1.456936], Post=1.581777 [1.224109, 1.939034], Δ=0.653514 [0.356559, 0.931136]`；patch `n=34, Pre=1.477026 [1.217358, 1.760456], Post=1.702601 [1.389950, 2.049565], Δ=0.225575 [-0.019481, 0.472319]`。伴随 `rq3_release_type_summary_meta.json` 记录 `stage=D7 R2`、`status=exploratory_95ci`、`exploratory_only=true`、`descriptive_only=false`、`contains_intervals=true`、`contains_contrasts=false`、`inference_status=exploratory_not_causal`、输入指标表哈希、等权汇总口径、三组点估计与区间、`bootstrap` 算法/顺序/库版本/退化规则、`groupby` 独立复算差（当前 `2.220e-16`，阈值 `1e-9`）及区间列内部一致性审计。空组 `n=0` 时点估计写空值（NA），不写 0、不插值；单例组 `n=1` 点估计照报但 CI 写 NA。
+当前快照（release 等权；点估计 10 位小数见 CSV，区间展示 6 位）：major `n=3, Pre=1.394459 [1.125205, 1.558172], Post=2.760419 [0.519391, 5.000000], Δ=1.365960 [-1.038781, 3.500000]`；minor `n=7, Pre=1.142893 [0.465316, 2.099470], Post=2.060595 [1.259379, 3.220439], Δ=0.917702 [0.663962, 1.173499]`；patch `n=34, Pre=1.800435 [1.321267, 2.338646], Post=1.984287 [1.540266, 2.470711], Δ=0.183852 [-0.217627, 0.528154]`。伴随元数据记录 `stage=D7 R2`、`status=exploratory_95ci`、输入指标表哈希、等权汇总口径、三组点估计与区间、bootstrap 参数、`groupby` 独立复算差及区间内部一致性审计。空组 `n=0` 时点估计写空值（NA），不写 0、不插值；单例组 `n=1` 点估计照报但 CI 写 NA。
 
 ### `rq3_type_contrasts.csv` — RQ3 类型间两两 Δ 均值差与 95% 区间（D7 R3）
 
@@ -334,7 +333,7 @@ major 发布日期和解释边界。主候选只来自主口径 `bugs` 的默认
 | `ci_seed` | int | bootstrap 种子，固定 `20261216` |
 | `ci_n_bootstrap` | int | 重采样次数，固定 `10000` |
 
-当前快照（6 位展示，完整 10 位见 CSV）：`major-minor` n=3 vs 7，estimate `+0.655709`，95% CI `[-1.628847, +2.665359]`；`major-patch` n=3 vs 34，estimate `+1.083648`，95% CI `[-1.220827, +3.095480]`；`minor-patch` n=7 vs 34，estimate `+0.427939`，95% CI `[+0.048297, +0.800316]`；三行 `ci_status=estimable`。伴随 `rq3_type_contrasts_meta.json` 记录输入指标表/汇总表哈希、三组对比点估计与区间、`bootstrap` 同套重采样证据、`stage=D7 R3`、`status=exploratory_95ci`、`exploratory_only=true`、`inference_status=exploratory_not_causal`，以及审计：`estimate == delta_a − delta_b` 且与三组 `Δ̄` 一致（不是 `Post` 差）、`(major-patch) = (major-minor) + (minor-patch)` 点估计代数残差 `0.0`、与 D7 R2 汇总表区间复算最大差 `4.286e-11`（容差 `1e-8`）。代数恒等式只用于点估计核对，不对 CI 端点要求可加；多重组对比只作探索性依次报告。
+当前快照（6 位展示，完整 10 位见 CSV）：`major-minor` n=3 vs 7，estimate `+0.448258`，95% CI `[-1.904546, +2.543228]`；`major-patch` n=3 vs 34，estimate `+1.182108`，95% CI `[-1.158427, +3.236551]`；`minor-patch` n=7 vs 34，estimate `+0.733850`，95% CI `[+0.299911, +1.197694]`；三行 `ci_status=estimable`。伴随 `rq3_type_contrasts_meta.json` 记录输入指标表/汇总表哈希、三组对比点估计与区间、`bootstrap` 同套重采样证据，以及 `estimate == delta_a − delta_b` 与点估计代数残差审计。代数恒等式只用于点估计核对，不对 CI 端点要求可加；多重组对比只作探索性依次报告。
 
 ### `rq3_release_type_profiles.csv` — RQ3 最终分组周曲线底表（D7 R4）
 
@@ -349,11 +348,11 @@ major 发布日期和解释边界。主候选只来自主口径 `bugs` 的默认
 | `ci_low` / `ci_high` | float | 该偏移上组内 release 等权平均 `ratio` 的百分位 95% CI 下/上端点（2.5% / 97.5% 分位）；不可估计时为 NA |
 | `ci_status` | str | `estimable`（n≥2，有限区间带）；`single_release`（n=1，点估计保留但 CI 为 NA，不画假窄区间带）；`empty_group`（n=0，点估计与 CI 均 NA） |
 
-`ratio = bug_count / baseline_weekly_bugs` 用未提前舍入的计数与基线重新相除，不直接使用存储的 3 位小数列；不按周数或原始 issue 数合池加权。CSV 浮点列写出 10 位小数。当前快照三类 `ci_status` 均为 `estimable`：offset 0 处 major `6.870441 [2.770083, 12.589928]`（n=3）、minor `4.202893 [1.867412, 6.852865]`（n=7）、patch `2.746242 [1.852089, 3.714917]`（n=34）；全部 48 行点估计与 `groupby(kind, week_offset).mean()` 的最大绝对差为 `8.882e-16`（阈值 `1e-12`）。伴随 `rq3_release_type_profiles_meta.json` 记录 `stage=D7 R4`、`status=exploratory_95ci`、输入窗口表与 D7 R3 对比表哈希、`bootstrap` 算法/顺序/库版本/退化规则、等权口径、三类 n、最小/最大周均值及区间范围、区间内部一致性审计与 `figures` 输出路径。同入口输出两张最终主图：`figures/rq3_release_type_profiles.png`（三组周曲线 + 95% CI 阴影带；标题/图例/脚注写明 n、单位、ratio 口径、UTC 周桶、CI 类型、seed、B 与探索性边界）与 `figures/rq3_type_contrasts.png`（森林图；直接读取 D7 R3 `rq3_type_contrasts.csv` 的 `estimate`/`ci_low`/`ci_high`/`n_a`/`n_b`，保证图值逐行对表；不写“显著”，不作因果解读）。
+`ratio = bug_count / baseline_weekly_bugs` 用未提前舍入的计数与基线重新相除，不直接使用存储的 3 位小数列；不按周数或原始 issue 数合池加权。CSV 浮点列写出 10 位小数。当前快照三类 `ci_status` 均为 `estimable`；全部 48 行点估计与 `groupby(kind, week_offset).mean()` 的独立复算对账见 `rq3_release_type_profiles_meta.json`。该元数据还记录输入哈希、bootstrap 算法/顺序/参数、等权口径、三类 n、最小/最大周均值及区间范围与一致性审计。同入口输出周曲线和对比森林图，图中写明 n、ratio 口径、UTC 周桶、CI 类型、seed、B 与探索性边界，不作因果解读。
 
 ### `rq3_type_robustness.csv` — RQ3 预设稳健性汇总长表（D8 R4）
 
-由 `python -m scripts.build_rq3_type_robustness` 汇总 D8 各分轮结果与主口径参考生成；**42 行 = 7 个情景 ×（3 个 group 行 + 3 个 contrast 行）**，情景固定顺序为 `main`、`R1_median`、`R2_baseline_13`、`R2_baseline_52`、`R3_baseline_ge_1`、`R4_greedy_nonoverlap`、`R5_legacy_kind`。**仅 `main` 的 6 行 `is_primary_design=True`，全部 42 行 `replaces_main=False`**；各替代情景只作预设敏感性，不替换主口径、不写回主表。每个情景独立初始化 `PCG64(20261216)`、`B=10,000`、`ci_level=0.95`、`percentile`；`n_g=0` 为 `empty_group`（NA），`n_g=1` 点估计保留但 CI 为 NA（`single_release`）。当前审计：`direction_vs_main` 为 `same` 36 行、`reference` 6 行；`ci_vs_zero` 为 `includes_zero` 24 行、`excludes_zero_positive` 12 行、`not_estimable` 6 行。伴随 `rq3_type_robustness_meta.json` 记录 `stage=D8 R4`、`status=preset_robustness_summary`、`scenario_details`（各情景 estimator/classification/n 与退化）、`bootstrap`、`audits`、输入哈希及完整 `columns`。
+由 `python -m scripts.build_rq3_type_robustness` 汇总 D8 各分轮结果与主口径参考生成；**42 行 = 7 个情景 ×（3 个 group 行 + 3 个 contrast 行）**，情景固定顺序为 `main`、`R1_median`、`R2_baseline_13`、`R2_baseline_52`、`R3_baseline_ge_1`、`R4_greedy_nonoverlap`、`R5_legacy_kind`。**仅 `main` 的 6 行 `is_primary_design=True`，全部 42 行 `replaces_main=False`**；各替代情景只作预设敏感性，不替换主口径、不写回主表。每个情景独立初始化 `PCG64(20261216)`、`B=10,000`、`ci_level=0.95`、`percentile`；`n_g=0` 为 `empty_group`（NA），`n_g=1` 点估计保留但 CI 为 NA（`single_release`）。当前审计：`direction_vs_main` 为 `same` 36 行、`reference` 6 行；`ci_vs_zero` 为 `includes_zero` 22 行、`excludes_zero_positive` 14 行、`not_estimable` 6 行。伴随 `rq3_type_robustness_meta.json` 记录 `stage=D8 R4`、`status=preset_robustness_summary`、`scenario_details`（各情景 estimator/classification/n 与退化）、`bootstrap`、`audits`、输入哈希及完整 `columns`。
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
@@ -470,4 +469,4 @@ RQ4 生命周期表每个唯一非 PR Issue 一行。`created_at`、`closed_at`�
 - `evidence_survival.csv` 按唯一的最终 `evidence_type` 分组，记录 `cohort_count`、`event_count`、`censored_count`、`km_median_days`、`max_followup_days`、`release_probability_90d` 和 `release_probability_365d`。概率范围为 0–1。中位点未达到、组为空或估计日超出组内随访时，相应字段留空。
 - `evidence_logrank.json` 记录三组总体检验的方法、事件数、样本量、统计量、自由度、p 值和估计状态。
 - `reporter_groups.csv` 按 `reporter_group` 聚合，含规则缺陷数、队列数、覆盖率、发布数和删失数。核心、其他和未知互斥。分母为零时覆盖率留空。
-- `case_audit.json` 记录案例选择类别、正式缺陷和队列标志、证据链接、时间源、冻结 Timeline 证据及逐条生命周期字段。包含通过独立 Git 核验的队列条数。
+- `case_audit.json` 仅在拥有完整原始 Timeline/PR 缓存时由 `analysis.rq4.case_audit` 重新生成，记录案例类别、证据链接、时间源、冻结 Timeline 证据和生命周期字段。当前仓库未分发该缓存，因此该文件不属于当前交付，避免保留无法重算的旧队列审计。

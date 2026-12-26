@@ -474,59 +474,59 @@
     ],
     "reports": [
       {
-        "bytes": 9383,
+        "bytes": 10154,
         "path": "README.md",
         "rows": null,
-        "sha256": "22b25c9158fe7ee23f5c5290045c39864e3d9fde116be6d5a624e142f14db4fe",
+        "sha256": "35e05952f907eda5edad28198bdc69bd6ee998138e7e9ef6904bc3665a3998bb",
         "tracked": true
       },
       {
-        "bytes": 45173,
+        "bytes": 44533,
         "path": "docs/data-dictionary.md",
         "rows": null,
-        "sha256": "04bcd5d4e36f3164469fa3c9e0d660ce98957af478856137803c0035d09017ad",
+        "sha256": "d68231b75628da3b243251fe331f940e4b7927820032c9b8fd5aacf25a713c09",
         "tracked": true
       },
       {
-        "bytes": 36179,
+        "bytes": 6188,
         "path": "docs/findings.md",
         "rows": null,
-        "sha256": "a22ecbc1d670968d048427adfbdbdb3807f1570267dd7ad7e693985f839baa99",
+        "sha256": "97441abdc5c30ba8b1bed1c7ed18782857398ed10d0f3e1db42984b4fe8b97c5",
         "tracked": true
       },
       {
-        "bytes": 29874,
+        "bytes": 30820,
         "path": "docs/methodology.md",
         "rows": null,
-        "sha256": "c5d64496ab45a3eca6cd96fbe50d512430fa761917dab1863d5c2aff04bf8567",
+        "sha256": "9f7e2065d32258d99d577761e5086f0e88b9dcec9f15e4b5692a4fc5db880ecd",
         "tracked": true
       },
       {
-        "bytes": 3201,
+        "bytes": 3242,
         "path": "docs/rq2-runbook.md",
         "rows": null,
-        "sha256": "10d80364bca3993be4087f7acca7cd29659f53ae7167c7315c06e56257933965",
+        "sha256": "a498d875eac361d751e5c20dfb2dbcf84c9df9e64acd76faba1f34a607f61049",
         "tracked": true
       },
       {
-        "bytes": 17123,
+        "bytes": 17186,
         "path": "docs/threats-to-validity.md",
         "rows": null,
-        "sha256": "f33384f5aed23e975a828d3add4b112584efefb26316214b3ea759a80afbb6dc",
+        "sha256": "5023d6154107abd6bd1b0f30c43363e90cec2e9a7fb350e62e12cce34050a1d9",
         "tracked": true
       },
       {
-        "bytes": 28747,
+        "bytes": 25641,
         "path": "report/main.md",
         "rows": null,
-        "sha256": "66e703b514dfc4b952f63b739de8f2f839818dbb26ad040bd77476125b8f4f44",
+        "sha256": "521929254c9c439cf73101153024c298e23db3b795657292ef6471f582e752bc",
         "tracked": true
       },
       {
-        "bytes": 20185,
+        "bytes": 13754,
         "path": "report/p4_rq4.md",
         "rows": null,
-        "sha256": "720f43f8a038a5fcd4d063924ee95796fc6f0de078f32ebc63de780f6199c708",
+        "sha256": "375979d754c790f3cdd87ba4f6991ffebfff58240ab50a304be1d5573187652f",
         "tracked": true
       }
     ]

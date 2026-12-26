@@ -28,7 +28,7 @@ python -m scripts.evaluate_defect_rule
 
 **输入是 Flask，不是 GitLab Runner。** 主口径在 2026-12-22 快照的 44 个正式发布上等权汇总，基线为 `-26…-9`（18 周）的周均规则缺陷，事件窗 `-8…+7`；release 级百分位 bootstrap 的 seed=20261216、B=10,000；另给中位数、低基线、非重叠子集、剔除发布当周、13/52 周基线、假锚点前移 26 周的安慰剂。详细结果与运行说明见 `docs/rq2-runbook.md`。纯函数在 `analysis/rq2_event_study.py`、`analysis/rq2_defect_audit.py`。
 
-**缺陷分类限制**：`is_bug` 仍是规则口径；标签/关键词诊断 κ=0.2467（378 条有标签 issue 上），不能写成人工 κ 或人工验证通过。原 P2 的 GitLab 结果已移除。
+**缺陷分类限制**：`is_bug` 仍是规则口径；修订英文词边界后的标签/关键词诊断 κ=0.2381（378 条有标签 issue 上），不能写成人工 κ 或人工验证通过。原 P2 的 GitLab 结果已从当前树移除，但 Git 历史中仍可能存在旧对象。
 
 ## RQ3 — 发布类型异质性
 
@@ -49,7 +49,7 @@ python -m scripts.build_rq3_type_robustness
 python -m analysis.03_rq3_type_robustness
 ```
 
-现行主链用 2026-12-22 快照重跑于 2026-12-26，数值/CSV/图与旧 12-18 结果一致，仅元数据更新；口径见 `docs/methodology.md`，输入血缘与对账结果见 `data/processed/rq3_*_meta.json`。主结果：44 release（major 3 / minor 7 / patch 34），minor−patch 主对比 +0.427939（[+0.048297, +0.800316]），但多种预设稳健性下 CI 跨 0；major 区间宽或不可估计，结论仅为探索性。
+现行主链在修正缺陷关键词后已重算：44 release（major 3 / minor 7 / patch 34），minor−patch 主对比 +0.733850（[+0.299911, +1.197694]）；R1、R2、R5 的区间在 0 上方，但 R3 排除低基线、R4 贪心非重叠子集的区间跨 0；major 区间宽或不可估计，结论仅为探索性。口径见 `docs/methodology.md`，输入血缘与对账结果见 `data/processed/rq3_*_meta.json`。
 
 ## RQ4 — 生命周期
 
@@ -60,7 +60,7 @@ python -m analysis.rq4.evidence_survival
 python -m analysis.rq4.reporter_groups
 ```
 
-完整原始快照重建（关联、发布映射、Cox、AST、案例审计）需要本地独立 workdir 及原始 Git/Timeline/PR 缓存，步骤见 `analysis/rq4/README.md`；这些原始文件不入库。当前离线入口只重算已冻结派生表的统计，不冒称重新完成关联或重新采集。现行结果只覆盖 67/698 条规则缺陷（9.60%），详见 `report/p4_rq4.md`。
+完整原始快照重建（关联、发布映射、Cox、AST）需要本地独立 workdir 及原始 Git/Timeline/PR 缓存，步骤见 `analysis/rq4/README.md`；这些原始文件不入库。当前离线入口只重算已冻结派生表的统计，不冒称重新完成原始采集；案例独立回查因缓存缺失已移除。现行结果覆盖 64/638 条规则缺陷（10.03%），详见 `report/p4_rq4.md`。
 
 ## 通用约定
 

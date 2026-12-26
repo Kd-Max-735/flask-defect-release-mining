@@ -143,6 +143,12 @@ def check_docs(report: Report) -> None:
     for relative in REQUIRED_OUTPUTS:
         path = ROOT / relative
         report.check(f"交付物存在：{relative}", path.exists() and path.stat().st_size > 0)
+    main_report = ROOT / "report" / "main.md"
+    if main_report.exists():
+        report.check(
+            "主报告不含 TODO 占位符",
+            "TODO" not in main_report.read_text(encoding="utf-8"),
+        )
 
 
 def check_manifest(report: Report) -> None:
