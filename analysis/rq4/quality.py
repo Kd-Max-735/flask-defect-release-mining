@@ -117,13 +117,17 @@ def summarize(work: Path) -> tuple[dict, dict]:
             timeline_dates.append(row)
     timeline_full = bool(issue_snapshot.get("completed_at") and issue_numbers) and covered == issue_numbers
     missing_parents_field = sum(row.get("parents") is None for row in commits.values())
+    missing_message_field = sum(
+        row.get("message") in (None, "") for row in commits.values()
+    )
     parent_gaps = {sha for row in commits.values() for sha in (row.get("parents") or "").split()} - commits.keys()
     tag_gaps = {row.get("target_sha") for row in tags.values()} - commits.keys()
     git_full = (
         git.get("shallow") is False and git.get("fsck_passed") is True
         and git.get("head_sha") in commits and git.get("commit_count") == len(commits)
         and git.get("tag_count") == len(tags)
-        and not missing_parents_field and not parent_gaps and not tag_gaps
+        and not missing_parents_field and not missing_message_field
+        and not parent_gaps and not tag_gaps
     )
     manifest = {
         "upstream": "pallets/flask",
@@ -161,6 +165,7 @@ def summarize(work: Path) -> tuple[dict, dict]:
             "unique": len(commits),
             "duplicate_shas": len(raw_commits) - len(commits),
             "missing_parents_field": missing_parents_field,
+            "missing_message_field": missing_message_field,
             "committed_at": stats(commits.values(), "committed_at"),
             "authored_at": stats(commits.values(), "authored_at"),
         },

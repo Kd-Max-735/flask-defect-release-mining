@@ -82,6 +82,17 @@ class LinkageTests(unittest.TestCase):
         self.assertEqual(rows[0]["evidence_type"], "commit_message_closes_issue")
         self.assertEqual(rows[0]["confidence"], "high")
 
+    def test_closing_syntax_in_commit_body_is_high_confidence(self):
+        commits = [{
+            **self.commits[0],
+            "subject": "Preserve the request context",
+            "message": "Preserve the request context\n\nCloses #5.",
+        }]
+        rows = self.candidates(commits=commits)
+        self.assertEqual(rows[0]["evidence_type"], "commit_message_closes_issue")
+        self.assertEqual(rows[0]["confidence"], "high")
+        self.assertIn("提交信息", rows[0]["reason"])
+
     def test_multiple_high_confidence_shas_remain_ambiguous(self):
         timelines = {6: [
             {"event": "closed", "commit_id": self.shas[0]},

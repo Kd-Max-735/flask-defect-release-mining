@@ -282,11 +282,15 @@ def collect_candidates(
         sha = _sha(commit.get("sha"))
         if not sha:
             continue
-        closes, references = _commit_refs(commit.get("subject"))
+        # 完整提交信息包含 subject；旧快照没有 message 列时退回 subject。
+        message = commit.get("message")
+        if message is None:
+            message = commit.get("subject")
+        closes, references = _commit_refs(message)
         for number in closes:
-            offer(number, sha, "commit_message_closes_issue", reason="上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。")
+            offer(number, sha, "commit_message_closes_issue", reason="上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。")
         for number in references:
-            offer(number, sha, "ordinary_reference", reason="上游提交主题仅普通引用 Issue 编号。")
+            offer(number, sha, "ordinary_reference", reason="上游提交信息仅普通引用 Issue 编号。")
     return sorted(candidates.values(), key=lambda row: (
         row["issue_number"], EVIDENCE_PRIORITY[row["evidence_type"]],
         row["evidence_time"] or "", row["fix_sha"], row["pr_number"] or 0,

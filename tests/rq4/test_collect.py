@@ -44,7 +44,10 @@ class QualityTests(unittest.TestCase):
             "shallow": False, "fsck_passed": True, "head_sha": sha,
             "commit_count": 1, "tag_count": 6,
         })
-        commit = {"sha": sha, "committed_at": stamp, "authored_at": stamp, "parents": ""}
+        commit = {
+            "sha": sha, "committed_at": stamp, "authored_at": stamp,
+            "parents": "", "subject": "subject", "message": "subject\n",
+        }
         self.csv_file("git_commits.csv", list(commit), [commit, commit])
         tag = {"target_sha": sha, "kind": "lightweight", "creator_date": stamp, "tagger_date": ""}
         self.csv_file(

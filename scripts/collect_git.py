@@ -93,13 +93,17 @@ def collect_tags() -> list[dict]:
 
 
 def collect_commits() -> list[dict]:
-    fmt = SEP.join(["%H", "%an", "%ae", "%aI", "%cI", "%P", "%s"])
+    fmt = SEP.join(["%H", "%an", "%ae", "%aI", "%cI", "%P", "%s", "%B"]) + "\x1e"
     rows: list[dict] = []
-    for line in git("log", "--all", f"--pretty=format:{fmt}").splitlines():
-        parts = line.split(SEP)
-        if len(parts) != 7:
+    # 提交正文可以包含换行，因此不能用 splitlines()；用记录分隔符保留完整 %B。
+    for record in git("log", "--all", f"--pretty=format:{fmt}").split("\x1e"):
+        record = record.lstrip("\r\n")
+        if not record.strip():
             continue
-        sha, an, ae, ad, cd, parents, subject = parts
+        parts = record.split(SEP, 7)
+        if len(parts) != 8:
+            continue
+        sha, an, ae, ad, cd, parents, subject, message = parts
         rows.append(
             {
                 "sha": sha,
@@ -110,6 +114,7 @@ def collect_commits() -> list[dict]:
                 "is_merge": "1" if len(parents.split()) > 1 else "0",
                 "parents": parents,
                 "subject": subject,
+                "message": message.rstrip("\r\n"),
             }
         )
     return rows
@@ -150,6 +155,7 @@ def main() -> int:
             "is_merge",
             "parents",
             "subject",
+            "message",
         ],
     )
 
