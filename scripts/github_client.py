@@ -48,7 +48,8 @@ class GitHubClient:
             raise SystemExit(
                 "[错误] 未找到 GITHUB_TOKEN。\n"
                 "  1) 复制 .env.example 为 .env\n"
-                "  2) 填入只读 PAT（classic token 勾选 public_repo 即可）\n"
+                "  2) 填入 fine-grained 只读 PAT；classic 的 public_repo 含写权限，不是只读\n"
+                "  3) 只离线重放时不要运行采集脚本，直接运行 scripts/run_all.py\n"
             )
         self.cache_dir = Path(cache_dir or CACHE)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
