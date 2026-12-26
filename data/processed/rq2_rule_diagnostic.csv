@@ -1,0 +1,2 @@
+reference,prediction,n,tp,tn,fp,fn,accuracy,precision,recall,specificity,f1,observed_agreement,expected_agreement,kappa
+is_bug_label（仓库标签，仅作参照，不是人工金标准）,is_bug_keyword（标题关键词）,378,22,274,68,14,0.7830687831,0.2444444444,0.6111111111,0.8011695906,0.3492063492,0.7830687831,0.7120181406,0.2467191601
