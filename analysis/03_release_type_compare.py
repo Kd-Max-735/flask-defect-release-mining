@@ -268,6 +268,7 @@ def render_profiles_figure(
     *,
     counts_by_kind: dict[str, int],
     total_releases: int,
+    low_baseline_releases: int,
     snapshot_sha256: str,
 ) -> Path:
     """绘制最终三型周曲线：release 等权均值折线 + 百分位 95% bootstrap 区间带。"""
@@ -356,7 +357,8 @@ def render_profiles_figure(
                 "类型内有放回重采样 release（每次带整条 16 周曲线），B = 10,000，seed = 20261216，PCG64，numpy.quantile linear；"
                 "与主汇总/两两对比使用同一 seed 与抽样顺序。",
                 "探索性辅助描述：周曲线区间带不是主对比（主对比 = D7 R3 的两两 Δ 均值差），不宣称显著或因果；"
-                "release 级重采样未修复窗口重叠/时间依赖。窗口重叠 41/44 与低基线 28/44 的 release 仍保留在主分析。"
+                "release 级重采样未修复窗口重叠/时间依赖。"
+                f"低基线 {low_baseline_releases}/{total_releases} 的 release 仍保留在主分析。"
                 f"输入快照：rq3_release_windows.csv（SHA-256 {snapshot_sha256[:12]}…）；底表：rq3_release_type_profiles.csv。",
             ]
         ),
@@ -533,6 +535,9 @@ def main(argv: list[str] | None = None) -> int:
         for kind in RELEASE_TYPES
     }
     total_releases = int(windows["tag"].nunique())
+    low_baseline_releases = int(
+        windows.drop_duplicates("tag")["baseline_weekly_bugs"].lt(1.0).sum()
+    )
     if int(profiles["n_releases"].sum()) != total_releases * len(EXPECTED_OFFSETS):
         raise SystemExit(
             "周对齐曲线的 n_releases 合计与底表 release 数 × 16 不一致，停止写出"
@@ -552,6 +557,7 @@ def main(argv: list[str] | None = None) -> int:
         args.figure_output,
         counts_by_kind=counts_by_kind,
         total_releases=total_releases,
+        low_baseline_releases=low_baseline_releases,
         snapshot_sha256=snapshot_sha256,
     )
     render_forest_figure(

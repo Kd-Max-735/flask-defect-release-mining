@@ -64,10 +64,10 @@
         "tracked": true
       },
       {
-        "bytes": 544260,
+        "bytes": 538540,
         "path": "figures/rq3_release_type_profiles.png",
         "rows": null,
-        "sha256": "cd099da8bda38706578355058877b5bd4ee53f3c33cdc15833dfe8d9535c3130",
+        "sha256": "d74a8c555522e1000493c9917d8c9c75e85a0a64f077527f6fcf89a82f4a9a5c",
         "tracked": true
       },
       {
@@ -481,10 +481,10 @@
         "tracked": true
       },
       {
-        "bytes": 44533,
+        "bytes": 44552,
         "path": "docs/data-dictionary.md",
         "rows": null,
-        "sha256": "d68231b75628da3b243251fe331f940e4b7927820032c9b8fd5aacf25a713c09",
+        "sha256": "e61df697969c3356fd0c71e57b04a8cad5532e7805304c7ef8f62610c2fe7d69",
         "tracked": true
       },
       {
@@ -498,7 +498,7 @@
         "bytes": 30820,
         "path": "docs/methodology.md",
         "rows": null,
-        "sha256": "9f7e2065d32258d99d577761e5086f0e88b9dcec9f15e4b5692a4fc5db880ecd",
+        "sha256": "fa6fc7b13d3c978c68809ca2be8442c749911b6c3424f78047e1b6387ddca533",
         "tracked": true
       },
       {
@@ -519,7 +519,7 @@
         "bytes": 25641,
         "path": "report/main.md",
         "rows": null,
-        "sha256": "521929254c9c439cf73101153024c298e23db3b795657292ef6471f582e752bc",
+        "sha256": "1601c488948751026b98843b47481cef20c0886e4440679e907ecc71e055caf9",
         "tracked": true
       },
       {

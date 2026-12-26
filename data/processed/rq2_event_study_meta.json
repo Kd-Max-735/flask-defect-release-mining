@@ -1,12 +1,12 @@
 {
   "table": "rq2_event_study",
-  "generated_at": "2026-12-26T08:17:11+00:00",
+  "generated_at": "2026-12-26T08:36:07+00:00",
   "generator": "python -m analysis.02_release_event_study",
   "analysis_start": "2015-01-01T00:00:00Z",
   "data_snapshot": {
     "file": "MANIFEST.json",
     "snapshot_id": "2026-12-22T08:19:31Z",
-    "sha256": "eaea6ad956b0071b0846cafcb575e111137b7730b5f1cec388592c906df65436",
+    "sha256": "6a2ce7ac7bab97b9a28189b958f04296b55ecfbe08aea37aff9faf512f4c7c29",
     "coverage": {
       "C_end": "2026-12-22T08:19:31Z",
       "C_start": "2010-04-13T03:31:11Z",
@@ -130,6 +130,6 @@
     "release 等权、周不是独立观测；置信区间不修复窗口重叠带来的时间依赖。",
     "主口径是探索性描述，不作发布导致缺陷的因果解释；不得以区间是否跨 0 替换预设主口径。",
     "安慰剂检验只把一个固定的负向伪锚点前移 26 周，不等同于随机化检验。",
-    "覆盖 41/44 窗口重叠、28/44 低基线等限制须与 RQ3 共同披露。"
+    "覆盖 41/44 窗口重叠、30/44 低基线等限制须与 RQ3 共同披露。"
   ]
 }

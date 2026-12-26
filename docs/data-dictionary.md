@@ -214,7 +214,7 @@ major 发布日期和解释边界。主候选只来自主口径 `bugs` 的默认
 |---|---|
 | `rq2_release_metrics.csv` | 每个 release 的 `tag, release_date, kind, baseline_weekly_bugs, pre, post, delta, input_snapshot_sha256`；`delta=post-pre` |
 | `rq2_weekly_profile.csv` | 每个周偏移 `week_offset` 的 `n_releases, mean_ratio, ci_low, ci_high, mean_bug_count`；区间为 release 级 bootstrap |
-| `rq2_overall_effect.csv` | `scenario, scenario_label, role, n_releases, estimator, pre, post, delta, pre_ci_*, post_ci_*, delta_ci_*, delta_interval_position, ci_status, ci_level, ci_method, ci_seed, ci_n_bootstrap`；含主口径、R1–R5、P1 安慰剂与一个 `raw_weekly_counts` 对照 |
+| `rq2_overall_effect.csv` | `scenario, scenario_label, role, n_releases, estimator, pre, post, delta, pre_ci_*, post_ci_*, delta_ci_*, delta_interval_position, ci_status, ci_level, ci_method, ci_seed, ci_n_bootstrap`；含主口径、R1–R5 与 P1 安慰剂；未归一化计数单独在 `rq2_unnormalized_summary.csv` |
 | `rq2_unnormalized_summary.csv` | 未归一化每周缺陷计数（bugs/week）的 Pre/Post/Δ 与 bootstrap 区间，仅作量级对照 |
 | `rq2_scenario_members.csv` | 每个情景 × release 的纳入标记（`included`）和审计字段 |
 | `rq2_placebo_windows.csv` | 伪锚点前移 26 周的窗口计数；`release_date` 是伪锚点，不是真实发布日期 |
@@ -381,7 +381,7 @@ major 发布日期和解释边界。主候选只来自主口径 `bugs` 的默认
 
 ### `rq3_survival_input.csv`（旧 RQ3 生存分析遗留；现归 RQ4）
 
-> 以下两项是旧三问编号时期的 RQ3 生存分析输出，不属于现行 RQ3“发布类型异质性”，也不再是现行 RQ4 的交付；现行 RQ4 生存分析产物见 `data/processed/rq4/`、`figures/rq4/` 与独立报告 `report/p4_rq4.md`（尚未并入主报告）。
+> 以下两项是旧三问编号时期的 RQ3 生存分析输出，不属于现行 RQ3“发布类型异质性”，也不再是现行 RQ4 的交付；现行 RQ4 生存分析产物见 `data/processed/rq4/`、`figures/rq4/`、主报告 RQ4 节与独立报告 `report/p4_rq4.md`。
 
 | 字段 | 说明 |
 |---|---|

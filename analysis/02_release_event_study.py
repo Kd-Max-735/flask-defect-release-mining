@@ -470,7 +470,11 @@ def run_analysis() -> dict[str, object]:
             "release 等权、周不是独立观测；置信区间不修复窗口重叠带来的时间依赖。",
             "主口径是探索性描述，不作发布导致缺陷的因果解释；不得以区间是否跨 0 替换预设主口径。",
             "安慰剂检验只把一个固定的负向伪锚点前移 26 周，不等同于随机化检验。",
-            "覆盖 41/44 窗口重叠、28/44 低基线等限制须与 RQ3 共同披露。",
+            (
+                f"覆盖 {int(diagnostics['overlaps_any'].sum())}/{len(eligible_tags)} 窗口重叠、"
+                f"{int(diagnostics['low_baseline'].sum())}/{len(eligible_tags)} 低基线等限制"
+                "须与 RQ3 共同披露。"
+            ),
         ],
     }
     (PROCESSED / "rq2_event_study_meta.json").write_text(
