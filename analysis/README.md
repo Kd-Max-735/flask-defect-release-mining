@@ -49,7 +49,7 @@ python -m scripts.build_rq3_type_robustness
 python -m analysis.03_rq3_type_robustness
 ```
 
-现行主链用 2026-12-22 快照重跑于 2026-12-26，数值/CSV/图与旧 12-18 结果一致，仅元数据更新。协议 v1.3 与历史证据见 `docs/rq3-release-type-plan.md`、`docs/rq3-data-check.md`、`docs/p3-rq3-handoff.md`（历史交接）。主结果：44 release（major 3 / minor 7 / patch 34），minor−patch 主对比 +0.427939（[+0.048297, +0.800316]），但多种预设稳健性下 CI 跨 0；major 区间宽或不可估计，结论仅为探索性。
+现行主链用 2026-12-22 快照重跑于 2026-12-26，数值/CSV/图与旧 12-18 结果一致，仅元数据更新；口径见 `docs/methodology.md`，输入血缘与对账结果见 `data/processed/rq3_*_meta.json`。主结果：44 release（major 3 / minor 7 / patch 34），minor−patch 主对比 +0.427939（[+0.048297, +0.800316]），但多种预设稳健性下 CI 跨 0；major 区间宽或不可估计，结论仅为探索性。
 
 ## RQ4 — 生命周期
 

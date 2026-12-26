@@ -136,7 +136,3 @@ python -m scripts.validate --strict
 ## 7. 已知限制
 
 详见 `docs/threats-to-validity.md`。摘要：issue ≠ 缺陷且规则未经人工验证；发布窗口大量重叠（41/44）与低基线（28/44）；发布样本少且类型极不均衡；RQ4 关联覆盖率低且缺失非随机；GitHub 历史快照重采不能复原；标签/关键词稳定性和早期数据可比性有限。所有结论定位为**探索性描述**。
-
-## 8. 引用
-
-见 `CITATION.cff`。
