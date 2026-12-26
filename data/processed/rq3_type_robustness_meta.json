@@ -6,7 +6,7 @@
   "inference_status": "exploratory_not_causal",
   "protocol_version": "v1.3",
   "description": "RQ3 D8 预设稳健性汇总长表：main 参考 + R1 中位数、R2 基线 13/52 周、R3 排除低基线、R4 贪心非重叠子集、R5 旧 release_kind 替代分类，全部预先固定并如实报告。每情景 3 个 group 行（各组 n、Pre/Post/Δ 与 95% CI）和 3 个 contrast 行（两两 Δ 差值/ R1 为 Δ 中位数差与 95% CI）。主口径始终保留、未被替换；全部为探索性描述，不计算 p 值、不作因果或确认性显著表述。",
-  "generated_at": "2026-12-24T04:06:42+00:00",
+  "generated_at": "2026-12-26T06:41:35+00:00",
   "generator": "python -m scripts.build_rq3_type_robustness",
   "primary_design": {
     "scenario": "main",
@@ -199,8 +199,8 @@
     },
     "release_level_metrics_meta": {
       "path": "data/processed/rq3_release_level_metrics_meta.json",
-      "sha256": "1cde5b0c65f97569b25444fa61844506d03d628f682273818d7d5225e4a65e96",
-      "bytes": 6147
+      "sha256": "0a002f7a5c9ac6ad879312f5687e411cbb12e6d1fa012111e42bf8ead579d1f2",
+      "bytes": 5819
     },
     "main_summary": {
       "path": "data/processed/rq3_release_type_summary.csv",
@@ -222,8 +222,8 @@
     },
     "part_R1_meta": {
       "path": "data/processed/rq3_type_robustness_r1_median_meta.json",
-      "sha256": "01e7edd689927c343b2c33a405ed79bf3f52320adde4fee1aba7bb4e19dd27b5",
-      "bytes": 12237
+      "sha256": "bbab068c9ffd9800882431547665f7165a303937c4843c05e098321bf67b7a0c",
+      "bytes": 11967
     },
     "part_R2": {
       "path": "data/processed/rq3_type_robustness_r2_baseline.csv",
@@ -233,7 +233,7 @@
     },
     "part_R2_meta": {
       "path": "data/processed/rq3_type_robustness_r2_baseline_meta.json",
-      "sha256": "bdfce0ded2613ec2de4ce58d8e4188b9e00af26534dc3eb78a64a24a0f46860b",
+      "sha256": "c85a3652de4b5d1b1783074caaa4bd4ed5428906968f3d4916ed6a6af2fc09cb",
       "bytes": 18282
     },
     "part_R3_R4": {
@@ -244,7 +244,7 @@
     },
     "part_R3_R4_meta": {
       "path": "data/processed/rq3_type_robustness_r3_r4_subsets_meta.json",
-      "sha256": "5f5f4d6cb68f0bfb4c3386b92e7080c93b2bba4186b3f2abb764d47ff8d40664",
+      "sha256": "b3bb9e50c23c5e499ffa38c3c8d6f018a1a2d3f796e594cfa492f2b401a4cd0b",
       "bytes": 22253
     },
     "part_R5": {
@@ -255,7 +255,7 @@
     },
     "part_R5_meta": {
       "path": "data/processed/rq3_type_robustness_r5_legacy_meta.json",
-      "sha256": "f8a97f67d724a1d7b2506c87015f15b1b9673a9d22c6281273ad574a7f7d4111",
+      "sha256": "56688fa77acc2dae2a3e93e24c8ee73d392e60a104f54c72100e50dc09ab1dfb",
       "bytes": 11849
     }
   },

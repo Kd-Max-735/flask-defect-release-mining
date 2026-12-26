@@ -2,7 +2,7 @@
   "table": "rq3_release_diagnostics",
   "description": "RQ3 D4 发布窗口诊断：每个主分析纳入 release 一行；仅描述窗口重叠、贪心非重叠子集、低基线与数据覆盖，不删除样本、不报告发布效应。",
   "protocol_version": "v1.3",
-  "generated_at": "2026-12-19T14:02:04+00:00",
+  "generated_at": "2026-12-26T06:41:27+00:00",
   "generator": "python -m scripts.build_rq3_release_diagnostics",
   "inputs": {
     "release_windows": {
@@ -14,14 +14,14 @@
     },
     "release_windows_meta": {
       "path": "data/processed/rq3_release_windows_meta.json",
-      "sha256": "c4872a42e4d5e6e61c4cf06ee8bc215396cece66af944a265ba00640072e55f0",
-      "bytes": 8431,
+      "sha256": "f83203b8f1a46536efbb1acfad5d553392e0cbf0638f6ba06b724065b0fdcd2d",
+      "bytes": 8327,
       "included_releases": 44
     }
   },
   "coverage": {
     "c_start": "2010-04-13T03:31:11Z",
-    "c_end": "2026-12-18T10:48:48Z",
+    "c_end": "2026-12-22T08:19:31Z",
     "c_start_derivation": "MANIFEST.issues.first_created_at：快照中最早 issue 的创建时间",
     "c_end_derivation": "MANIFEST.issues.collected_at：issues 列表采集完成的 UTC 时间",
     "criterion": "C_start <= anchor - 26 周 且 C_end >= anchor + 8 周"
