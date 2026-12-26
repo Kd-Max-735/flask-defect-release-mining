@@ -1,0 +1,2 @@
+scenario,scenario_label,n_releases,pre,post,delta,pre_ci_low,pre_ci_high,post_ci_low,post_ci_high,delta_ci_low,delta_ci_high,ci_status,ci_method,ci_level,ci_seed,ci_n_bootstrap
+raw_weekly_counts,未归一化：每周缺陷 issue 数,44,1.0539772727,1.4147727273,0.3607954545,0.9118607955,1.1960227273,1.1704545455,1.6704545455,0.1562500000,0.5710227273,estimable,percentile,0.9500000000,20261216,10000
