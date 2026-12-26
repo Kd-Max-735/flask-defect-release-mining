@@ -509,10 +509,10 @@
         "tracked": true
       },
       {
-        "bytes": 17186,
+        "bytes": 17237,
         "path": "docs/threats-to-validity.md",
         "rows": null,
-        "sha256": "5023d6154107abd6bd1b0f30c43363e90cec2e9a7fb350e62e12cce34050a1d9",
+        "sha256": "670abd2588c6254cb4db0b2e59601439a976817281f7ea620df3f4a5f3641453",
         "tracked": true
       },
       {
@@ -523,10 +523,10 @@
         "tracked": true
       },
       {
-        "bytes": 13754,
+        "bytes": 13985,
         "path": "report/p4_rq4.md",
         "rows": null,
-        "sha256": "375979d754c790f3cdd87ba4f6991ffebfff58240ab50a304be1d5573187652f",
+        "sha256": "889eb5cceebc8ac6d51f6ee1621d54b4dbae3f84aca421e5d581444f537f076a",
         "tracked": true
       }
     ]
