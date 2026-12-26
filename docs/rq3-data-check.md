@@ -1,5 +1,7 @@
 # RQ3 事件窗口数据核验（D3 R4）
 
+> **后续说明（2026-12-26）**：本文是 2026-12-18 的当次数据核验历史记录。其后 RQ3 已在统一 2026-12-22 快照重跑，数值与图不变；原 P2 的 GitLab 交付已删除，人工确认缺陷编号表仍未提供，现行 `is_bug` 为共享规则诊断口径。当前数据血缘与入口以 `analysis/README.md`、`docs/methodology.md` 和 `rq3_release_windows_meta.json` 为准。
+
 > **记录日期**：2026-12-18（按实际日期留痕，不补签）。
 > **协议版本**：v1.3（`docs/rq3-release-type-plan.md` §10）。
 > **生成入口**：`python -m scripts.build_rq3_release_windows`；伴随元数据 `data/processed/rq3_release_windows_meta.json`。

@@ -49,7 +49,7 @@ notepad .env      # 填自己的 token，不要用别人的
 python -m scripts.validate
 ```
 
-预期输出 `失败 0 项，警告 3 项`。警告是"缺少数据表"，因为还没采集数据，**这是正常的**。
+当前仓库已带入库派生表，预期严格模式 `python -m scripts.validate --strict` 输出“失败 0 项，警告 0 项”；若缺表或字段/跨 RQ 对账不一致会直接失败，不再是脚手架时期可忽略的警告。
 
 ---
 

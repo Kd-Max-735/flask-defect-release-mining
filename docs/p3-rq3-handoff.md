@@ -6,6 +6,8 @@
 > **边界**：D10 只做验证、记录与交接；**不新增分析、不修改口径、不替换主结果、不改任何 RQ3 数值或主图**。
 > **关联**：协议 v1.3 `docs/rq3-release-type-plan.md`、`docs/rq3-data-check.md`、`docs/findings.md`、`report/main.md` §5.3、D1 Issue #6（已关闭）。
 
+> **后续状态（2026-12-26）**：本文保留为 D10 当日的真实复现与交接记录。其后 RQ3 主链已统一到 2026-12-22 的 `MANIFEST.json`/`issues.csv` 并在 `run_all.py` 重跑；全部 RQ3 数值 CSV 与图不变，审计元数据更新；旧 `rq2_event_windows.csv` 现由 RQ2 脚本生成并入库。因此下文 O2 的“全新 clone 无法取得旧输入”和 O6 的部分文档 TODO 已处理，旧 O1/O3 中关于临时 12-18 输入/P2 确认的表述以现行 README、methodology、data-dictionary 为准；P2 的 GitLab Runner 交付已全部删除。
+
 ## 0. 结论速览
 
 - 在**全新临时 worktree + 全新 Python 虚拟环境**中恢复 2026-12-18 的同一冻结输入后，重跑 P3 的 **174 个测试全部通过**，**14 个 RQ3 入口命令全部 exit 0**。
