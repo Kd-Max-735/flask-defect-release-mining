@@ -8,7 +8,7 @@ P2 的 ``data/processed/rq2_event_windows.csv`` 是 RQ3 唯一的逐周事件窗
    主口径统一使用共享分类器的结果，P2 原值保留为 ``kind_p2`` 供对账；
 3. 检查窗口完整性、类型有效、基线/ratio 可复算，并与独立重算的缺陷数对账。
 
-契约（协议 ``docs/rq3-release-type-plan.md`` §3.4–§3.7，v1.2）：
+契约（现行口径见 ``docs/methodology.md`` 的 RQ3 节）：
 
 * 必需列：``tag``、``release_date``、``kind``、``week_offset``、``bug_count``、
   ``baseline_weekly_bugs``、``ratio``（与 ``docs/data-dictionary.md`` 一致）。

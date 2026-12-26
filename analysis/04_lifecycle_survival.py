@@ -7,9 +7,11 @@ import json
 from pathlib import Path
 
 from analysis.rq4.survival import run
+from scripts.config import setup_console
 
 
 def main() -> int:
+    setup_console()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--lifecycle",

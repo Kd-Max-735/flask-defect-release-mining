@@ -47,7 +47,7 @@ from analysis.release_windows import (  # noqa: E402
     read_rq2_event_windows,
     reconcile_with_issues,
 )
-from scripts.config import PROCESSED, RAW, ROOT, SNAPSHOT_MANIFEST, bootstrap  # noqa: E402
+from scripts.config import PROCESSED, RAW, ROOT, bootstrap  # noqa: E402
 
 ANALYSIS_START = pd.Timestamp("2015-01-01T00:00:00Z")
 WINDOW_COLUMNS = [
@@ -74,6 +74,7 @@ DEFAULT_INVENTORY = PROCESSED / "rq3_release_inventory.csv"
 DEFAULT_ISSUES = PROCESSED / "issues.csv"
 DEFAULT_OUTPUT = PROCESSED / "rq3_release_windows.csv"
 DEFAULT_META_OUTPUT = PROCESSED / "rq3_release_windows_meta.json"
+DEFAULT_MANIFEST = ROOT / "MANIFEST.json"
 
 
 @dataclass(frozen=True)
@@ -265,7 +266,12 @@ def main() -> int:
     parser.add_argument("--windows", type=Path, default=DEFAULT_WINDOWS)
     parser.add_argument("--inventory", type=Path, default=DEFAULT_INVENTORY)
     parser.add_argument("--issues", type=Path, default=DEFAULT_ISSUES)
-    parser.add_argument("--manifest", type=Path, default=SNAPSHOT_MANIFEST)
+    parser.add_argument(
+        "--manifest",
+        type=Path,
+        default=DEFAULT_MANIFEST,
+        help="公开冻结清单（默认根 MANIFEST.json）；也兼容旧 data/raw/MANIFEST.json 的 issues 结构",
+    )
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--meta-output", type=Path, default=DEFAULT_META_OUTPUT)
     args = parser.parse_args()
@@ -288,14 +294,27 @@ def main() -> int:
     issues = pd.read_csv(args.issues, encoding="utf-8-sig")
     manifest = _load_manifest(args.manifest)
     issues_meta = manifest.get("issues")
+    if not isinstance(issues_meta, dict) and isinstance(manifest.get("coverage"), dict):
+        coverage_meta = manifest["coverage"]
+        if {"C_start", "C_end"}.issubset(coverage_meta):
+            counts = manifest.get("counts") if isinstance(manifest.get("counts"), dict) else {}
+            issues_meta = {
+                "first_created_at": coverage_meta["C_start"],
+                "collected_at": coverage_meta["C_end"],
+                "issues": counts.get("issues"),
+                "pull_requests": counts.get("pull_requests"),
+                "coverage_derivation": coverage_meta.get("derived_from"),
+            }
     if not isinstance(issues_meta, dict):
         raise SystemExit(
-            "快照 MANIFEST 缺少 issues 元数据（first_created_at / collected_at），"
+            "快照 MANIFEST 缺少 issues/coverage 元数据（first_created_at / collected_at），"
             "不能用文件最后修改时间猜覆盖区间"
         )
     try:
-        coverage_start = _as_utc_timestamp(issues_meta["first_created_at"], label="C_start")
-        coverage_end = _as_utc_timestamp(issues_meta["collected_at"], label="C_end")
+        c_start_raw = issues_meta.get("first_created_at", issues_meta.get("C_start"))
+        c_end_raw = issues_meta.get("collected_at", issues_meta.get("C_end"))
+        coverage_start = _as_utc_timestamp(c_start_raw, label="C_start")
+        coverage_end = _as_utc_timestamp(c_end_raw, label="C_end")
     except KeyError as exc:
         raise SystemExit(f"MANIFEST.issues 缺少覆盖字段：{exc}") from exc
 
@@ -355,7 +374,7 @@ def main() -> int:
         "snapshot_manifest": _input_record(
             args.manifest,
             issues=issues_meta,
-            git=manifest.get("git"),
+            git=manifest.get("git") or manifest.get("source"),
         ),
         "raw_issues_snapshot": raw_snapshot_record,
     }
@@ -432,7 +451,9 @@ def main() -> int:
     }
     args.meta_output.parent.mkdir(parents=True, exist_ok=True)
     args.meta_output.write_text(
-        json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
 
     print(

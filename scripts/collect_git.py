@@ -3,7 +3,7 @@
 为什么单独抽 tag 和提交：
 - tag → 发布时间（RQ2 的事件锚点）；
 - 提交 → 修复提交、提交信息里的 issue 引用；
-- 两者的可达关系在 link_issue_to_release 里用于"首次包含该修复的版本"。
+- 两者的可达关系供 RQ4 的修复提交→首次正式发布映射使用。
 
 产物：data/raw/git_tags.csv、data/raw/git_commits.csv、data/raw/git_meta.json
 """

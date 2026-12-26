@@ -79,6 +79,7 @@ def collect_pr_details(work: Path, client) -> int:
     output.write_text(
         "".join(json.dumps(existing[number], ensure_ascii=False) + "\n" for number in sorted(existing)),
         encoding="utf-8",
+        newline="\n",
     )
     return len(referenced)
 
@@ -460,7 +461,11 @@ def main() -> int:
         },
     })
     report_path = output / "linkage_summary.json"
-    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    report_path.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0
 

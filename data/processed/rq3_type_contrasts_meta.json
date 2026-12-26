@@ -8,7 +8,7 @@
   "inference_status": "exploratory_not_causal",
   "description": "RQ3 D7 R3 三个预设类型间两两 Δ 均值差表（主对比族）：major−minor、major−patch、minor−patch，方向为前者减后者。点估计 = 两组 Δ̄ 的差（Δ_r = Post_r − Pre_r）；95% CI 为同一套按 kind 分层、release 级有放回bootstrap（seed=20261216，B=10,000）的 2.5%/97.5% 百分位。仅探索性不确定性描述，不计算 p 值，不宣称确认性显著或因果。",
   "protocol_version": "v1.3",
-  "generated_at": "2026-12-22T04:52:10+00:00",
+  "generated_at": "2026-12-26T06:41:29+00:00",
   "generator": "python -m scripts.build_rq3_type_contrasts",
   "functions": {
     "bootstrap_inference": "analysis.rq3_release_bootstrap:bootstrap_inference",
@@ -26,8 +26,8 @@
     },
     "release_level_metrics_meta": {
       "path": "data/processed/rq3_release_level_metrics_meta.json",
-      "sha256": "1cde5b0c65f97569b25444fa61844506d03d628f682273818d7d5225e4a65e96",
-      "bytes": 6147,
+      "sha256": "0a002f7a5c9ac6ad879312f5687e411cbb12e6d1fa012111e42bf8ead579d1f2",
+      "bytes": 5819,
       "included_releases": 44
     },
     "release_type_summary": {

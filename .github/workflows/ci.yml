@@ -22,14 +22,19 @@ jobs:
           pip install -r requirements-dev.txt
 
       - name: 代码风格
-        run: ruff check scripts analysis
+        run: ruff check scripts analysis tests
 
       - name: 语法编译
-        run: python -m compileall -q scripts analysis
+        run: python -m compileall -q scripts analysis tests
 
-      # 数据表还没生成时不阻塞：validate 默认把"缺表"当警告
-      - name: 数据与仓库自检
-        run: python -m scripts.validate
+      - name: 单元与集成测试
+        run: python -m pytest -q
+
+      - name: 一键重放冻结分析链
+        run: python scripts/run_all.py
+
+      - name: 严格数据与仓库自检
+        run: python -m scripts.validate --strict
 
       - name: 禁止提交原始数据
         run: |

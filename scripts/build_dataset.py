@@ -1,13 +1,16 @@
-"""归一化原始数据，生成分析用的两张主表。
+"""归一化原始 issue JSONL，生成共享分析主表。
 
-  data/processed/issues.csv          全部 issue + PR 的结构化字段（RQ1 / RQ2 用）
-  data/processed/issue_lifecycle.csv 缺陷 issue + 发布关联（RQ3 用）
+  data/processed/issues.csv          全部 issue + PR 的结构化字段（RQ1–RQ4 共享）
+  data/processed/dataset_summary.json 规模摘要
+
+RQ4 的修复关联/发布映射/生命周期由 ``analysis.rq4`` 独立生成，不再由本脚本
+合并旧的 ``issue_fix_release.csv`` 或输出 ``issue_lifecycle.csv``。
 
 缺陷判定采用"标签优先、关键词兜底"的两段式：
   - is_bug_label   ：labels 命中 BUG_LABELS；
   - is_bug_keyword ：标题命中缺陷词表（只用标题，正文噪声太大）；
   - is_bug         ：有标签用标签，无标签退化为关键词 —— 这个选择必须写进报告。
-P2 的人工标注集用来估计这套规则的准确率与 κ。
+规则与仓库标签/标题关键词的一致性诊断由 ``scripts.evaluate_defect_rule`` 生成。
 """
 
 from __future__ import annotations
@@ -122,39 +125,7 @@ def main() -> int:
     issues_path = PROCESSED / "issues.csv"
     issues.to_csv(issues_path, index=False, encoding="utf-8-sig", lineterminator="\n")
 
-    # ---- RQ3 输入表：缺陷 issue + 发布关联 ----
-    link_path = PROCESSED / "issue_fix_release.csv"
-    if link_path.exists():
-        link = pd.read_csv(link_path, encoding="utf-8-sig")
-        link["first_tag_date"] = to_utc(link["first_tag_date"])
-        merged = issues.merge(
-            link[["number", "link_source", "commit_sha", "first_tag", "first_tag_date",
-                  "first_tag_by_date"]],
-            on="number",
-            how="left",
-        )
-    else:
-        print("[提示] 未找到 issue_fix_release.csv，跳过发布关联（先跑 link_issue_to_release）")
-        merged = issues.copy()
-        merged["link_source"] = ""
-        merged["commit_sha"] = ""
-        merged["first_tag"] = ""
-        merged["first_tag_by_date"] = ""
-        # 用 NaT 而非 None：保证列仍是 datetime64，后面做时间差才不会退化成 object
-        merged["first_tag_date"] = pd.NaT
-
-    # 只保留 issue：PR 也可能被打上 bug 标签，混进来会污染 RQ3 的样本
-    bugs = merged[(merged["kind"] == "issue") & merged["is_bug"]].copy()
-    # 上游无论是 datetime64 还是字符串，这里统一强制解析，避免 dtype 差异让减法直接报错
-    bugs["first_tag_date"] = pd.to_datetime(bugs["first_tag_date"], utc=True, errors="coerce")
-    bugs["created_at"] = pd.to_datetime(bugs["created_at"], utc=True, errors="coerce")
-    bugs["days_to_first_release"] = (
-        (bugs["first_tag_date"] - bugs["created_at"]).dt.total_seconds() / 86400
-    ).round(2)
-    bugs["has_release"] = bugs["first_tag"].notna() & (bugs["first_tag"].astype(str).str.len() > 0)
-
-    lifecycle_path = PROCESSED / "issue_lifecycle.csv"
-    bugs.to_csv(lifecycle_path, index=False, encoding="utf-8-sig", lineterminator="\n")
+    bug_issues = issues[(issues["kind"] == "issue") & issues["is_bug"]]
 
     summary = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -164,10 +135,9 @@ def main() -> int:
             str(issues["created_at"].min()),
             str(issues["created_at"].max()),
         ],
-        "bugs_total": int(len(bugs)),
-        "bugs_with_release": int(bugs["has_release"].sum()),
-        "bugs_with_label": int(bugs["is_bug_label"].sum()),
-        "bugs_by_keyword_only": int((~bugs["is_bug_label"]).sum()),
+        "bugs_total": int(len(bug_issues)),
+        "bugs_with_label": int(bug_issues["is_bug_label"].sum()),
+        "bugs_by_keyword_only": int((~bug_issues["is_bug_label"]).sum()),
         "label_coverage": round(float(issues.loc[issues["kind"] == "issue", "label_count"].gt(0).mean()), 4),
     }
     (PROCESSED / "dataset_summary.json").write_text(
@@ -178,9 +148,8 @@ def main() -> int:
 
     if not args.quiet:
         print(f"issues.csv         {len(issues):>6} 行")
-        print(f"issue_lifecycle.csv{len(bugs):>6} 行（缺陷 issue，含发布关联）")
         print(f"  issue {summary['issues']} / PR {summary['pull_requests']}")
-        print(f"  缺陷 issue {summary['bugs_total']}，其中能连到发布版本 {summary['bugs_with_release']}")
+        print(f"  规则缺陷 issue {summary['bugs_total']}（规则口径，非人工验证真值）")
         print(f"  标签覆盖率 {summary['label_coverage']:.1%}")
     return 0
 

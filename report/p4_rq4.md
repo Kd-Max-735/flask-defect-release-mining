@@ -128,7 +128,7 @@ Kaplan–Meier（KM）曲线的纵轴 S(t) 表示上报后经过 t 天仍未进�
 |---|---|---|
 | [#24](https://github.com/pallets/flask/issues/24) | 提交主题关联 [9248a7b](https://github.com/pallets/flask/commit/9248a7baca5bc616a60f9b63b525e872fbfddef2)，首次正式标签 0.2，使用轻量标签时间代理 | 约 0.65 天关闭，约 9.17 天才进入正式版本 |
 | [#6071](https://github.com/pallets/flask/issues/6071) | [PR #6095](https://github.com/pallets/flask/pull/6095) 明确关闭 Issue，修复 SHA 没有可达的正式标签 | 约 28.39 天关闭，至截止仍未观察到发布，右删失于 166.24 天 |
-| [#33](https://github.com/pallets/flask/issues/33) | Timeline 有关闭事件但缺提交 SHA | 全量 Issue 对照，未被 P2 标记为规则缺陷，无从确认发布时延 |
+| [#33](https://github.com/pallets/flask/issues/33) | Timeline 有关闭事件但缺提交 SHA | 全量 Issue 对照，未被共享 `is_bug` 规则标记为缺陷，无从确认发布时延 |
 | [#382](https://github.com/pallets/flask/issues/382) | [PR #2348](https://github.com/pallets/flask/pull/2348) 合并并明确关闭，最早可达正式标签 1.0，使用轻量标签时间代理 | 正式队列已发布合并 PR 中编号最小，约 1,959.49 天关闭、2,291.18 天进入正式版本 |
 
 案例优先按预先指定的编号选取，合并 PR 案例按最小合格编号补充。程序回查原 Issue、Timeline、PR 缓存与 Git 对象，并对全部 67 条队列记录独立执行提交和正式标签核验。案例解释依据冻结证据字段和时间，未核定补丁语义或 PyPI 上传时点。[逐项核验记录](../data/processed/rq4/case_audit.json)
@@ -139,7 +139,7 @@ analysis/rq4 下的 linkage 保存候选及最终证据，release 计算标签�
 
 专项测试覆盖重新打开、歧义 SHA、维护分支、预发布排除、负时间、同日事件、截止后发布、删失、中位数不可估计和 AST 语法错误等情形。新增跨表测试按编号核对输入集合，逐行复算随访时间，重建生存队列和各时点区间，并对照模型、分组及解析数量。
 
-在 Python 3.11.18 下，64 项专项和包含它们的 270 项仓库测试通过。Ruff 和编译通过。仓库自检为 0 失败，另有 3 条共享表缺失警告，涉及 issue_lifecycle.csv、issue_fix_release.csv 和 link_report.json。RQ4 使用独立表，不依赖这三个文件。
+2026-12-26 在 Python 3.11.4 环境重跑：包含 RQ4 专项在内的 281 项仓库测试通过，Ruff 和编译通过，`scripts.validate --strict` 为 0 失败、0 警告；`scripts/run_all.py` 可离线重放 RQ1–RQ4 主链。旧 `issue_lifecycle.csv`、`issue_fix_release.csv` 与 `link_report.json` 已退出主链，不再由校验器要求。
 
 ## 6 局限与结论
 

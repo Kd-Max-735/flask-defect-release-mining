@@ -9,7 +9,7 @@
   "inference_status": "exploratory_not_causal",
   "description": "RQ3 D7 R4 最终分组周曲线的数据底表：三型周对齐 ratio 的 release 等权点估计，以及每个 kind × week_offset 的百分位 95% CI 区间带（同一套主分层 release 级 bootstrap）。同入口输出最终分组主图 figures/rq3_release_type_profiles.png 与类型差值森林图 figures/rq3_type_contrasts.png（森林图直接读取 D7 R3 对比表）。仅为探索性描述，不宣称显著或因果。",
   "protocol_version": "v1.3",
-  "generated_at": "2026-12-22T04:54:36+00:00",
+  "generated_at": "2026-12-26T06:41:31+00:00",
   "generator": "python analysis/03_release_type_compare.py（等价：python -m analysis.03_release_type_compare）",
   "functions": {
     "weekly_profiles_with_ci": "analysis.rq3_release_bootstrap:weekly_profiles_with_ci",

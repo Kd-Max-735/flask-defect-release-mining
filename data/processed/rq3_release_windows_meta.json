@@ -2,7 +2,7 @@
   "table": "rq3_release_windows",
   "description": "RQ3 发布类型事件窗口底表：仅纳入主分析的正式 release × 16 个 UTC 周桶；kind 取共享分类器。",
   "protocol_version": "v1.3",
-  "generated_at": "2026-12-18T10:52:03+00:00",
+  "generated_at": "2026-12-26T06:41:26+00:00",
   "generator": "python -m scripts.build_rq3_release_windows",
   "window": {
     "offsets": [
@@ -34,31 +34,20 @@
     "module": "analysis.release_types",
     "function": "classify_release",
     "source_sha256": "f27eabc1e2731532a16b8048a18d4646f085ba50a3badc2c5b0f93064f251f36",
-    "p2_kind_reclassified_count": 2,
-    "p2_kind_reclassified": [
-      {
-        "tag": "0.11",
-        "kind_p2": "patch",
-        "kind": "minor"
-      },
-      {
-        "tag": "0.12",
-        "kind_p2": "patch",
-        "kind": "minor"
-      }
-    ],
+    "p2_kind_reclassified_count": 0,
+    "p2_kind_reclassified": [],
     "note": "kind 列已改用共享分类器；P2 原值仅保留在对账字段 kind_p2。"
   },
   "coverage": {
     "c_start": "2010-04-13T03:31:11Z",
-    "c_end": "2026-12-18T10:48:48Z",
+    "c_end": "2026-12-22T08:19:31Z",
     "c_start_derivation": "MANIFEST.issues.first_created_at：快照中最早 issue 的创建时间",
     "c_end_derivation": "MANIFEST.issues.collected_at：issues 列表采集完成的 UTC 时间",
     "criterion": "C_start <= anchor - 26 周 且 C_end >= anchor + 8 周"
   },
   "is_bug_rule": {
     "source": "scripts/build_dataset.py（仓库既有共享实现）",
-    "source_sha256": "82a26398ba47f36dd98824ee7187de06662ec0bdaa6cf22d3e22ee32b1e7b629",
+    "source_sha256": "c3452c1d059d6f0ea2807f1e6f9af46518724ae5b479d6ffdfaee54d38ae1e15",
     "definition": "有标签时用 is_bug_label，否则用标题关键词 is_bug_keyword（docs/methodology.md §4）",
     "eligible_issue_count": 698,
     "confirmed_by_p2": false,
@@ -67,16 +56,16 @@
   "inputs": {
     "rq2_event_windows": {
       "path": "data/processed/rq2_event_windows.csv",
-      "sha256": "d56a940ae017c5d91ac5fb38568858cbd4a457c3374d09d4f69fea1b0dc01209",
-      "bytes": 38100,
+      "sha256": "5fcb6e8a07b1ef33fcf07fc73a851c705a29a586f69e68d04b52f95df536ad16",
+      "bytes": 37392,
       "rows": 704,
       "releases": 44
     },
     "issues": {
       "path": "data/processed/issues.csv",
-      "sha256": "3413dc00657a19e885b60871e35fa03ccde5788600362bcb0bf2f8a0bf870944",
-      "bytes": 880266,
-      "rows": 5659
+      "sha256": "099b3b66aa53693057845c4dfd64b0928a63fa7f7c7759d955e465621974f7aa",
+      "bytes": 874447,
+      "rows": 5658
     },
     "release_inventory": {
       "path": "data/processed/rq3_release_inventory.csv",
@@ -85,25 +74,26 @@
       "rows": 60
     },
     "snapshot_manifest": {
-      "path": "data/raw/MANIFEST.json",
-      "sha256": "4c4983b638cd4ac6ceca4eed4de732ba1783518e0b45e652660ee1c5a21150b5",
-      "bytes": 682,
+      "path": "MANIFEST.json",
+      "sha256": "3fafdce2750f5f29185c82984d8eed2b64dfbe662cb014f73b32d2011489524b",
+      "bytes": 3344,
       "issues": {
-        "file": "issues.jsonl",
-        "state": "all",
-        "issues": 2784,
-        "pull_requests": 2875,
         "first_created_at": "2010-04-13T03:31:11Z",
-        "last_created_at": "2026-12-17T10:08:25Z",
-        "collected_at": "2026-12-18T10:48:48+00:00"
+        "collected_at": "2026-12-22T08:19:31Z",
+        "issues": 2783,
+        "pull_requests": 2875,
+        "coverage_derivation": {
+          "C_end": "issues.collected_at",
+          "C_start": "issues.first_created_at"
+        }
       },
       "git": {
-        "remote": "https://github.com/pallets/flask.git",
-        "head_sha": "49943b5a94413a530761350f04e896f76e8d620e",
-        "head_describe": "3.1.3-103-g49943b5a",
-        "tag_count": 69,
-        "commit_count": 5607,
-        "cloned_at": "2026-12-18T10:30:01+00:00"
+        "git_head_describe": "3.1.3-103-g49943b5a",
+        "git_head_sha": "49943b5a94413a530761350f04e896f76e8d620e",
+        "git_remote": "https://github.com/pallets/flask.git",
+        "issue_state": "all",
+        "issues_endpoint": "/repos/pallets/flask/issues?state=all&sort=created&direction=asc",
+        "repository": "pallets/flask"
       }
     },
     "raw_issues_snapshot": {
@@ -111,7 +101,7 @@
       "sha256": "48e4d87ac8ec2f086468f8c2f1c16caf06cb4497b9e3afc776f75446859fe504",
       "bytes": 27372655,
       "tracked": false,
-      "rows": 5659
+      "rows": 5658
     }
   },
   "summary": {

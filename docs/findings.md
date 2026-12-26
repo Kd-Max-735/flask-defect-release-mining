@@ -1,6 +1,27 @@
-# RQ3 发现记录
+# 发现记录（RQ2 / RQ3）
 
-> 当前阶段：**D9 报告主文、稳健性/效度威胁与口径同步（2026-12-24）**。以下点估计与 95% CI 均来自 D3 真实窗口底表及其 D6/D7/D8 派生表；区间为按 `kind` 分层的 release 级百分位 bootstrap（seed `20261216`、B=10,000），仅为**探索性不确定性描述**，不作确认性显著、因果或“影响”解读。D6 描述性 v0、D7 区间节与 D8 稳健性节保留为历史记录，主口径没有被替换；D9 只写文档、不新增分析，最终报告与同步记录见文末 D9 节。
+> **2026-12-26 更新**：原 P2 的 GitLab Runner 结果已删除。以下先记录现行 Flask RQ2；RQ3 主链已在统一 2026-12-22 快照重跑，数值/图与下列 D3–D8 记录一致，仅元数据更新。RQ3 所有区间仍是按 `kind` 分层的 release 级百分位 bootstrap（seed `20261216`、B=10,000），只作**探索性不确定性描述**，不作确认性显著、因果解读。
+
+## RQ2 — Flask 总体发布事件研究（2026-12-26）
+
+输入为 2026-12-22 冻结的 `issues.csv`（规则 `is_bug`）与共享正式发布清单，2015 起 44 个正式发布；不按类型分组，分析单位为 release。主口径：基线 `-26…-9`（18 桶）周均规则缺陷，事件窗 `-8…+7`；Pre/Post/Δ 在每个 release 内先算 ratio 后等权汇总；95% 区间为 release 级 percentile bootstrap（B=10,000，seed=20261216，PCG64）。来源：`data/processed/rq2_overall_effect.csv` 与 `rq2_event_study_meta.json`。
+
+| 情景 | n release | Pre | Post | Δ [95% CI] | 说明 |
+|---|---:|---:|---:|---:|---|
+| 主口径（均值） | 44 | 1.378530 | 1.746071 | +0.367542 [+0.118797, +0.624011] | 仅探索性 |
+| R1 中位数 | 44 | 1.349406 | 1.650660 | +0.348131 [0.000000, +0.666845] | 替代估计量，区间含 0 |
+| R2 基线 ≥1 | 16 | 1.028194 | 1.559745 | +0.531551 [+0.200181, +0.848151] | 排除低基线 |
+| R3 贪心非重叠 | 16 | 1.012000 | 1.555833 | +0.543832 [+0.065381, +1.073247] | 日历不交叠 ≠ 独立 |
+| R4 剔除发布当周 | 44 | 1.378530 | 1.529913 | +0.151384 [−0.109750, +0.411584] | 区间含 0 |
+| R5 基线 13 周 | 40 | 1.457143 | 1.865774 | +0.408631 [+0.081207, +0.767299] | 排除 4 个零基线 |
+| R5 基线 52 周 | 44 | 1.140965 | 1.488538 | +0.347573 [+0.119165, +0.576580] | — |
+| P1 假锚点前移 26 周 | 44 | 1.026748 | 0.959535 | −0.067213 [−0.317593, +0.182594] | 负向时间安慰剂，区间含 0 |
+
+未归一化每周缺陷计数：Pre=1.053977、Post=1.414773、Δ=+0.360795 [0.156250, 0.571023]（`rq2_unnormalized_summary.csv`），只作量级对照。**结论**：规则缺陷 issue 在正式发布后的总体 ratio 高于发布前局部基线，但峰值集中在发布当周附近；剔除当周后点估计变小且区间跨 0，中位数汇总也跨 0。不能称“发布导致缺陷”或确认性显著；只能报告为探索性描述。
+
+缺陷规则诊断（`rq2_rule_diagnostic.json`）：有标签的 378 条 issue 上，标签 `is_bug_label` vs 标题关键词 `is_bug_keyword`：TP=22、TN=274、FP=68、FN=14，accuracy=0.7831、precision=0.2444、recall=0.6111、F1=0.3492、κ=0.2467。该 κ 是仓库信号一致性而非人工信度，**没有完成 250 条人工标注/人工 κ**，不能写成“人工验证通过”。
+
+> 以下 D4–D10 为 RQ3 历史记录（数值与结论仍是现行口径）。
 
 ## D4 样本诊断提醒（保留）
 
@@ -26,7 +47,7 @@
 - 当前快照**没有排除记录**：D3 的窗口结构、数据覆盖与基线复算校验全部通过，零/负基线为 0；`baseline_weekly_bugs < 1` 的 28 个 release 与有窗口重叠的 41 个 release 按协议仍留在主分析（分别留待 D8 的 R3/R4 敏感性），不是被悄悄删除。
 - R1 的 release 级 `Pre/Post/Δ` 由周级 `bug_count / baseline_weekly_bugs` 重新相除、未提前舍入后计算（`-8…-1` 八个周桶为 Pre，`0…+7` 八个周桶为 Post，各除以 8）；直接按 release 对底表 `groupby` 独立复算的 Pre/Post/Δ 最大绝对差为 `8.882e-16`（阈值 `1e-12`）。
 
-> 流程来源：`data/processed/rq3_release_level_metrics.csv`、`data/processed/rq3_release_level_metrics_meta.json`、`data/processed/rq3_release_type_summary_meta.json`；D3 的输入与对账见 `docs/rq3-data-check.md`（44 release × 16 = 704 行，输入窗口表 SHA-256 `a829909986b4…`，与 RQ2 总体对账 869 = 869 通过）。
+> 流程来源：`data/processed/rq3_release_level_metrics.csv`、`data/processed/rq3_release_level_metrics_meta.json`、`data/processed/rq3_release_type_summary_meta.json`；D3 的输入哈希与对账结果见 `data/processed/rq3_release_windows_meta.json`（44 release × 16 = 704 行，输入窗口表 SHA-256 `a829909986b4…`，与 RQ2 总体对账 869 = 869 通过）。
 
 ### D6 三类描述性汇总 v0（历史快照；当时尚无区间）
 
@@ -220,13 +241,3 @@
 - **R3 口径同步**：`docs/methodology.md` §6 RQ3 改为发布类型异质性方法（旧 RQ3 生存分析原段移除并已在 RQ4 5.7–5.9 记录）；`docs/data-dictionary.md` 补齐 `rq3_release_diagnostics*` 与 `rq3_type_robustness*`（含 R1–R5 分轮表、R2 逐 release、R3/R4 成员与 R5 改判清单）字段说明，并把 `issue_lifecycle.csv`、`rq3_survival_input.csv`、`rq3_cox_summary.csv` 标为旧三问编号遗留（现归 RQ4）；`analysis/README.md` 更新 RQ3 脚本清单与 D2–D8 全流程入口、输出名；本 findings 文件更新阶段状态并留存本 D9 记录。
 - **同行复核状态（如实）**：按用户本次要求，PR 不 @ 其他人；未取得 P2/P4 对新文档的逐项书面审阅意见，不把“未收到修改意见”写成已审阅通过。D10 交接时继续如实记录待复核项；若无文字需改，不为凑轮次造“审阅修复”提交。
 - **数值追溯**：D9 未重算结果；主结果见 `rq3_release_type_summary.csv` 与 `rq3_type_contrasts.csv`，稳健性见 `rq3_type_robustness.csv`（42 行）及 `rq3_type_robustness_meta.json`，样本诊断见 `rq3_release_diagnostics.csv`。报告表 RQ3-2/3/4 的展示值均为这些表 6 位小数舍入；完整精度以 CSV 10 位小数为准。
-
-## D10 独立复现与交接（2026-12-25）
-
-> **状态：D10 R1–R2 完成；只做验证、核对与交接，未新增分析、未改口径、未改 D3–D9 任何数值结果或主图。** 实际完成日期 2026-12-25，与计划一致。完整记录见 `docs/p3-rq3-handoff.md`。
-
-- **R1 干净环境复现**：在 `main@6858a14` 上新建临时 detached worktree、全新 Python 3.11.4 venv（pandas 2.2.3 / numpy 2.2.5 / matplotlib 3.10.3 / scipy 1.17.1 / pytest 8.3.4 / ruff 0.17.8 / requests 2.34.2），从 P3 本地 2026-12-18 冻结快照放入同一输入：`issues.jsonl` 48e4…、`MANIFEST.json`（raw）4c49…、`git_tags.csv` 6a0a…、`git_commits.csv` 8a32…、`git_meta.json` d0fc…、`rq2_event_windows.csv` d56a…；用 D3 当时版本 `501d630:scripts/build_dataset.py` 从旧 raw 重建 `issues.csv`，得到原哈希 `3413dc00…`（880,266 bytes，5,659 条，698 个 is_bug issue）。**174 个 P3 测试通过（5.46s）；ruff check 通过；14 个 RQ3 入口全部 exit 0（约 11.4s）；`scripts.validate` exit 0（2 条 RQ3 外警告）**。
-- **复现结果**：与 `HEAD` 入库版本逐项对比，**15 张 RQ3 CSV 全部 SHA-256 与行数一致**（清单 60、窗口 704、诊断 44、release 指标 44、三组汇总 3、两两对比 3、周曲线 48、稳健性长表 42 及 7 张分轮表），**3 张 RQ3 PNG 字节与像素均一致**，再生 `docs/rq3-release-kind-diff.md` 逐字节一致（31 个在库 RQ3 产物中 19 个字节一致；完整哈希见交接单 §1.4）。无任何点估计、区间、n 或样本量变化。
-- **仅元数据差异（已解释）**：12 个 `*_meta.json` 只在 `generated_at`、父/子 meta 哈希与字节数、D3→HEAD 源文件换行哈希（`82a26398…`→`c3452c1d…`，`44eaad7` 仅改写出换行，规则不变）以及 R2 输入血缘上不同。另确认 `rq3_type_robustness_meta.json` 记录的 `part_R1_meta` 哈希对应 CRLF 版（12,237 bytes / `01e7…`），入库 LF 版为 11,967 bytes / `1b2b…`，复算只是行尾差异，非数据损坏。
-- **发现并保留的两项口径事实**：① `main` 当前 `issues.csv` 已是 P1 2026-12-22 快照 `099b…`（5,658 条），RQ3 主链输入是旧快照 `3413…`（5,659 条）；两快照只差 1 条非缺陷 issue #6199，698 个缺陷 issue 一致，raw 与旧 `issues.csv` 不入库，复现需按交接单 §1.2 重建/取得同哈希输入；② D8 R2 原执行时读到较新 `099b…` 快照，本次用主快照 `3413…` 重跑 R2 的 `_r2_baseline.csv` 与 `_r2_releases.csv` 仍与入库逐字节一致，数值不受影响，但 meta 血缘与正文“同一快照”的措辞需 P1 定稿时留意。均为遗留风险，未改主结果。
-- **R2 交接与贡献核对**：`docs/p3-rq3-handoff.md` 补齐交付物索引、一页答辩要点（问题/口径/样本/估计量/主结果/稳健性/一句话收尾/常见追问）、未决问题 O1–O7 与交接确认清单。GitHub 查询确认 P3 在 D1–D9 的 **20 个 PR 全部 MERGED、CI SUCCESS、均用 Merge commit**；`docs/contributions.md` 中 D1–D9 的 9 条实质贡献行逐一对应实质 PR，**无漏补**（D1 行同时引用 Issue #6）。D1 Issue #6 已是 `CLOSED/COMPLETED`（2026-12-18T10:14:28Z 关闭），D10 不再重复关闭，以交接文档 + 主 PR + Issue #6 收尾评论留痕，未 @ 任何人。仍未取得 P1 确认收到、P2 `is_bug` 正式确认、P1 正式冻结快照、P2/P4 书面审阅，均如实列为未决，不写成已确认。

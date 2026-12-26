@@ -220,7 +220,9 @@ def main() -> int:
         writer.writerow(["metric", "count", "notes"])
         writer.writerows(summary_rows)
     (base / "lifecycle_summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0
