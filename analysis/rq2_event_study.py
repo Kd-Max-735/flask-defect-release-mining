@@ -422,6 +422,41 @@ def selected_metrics(metrics: pd.DataFrame, mask: Sequence[bool]) -> pd.DataFram
     return metrics.loc[flags].reset_index(drop=True)
 
 
+def eligible_release_tags(windows: pd.DataFrame, diagnostics: pd.DataFrame) -> set[str]:
+    """返回窗口完整、覆盖完整且主基线为正的 release 标签。
+
+    覆盖不完整时，窗口外的缺失会被计数为 0；零基线则无法定义 ratio。
+    这两类 release 必须在进入汇总前显式排除，不能混入主口径。
+    """
+
+    required = {"tag", "baseline_weekly_bugs"}
+    missing = sorted(required - set(windows.columns))
+    if missing:
+        raise EventStudyInputError(f"windows 缺少列：{missing}")
+    required_diag = {"tag", "coverage_complete", "window_complete"}
+    missing = sorted(required_diag - set(diagnostics.columns))
+    if missing:
+        raise EventStudyInputError(f"diagnostics 缺少列：{missing}")
+    tags = windows["tag"].astype(str)
+    if diagnostics["tag"].astype(str).duplicated().any():
+        raise EventStudyInputError("diagnostics 的 tag 必须唯一")
+    diag = diagnostics.assign(tag=diagnostics["tag"].astype(str)).set_index("tag")
+    unique_tags = tags.drop_duplicates()
+    absent = sorted(set(unique_tags) - set(diag.index))
+    if absent:
+        raise EventStudyInputError(f"diagnostics 未覆盖 release：{absent[:5]}")
+    baseline = pd.to_numeric(
+        windows.assign(tag=tags).groupby("tag")["baseline_weekly_bugs"].first(),
+        errors="coerce",
+    )
+    if baseline.loc[unique_tags].isna().any() or (baseline.loc[unique_tags] < 0).any():
+        raise EventStudyInputError("baseline_weekly_bugs 必须是非负数值")
+    coverage_ok = diag.loc[unique_tags, "coverage_complete"].astype(bool)
+    window_ok = diag.loc[unique_tags, "window_complete"].astype(bool)
+    eligible = coverage_ok & window_ok & baseline.loc[unique_tags].gt(0)
+    return {str(tag) for tag in unique_tags if bool(eligible.loc[tag])}
+
+
 def score_interval(delta: float, low: float, high: float) -> str:
     """给出区间相对 0 的位置；字符串仅作描述，不代表显著性判定。"""
 
@@ -445,6 +480,7 @@ __all__ = [
     "bootstrap_release_metrics",
     "bootstrap_weekly_profile",
     "build_event_windows",
+    "eligible_release_tags",
     "release_level_metrics",
     "release_weekly_counts",
     "scenario_masks",

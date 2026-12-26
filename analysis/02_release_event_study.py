@@ -52,6 +52,7 @@ from analysis.rq2_event_study import (  # noqa: E402
     bootstrap_release_metrics,
     bootstrap_weekly_profile,
     build_event_windows,
+    eligible_release_tags,
     release_level_metrics,
     release_weekly_counts,
     scenario_masks,
@@ -245,10 +246,17 @@ def run_analysis() -> dict[str, object]:
     coverage = manifest["coverage"]
     coverage_start = pd.Timestamp(coverage["C_start"]).tz_convert("UTC")
     coverage_end = pd.Timestamp(coverage["C_end"]).tz_convert("UTC")
-    eligible = primary.loc[primary["baseline_weekly_bugs"] > 0].copy()
-    diagnostics = diagnose_release_windows(
-        eligible, coverage_start=coverage_start, coverage_end=coverage_end
+    week = pd.Timedelta(weeks=1)
+    diagnostics_all = diagnose_release_windows(
+        primary, coverage_start=coverage_start, coverage_end=coverage_end
     )
+    eligible_tags = eligible_release_tags(primary, diagnostics_all)
+    eligible = primary.loc[primary["tag"].astype(str).isin(eligible_tags)].copy()
+    diagnostics = diagnostics_all.loc[
+        diagnostics_all["tag"].astype(str).isin(eligible_tags)
+    ].reset_index(drop=True)
+    if eligible.empty:
+        raise EventStudyInputError("没有窗口、覆盖完整且基线为正的 release")
 
     base_metrics = release_level_metrics(eligible)
     masks = scenario_masks(eligible, diagnostics=diagnostics)
@@ -297,7 +305,13 @@ def run_analysis() -> dict[str, object]:
 
     for lookback in (13, 52):
         windows_l = build_event_windows(issues, releases, baseline_lookback_weeks=lookback)
-        metrics_l_all = release_level_metrics(windows_l.loc[windows_l["baseline_weekly_bugs"] > 0])
+        diagnostics_l = diagnose_release_windows(
+            windows_l, coverage_start=coverage_start, coverage_end=coverage_end
+        )
+        tags_l = eligible_release_tags(windows_l, diagnostics_l)
+        metrics_l_all = release_level_metrics(
+            windows_l.loc[windows_l["tag"].astype(str).isin(tags_l)]
+        )
         included_l = set(metrics_l_all["tag"].astype(str))
         add(
             f"R5_baseline_{lookback}",
@@ -307,16 +321,23 @@ def run_analysis() -> dict[str, object]:
             included_l,
         )
 
-    placebo_windows = build_event_windows(
-        issues, releases, shift_weeks=-PLACEBO_SHIFT_WEEKS
+    shift_weeks = -PLACEBO_SHIFT_WEEKS
+    placebo_windows = build_event_windows(issues, releases, shift_weeks=shift_weeks)
+    placebo_diagnostics = diagnose_release_windows(
+        placebo_windows,
+        coverage_start=coverage_start - shift_weeks * week,
+        coverage_end=coverage_end,
     )
-    placebo_metrics = release_level_metrics(placebo_windows)
+    placebo_tags = eligible_release_tags(placebo_windows, placebo_diagnostics)
+    placebo_metrics = release_level_metrics(
+        placebo_windows.loc[placebo_windows["tag"].astype(str).isin(placebo_tags)]
+    )
     add(
         "P1_placebo_shift_26w",
         "P1：假锚点前移 26 周（安慰剂）",
         "placebo",
         placebo_metrics,
-        retained_tags,
+        set(placebo_metrics["tag"].astype(str)),
     )
 
     effects_frame = pd.DataFrame.from_records(effects)
@@ -414,8 +435,15 @@ def run_analysis() -> dict[str, object]:
             "half_open": "[anchor+k周, anchor+(k+1)周)，UTC",
         },
         "summary": {
-            "releases_total": int(len(eligible)),
-            "releases_with_positive_baseline": int((eligible.groupby("tag")["baseline_weekly_bugs"].first() > 0).sum()),
+            "candidate_releases": int(primary["tag"].nunique()),
+            "releases_total": int(len(eligible_tags)),
+            "releases_with_positive_baseline": int(
+                (primary.groupby("tag")["baseline_weekly_bugs"].first() > 0).sum()
+            ),
+            "excluded_zero_baseline": int(
+                (primary.groupby("tag")["baseline_weekly_bugs"].first() <= 0).sum()
+            ),
+            "excluded_incomplete_coverage": int((~diagnostics_all["coverage_complete"]).sum()),
             "overlap_any_releases": int(diagnostics["overlaps_any"].sum()),
             "low_baseline_releases": int(diagnostics["low_baseline"].sum()),
             "greedy_nonoverlap_releases": int(diagnostics["greedy_nonoverlap"].sum()),

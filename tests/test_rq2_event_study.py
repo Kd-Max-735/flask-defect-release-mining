@@ -11,6 +11,7 @@ from analysis.rq2_event_study import (
     EventStudyInputError,
     bootstrap_release_metrics,
     build_event_windows,
+    eligible_release_tags,
     release_level_metrics,
     release_weekly_counts,
     scenario_masks,
@@ -196,6 +197,30 @@ class BootstrapAndScenarioTests(unittest.TestCase):
         self.assertEqual(score_interval(-1.0, -2.0, -0.1), "interval_below_zero")
         self.assertEqual(score_interval(0.1, 0.0, 0.2), "interval_includes_zero")
         self.assertEqual(score_interval(1.0, float("nan"), 2.0), "not_estimable")
+
+    def test_eligibility_excludes_zero_baseline_and_incomplete_coverage(self):
+        windows = pd.DataFrame(
+            {
+                "tag": ["a", "a", "b", "b", "c", "c"],
+                "baseline_weekly_bugs": [0.0, 0.0, 1.0, 1.0, 2.0, 2.0],
+            }
+        )
+        diagnostics = pd.DataFrame(
+            {
+                "tag": ["a", "b", "c"],
+                "coverage_complete": [True, True, False],
+                "window_complete": [True, True, True],
+            }
+        )
+        self.assertEqual(eligible_release_tags(windows, diagnostics), {"b"})
+
+    def test_eligibility_rejects_missing_diagnostics(self):
+        windows = pd.DataFrame({"tag": ["a"], "baseline_weekly_bugs": [1.0]})
+        diagnostics = pd.DataFrame(
+            {"tag": ["b"], "coverage_complete": [True], "window_complete": [True]}
+        )
+        with self.assertRaises(EventStudyInputError):
+            eligible_release_tags(windows, diagnostics)
 
 
 class CommittedRq2BundleTests(unittest.TestCase):
