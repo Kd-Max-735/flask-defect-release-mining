@@ -339,10 +339,10 @@
         "tracked": true
       },
       {
-        "bytes": 9329,
+        "bytes": 9264,
         "path": "data/processed/rq4/ast_summary.csv",
         "rows": 64,
-        "sha256": "781b8b01e3db113ab2422ced33e4b0455926549172b99343092ba39bd0e4f54d",
+        "sha256": "d821e80c3a82c6363447974eb44ec6c0c3e98e4ccbf249eff5e6e49dde100524",
         "tracked": true
       },
       {
@@ -388,10 +388,10 @@
         "tracked": true
       },
       {
-        "bytes": 173,
+        "bytes": 171,
         "path": "data/processed/rq4/factor_effects.csv",
         "rows": 1,
-        "sha256": "832df766bc66b40990f0314e37d09e0e3232db0bd89bfd2cf75bf47939e8a5da",
+        "sha256": "e6189e7c229aa5cc6ea24ed8ed0d3dd30ace3bec1a17269bf75de9d039cac439",
         "tracked": true
       },
       {
@@ -416,31 +416,31 @@
         "tracked": true
       },
       {
-        "bytes": 348934,
+        "bytes": 346151,
         "path": "data/processed/rq4/issue_release_mapping.csv",
         "rows": 2782,
-        "sha256": "368b998ed44db9beae3d06846269e43dcf3be6102b4261834e1176c21b38596c",
+        "sha256": "8af0f41c2b34a485e4ac08bd1076fa103bcaa2e68d8eba67156b467b1465b54d",
         "tracked": true
       },
       {
-        "bytes": 525865,
+        "bytes": 523082,
         "path": "data/processed/rq4/lifecycle.csv",
         "rows": 2782,
-        "sha256": "8ce7af50483305623da41af727d82a75810abb0e92563c34fe1bdf90d8481b92",
+        "sha256": "1385feff57ef0ca7ba51f480f832cd1df66b783f6c691fe931739bc7721a1d3e",
         "tracked": true
       },
       {
-        "bytes": 534,
+        "bytes": 524,
         "path": "data/processed/rq4/linkage_summary.csv",
         "rows": 9,
-        "sha256": "727c5cdf9fa3359bd173cfb02f27190775cfe272e48500d1f6ea2eafaec080f3",
+        "sha256": "8a4b4660ddce556edd2e1e58cf44449e825a680a1a9f5e64d2276e0f2b5440d4",
         "tracked": true
       },
       {
-        "bytes": 1678842,
+        "bytes": 1667633,
         "path": "data/processed/rq4/release_candidates.csv",
         "rows": 11208,
-        "sha256": "a6e248330d5410b5ddb957121cc8d78037adc30f18de3e7b2131ca1e857b1519",
+        "sha256": "cd8e3b5f75a1f3371651c89a9a10b9473ff09314fab34a3dfc666b746914837e",
         "tracked": true
       },
       {

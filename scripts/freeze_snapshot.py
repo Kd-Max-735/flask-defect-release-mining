@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import json
 import subprocess
 import sys
@@ -310,6 +311,19 @@ def _rows_for_path(path: Path) -> int | None:
     return None
 
 
+def _git_blob(root: Path, relative: str) -> bytes | None:
+    """读取已跟踪内容的规范 LF 字节，避免 Windows 工作树 CRLF 造成伪差异。"""
+
+    if not (root / ".git").exists():
+        return None
+    proc = subprocess.run(
+        ["git", "-C", str(root), "show", f":{relative}"],
+        capture_output=True,
+        check=False,
+    )
+    return proc.stdout if proc.returncode == 0 else None
+
+
 def build_deliverable_manifest(root: Path = ROOT) -> dict[str, Any]:
     """从已跟踪交付物构建可验证清单；无需、也不采信本地 `data/raw`。"""
 
@@ -321,16 +335,31 @@ def build_deliverable_manifest(root: Path = ROOT) -> dict[str, Any]:
     volatile_audit_files: list[str] = []
     for relative in _deliverable_paths(root):
         path = root / relative
+        content = _git_blob(root, relative)
+        if content is None:
+            content = path.read_bytes()
         if path.suffix.lower() == ".json":
             try:
-                payload = json.loads(path.read_text(encoding="utf-8"))
+                payload = json.loads(content.decode("utf-8"))
             except (OSError, json.JSONDecodeError):
                 payload = None
             if isinstance(payload, dict) and "generated_at" in payload:
                 # 审计元数据每次重放都会更新时间及下游哈希链，不能反向纳入内容冻结。
                 volatile_audit_files.append(relative)
                 continue
-        entry = file_entry(path, root, tracked=True, rows=_rows_for_path(path))
+        rows = None
+        if path.suffix.lower() == ".csv":
+            rows = sum(
+                1
+                for _ in csv.DictReader(io.StringIO(content.decode("utf-8-sig")))
+            )
+        entry = {
+            "path": relative,
+            "sha256": hashlib.sha256(content).hexdigest(),
+            "bytes": len(content),
+            "rows": rows,
+            "tracked": True,
+        }
         if relative.startswith("data/processed/"):
             processed_path.append(entry)
         elif relative.startswith("figures/"):

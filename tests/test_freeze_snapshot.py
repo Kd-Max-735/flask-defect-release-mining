@@ -1,6 +1,7 @@
 import hashlib
 import json
 import shutil
+import subprocess
 import sys
 import unittest
 import uuid
@@ -243,6 +244,37 @@ class FreezeSnapshotTest(unittest.TestCase):
         expected = hashlib.sha256((self.root / "data/processed/issues.csv").read_bytes()).hexdigest()
         self.assertEqual(processed["data/processed/issues.csv"]["sha256"], expected)
         self.assertEqual(render_manifest(manifest), render_manifest(build_deliverable_manifest(self.root)))
+
+    def test_deliverable_manifest_hashes_git_blob_independent_of_worktree_eol(self) -> None:
+        self._fixture()
+        self._write(
+            "MANIFEST.json",
+            json.dumps({"snapshot_id": "2020-04-01T00:00:00Z", "counts": {}}),
+        )
+        (self.root / "data/processed/issues.csv").write_bytes(
+            b"number,kind,created_at,label_count,is_bug\n"
+            b"1,issue,2020-01-01T00:00:00Z,1,true\n"
+        )
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        subprocess.run(["git", "add", "-A"], cwd=self.root, check=True)
+        subprocess.run(
+            [
+                "git", "-c", "user.name=Test", "-c", "user.email=test@example.com",
+                "commit", "-qm", "fixture",
+            ],
+            cwd=self.root,
+            check=True,
+        )
+        canonical = (self.root / "data/processed/issues.csv").read_bytes()
+        # 工作树改成 CRLF 不应改变清单：它冻结的是 Git 跟踪的规范字节。
+        (self.root / "data/processed/issues.csv").write_bytes(canonical.replace(b"\n", b"\r\n"))
+        manifest = build_deliverable_manifest(self.root)
+        entry = next(
+            item for item in manifest["files"]["processed"]
+            if item["path"] == "data/processed/issues.csv"
+        )
+        self.assertEqual(entry["sha256"], hashlib.sha256(canonical).hexdigest())
+        self.assertEqual(entry["bytes"], len(canonical))
 
 
 if __name__ == "__main__":
