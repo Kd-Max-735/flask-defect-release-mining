@@ -56,6 +56,9 @@ class ReproductionTests(unittest.TestCase):
         # #8 早于首个正式标签，没有“距上次正式发布”的协变量，Cox 完整案例少 1 条。
         self.assertEqual(model["sample_count"], len(self.cohort) - 1)
         self.assertEqual(model["event_count"], self.cohort.event_observed.sum() - 1)
+        sensitivity = model["high_confidence_sensitivity"]
+        self.assertEqual(sensitivity["sample_count"], model["sample_count"])
+        self.assertEqual(sensitivity["event_count"], model["event_count"])
         ast = pd.read_csv(DATA / "ast_summary.csv")
         self.assertCountEqual(ast.issue_number, self.cohort.issue_number)
         self.assertTrue((ast.parsed_files + ast.parse_failed_files == ast.changed_python_files).all())

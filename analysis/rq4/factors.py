@@ -141,7 +141,9 @@ def run(cohort_path: Path, issues_path: Path, tags_path: Path, output_dir: Path,
     links = pd.read_csv(links_path)
     high_ids = set(links.loc[links["confidence"].eq("high"), "issue_number"])
     robust = data.loc[data["issue_number"].isin(high_ids)].copy()
-    robust_complete = robust.dropna(subset=["duration_days", "event_observed", *covariates])
+    robust_complete = robust.dropna(
+        subset=["duration_days", "event_observed", *covariates, "days_since_release"]
+    )
     results["high_confidence_sensitivity"] = {
         "criterion": "linkage confidence == high in committed RQ4 issue_fix_links.csv",
         "sample_count": len(robust_complete),
@@ -153,6 +155,9 @@ def run(cohort_path: Path, issues_path: Path, tags_path: Path, output_dir: Path,
             robust_model, robust_complete = fit_model(robust_complete, covariates)
             results["high_confidence_sensitivity"]["status"] = "refit"
             results["high_confidence_sensitivity"]["sample_count"] = len(robust_complete)
+            results["high_confidence_sensitivity"]["event_count"] = int(
+                robust_complete["event_observed"].sum()
+            )
             results["high_confidence_sensitivity"]["effects"] = {
                 name: float(row["exp(coef)"])
                 for name, row in robust_model.summary.iterrows()

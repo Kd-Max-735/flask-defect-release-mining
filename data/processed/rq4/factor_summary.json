@@ -42,7 +42,7 @@
   "high_confidence_sensitivity": {
     "criterion": "linkage confidence == high in committed RQ4 issue_fix_links.csv",
     "sample_count": 63,
-    "event_count": 61,
+    "event_count": 60,
     "status": "refit",
     "effects": {
       "created_year": 1.0020979149387594
