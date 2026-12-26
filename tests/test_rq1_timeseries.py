@@ -135,6 +135,21 @@ class MonthlyTableTest(unittest.TestCase):
         self.assertTrue(zero["bug_share"].isna().all())
         self.assertTrue(zero["label_coverage"].isna().all())
 
+    def test_trailing_zero_months_follow_coverage_not_last_record(self) -> None:
+        rows = _issue_rows().iloc[:2].copy()  # 仅 2014-12 有记录
+        frame = build_monthly_table(
+            rows,
+            coverage_start="2014-12-01T00:00:00Z",
+            coverage_end="2015-03-01T00:00:00Z",
+        )
+        self.assertEqual(
+            frame["created_at"].dt.strftime("%Y-%m").tolist(),
+            ["2014-12", "2015-01", "2015-02"],
+        )
+        self.assertTrue(bool(frame.iloc[-1]["is_complete_month"]))
+        self.assertEqual(int(frame.iloc[-1]["total"]), 0)
+        self.assertTrue(pd.isna(frame.iloc[-1]["bug_share"]))
+
 
 class WeeklyTableTest(unittest.TestCase):
     def test_week_buckets_flags_counts_and_13_week_rolling(self) -> None:
@@ -201,6 +216,21 @@ class WeeklyTableTest(unittest.TestCase):
         self.assertEqual(len(zero), 1)
         self.assertTrue(zero["bug_share"].isna().all())
         self.assertTrue(zero["label_coverage"].isna().all())
+
+    def test_trailing_zero_weeks_follow_coverage_not_last_record(self) -> None:
+        rows = _weekly_rows().iloc[:2].copy()  # 仅 2020-01-06 周有记录
+        frame = build_weekly_table(
+            rows,
+            coverage_start="2020-01-06T00:00:00Z",
+            coverage_end="2020-02-03T00:00:00Z",
+        )
+        self.assertEqual(
+            frame["week_start"].dt.strftime("%Y-%m-%d").tolist(),
+            ["2020-01-06", "2020-01-13", "2020-01-20", "2020-01-27"],
+        )
+        self.assertTrue(bool(frame.iloc[-1]["is_complete_week"]))
+        self.assertEqual(int(frame.iloc[-1]["total"]), 0)
+        self.assertTrue(pd.isna(frame.iloc[-1]["bug_share"]))
 
 
 class ChangepointTest(unittest.TestCase):

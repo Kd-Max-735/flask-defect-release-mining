@@ -173,8 +173,10 @@ def build_monthly_table(
     if end <= start:
         raise ValueError("coverage_end 必须晚于 coverage_start")
 
-    earliest = _month_floor(frame["created_at"].min())
-    latest = _month_floor(frame["created_at"].max())
+    # 面板范围由观察覆盖决定，而不是由首末记录决定；否则边界上的完整零月
+    # 会被整段省略，PELT 与滚动均值将看不到真实的“零上报”区间。
+    earliest = _month_floor(start)
+    latest = _month_floor(end - pd.Timedelta(nanoseconds=1))
     months = pd.date_range(earliest, latest, freq="MS")
 
     issue_part = frame[frame["kind"] == "issue"].copy()
@@ -275,9 +277,10 @@ def build_weekly_table(
     frame["week_start"] = frame["created_at"].dt.normalize() - pd.to_timedelta(
         frame["created_at"].dt.weekday, unit="D"
     )
+    # 与月度面板相同，由覆盖区间生成全部周桶，保留首尾无记录周。
     weeks = pd.date_range(
-        _week_floor(frame["week_start"].min()),
-        _week_floor(frame["week_start"].max()),
+        _week_floor(start),
+        _week_floor(end - pd.Timedelta(nanoseconds=1)),
         freq="7D",
     )
     week_ends = weeks + pd.Timedelta(days=7)
