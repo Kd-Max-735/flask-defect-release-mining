@@ -104,13 +104,13 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(unmatched, [])
         self.assertEqual(len(audited), 638)
         self.assertEqual(Counter(row["outcome"] for row in audited), {
-            "observed_release": 64, "right_censored_unreleased": 3, "missing_data": 521,
-            "unlinked": 22, "reopened": 22, "ambiguous": 5, "unverified_candidate": 1,
+            "observed_release": 61, "right_censored_unreleased": 3, "missing_data": 521,
+            "unlinked": 20, "reopened": 22, "ambiguous": 10, "unverified_candidate": 1,
         })
         screening, annual = coverage_tables(audited, 2026)
         self.assertEqual(sum(row["defect_count"] for row in annual), 638)
-        self.assertEqual(sum(row["cohort_count"] for row in annual), 67)
-        self.assertAlmostEqual(67 / 638, 0.10501567)
+        self.assertEqual(sum(row["cohort_count"] for row in annual), 64)
+        self.assertAlmostEqual(64 / 638, 0.10031348)
         for row in screening:
             year_field = {
                 "observed_release": "released_count", "right_censored_unreleased": "right_censored_count",

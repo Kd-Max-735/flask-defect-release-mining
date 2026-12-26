@@ -1,26 +1,26 @@
 {
   "population": 2782,
   "denominator": "全部输入的非 PR Issue；探索性样本包含所有 Issue，正式缺陷列表接入后按其数量重算。",
-  "linked": 376,
-  "linkage_rate": 0.13515456506110712,
-  "high_confidence_links": 376,
-  "multiple_candidate_issues": 690,
-  "unlinked_issues": 115,
-  "ambiguous_issues": 20,
+  "linked": 365,
+  "linkage_rate": 0.13120057512580877,
+  "high_confidence_links": 365,
+  "multiple_candidate_issues": 705,
+  "unlinked_issues": 106,
+  "ambiguous_issues": 47,
   "unverified_candidate_issues": 3,
-  "missing_evidence_issues": 115,
+  "missing_evidence_issues": 106,
   "issues_with_incomplete_candidate_data": 2569,
-  "missing_data_issues": 2205,
-  "candidate_rows": 3746,
-  "issues_with_candidate": 2667,
+  "missing_data_issues": 2198,
+  "candidate_rows": 3858,
+  "issues_with_candidate": 2676,
   "fix_sha_not_verified": 3078,
   "evidence_types": {
-    "commit_message_closes_issue": 117,
+    "commit_message_closes_issue": 189,
     "cross_referenced_pr_missing_details": 142,
     "external_commit_reference": 3,
     "merged_pr_closes_issue": 295,
     "merged_pr_cross_reference": 205,
-    "ordinary_reference": 69,
+    "ordinary_reference": 109,
     "timeline_closed_commit": 2620,
     "unmerged_pr_reference": 295
   },
@@ -30,14 +30,14 @@
     "pr_details_missing": 142,
     "pr_not_merged": 295,
     "sha_absent_from_upstream_history": 90,
-    "verified_upstream_commit": 668
+    "verified_upstream_commit": 780
   },
   "linkage_statuses": {
-    "ambiguous": 20,
-    "linked": 376,
-    "missing_data": 2205,
+    "ambiguous": 47,
+    "linked": 365,
+    "missing_data": 2198,
     "reopened": 63,
-    "unlinked": 115,
+    "unlinked": 106,
     "unverified_candidate": 3
   },
   "reopened_issues": 63,
@@ -50,5 +50,6 @@
     "referenced_pull_requests": 843,
     "pull_request_details_available": 724,
     "pull_request_details_missing": 119
-  }
+  },
+  "rebuild_note": "从冻结候选表重建；全量提交正文证据已补入，原始 Timeline/PR 缓存未随仓库分发。"
 }

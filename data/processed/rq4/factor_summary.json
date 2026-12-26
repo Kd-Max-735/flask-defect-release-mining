@@ -1,8 +1,8 @@
 {
   "population": "P2 rule-classified bug issues with verified fix and observable release/censoring",
   "event_definition": "first formal release containing the verified fix commit",
-  "sample_count": 67,
-  "event_count": 64,
+  "sample_count": 63,
+  "event_count": 60,
   "censored_count": 3,
   "covariates": [
     "created_year"
@@ -19,8 +19,8 @@
   "diagnostics": {
     "proportional_hazards_rank_test": {
       "created_year": {
-        "test_statistic": 0.01835902457321589,
-        "p_value": 0.8922201392786459
+        "test_statistic": 0.7257772614580787,
+        "p_value": 0.3942553762517714
       }
     },
     "penalizer": 0.01,
@@ -29,23 +29,23 @@
   "effects": [
     {
       "variable": "created_year",
-      "coefficient": 0.018448025999896138,
-      "hazard_ratio": 1.0186192420771614,
-      "ci_lower": 0.9624121253146959,
-      "ci_upper": 1.0781089857846236,
-      "p_value": 0.5241133484067881
+      "coefficient": 0.0020957173881937293,
+      "hazard_ratio": 1.0020979149387594,
+      "ci_lower": 0.9471147014993947,
+      "ci_upper": 1.0602730899803807,
+      "p_value": 0.9419741674906983
     }
   ],
   "model_status": "fit_with_ridge_penalty_0.01",
-  "log_likelihood": -143.2199605708604,
-  "concordance": 0.5492857142857143,
+  "log_likelihood": -131.74330498225905,
+  "concordance": 0.5210355987055016,
   "high_confidence_sensitivity": {
     "criterion": "linkage confidence == high in committed RQ4 issue_fix_links.csv",
-    "sample_count": 67,
-    "event_count": 64,
+    "sample_count": 63,
+    "event_count": 61,
     "status": "refit",
     "effects": {
-      "created_year": 1.0186192420771614
+      "created_year": 1.0020979149387594
     }
   }
 }

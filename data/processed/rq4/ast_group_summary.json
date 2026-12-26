@@ -1,18 +1,18 @@
 {
   "small": {
-    "n": 60,
-    "events": 58,
-    "median_days": 90.90505787037036
+    "n": 58,
+    "events": 56,
+    "median_days": 59.49920138888889
   },
   "large": {
-    "n": 7,
-    "events": 6,
+    "n": 6,
+    "events": 5,
     "median_days": 46.77582175925926
   },
   "cutoff_changed_python_files": 2,
   "definition": "small <= sample median changed Python files; large > median",
   "logrank": {
-    "test_statistic": 0.006099233977538962,
-    "p_value": 0.9377504221353411
+    "test_statistic": 0.06416409142676463,
+    "p_value": 0.8000315131787736
   }
 }

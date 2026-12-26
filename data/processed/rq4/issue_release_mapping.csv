@@ -6,13 +6,13 @@
 5,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 6,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 7,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
-8,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
-9,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
-10,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
+8,7b5015010bc8c2a2d56c7c50b37e5b9facdad102,2010-04-16T00:27:37+00:00,0.1,2010-04-16T12:25:24+00:00,published,creator_date_commit_time_proxy,60,SHA 可从正式 tag 0.1 到达，且该 tag 的可信发布时间最早。
+9,fb2d2e446bdd806ea3de7b869c7371e2dae57a23,2010-04-16T09:03:16+00:00,0.1,2010-04-16T12:25:24+00:00,published,creator_date_commit_time_proxy,60,SHA 可从正式 tag 0.1 到达，且该 tag 的可信发布时间最早。
+10,5310fc38227b1907cb541f4a30ea8dfef46c2e19,2010-04-17T12:10:47+00:00,0.2,2010-05-11T23:30:10+00:00,published,creator_date_commit_time_proxy,59,SHA 可从正式 tag 0.2 到达，且该 tag 的可信发布时间最早。
 11,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 12,,,,,fix_sha_unverified,,0,修复提交关联状态为 unverified_candidate，没有确定的可映射 SHA。
 13,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
-14,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
+14,ef34638f5d24c07a5582cbb60755fd4dfbec9a79,2010-04-24T15:46:06+00:00,0.2,2010-05-11T23:30:10+00:00,published,creator_date_commit_time_proxy,59,SHA 可从正式 tag 0.2 到达，且该 tag 的可信发布时间最早。
 15,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 16,36717b02731ad7d86ba8effbe27e70405e48cd9b,2010-04-27T12:32:09+00:00,0.2,2010-05-11T23:30:10+00:00,published,creator_date_commit_time_proxy,59,SHA 可从正式 tag 0.2 到达，且该 tag 的可信发布时间最早。
 17,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
@@ -23,7 +23,7 @@
 22,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 23,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 24,9248a7baca5bc616a60f9b63b525e872fbfddef2,2010-05-03T11:07:30+00:00,0.2,2010-05-11T23:30:10+00:00,published,creator_date_commit_time_proxy,59,SHA 可从正式 tag 0.2 到达，且该 tag 的可信发布时间最早。
-25,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
+25,745638e774063de206aae930df71789de13e7c73,2010-05-04T09:51:07+00:00,0.2,2010-05-11T23:30:10+00:00,published,creator_date_commit_time_proxy,59,SHA 可从正式 tag 0.2 到达，且该 tag 的可信发布时间最早。
 26,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 27,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 28,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
@@ -33,7 +33,7 @@
 32,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 33,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 34,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
-35,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
+35,35ed617fe41b184288892f733ce07d94391b76b1,2010-05-16T22:37:55+00:00,0.3,2010-05-27T23:18:29+00:00,published,creator_date_commit_time_proxy,58,SHA 可从正式 tag 0.3 到达，且该 tag 的可信发布时间最早。
 36,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 37,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 38,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
@@ -47,7 +47,7 @@
 46,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 47,1264c458ae808d306aa03c51f70103e52dca107b,2010-05-26T13:19:08+00:00,0.3,2010-05-27T23:18:29+00:00,published,creator_date_commit_time_proxy,58,SHA 可从正式 tag 0.3 到达，且该 tag 的可信发布时间最早。
 48,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
-49,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
+49,9d19b77acf413de77b39ed1c6d972fb1e5fef1c3,2010-05-26T12:49:01+00:00,0.3,2010-05-27T23:18:29+00:00,published,creator_date_commit_time_proxy,58,SHA 可从正式 tag 0.3 到达，且该 tag 的可信发布时间最早。
 50,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 51,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 52,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
@@ -95,7 +95,7 @@
 94,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 95,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 96,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
-97,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
+97,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 98,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 99,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 100,d17b6d738a0e9f8a3dcf4996a65de6e3347acae6,2010-08-03T10:17:36+00:00,0.7,2011-06-28T12:36:52+00:00,published,creator_date_commit_time_proxy,52,SHA 可从正式 tag 0.7 到达，且该 tag 的可信发布时间最早。
@@ -134,7 +134,7 @@
 166,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 168,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 169,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-170,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
+170,daceb3e3a028b4b408c4bbdbdef0047f1de3a7c9,2016-01-13T21:20:11+00:00,0.11,2016-05-29T09:02:23+00:00,published,creator_date_commit_time_proxy,44,SHA 可从正式 tag 0.11 到达，且该 tag 的可信发布时间最早。
 171,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 172,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 173,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -252,7 +252,7 @@
 378,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 380,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 381,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-382,9049755e3fac192d5c0cca5092a74a67e562cdc6,2017-05-30T02:53:18+00:00,1.0,2018-04-26T19:25:54+00:00,published,creator_date_commit_time_proxy,36,SHA 可从正式 tag 1.0 到达，且该 tag 的可信发布时间最早。
+382,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 385,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 386,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 388,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -311,7 +311,7 @@
 512,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 513,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 516,,,,,issue_reopened,,0,修复提交关联状态为 reopened，没有确定的可映射 SHA。
-519,1f82d02b33dad8ac7a4aa49e690767027690fe1a,2012-06-25T17:31:11+00:00,0.9,2012-07-01T11:12:36+00:00,published,creator_date_commit_time_proxy,47,SHA 可从正式 tag 0.9 到达，且该 tag 的可信发布时间最早。
+519,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 521,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 524,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 526,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -354,7 +354,7 @@
 606,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 608,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 610,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-611,7ee40e9348fba36d57727d7aa58d802b191c0197,2012-10-16T19:56:51+00:00,0.10,2013-06-13T08:35:35+00:00,published,creator_date_commit_time_proxy,46,SHA 可从正式 tag 0.10 到达，且该 tag 的可信发布时间最早。
+611,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 612,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 615,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 616,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -362,7 +362,7 @@
 620,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 621,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 622,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-623,2b30900e2c007cf39b3d73a8ad53afe2f29a3a2c,2013-01-11T15:52:38+00:00,0.10,2013-06-13T08:35:35+00:00,published,creator_date_commit_time_proxy,46,SHA 可从正式 tag 0.10 到达，且该 tag 的可信发布时间最早。
+623,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 628,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 631,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 633,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -388,7 +388,7 @@
 672,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 673,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 674,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-677,c999c179a25998bfd52db359b243a07fdb8584c1,2013-02-17T16:04:20+00:00,0.10,2013-06-13T08:35:35+00:00,published,creator_date_commit_time_proxy,46,SHA 可从正式 tag 0.10 到达，且该 tag 的可信发布时间最早。
+677,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 678,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 679,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 680,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -435,7 +435,7 @@
 779,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 780,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 781,f88cc2d2f9d14d97e33ddd2bbaa4b1885db06e1c,2013-06-27T14:49:27+00:00,0.11,2016-05-29T09:02:23+00:00,published,creator_date_commit_time_proxy,44,SHA 可从正式 tag 0.11 到达，且该 tag 的可信发布时间最早。
-782,fd9bf8f37609f220f4829050eed94df208543c56,2013-07-26T23:21:01+00:00,0.11,2016-05-29T09:02:23+00:00,published,creator_date_commit_time_proxy,44,SHA 可从正式 tag 0.11 到达，且该 tag 的可信发布时间最早。
+782,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 783,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 785,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 788,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -453,7 +453,7 @@
 805,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 810,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 812,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-815,af5a0853bfe36d547af93b904729a43fcf8cc55d,2013-07-30T22:38:03+00:00,0.11,2016-05-29T09:02:23+00:00,published,creator_date_commit_time_proxy,44,SHA 可从正式 tag 0.11 到达，且该 tag 的可信发布时间最早。
+815,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 818,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 821,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 822,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -504,7 +504,7 @@
 917,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 918,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 920,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-922,ea656a89099ee848c42c871a8407242d853c0a09,2014-01-25T01:21:24+00:00,0.11,2016-05-29T09:02:23+00:00,published,creator_date_commit_time_proxy,44,SHA 可从正式 tag 0.11 到达，且该 tag 的可信发布时间最早。
+922,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 923,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 925,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 926,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -534,7 +534,7 @@
 981,9f2b3d815ec39279bfb838221580a36378a0de20,2016-06-16T20:40:23+00:00,0.12,2016-12-21T20:22:08+00:00,published,creator_date_commit_time_proxy,42,SHA 可从正式 tag 0.12 到达，且该 tag 的可信发布时间最早。
 983,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 984,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-986,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
+986,e401a83fc5e57c6ac12175edcf3ef9157f094d7e,2014-09-25T13:35:46+00:00,0.11,2016-05-29T09:02:23+00:00,published,creator_date_commit_time_proxy,44,SHA 可从正式 tag 0.11 到达，且该 tag 的可信发布时间最早。
 988,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 989,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 990,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -573,7 +573,7 @@
 1046,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1047,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1048,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-1051,367a168d867d9b1b36485c98d9c6e5ade1d85686,2014-05-13T21:11:05+00:00,0.11,2016-05-29T09:02:23+00:00,published,creator_date_commit_time_proxy,44,SHA 可从正式 tag 0.11 到达，且该 tag 的可信发布时间最早。
+1051,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 1059,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1060,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1065,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -598,7 +598,7 @@
 1094,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1095,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1098,,,,,issue_reopened,,0,修复提交关联状态为 reopened，没有确定的可映射 SHA。
-1101,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
+1101,931be87475634c79deae584b7fa8d2bd6d6c55c0,2014-07-10T14:01:32+00:00,0.11,2016-05-29T09:02:23+00:00,published,creator_date_commit_time_proxy,44,SHA 可从正式 tag 0.11 到达，且该 tag 的可信发布时间最早。
 1102,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1104,,,,,issue_reopened,,0,修复提交关联状态为 reopened，没有确定的可映射 SHA。
 1106,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -630,7 +630,7 @@
 1151,16d83d6bb413bec09a656a659b98d897e7abcc81,2018-04-09T07:22:16+00:00,1.0,2018-04-26T19:25:54+00:00,published,creator_date_commit_time_proxy,36,SHA 可从正式 tag 1.0 到达，且该 tag 的可信发布时间最早。
 1152,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1154,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-1155,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
+1155,7db5232572b23bb42e19c81548366b544bd13ea4,2014-08-28T14:12:00+00:00,0.11,2016-05-29T09:02:23+00:00,published,creator_date_commit_time_proxy,44,SHA 可从正式 tag 0.11 到达，且该 tag 的可信发布时间最早。
 1157,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1159,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1166,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -696,15 +696,15 @@
 1282,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1283,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1284,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-1286,8b45009dbc22508ca6d9dc06e79ab23914ed14bb,2017-04-08T17:54:20+00:00,1.0,2018-04-26T19:25:54+00:00,published,creator_date_commit_time_proxy,36,SHA 可从正式 tag 1.0 到达，且该 tag 的可信发布时间最早。
-1288,98b155c65da62077dc5f277a3ec15d3af78333af,2014-12-26T13:58:35+00:00,0.11,2016-05-29T09:02:23+00:00,published,creator_date_commit_time_proxy,44,SHA 可从正式 tag 0.11 到达，且该 tag 的可信发布时间最早。
+1286,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
+1288,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 1289,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1293,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1294,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1296,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1298,bd2c8b631fcdfc63adcefe0d6cc41fb6c9c21976,2014-12-30T11:08:17+00:00,0.11,2016-05-29T09:02:23+00:00,published,creator_date_commit_time_proxy,44,SHA 可从正式 tag 0.11 到达，且该 tag 的可信发布时间最早。
 1300,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-1302,5b9b180191016044b95896924c7df55cbff7db93,2017-04-13T23:45:24+00:00,1.0,2018-04-26T19:25:54+00:00,published,creator_date_commit_time_proxy,36,SHA 可从正式 tag 1.0 到达，且该 tag 的可信发布时间最早。
+1302,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 1304,,,,,issue_reopened,,0,修复提交关联状态为 reopened，没有确定的可映射 SHA。
 1305,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1310,1ba6c2248d0a2d7a191c6b3b9a9a92c10c688236,2015-01-17T12:18:27+00:00,0.11,2016-05-29T09:02:23+00:00,published,creator_date_commit_time_proxy,44,SHA 可从正式 tag 0.11 到达，且该 tag 的可信发布时间最早。
@@ -790,7 +790,7 @@
 1457,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1459,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1460,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-1464,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
+1464,8b9cb6caa71c2db1a9c2ebd66f77ffe8b6306623,2015-08-21T22:56:54+00:00,0.11,2016-05-29T09:02:23+00:00,published,creator_date_commit_time_proxy,44,SHA 可从正式 tag 0.11 到达，且该 tag 的可信发布时间最早。
 1465,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1466,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1467,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -963,7 +963,7 @@
 1769,90181dd8b50ce5faf021a50de3ed829fc1af03af,2016-04-07T06:32:13+00:00,0.11,2016-05-29T09:02:23+00:00,published,creator_date_commit_time_proxy,44,SHA 可从正式 tag 0.11 到达，且该 tag 的可信发布时间最早。
 1770,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1772,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-1773,14e4207397adeb09a14831bd01c21508c9ef4840,2016-06-02T19:19:29+00:00,0.12,2016-12-21T20:22:08+00:00,published,creator_date_commit_time_proxy,42,SHA 可从正式 tag 0.12 到达，且该 tag 的可信发布时间最早。
+1773,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 1774,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1775,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 1776,c73cf0f82ef011ac4dbaf00ce4e8318fb9fb53dc,2016-05-26T20:17:34+00:00,0.11,2016-05-29T09:02:23+00:00,published,creator_date_commit_time_proxy,44,SHA 可从正式 tag 0.11 到达，且该 tag 的可信发布时间最早。
@@ -1094,7 +1094,7 @@
 2050,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2051,cd13a5cf6215914ba4c3e0963d2189fe19fed508,2016-10-08T18:34:56+00:00,0.12,2016-12-21T20:22:08+00:00,published,creator_date_commit_time_proxy,42,SHA 可从正式 tag 0.12 到达，且该 tag 的可信发布时间最早。
 2054,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-2056,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
+2056,cdbd63d7de71250e0c84530c47f64bc518930ddb,2016-10-12T19:14:49+00:00,0.12,2016-12-21T20:22:08+00:00,published,creator_date_commit_time_proxy,42,SHA 可从正式 tag 0.12 到达，且该 tag 的可信发布时间最早。
 2058,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2062,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2064,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -1165,7 +1165,7 @@
 2200,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2205,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2206,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-2208,5b7fd9ad889e54d4d694d310b559c921d7df75cf,2017-03-16T13:37:58+00:00,1.0,2018-04-26T19:25:54+00:00,published,creator_date_commit_time_proxy,36,SHA 可从正式 tag 1.0 到达，且该 tag 的可信发布时间最早。
+2208,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 2212,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2214,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2215,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -1234,7 +1234,7 @@
 2368,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2372,d625d411047f335bb8586be3064c7c735ccb0cda,2017-06-15T01:42:15+00:00,1.0,2018-04-26T19:25:54+00:00,published,creator_date_commit_time_proxy,36,SHA 可从正式 tag 1.0 到达，且该 tag 的可信发布时间最早。
 2375,851eaa4db7cef513dae35286d816867d68a72049,2017-07-16T20:55:18+00:00,1.0,2018-04-26T19:25:54+00:00,published,creator_date_commit_time_proxy,36,SHA 可从正式 tag 1.0 到达，且该 tag 的可信发布时间最早。
-2376,29c055a2b4327d94c5aaf66ae00514199ff146cc,2017-06-16T14:00:26+00:00,1.0,2018-04-26T19:25:54+00:00,published,creator_date_commit_time_proxy,36,SHA 可从正式 tag 1.0 到达，且该 tag 的可信发布时间最早。
+2376,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 2377,77b98a2762b358b1e90c350a33971a91f8a9375d,2017-07-15T02:59:51+00:00,1.0,2018-04-26T19:25:54+00:00,published,creator_date_commit_time_proxy,36,SHA 可从正式 tag 1.0 到达，且该 tag 的可信发布时间最早。
 2379,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2380,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -1374,7 +1374,7 @@
 2621,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2625,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2626,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-2627,79f34f1769477d9909e4fe0830c48b04208c50fc,2018-02-13T01:33:08+00:00,1.0,2018-04-26T19:25:54+00:00,published,creator_date_commit_time_proxy,36,SHA 可从正式 tag 1.0 到达，且该 tag 的可信发布时间最早。
+2627,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 2628,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2631,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2632,b0c1da1e7ee66084b429a413541e179299de31a2,2018-02-24T16:10:25+00:00,1.0,2018-04-26T19:25:54+00:00,published,creator_date_commit_time_proxy,36,SHA 可从正式 tag 1.0 到达，且该 tag 的可信发布时间最早。
@@ -1442,7 +1442,7 @@
 2732,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2734,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2735,4c8ec8f555af8aeba5a48c3c4cd9cc39c74dce8f,2018-04-28T14:01:42+00:00,1.0.1,2018-04-30T02:08:16+00:00,published,creator_date_commit_time_proxy,35,SHA 可从正式 tag 1.0.1 到达，且该 tag 的可信发布时间最早。
-2736,3666a584fd24dc14585648f215a82ce1e8b71baa,2018-04-27T17:49:56+00:00,1.0.1,2018-04-30T02:08:16+00:00,published,creator_date_commit_time_proxy,35,SHA 可从正式 tag 1.0.1 到达，且该 tag 的可信发布时间最早。
+2736,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 2741,6638432457320fd2db9c74b9135afef370ed96f0,2020-07-31T01:48:45+00:00,2.0.0,2021-05-11T21:44:16+00:00,published,tagger_date,26,SHA 可从正式 tag 2.0.0 到达，且该 tag 的可信发布时间最早。
 2742,73bf519dad9932b7d9d34206cdb5cc0218109c6c,2018-04-29T22:46:58+00:00,1.0.1,2018-04-30T02:08:16+00:00,published,creator_date_commit_time_proxy,35,SHA 可从正式 tag 1.0.1 到达，且该 tag 的可信发布时间最早。
 2743,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -1462,7 +1462,7 @@
 2768,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2771,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2772,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-2773,03036533f021c83205be4ba5c826a33322dc4d78,2018-05-13T13:18:08+00:00,1.1.0,2019-07-04T23:04:42+00:00,published,creator_date_commit_time_proxy,31,SHA 可从正式 tag 1.1.0 到达，且该 tag 的可信发布时间最早。
+2773,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 2776,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2778,185d7cbab279ef7c27b46694b4b6d93a8d6f0421,2019-06-21T15:33:59+00:00,1.1.0,2019-07-04T23:04:42+00:00,published,creator_date_commit_time_proxy,31,SHA 可从正式 tag 1.1.0 到达，且该 tag 的可信发布时间最早。
 2779,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -1475,7 +1475,7 @@
 2798,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2800,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2801,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-2802,79fc8e5c31cce79db0a2dbab9b9a3a46885cc450,2018-05-28T19:25:06+00:00,1.1.0,2019-07-04T23:04:42+00:00,published,creator_date_commit_time_proxy,31,SHA 可从正式 tag 1.1.0 到达，且该 tag 的可信发布时间最早。
+2802,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 2803,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2810,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2812,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -1538,7 +1538,7 @@
 2903,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2905,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2906,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-2907,0f56c0cb04c4f63a1ed439cbb3fc49d8c83f8f65,2019-01-06T23:43:14+00:00,1.0.3,2019-05-17T17:57:51+00:00,published,creator_date_commit_time_proxy,33,SHA 可从正式 tag 1.0.3 到达，且该 tag 的可信发布时间最早。
+2907,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 2908,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2909,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2911,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -1568,7 +1568,7 @@
 2958,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2959,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2960,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-2961,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
+2961,0038a6796feaea05d9839520eb7f31f7f976fc47,2018-10-24T16:06:39+00:00,1.0.3,2019-05-17T17:57:51+00:00,published,creator_date_commit_time_proxy,33,SHA 可从正式 tag 1.0.3 到达，且该 tag 的可信发布时间最早。
 2965,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 2967,b2765893e6bd64787ab14b1d67eb7d29314f1bdf,2019-01-06T23:11:30+00:00,1.0.3,2019-05-17T17:57:51+00:00,published,creator_date_commit_time_proxy,33,SHA 可从正式 tag 1.0.3 到达，且该 tag 的可信发布时间最早。
 2972,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -1601,7 +1601,7 @@
 3016,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 3017,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 3020,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-3022,7f98a28432f2059259a5b8e5088322fa8f42f829,2019-05-19T04:19:57+00:00,1.1.0,2019-07-04T23:04:42+00:00,published,creator_date_commit_time_proxy,31,SHA 可从正式 tag 1.1.0 到达，且该 tag 的可信发布时间最早。
+3022,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 3023,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 3024,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 3025,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -1653,7 +1653,7 @@
 3114,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 3115,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 3116,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-3117,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
+3117,4091013ee1e0c126b803a2d76a085609675dc60b,2019-05-16T15:52:23+00:00,1.0.3,2019-05-17T17:57:51+00:00,published,creator_date_commit_time_proxy,33,SHA 可从正式 tag 1.0.3 到达，且该 tag 的可信发布时间最早。
 3119,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 3120,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 3122,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -1696,7 +1696,7 @@
 3209,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 3210,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 3211,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-3214,52f9aa7ed6ceee6b416eab39a4f785d958245937,2019-05-31T16:50:59+00:00,1.1.0,2019-07-04T23:04:42+00:00,published,creator_date_commit_time_proxy,31,SHA 可从正式 tag 1.1.0 到达，且该 tag 的可信发布时间最早。
+3214,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 3215,632f85b65354ad573bb33c54a0a9dd3ffcef371f,2020-08-01T14:48:57+00:00,2.0.0,2021-05-11T21:44:16+00:00,published,tagger_date,26,SHA 可从正式 tag 2.0.0 到达，且该 tag 的可信发布时间最早。
 3216,53f5fd234b8a7377c401ae88e2fb6c29812715d5,2019-06-12T21:02:56+00:00,1.0.4,2019-07-04T22:33:46+00:00,published,creator_date_commit_time_proxy,32,SHA 可从正式 tag 1.0.4 到达，且该 tag 的可信发布时间最早。
 3218,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -1704,7 +1704,7 @@
 3220,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 3222,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 3223,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-3224,91e53da054c8e923ad6bf45cfb4c12de029de1b2,2019-05-31T17:05:00+00:00,1.1.0,2019-07-04T23:04:42+00:00,published,creator_date_commit_time_proxy,31,SHA 可从正式 tag 1.1.0 到达，且该 tag 的可信发布时间最早。
+3224,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 3225,14e9291380810d99152276c90ecb409b78504403,2019-05-31T14:58:44+00:00,1.1.0,2019-07-04T23:04:42+00:00,published,creator_date_commit_time_proxy,31,SHA 可从正式 tag 1.1.0 到达，且该 tag 的可信发布时间最早。
 3226,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 3227,94e057224ce9ff68c850dbe81fc1db5503b3656a,2019-05-31T16:56:43+00:00,1.1.0,2019-07-04T23:04:42+00:00,published,creator_date_commit_time_proxy,31,SHA 可从正式 tag 1.1.0 到达，且该 tag 的可信发布时间最早。
@@ -1977,7 +1977,7 @@
 3729,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 3731,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 3735,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-3738,1f1b65a62576bc6a2f9cd27e9a725f0554fc70c7,2020-08-23T06:56:24+00:00,2.0.0,2021-05-11T21:44:16+00:00,published,tagger_date,26,SHA 可从正式 tag 2.0.0 到达，且该 tag 的可信发布时间最早。
+3738,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 3745,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 3746,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 3747,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -2266,7 +2266,7 @@
 4476,b655a9db30d8e78d2fe1044d6301a432f214a16b,2022-03-08T14:50:25+00:00,2.1.0,2022-03-28T19:12:29+00:00,published,tagger_date,22,SHA 可从正式 tag 2.1.0 到达，且该 tag 的可信发布时间最早。
 4480,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 4484,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-4485,0ef1e65f6ab0da680d171d49e1a56a2b0ecee05d,2022-03-15T13:38:35+00:00,2.1.0,2022-03-28T19:12:29+00:00,published,tagger_date,22,SHA 可从正式 tag 2.1.0 到达，且该 tag 的可信发布时间最早。
+4485,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 4489,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 4490,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 4494,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
@@ -2369,7 +2369,7 @@
 4750,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 4751,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 4753,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
-4756,5b2e9e946bd1e024795d54b9daa489ead6b7a995,2022-08-09T14:03:39+00:00,2.2.3,2023-02-15T22:39:24+00:00,published,tagger_date,15,SHA 可从正式 tag 2.2.3 到达，且该 tag 的可信发布时间最早。
+4756,,,,,ambiguous_fix_commit,,0,Issue 有多个不同的高可信修复提交，需先解决提交关联歧义。
 4761,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。
 4763,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 4769,,,,,no_fix_commit,,0,修复提交关联状态为 unlinked，没有确定的可映射 SHA。

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import copy
 import csv
 import json
 import subprocess
@@ -51,46 +52,59 @@ def file_text(repo: Path, revision: str, path: str) -> str | None:
     return result.stdout.decode("utf-8", errors="replace")
 
 
+def is_test_path(path: str) -> bool:
+    return path.startswith(("tests/", "flask/testsuite/"))
+
+
+class _StripNestedDefinitions(ast.NodeTransformer):
+    """父函数的指纹不包含嵌套定义，避免 helper 改动被父子重复计数。"""
+
+    def visit_FunctionDef(self, node: ast.FunctionDef) -> None:
+        return None
+
+    def visit_AsyncFunctionDef(self, node: ast.AsyncFunctionDef) -> None:
+        return None
+
+    def visit_ClassDef(self, node: ast.ClassDef) -> None:
+        return None
+
+
 def structure(source: str) -> tuple[dict[str, str], set[str], set[str]]:
     tree = ast.parse(source)
     functions: dict[str, str] = {}
     classes: set[str] = set()
+    async_names: set[str] = set()
+    scope: list[str] = []
 
-    def visit(body: list[ast.stmt], scope: tuple[str, ...]) -> None:
-        for node in body:
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                name = ".".join((*scope, node.name))
-                functions[name] = ast.dump(node, include_attributes=False)
-                visit(node.body, (*scope, node.name))
-            elif isinstance(node, ast.ClassDef):
-                name = ".".join((*scope, node.name))
-                classes.add(name)
-                visit(node.body, (*scope, node.name))
+    class Visitor(ast.NodeVisitor):
+        def visit_FunctionDef(self, node: ast.FunctionDef) -> None:
+            name = ".".join((*scope, node.name))
+            if isinstance(node, ast.AsyncFunctionDef):
+                async_names.add(name)
+            own = copy.deepcopy(node)
+            own.body = [
+                stripped
+                for stmt in own.body
+                if (stripped := _StripNestedDefinitions().visit(stmt)) is not None
+            ]
+            functions[name] = ast.dump(own, include_attributes=False)
+            scope.append(node.name)
+            for statement in node.body:
+                self.visit(statement)
+            scope.pop()
 
-    visit(tree.body, ())
-    async_names = {
-        name
-        for name, node in _function_nodes(tree)
-        if isinstance(node, ast.AsyncFunctionDef)
-    }
+        visit_AsyncFunctionDef = visit_FunctionDef
+
+        def visit_ClassDef(self, node: ast.ClassDef) -> None:
+            name = ".".join((*scope, node.name))
+            classes.add(name)
+            scope.append(node.name)
+            for statement in node.body:
+                self.visit(statement)
+            scope.pop()
+
+    Visitor().visit(tree)
     return functions, classes, async_names
-
-
-def _function_nodes(tree: ast.AST) -> list[tuple[str, ast.AST]]:
-    found: list[tuple[str, ast.AST]] = []
-
-    def visit(body: list[ast.stmt], scope: tuple[str, ...]) -> None:
-        for node in body:
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                name = ".".join((*scope, node.name))
-                found.append((name, node))
-                visit(node.body, (*scope, node.name))
-            elif isinstance(node, ast.ClassDef):
-                visit(node.body, (*scope, node.name))
-
-    if isinstance(tree, ast.Module):
-        visit(tree.body, ())
-    return found
 
 
 def compare_sources(before: str | None, after: str | None) -> dict:
@@ -152,7 +166,7 @@ def analyze_commit(repo: Path, fix_sha: str) -> dict:
             parsed_files += 1
         if not measured["parse_failures"]:
             totals.update({key: value for key, value in measured.items() if isinstance(value, int)})
-        if path.startswith("tests/"):
+        if is_test_path(path):
             totals["test_files_changed"] += 1
     return {
         "fix_sha": fix_sha,

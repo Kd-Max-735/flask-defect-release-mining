@@ -1,14 +1,20 @@
 ﻿issue_number,fix_sha,fix_time,pr_number,evidence_type,confidence,candidate_status,evidence_time,reason
+8,7b5015010bc8c2a2d56c7c50b37e5b9facdad102,2010-04-16T00:27:37+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
+9,fb2d2e446bdd806ea3de7b869c7371e2dae57a23,2010-04-16T09:03:16+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
+10,5310fc38227b1907cb541f4a30ea8dfef46c2e19,2010-04-17T12:10:47+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 12,88f671aaaef334caf3231095b119cac094ff5ffb,2010-04-23T14:04:54+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
+14,ef34638f5d24c07a5582cbb60755fd4dfbec9a79,2010-04-24T15:46:06+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 16,36717b02731ad7d86ba8effbe27e70405e48cd9b,2010-04-27T12:32:09+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 18,8d49440d8b881b2df2c10085a58d3a4e4085147e,2010-05-02T09:45:40+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 19,a9284afde97c30d136e8ec675794c7cdcf4ca277,2010-05-02T09:38:40+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 20,f1603d33f266ab24eda604f76632fa604b91e3f9,2010-05-02T09:36:42+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 21,31493850de3d7765d09419aa49b98089f79da3c2,2010-05-02T09:32:14+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 24,9248a7baca5bc616a60f9b63b525e872fbfddef2,2010-05-03T11:07:30+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+25,745638e774063de206aae930df71789de13e7c73,2010-05-04T09:51:07+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 29,a921aef6c47cecbacef5173f03c07c52e6bc8fea,2010-05-04T09:41:54+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 30,f6da77e894a939b838e02fb744fa3031abfc96ec,2010-05-04T09:43:19+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 33,,,,timeline_closed_commit,none,invalid_or_missing_sha,2011-08-07T08:54:06+00:00,候选未提供修复 SHA，无法验证。
+35,35ed617fe41b184288892f733ce07d94391b76b1,2010-05-16T22:37:55+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 39,c6e6792cd52022add8455fc792b2ca73c62d3d65,2010-05-17T00:01:23+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 40,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-06-19T14:44:57+00:00,候选未提供修复 SHA，无法验证。
 41,854e0e26d16408760072308c44b9160a9fb39abd,2010-05-18T16:05:05+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
@@ -16,6 +22,7 @@
 44,cc8332e9d99c08b77614e5acd7bd0e6d08dc29b6,2010-05-24T13:08:35+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 45,6c095deda51efb34cd18bd23411ebd6f2a0cdfe0,2010-05-25T06:17:55+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 47,1264c458ae808d306aa03c51f70103e52dca107b,2010-05-26T13:19:08+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+49,9d19b77acf413de77b39ed1c6d972fb1e5fef1c3,2010-05-26T12:49:01+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 56,707b30749daf407c07b5b265bd892564576ad80a,2010-05-31T15:53:10+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 57,a6617f44c0416c6877d930b312e1f64df08eca0e,2010-05-31T15:50:31+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 58,f5fb4576577cbedcedba9eb16d9fdace18c9292c,2010-06-06T22:56:02+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
@@ -40,6 +47,8 @@
 90,e5008386b1a7e0ef3ebb5a4082bf2176d7169ab9,2010-07-17T13:41:05+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 91,,,,timeline_closed_commit,none,invalid_or_missing_sha,2011-06-24T14:27:33+00:00,候选未提供修复 SHA，无法验证。
 92,4a2d2ba3b8259165a97dc80890547f97d7e35ff5,2010-07-17T23:30:28+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+97,4927ce25900f5c171cfccf9af3d895884c2e7269,2010-07-27T23:25:08+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
+97,dbf55de7e8bfcf7cde967aa72ea006b764d484ac,2010-07-27T23:28:00+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 100,d17b6d738a0e9f8a3dcf4996a65de6e3347acae6,2010-08-03T10:17:36+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 101,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-06-04T18:59:50+00:00,候选未提供修复 SHA，无法验证。
 102,38107c752cf959ad69cf4f35886946bc947f2bd3,2010-08-07T11:41:06+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
@@ -74,6 +83,7 @@
 163,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-07-26T12:22:17+00:00,候选未提供修复 SHA，无法验证。
 164,0bf777ed81d5296fb722931d35e5db4333e3de39,2011-02-05T16:41:02+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 169,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-10-19T18:38:08+00:00,候选未提供修复 SHA，无法验证。
+170,daceb3e3a028b4b408c4bbdbdef0047f1de3a7c9,2016-01-13T21:20:11+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 171,,,,timeline_closed_commit,none,invalid_or_missing_sha,2011-06-24T14:28:53+00:00,候选未提供修复 SHA，无法验证。
 172,,,,timeline_closed_commit,none,invalid_or_missing_sha,2011-08-07T08:53:50+00:00,候选未提供修复 SHA，无法验证。
 173,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-06-03T22:19:13+00:00,候选未提供修复 SHA，无法验证。
@@ -120,6 +130,7 @@
 227,57920a5808c03d7d035f592a13a71ba627fe85da,2011-05-17T15:41:12+00:00,,timeline_closed_commit,high,verified_upstream_commit,2011-05-28T13:14:21+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
 227,18a7c09c87d8129181642efa2eb24d49387a3746,,232,merged_pr_closes_issue,none,sha_absent_from_upstream_history,2011-05-24T14:41:27Z,同仓库 PR #232 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 227,57920a5808c03d7d035f592a13a71ba627fe85da,2011-05-17T15:41:12+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+227,f2f806285de4505709c1f5a7811ad5c86dbe7580,2011-05-24T14:41:27+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 229,,,,timeline_closed_commit,none,invalid_or_missing_sha,2011-07-08T17:38:05+00:00,候选未提供修复 SHA，无法验证。
 231,,,,timeline_closed_commit,none,invalid_or_missing_sha,2011-05-16T10:08:24+00:00,候选未提供修复 SHA，无法验证。
 234,7242abcfb22c5b7321dc658766e8b6f5486ff1c3,2011-05-24T14:34:41+00:00,,timeline_closed_commit,high,verified_upstream_commit,2011-05-24T14:34:44+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
@@ -134,6 +145,7 @@
 247,,,,timeline_closed_commit,none,invalid_or_missing_sha,2011-06-20T06:01:24+00:00,候选未提供修复 SHA，无法验证。
 248,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-01-25T15:54:05+00:00,候选未提供修复 SHA，无法验证。
 248,a4e440b5602b6661cee46192f1750152148d9823,,1671,merged_pr_cross_reference,none,sha_absent_from_upstream_history,2016-01-25T15:16:51Z,同仓库 PR #1671 已合并并交叉引用此 Issue，但未找到明确关闭语句。
+248,daceb3e3a028b4b408c4bbdbdef0047f1de3a7c9,2016-01-13T21:20:11+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 248,36ee77251124bf9d47b8c85d5e6e5d5d28660111,,1209,unmerged_pr_reference,none,pr_not_merged,2014-10-20T11:44:27+00:00,同仓库 PR #1209 未合并，不能作为已进入上游历史的修复。
 248,b59d8f0072034d4d13302651429d48251f7c321c,,1400,unmerged_pr_reference,none,pr_not_merged,2015-03-27T16:17:41+00:00,同仓库 PR #1400 未合并，不能作为已进入上游历史的修复。
 248,94c1d9a2fed28d5311b0eacdcba60ef63b583e9f,,1402,unmerged_pr_reference,none,pr_not_merged,2015-03-27T17:29:00+00:00,同仓库 PR #1402 未合并，不能作为已进入上游历史的修复。
@@ -150,6 +162,7 @@
 264,57d9a2a1187b306c6997a3dcbac25837a54862f2,2011-06-28T16:00:06+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
 266,,,,timeline_closed_commit,none,invalid_or_missing_sha,2012-03-13T23:53:10+00:00,候选未提供修复 SHA，无法验证。
 266,9c236d3b84332aef0c834266a0e3d2171fe5a7bd,2016-06-04T06:25:16+00:00,1843,merged_pr_cross_reference,low,verified_upstream_commit,2016-06-04T06:25:16Z,同仓库 PR #1843 已合并并交叉引用此 Issue，但未找到明确关闭语句。
+266,9c236d3b84332aef0c834266a0e3d2171fe5a7bd,2016-06-04T06:25:16+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 268,,,,timeline_closed_commit,none,invalid_or_missing_sha,2011-07-06T08:24:59+00:00,候选未提供修复 SHA，无法验证。
 270,,,,timeline_closed_commit,none,invalid_or_missing_sha,2011-07-06T08:22:28+00:00,候选未提供修复 SHA，无法验证。
 278,9d899cd63e539b92262bbc6f101e7b5408bb31fc,2011-07-13T12:04:23+00:00,,timeline_closed_commit,high,verified_upstream_commit,2011-07-13T12:04:49+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
@@ -199,6 +212,7 @@
 332,f034d8d3451f590fca1badeac5da0230bed9b148,2012-10-07T10:51:46+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 338,,,,timeline_closed_commit,none,invalid_or_missing_sha,2011-11-20T16:00:11+00:00,候选未提供修复 SHA，无法验证。
 338,51e4a58a85bc1500d1400ba7d633d570f6296745,2011-11-05T13:02:05+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
+338,8ae6ced82db441d0696ebfbf2e33e720be1008fd,2011-11-20T16:00:14+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 339,,,,timeline_closed_commit,none,invalid_or_missing_sha,2011-10-22T19:18:35+00:00,候选未提供修复 SHA，无法验证。
 344,,,,timeline_closed_commit,none,invalid_or_missing_sha,2011-11-06T09:15:46+00:00,候选未提供修复 SHA，无法验证。
 348,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-04-09T08:27:26+00:00,候选未提供修复 SHA，无法验证。
@@ -215,6 +229,7 @@
 356,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-10-19T18:34:29+00:00,候选未提供修复 SHA，无法验证。
 357,,,,timeline_closed_commit,none,invalid_or_missing_sha,2012-03-12T20:52:27+00:00,候选未提供修复 SHA，无法验证。
 358,,,,timeline_closed_commit,none,invalid_or_missing_sha,2011-12-08T16:28:48+00:00,候选未提供修复 SHA，无法验证。
+358,d18868bd17f612d5598b8e8cc29800ae84c37620,2012-01-16T18:42:43+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 358,7baa771a10ec7ab480d5be0903743e1a01a1a462,,359,unmerged_pr_reference,none,pr_not_merged,2011-12-08T15:47:11+00:00,同仓库 PR #359 未合并，不能作为已进入上游历史的修复。
 360,,,,timeline_closed_commit,none,invalid_or_missing_sha,2012-04-03T23:47:28+00:00,候选未提供修复 SHA，无法验证。
 360,1ebeb8d806e08848a7aa0273628f2e9eee1486e1,,470,merged_pr_cross_reference,none,sha_absent_from_upstream_history,2012-04-01T22:40:59Z,同仓库 PR #470 已合并并交叉引用此 Issue，但未找到明确关闭语句。
@@ -222,6 +237,7 @@
 362,,,,timeline_closed_commit,none,invalid_or_missing_sha,2011-12-13T17:57:48+00:00,候选未提供修复 SHA，无法验证。
 363,,,,timeline_closed_commit,none,invalid_or_missing_sha,2012-03-31T16:01:22+00:00,候选未提供修复 SHA，无法验证。
 364,96010161576be4eee372e87f4e311fc307a801ad,2012-03-14T00:00:35+00:00,,timeline_closed_commit,high,verified_upstream_commit,2012-03-14T00:00:37+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+364,96010161576be4eee372e87f4e311fc307a801ad,2012-03-14T00:00:35+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 364,a77938837c6466edfde7f1708ef56587189a5e2b,2012-03-12T23:01:11+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 367,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-07-26T13:35:30+00:00,候选未提供修复 SHA，无法验证。
 367,,,2181,cross_referenced_pr_missing_details,none,pr_details_missing,2019-11-20T16:00:52+00:00,Timeline 引用了 PR #2181，但本地没有该 PR 详情。
@@ -244,6 +260,7 @@
 381,56177bcbd16f9e73252d7af7c78d25dc60ed946d,2012-01-18T00:43:11+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
 382,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-05-30T02:53:19+00:00,候选未提供修复 SHA，无法验证。
 382,9049755e3fac192d5c0cca5092a74a67e562cdc6,2017-05-30T02:53:18+00:00,2348,merged_pr_closes_issue,high,verified_upstream_commit,2017-05-30T02:53:19Z,同仓库 PR #2348 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+382,045dccaefbb2582c260e324aebaec425d355b725,2017-05-30T02:08:25+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 385,,,,timeline_closed_commit,none,invalid_or_missing_sha,2012-01-19T12:37:22+00:00,候选未提供修复 SHA，无法验证。
 386,,,,timeline_closed_commit,none,invalid_or_missing_sha,2012-03-14T01:11:22+00:00,候选未提供修复 SHA，无法验证。
 388,,,,timeline_closed_commit,none,invalid_or_missing_sha,2012-01-26T18:26:18+00:00,候选未提供修复 SHA，无法验证。
@@ -326,6 +343,7 @@
 508,,,,timeline_closed_commit,none,invalid_or_missing_sha,2012-06-27T14:28:06+00:00,候选未提供修复 SHA，无法验证。
 510,,,,timeline_closed_commit,none,invalid_or_missing_sha,2012-06-03T03:13:20+00:00,候选未提供修复 SHA，无法验证。
 510,a4e440b5602b6661cee46192f1750152148d9823,,1671,merged_pr_cross_reference,none,sha_absent_from_upstream_history,2016-01-25T15:16:51Z,同仓库 PR #1671 已合并并交叉引用此 Issue，但未找到明确关闭语句。
+510,daceb3e3a028b4b408c4bbdbdef0047f1de3a7c9,2016-01-13T21:20:11+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 511,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-10-19T18:19:04+00:00,候选未提供修复 SHA，无法验证。
 512,,,,timeline_closed_commit,none,invalid_or_missing_sha,2012-05-19T02:42:46+00:00,候选未提供修复 SHA，无法验证。
 513,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-06-19T14:36:03+00:00,候选未提供修复 SHA，无法验证。
@@ -334,11 +352,13 @@
 516,,,,timeline_closed_commit,none,invalid_or_missing_sha,2012-05-31T04:00:12+00:00,候选未提供修复 SHA，无法验证。
 519,1f82d02b33dad8ac7a4aa49e690767027690fe1a,2012-06-25T17:31:11+00:00,,timeline_closed_commit,high,verified_upstream_commit,2012-06-25T17:35:47+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
 519,1f82d02b33dad8ac7a4aa49e690767027690fe1a,2012-06-25T17:31:11+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+519,7bc6eead47061d1135e420ec1a54eeaf702ed470,2012-06-25T17:35:46+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 521,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-04-05T07:55:06+00:00,候选未提供修复 SHA，无法验证。
 524,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-10-07T17:02:05+00:00,候选未提供修复 SHA，无法验证。
 524,3cba7e6164e6709f8a3a89150c02905462098a79,,619,merged_pr_cross_reference,none,sha_absent_from_upstream_history,2014-10-07T17:01:17Z,同仓库 PR #619 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 524,1e39871d681bd41451cf8694cd67fffe017fa522,2012-10-20T16:21:48+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
 524,8d330a368a7f0aa6ba8508cb2b4b64f6415a0c7b,2012-08-29T18:26:39+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
+524,c5f938bc55455e90a83b7c1b458a440f2e2ab129,2012-10-07T10:55:55+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 526,,,,timeline_closed_commit,none,invalid_or_missing_sha,2012-06-14T01:36:28+00:00,候选未提供修复 SHA，无法验证。
 528,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-07-27T12:15:21+00:00,候选未提供修复 SHA，无法验证。
 532,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-05-22T22:58:49+00:00,候选未提供修复 SHA，无法验证。
@@ -372,6 +392,8 @@
 587,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-06-19T14:30:42+00:00,候选未提供修复 SHA，无法验证。
 588,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-06-19T14:57:56+00:00,候选未提供修复 SHA，无法验证。
 588,8e907ee814a542c709f59b9a67b9b24b9d329171,,625,merged_pr_cross_reference,none,sha_absent_from_upstream_history,2013-01-25T04:22:02Z,同仓库 PR #625 已合并并交叉引用此 Issue，但未找到明确关闭语句。
+588,3fdcefbcda47c1ad7fd3432d0643d127cd2918d4,2013-01-25T04:22:02+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
+588,82b29c09ac898042d589d852f1ef6f107fec9f71,2012-11-05T00:00:46+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 589,,,,timeline_closed_commit,none,invalid_or_missing_sha,2012-10-07T13:57:13+00:00,候选未提供修复 SHA，无法验证。
 592,,,,timeline_closed_commit,none,invalid_or_missing_sha,2012-10-07T15:29:02+00:00,候选未提供修复 SHA，无法验证。
 593,,,,timeline_closed_commit,none,invalid_or_missing_sha,2021-04-14T16:30:48+00:00,候选未提供修复 SHA，无法验证。
@@ -394,6 +416,7 @@
 608,,,,timeline_closed_commit,none,invalid_or_missing_sha,2012-10-09T15:06:18+00:00,候选未提供修复 SHA，无法验证。
 610,,,,timeline_closed_commit,none,invalid_or_missing_sha,2012-10-16T07:33:32+00:00,候选未提供修复 SHA，无法验证。
 611,7ee40e9348fba36d57727d7aa58d802b191c0197,2012-10-16T19:56:51+00:00,,timeline_closed_commit,high,verified_upstream_commit,2012-10-17T23:37:17+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+611,5583fe8acfd763f7f0b74cce00ef5f5f658caaa0,2012-10-17T23:37:16+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 611,7ee40e9348fba36d57727d7aa58d802b191c0197,2012-10-16T19:56:51+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 612,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-03-26T15:13:06+00:00,候选未提供修复 SHA，无法验证。
 615,,,,timeline_closed_commit,none,invalid_or_missing_sha,2012-10-19T23:39:34+00:00,候选未提供修复 SHA，无法验证。
@@ -407,6 +430,7 @@
 622,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-10-19T18:18:59+00:00,候选未提供修复 SHA，无法验证。
 623,2b30900e2c007cf39b3d73a8ad53afe2f29a3a2c,2013-01-11T15:52:38+00:00,,timeline_closed_commit,high,verified_upstream_commit,2013-01-25T04:13:31+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
 623,2b30900e2c007cf39b3d73a8ad53afe2f29a3a2c,2013-01-11T15:52:38+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+623,777c0c56b5768582eb57607846a945f94c37e154,2013-01-25T04:13:30+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 628,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-01-27T01:17:35+00:00,候选未提供修复 SHA，无法验证。
 631,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-04-14T07:18:33+00:00,候选未提供修复 SHA，无法验证。
 633,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-01-27T01:16:43+00:00,候选未提供修复 SHA，无法验证。
@@ -420,6 +444,7 @@
 645,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-01-27T01:11:38+00:00,候选未提供修复 SHA，无法验证。
 646,160aa8078166f7b32015c6b3ad63a91c4500badc,2012-12-10T20:56:49+00:00,,timeline_closed_commit,high,verified_upstream_commit,2012-12-13T00:06:19+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
 646,fac4251a4ee9df227bf88ebd6250e07bf20e8f18,,647,merged_pr_closes_issue,none,sha_absent_from_upstream_history,2012-12-13T00:06:18Z,同仓库 PR #647 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+646,160aa8078166f7b32015c6b3ad63a91c4500badc,2012-12-10T20:56:49+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 648,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-01-27T00:59:49+00:00,候选未提供修复 SHA，无法验证。
 650,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-01-27T01:10:39+00:00,候选未提供修复 SHA，无法验证。
 651,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-01-27T01:11:17+00:00,候选未提供修复 SHA，无法验证。
@@ -436,8 +461,10 @@
 671,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-06-01T05:45:41+00:00,候选未提供修复 SHA，无法验证。
 672,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-02-20T18:31:22+00:00,候选未提供修复 SHA，无法验证。
 673,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-02-04T11:51:34+00:00,候选未提供修复 SHA，无法验证。
+673,daceb3e3a028b4b408c4bbdbdef0047f1de3a7c9,2016-01-13T21:20:11+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 674,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-08-02T10:31:20+00:00,候选未提供修复 SHA，无法验证。
 677,c999c179a25998bfd52db359b243a07fdb8584c1,2013-02-17T16:04:20+00:00,,timeline_closed_commit,high,verified_upstream_commit,2013-03-06T17:53:37+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+677,b9118ca0ccc5eb420570907a0ddcbc7cbd059b0f,2013-03-06T17:53:36+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 677,c999c179a25998bfd52db359b243a07fdb8584c1,2013-02-17T16:04:20+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 678,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-10-14T02:16:19+00:00,候选未提供修复 SHA，无法验证。
 679,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-03-31T13:57:57+00:00,候选未提供修复 SHA，无法验证。
@@ -480,9 +507,11 @@
 758,c85e4154b604a90a117e5f8beeeef26ade9c258f,,1346,merged_pr_cross_reference,none,sha_absent_from_upstream_history,2015-02-08T12:42:37Z,同仓库 PR #1346 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 758,,,452,cross_referenced_pr_missing_details,none,pr_details_missing,2013-10-25T09:30:14+00:00,Timeline 引用了 PR #452，但本地没有该 PR 详情。
 759,c889fbc231af08a0cd28a9694b60ffde9e1ff650,2013-06-09T11:06:33+00:00,,timeline_closed_commit,high,verified_upstream_commit,2013-06-09T11:07:49+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+759,c889fbc231af08a0cd28a9694b60ffde9e1ff650,2013-06-09T11:06:33+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 760,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-10-31T21:00:03+00:00,候选未提供修复 SHA，无法验证。
 762,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-06-05T22:01:54+00:00,候选未提供修复 SHA，无法验证。
 763,efd6e468aefbf977704aa9aff52e84686c00958b,2013-06-09T10:46:43+00:00,,timeline_closed_commit,high,verified_upstream_commit,2013-06-09T10:47:09+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+763,efd6e468aefbf977704aa9aff52e84686c00958b,2013-06-09T10:46:43+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 765,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-10-19T18:17:22+00:00,候选未提供修复 SHA，无法验证。
 769,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-06-14T14:56:11+00:00,候选未提供修复 SHA，无法验证。
 771,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-06-16T13:50:58+00:00,候选未提供修复 SHA，无法验证。
@@ -496,10 +525,13 @@
 779,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-08-09T16:20:53+00:00,候选未提供修复 SHA，无法验证。
 779,b9be298a976a7308224f10a7f3c48e6f122de61d,,897,merged_pr_cross_reference,none,sha_absent_from_upstream_history,2014-02-09T13:20:46Z,同仓库 PR #897 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 779,05dbf52fa586ccd86a7d774e918faa5e9ae414a5,2013-10-30T00:29:18+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
+779,ba36d57729c413ba41aa0b9504f3300c43bcd483,2014-02-09T13:20:46+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 780,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-08-04T21:00:09+00:00,候选未提供修复 SHA，无法验证。
 780,9698f863a40966e71e687c023ba885bfb5aa6c3a,,819,merged_pr_cross_reference,none,sha_absent_from_upstream_history,2013-08-04T20:59:22Z,同仓库 PR #819 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 781,f88cc2d2f9d14d97e33ddd2bbaa4b1885db06e1c,2013-06-27T14:49:27+00:00,,timeline_closed_commit,high,verified_upstream_commit,2013-06-27T14:52:49+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+781,f88cc2d2f9d14d97e33ddd2bbaa4b1885db06e1c,2013-06-27T14:49:27+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 782,fd9bf8f37609f220f4829050eed94df208543c56,2013-07-26T23:21:01+00:00,,timeline_closed_commit,high,verified_upstream_commit,2013-07-26T23:28:09+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+782,1982c208ceebfd317e30ba16a40402850e97e1c9,2013-07-26T23:28:08+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 782,fd9bf8f37609f220f4829050eed94df208543c56,2013-07-26T23:21:01+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 783,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-07-26T23:17:10+00:00,候选未提供修复 SHA，无法验证。
 783,6602af3266f7b0962e829a32576c0159da8fb5be,,800,merged_pr_cross_reference,none,sha_absent_from_upstream_history,2013-07-26T21:47:11Z,同仓库 PR #800 已合并并交叉引用此 Issue，但未找到明确关闭语句。
@@ -523,6 +555,7 @@
 812,69a27cc27a398d2b4fbe9053d40a2c36a5b87279,,415,merged_pr_cross_reference,none,sha_absent_from_upstream_history,2012-03-01T13:59:00Z,同仓库 PR #415 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 812,d5ac642ed6147695f6536580a7ceeb6602b2299a,,707,merged_pr_cross_reference,none,sha_absent_from_upstream_history,2014-03-21T21:03:02Z,同仓库 PR #707 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 815,af5a0853bfe36d547af93b904729a43fcf8cc55d,2013-07-30T22:38:03+00:00,,timeline_closed_commit,high,verified_upstream_commit,2013-07-31T14:44:46+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+815,2e17ad7fd42d8575f308af9c17496d38ceb72b5e,2013-07-31T14:44:44+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 815,af5a0853bfe36d547af93b904729a43fcf8cc55d,2013-07-30T22:38:03+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 818,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-08-02T22:48:34+00:00,候选未提供修复 SHA，无法验证。
 821,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-05-22T17:15:38+00:00,候选未提供修复 SHA，无法验证。
@@ -537,6 +570,7 @@
 835,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-08-15T13:42:26+00:00,候选未提供修复 SHA，无法验证。
 836,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-06-03T08:00:55+00:00,候选未提供修复 SHA，无法验证。
 836,fa327fd4fadcca746b466dfd8dbd166a50d8efad,2016-06-03T08:00:55+00:00,1854,merged_pr_closes_issue,high,verified_upstream_commit,2016-06-03T08:00:55Z,同仓库 PR #1854 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+836,fa327fd4fadcca746b466dfd8dbd166a50d8efad,2016-06-03T08:00:55+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 836,594d1c5eb274fd02cb31059becde848d9d38ed33,2016-04-05T16:53:08+00:00,1381,merged_pr_cross_reference,low,verified_upstream_commit,2016-04-05T16:53:08Z,同仓库 PR #1381 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 837,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-09-27T13:55:20+00:00,候选未提供修复 SHA，无法验证。
 841,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-09-14T15:45:09+00:00,候选未提供修复 SHA，无法验证。
@@ -565,6 +599,7 @@
 879,6105c803bb7fe83f960226a2ad86a94553ec4a23,,184,unmerged_pr_reference,none,pr_not_merged,2016-07-01T04:47:00+00:00,同仓库 PR #184 未合并，不能作为已进入上游历史的修复。
 881,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-03-13T19:30:22+00:00,候选未提供修复 SHA，无法验证。
 882,a3a2f521f14ba90689efc661afe7a0375409c83e,2013-10-16T18:12:20+00:00,,timeline_closed_commit,high,verified_upstream_commit,2013-10-16T18:13:32+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+882,a3a2f521f14ba90689efc661afe7a0375409c83e,2013-10-16T18:12:20+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 887,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-02-09T13:18:57+00:00,候选未提供修复 SHA，无法验证。
 892,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-10-16T17:21:33+00:00,候选未提供修复 SHA，无法验证。
 896,,,,timeline_closed_commit,none,invalid_or_missing_sha,2013-10-29T12:13:26+00:00,候选未提供修复 SHA，无法验证。
@@ -590,6 +625,7 @@
 918,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-02-08T22:20:42+00:00,候选未提供修复 SHA，无法验证。
 920,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-02-08T22:20:08+00:00,候选未提供修复 SHA，无法验证。
 922,ea656a89099ee848c42c871a8407242d853c0a09,2014-01-25T01:21:24+00:00,,timeline_closed_commit,high,verified_upstream_commit,2014-02-08T16:26:27+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+922,ccc2de19971c6c88202e9068431e562230f84b62,2014-02-08T16:26:27+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 922,ea656a89099ee848c42c871a8407242d853c0a09,2014-01-25T01:21:24+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 922,e19f5a202f08c219af803cba4d6ae1c2abdd1e6e,,962,merged_pr_cross_reference,none,sha_absent_from_upstream_history,2014-02-08T16:26:27Z,同仓库 PR #962 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 923,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-03-13T19:26:54+00:00,候选未提供修复 SHA，无法验证。
@@ -607,6 +643,8 @@
 939,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-02-08T22:14:50+00:00,候选未提供修复 SHA，无法验证。
 941,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-10-19T18:14:59+00:00,候选未提供修复 SHA，无法验证。
 941,e2067649551033c74e7937b89af9a9874a96d279,2017-05-23T18:51:17+00:00,2314,merged_pr_cross_reference,low,verified_upstream_commit,2017-05-23T18:51:17Z,同仓库 PR #2314 已合并并交叉引用此 Issue，但未找到明确关闭语句。
+941,4f815015b803a146ddc24a2dfadd9ed9b22d7de7,2017-05-23T17:45:42+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
+941,637eae548935ad1434459c1afac286c8686abeed,2017-05-23T17:37:36+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 941,7f8c51f5fc78d9f6254f6b7329e34bdf73f49da1,,2304,unmerged_pr_reference,none,pr_not_merged,2017-05-22T23:23:35+00:00,同仓库 PR #2304 未合并，不能作为已进入上游历史的修复。
 941,,,89,cross_referenced_pr_missing_details,none,pr_details_missing,2016-07-05T14:49:47+00:00,Timeline 引用了 PR #89，但本地没有该 PR 详情。
 941,,,4,cross_referenced_pr_missing_details,none,pr_details_missing,2017-08-30T11:34:15+00:00,Timeline 引用了 PR #4，但本地没有该 PR 详情。
@@ -639,6 +677,7 @@
 984,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-06-03T09:03:11+00:00,候选未提供修复 SHA，无法验证。
 986,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-09-25T15:21:44+00:00,候选未提供修复 SHA，无法验证。
 986,8f12738d15923744f77308369e6f21d06c5013f3,,1187,merged_pr_closes_issue,none,sha_absent_from_upstream_history,2014-09-25T15:21:44Z,同仓库 PR #1187 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+986,e401a83fc5e57c6ac12175edcf3ef9157f094d7e,2014-09-25T13:35:46+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 986,,,801,cross_referenced_pr_missing_details,none,pr_details_missing,2015-10-16T15:39:55+00:00,Timeline 引用了 PR #801，但本地没有该 PR 详情。
 988,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-03-13T18:51:14+00:00,候选未提供修复 SHA，无法验证。
 989,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-03-13T18:41:00+00:00,候选未提供修复 SHA，无法验证。
@@ -692,6 +731,7 @@
 1048,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-05-07T14:36:38+00:00,候选未提供修复 SHA，无法验证。
 1051,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-05-15T10:30:39+00:00,候选未提供修复 SHA，无法验证。
 1051,367a168d867d9b1b36485c98d9c6e5ade1d85686,2014-05-13T21:11:05+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+1051,da1c1f0d7f8e2df19eb320b176021511b7d05b76,2014-05-16T14:16:12+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 1059,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-06-06T15:17:54+00:00,候选未提供修复 SHA，无法验证。
 1060,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-06-06T15:10:57+00:00,候选未提供修复 SHA，无法验证。
 1060,72a93a9f75a1460181d2aa46fb393f1f275151c7,,1061,unmerged_pr_reference,none,pr_not_merged,2014-05-16T20:12:02+00:00,同仓库 PR #1061 未合并，不能作为已进入上游历史的修复。
@@ -726,8 +766,10 @@
 1098,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-07-01T17:10:54+00:00,候选未提供修复 SHA，无法验证。
 1101,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-07-27T11:22:36+00:00,候选未提供修复 SHA，无法验证。
 1101,b982b04bb7b4ab15b68c0d5858e28b0bc7d5f708,,1112,merged_pr_closes_issue,none,sha_absent_from_upstream_history,2014-07-27T11:22:36Z,同仓库 PR #1112 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+1101,931be87475634c79deae584b7fa8d2bd6d6c55c0,2014-07-10T14:01:32+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 1102,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-06-09T21:09:26+00:00,候选未提供修复 SHA，无法验证。
 1102,6bf42f9a845b7e54a39846f5410c9e3f6c80ba18,2016-04-04T18:22:34+00:00,1577,merged_pr_cross_reference,low,verified_upstream_commit,2016-04-04T18:22:34Z,同仓库 PR #1577 已合并并交叉引用此 Issue，但未找到明确关闭语句。
+1102,6e91498e64f3081c9d37f8f6e5fd3e3086de9741,2016-04-04T05:03:29+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 1102,2c85946e1ae661c93f3c1a1ce46f3e20e4bf0892,,1826,unmerged_pr_reference,none,pr_not_merged,2016-05-29T13:34:38+00:00,同仓库 PR #1826 未合并，不能作为已进入上游历史的修复。
 1104,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-08-26T14:40:57+00:00,候选未提供修复 SHA，无法验证。
 1106,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-07-26T12:12:46+00:00,候选未提供修复 SHA，无法验证。
@@ -764,6 +806,8 @@
 1135,d3d8a4694a9c1601e213d6b5f27fab34615609b7,2016-04-02T19:06:30+00:00,1484,merged_pr_cross_reference,low,verified_upstream_commit,2016-04-02T19:06:30Z,同仓库 PR #1484 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 1135,f80ea4fe5d3f194c567d3fd279e1e84050a12b10,2015-06-06T02:44:41+00:00,1220,merged_pr_cross_reference,low,verified_upstream_commit,2017-05-25T21:22:03Z,同仓库 PR #1220 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 1135,0cf5881312a2256607cebe36938405a6fe5a820e,2015-02-11T20:06:53+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
+1135,1dcad60051d5f8ce833b7ab6a37529c6c4a96d96,2015-02-18T17:16:28+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
+1135,4cb311b9455375f6497e7ecb6c931e09b1917d60,2015-02-13T20:27:29+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 1135,9d64ff420fdde3c6eaa6d573d41da3b2f587422c,2015-02-06T19:38:33+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
 1135,476a0a2b923b54404edb3fc35ac42bcc07b2569f,,1366,unmerged_pr_reference,none,pr_not_merged,2015-03-07T02:51:35+00:00,同仓库 PR #1366 未合并，不能作为已进入上游历史的修复。
 1135,9b0b21cc995392c6a963efdb0bab3eb257d946ce,,1404,unmerged_pr_reference,none,pr_not_merged,2015-03-28T09:27:47+00:00,同仓库 PR #1404 未合并，不能作为已进入上游历史的修复。
@@ -811,8 +855,10 @@
 1154,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-04-19T08:32:04+00:00,候选未提供修复 SHA，无法验证。
 1155,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-08-28T14:12:27+00:00,候选未提供修复 SHA，无法验证。
 1155,96fb2417546c6821fb832286369249200934a38d,,1160,merged_pr_closes_issue,none,sha_absent_from_upstream_history,2014-08-28T14:12:27Z,同仓库 PR #1160 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+1155,7db5232572b23bb42e19c81548366b544bd13ea4,2014-08-28T14:12:00+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 1157,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-03-05T21:26:31+00:00,候选未提供修复 SHA，无法验证。
 1157,e5268ec742397e0203931acfd7611d1d1d4b0798,,1364,merged_pr_cross_reference,none,sha_absent_from_upstream_history,2015-03-05T21:25:45Z,同仓库 PR #1364 已合并并交叉引用此 Issue，但未找到明确关闭语句。
+1157,7d63b89a8ee8ccb23abd1a84c5d5d95455021023,2015-03-05T21:01:48+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 1159,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-08-28T14:10:30+00:00,候选未提供修复 SHA，无法验证。
 1166,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-09-03T13:41:37+00:00,候选未提供修复 SHA，无法验证。
 1167,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-10-19T18:23:11+00:00,候选未提供修复 SHA，无法验证。
@@ -822,6 +868,7 @@
 1173,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-10-19T18:20:57+00:00,候选未提供修复 SHA，无法验证。
 1174,64ba18d5c96b7ac49f344b90020ea47cceaae6e6,,,timeline_closed_commit,none,sha_absent_from_upstream_history,2014-09-29T19:46:04+00:00,候选 SHA 格式有效，但不在 Flask 上游完整 Git 历史中。
 1177,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-10-19T22:35:40+00:00,候选未提供修复 SHA，无法验证。
+1177,daceb3e3a028b4b408c4bbdbdef0047f1de3a7c9,2016-01-13T21:20:11+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 1179,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-11-07T07:26:22+00:00,候选未提供修复 SHA，无法验证。
 1179,e69403746d761b5b61d345207d28eb086924a0f7,,732,merged_pr_cross_reference,none,sha_absent_from_upstream_history,2013-05-18T15:24:01Z,同仓库 PR #732 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 1179,,,55,cross_referenced_pr_missing_details,none,pr_details_missing,2016-12-16T21:40:21+00:00,Timeline 引用了 PR #55，但本地没有该 PR 详情。
@@ -840,6 +887,7 @@
 1197,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-10-06T16:41:10+00:00,候选未提供修复 SHA，无法验证。
 1198,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-10-06T17:25:52+00:00,候选未提供修复 SHA，无法验证。
 1199,7169f44d8801709ebf7a5819d05cfd1201d5429b,2014-10-08T21:12:18+00:00,,timeline_closed_commit,high,verified_upstream_commit,2014-10-08T21:12:54+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+1199,7169f44d8801709ebf7a5819d05cfd1201d5429b,2014-10-08T21:12:18+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 1200,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-10-13T18:11:23+00:00,候选未提供修复 SHA，无法验证。
 1201,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-10-12T20:04:18+00:00,候选未提供修复 SHA，无法验证。
 1202,,,,timeline_closed_commit,none,invalid_or_missing_sha,2014-10-13T17:29:37+00:00,候选未提供修复 SHA，无法验证。
@@ -889,10 +937,12 @@
 1284,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-01-19T17:38:02+00:00,候选未提供修复 SHA，无法验证。
 1286,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-06-06T05:29:13+00:00,候选未提供修复 SHA，无法验证。
 1286,8b45009dbc22508ca6d9dc06e79ab23914ed14bb,2017-04-08T17:54:20+00:00,2223,merged_pr_closes_issue,high,verified_upstream_commit,2017-04-08T17:54:21Z,同仓库 PR #2223 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+1286,0049922f2e690a6d58f335ca9196c95f1de84370,2017-03-23T16:30:48+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 1286,74227af7953d439979d985040b278f8844e954f9,,1371,merged_pr_cross_reference,none,sha_absent_from_upstream_history,2015-06-06T05:29:28Z,同仓库 PR #1371 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 1286,805692108ae973281d793250ca883cc1412ab08d,2015-06-06T05:38:09+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
 1286,6281a61b4fa358979b8a358a8ecd5b4eea536407,,2115,unmerged_pr_reference,none,pr_not_merged,2016-12-18T18:33:55+00:00,同仓库 PR #2115 未合并，不能作为已进入上游历史的修复。
 1288,98b155c65da62077dc5f277a3ec15d3af78333af,2014-12-26T13:58:35+00:00,,timeline_closed_commit,high,verified_upstream_commit,2014-12-26T19:14:04+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+1288,45e901fbf828addfcd0984edfa495d99d7155d9d,2014-12-26T19:14:01+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 1288,98b155c65da62077dc5f277a3ec15d3af78333af,2014-12-26T13:58:35+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 1288,3f46f4f77afa44c9c17089224d9608d25512d417,2014-12-26T19:16:25+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
 1289,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-12-12T22:03:52+00:00,候选未提供修复 SHA，无法验证。
@@ -904,9 +954,11 @@
 1300,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-01-26T22:25:48+00:00,候选未提供修复 SHA，无法验证。
 1302,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-04-13T23:45:25+00:00,候选未提供修复 SHA，无法验证。
 1302,5b9b180191016044b95896924c7df55cbff7db93,2017-04-13T23:45:24+00:00,2117,merged_pr_closes_issue,high,verified_upstream_commit,2017-04-13T23:45:25Z,同仓库 PR #2117 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+1302,1caa9de6286c5575accb05b942531080142242d3,2017-04-13T23:27:58+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 1304,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-01-20T14:16:36+00:00,候选未提供修复 SHA，无法验证。
 1305,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-01-02T17:00:42+00:00,候选未提供修复 SHA，无法验证。
 1310,1ba6c2248d0a2d7a191c6b3b9a9a92c10c688236,2015-01-17T12:18:27+00:00,,timeline_closed_commit,high,verified_upstream_commit,2015-01-17T12:18:30+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+1310,1ba6c2248d0a2d7a191c6b3b9a9a92c10c688236,2015-01-17T12:18:27+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 1312,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-01-28T13:56:18+00:00,候选未提供修复 SHA，无法验证。
 1314,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-01-13T19:08:29+00:00,候选未提供修复 SHA，无法验证。
 1316,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-01-14T08:42:28+00:00,候选未提供修复 SHA，无法验证。
@@ -930,6 +982,7 @@
 1340,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-02-06T12:58:27+00:00,候选未提供修复 SHA，无法验证。
 1344,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-02-07T12:23:36+00:00,候选未提供修复 SHA，无法验证。
 1345,6521c36c681500d94ff3b624b6c633be98844adc,2015-02-08T12:42:37+00:00,,timeline_closed_commit,high,verified_upstream_commit,2015-02-08T12:42:39+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+1345,6521c36c681500d94ff3b624b6c633be98844adc,2015-02-08T12:42:37+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 1347,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-03-09T08:43:20+00:00,候选未提供修复 SHA，无法验证。
 1347,,,401,cross_referenced_pr_missing_details,none,pr_details_missing,2015-02-07T23:14:59+00:00,Timeline 引用了 PR #401，但本地没有该 PR 详情。
 1348,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-06-03T19:26:15+00:00,候选未提供修复 SHA，无法验证。
@@ -945,6 +998,8 @@
 1356,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-06-14T09:48:34+00:00,候选未提供修复 SHA，无法验证。
 1357,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-24T21:47:49+00:00,候选未提供修复 SHA，无法验证。
 1357,b83760675ded7124f8a7c2cc49fa8d7eea438233,2019-05-24T21:47:48+00:00,2784,merged_pr_closes_issue,high,verified_upstream_commit,2019-05-24T21:47:49Z,同仓库 PR #2784 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+1357,b83760675ded7124f8a7c2cc49fa8d7eea438233,2019-05-24T21:47:48+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
+1357,ec1ccd753084c6ff3215b9a64ba46d6af56715bd,2019-05-24T21:43:29+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 1357,cc83cd064d0de9db13520e72edda0408c66187f4,,1369,unmerged_pr_reference,none,pr_not_merged,2015-03-08T13:16:48+00:00,同仓库 PR #1369 未合并，不能作为已进入上游历史的修复。
 1357,,,283,cross_referenced_pr_missing_details,none,pr_details_missing,2019-12-16T00:38:24+00:00,Timeline 引用了 PR #283，但本地没有该 PR 详情。
 1359,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-03-01T14:26:37+00:00,候选未提供修复 SHA，无法验证。
@@ -1020,6 +1075,7 @@
 1460,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-09-10T21:53:55+00:00,候选未提供修复 SHA，无法验证。
 1464,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-11-12T12:08:56+00:00,候选未提供修复 SHA，无法验证。
 1464,1ec07fa7e501523cc0772559952e66a2910a7bd7,,1558,merged_pr_closes_issue,none,sha_absent_from_upstream_history,2015-11-12T12:08:56Z,同仓库 PR #1558 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+1464,8b9cb6caa71c2db1a9c2ebd66f77ffe8b6306623,2015-08-21T22:56:54+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 1464,0030f637c5efe5ebfba35b95f1ce592641d0f969,2016-04-04T18:20:10+00:00,1631,merged_pr_cross_reference,low,verified_upstream_commit,2016-04-04T18:20:10Z,同仓库 PR #1631 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 1465,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-10-31T21:40:34+00:00,候选未提供修复 SHA，无法验证。
 1465,7c8c4a307f2c7262f7abd0c46b87596b2418a3f3,,1588,merged_pr_closes_issue,none,sha_absent_from_upstream_history,2016-01-27T01:40:26Z,同仓库 PR #1588 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
@@ -1028,6 +1084,7 @@
 1466,ca98d3e834de62ed406c75dff1239e43b335baff,,1468,unmerged_pr_reference,none,pr_not_merged,2015-05-22T18:39:18+00:00,同仓库 PR #1468 未合并，不能作为已进入上游历史的修复。
 1467,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-10-27T14:44:47+00:00,候选未提供修复 SHA，无法验证。
 1467,bd5e297aa9697f42a61682fe56f10eeb650e8540,2016-10-12T06:54:24+00:00,2047,merged_pr_cross_reference,low,verified_upstream_commit,2016-10-12T06:54:25Z,同仓库 PR #2047 已合并并交叉引用此 Issue，但未找到明确关闭语句。
+1467,bd5e297aa9697f42a61682fe56f10eeb650e8540,2016-10-12T06:54:24+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 1469,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-10-31T21:38:53+00:00,候选未提供修复 SHA，无法验证。
 1470,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-05-25T15:10:30+00:00,候选未提供修复 SHA，无法验证。
 1471,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-05-25T15:26:42+00:00,候选未提供修复 SHA，无法验证。
@@ -1098,6 +1155,7 @@
 1556,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-10-31T21:39:17+00:00,候选未提供修复 SHA，无法验证。
 1559,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-04-07T14:31:54+00:00,候选未提供修复 SHA，无法验证。
 1559,00d6e339ec789e7b92007297e840a671a5e38a7b,2017-04-07T14:31:54+00:00,1560,merged_pr_closes_issue,high,verified_upstream_commit,2017-04-07T14:31:54Z,同仓库 PR #1560 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+1559,00d6e339ec789e7b92007297e840a671a5e38a7b,2017-04-07T14:31:54+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 1559,2bddbebe8d6427ebc8771dbabff372373d25b3fd,,2211,unmerged_pr_reference,none,pr_not_merged,2017-03-18T02:29:29+00:00,同仓库 PR #2211 未合并，不能作为已进入上游历史的修复。
 1561,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-01-25T20:26:13+00:00,候选未提供修复 SHA，无法验证。
 1561,643dd233da339cb28bfd52824bb19a0b752bd055,,1585,unmerged_pr_reference,none,pr_not_merged,2015-10-19T11:35:17+00:00,同仓库 PR #1585 未合并，不能作为已进入上游历史的修复。
@@ -1155,6 +1213,7 @@
 1641,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-01-09T20:28:04+00:00,候选未提供修复 SHA，无法验证。
 1641,2433522d2967b8a5e46f16de587a8fac5088a47c,2018-01-06T16:07:56+00:00,2570,merged_pr_cross_reference,low,verified_upstream_commit,2018-01-06T16:07:57Z,同仓库 PR #2570 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 1644,fcd573e120eaf4b97d05a3bfa225133741c04428,2015-12-10T04:24:23+00:00,,timeline_closed_commit,high,verified_upstream_commit,2015-12-10T05:09:13+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+1644,fcd573e120eaf4b97d05a3bfa225133741c04428,2015-12-10T04:24:23+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 1644,bb3d29fe2ddbabe08f77ec03ca5d3a172b9dc19f,,1648,merged_pr_cross_reference,none,sha_absent_from_upstream_history,2015-12-10T05:09:07Z,同仓库 PR #1648 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 1645,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-01-03T13:33:54+00:00,候选未提供修复 SHA，无法验证。
 1646,,,,timeline_closed_commit,none,invalid_or_missing_sha,2015-12-08T22:45:26+00:00,候选未提供修复 SHA，无法验证。
@@ -1210,6 +1269,7 @@
 1710,74b3f7e04cf51df313aac47175b752663ab0ed44,2017-04-24T17:16:20+00:00,1898,merged_pr_cross_reference,low,verified_upstream_commit,2017-04-24T17:16:21Z,同仓库 PR #1898 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 1710,4305ebdf6692956a7e21a7195b90505d92f559d8,2016-06-08T09:58:56+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
 1710,501b8590dd8b262c93d52c92ab4b743af1f5d317,2016-06-08T09:03:26+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
+1710,74b3f7e04cf51df313aac47175b752663ab0ed44,2017-04-24T17:16:20+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 1712,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-01-30T17:57:25+00:00,候选未提供修复 SHA，无法验证。
 1713,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-02-01T22:41:13+00:00,候选未提供修复 SHA，无法验证。
 1714,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-05-14T10:26:03+00:00,候选未提供修复 SHA，无法验证。
@@ -1246,6 +1306,7 @@
 1772,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-06-26T23:46:39+00:00,候选未提供修复 SHA，无法验证。
 1773,14e4207397adeb09a14831bd01c21508c9ef4840,2016-06-02T19:19:29+00:00,,timeline_closed_commit,high,verified_upstream_commit,2016-06-02T19:50:59+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
 1773,14e4207397adeb09a14831bd01c21508c9ef4840,2016-06-02T19:19:29+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+1773,2644d69486038c03901dc860329375cc40fb64a1,2016-06-02T19:50:56+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 1773,2644d69486038c03901dc860329375cc40fb64a1,2016-06-02T19:50:56+00:00,1853,merged_pr_cross_reference,low,verified_upstream_commit,2016-06-02T19:50:56Z,同仓库 PR #1853 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 1774,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-04-07T11:18:34+00:00,候选未提供修复 SHA，无法验证。
 1775,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-06-21T16:12:40+00:00,候选未提供修复 SHA，无法验证。
@@ -1283,6 +1344,7 @@
 1809,0f7b3a4f26dfbbe453a504abd4a8bcbf49194d46,2017-06-14T14:16:55+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 1816,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-05-26T19:30:17+00:00,候选未提供修复 SHA，无法验证。
 1817,c5900a1adf8e868eca745225f3cf32218cdbbb23,2016-05-23T12:43:23+00:00,,timeline_closed_commit,high,verified_upstream_commit,2016-05-23T12:43:42+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+1817,c5900a1adf8e868eca745225f3cf32218cdbbb23,2016-05-23T12:43:23+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 1824,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-04-19T13:08:50+00:00,候选未提供修复 SHA，无法验证。
 1825,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-06-01T23:55:32+00:00,候选未提供修复 SHA，无法验证。
 1828,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-06-02T12:24:07+00:00,候选未提供修复 SHA，无法验证。
@@ -1393,6 +1455,7 @@
 1974,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-09-06T19:55:36+00:00,候选未提供修复 SHA，无法验证。
 1975,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-08-03T16:22:14+00:00,候选未提供修复 SHA，无法验证。
 1975,e6d7a43ccd8e13ba5e4e3f7c1e95e90de6500b52,2016-08-03T16:22:14+00:00,1976,merged_pr_closes_issue,high,verified_upstream_commit,2016-08-03T16:22:14Z,同仓库 PR #1976 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+1975,e6d7a43ccd8e13ba5e4e3f7c1e95e90de6500b52,2016-08-03T16:22:14+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 1978,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-08-08T02:04:34+00:00,候选未提供修复 SHA，无法验证。
 1979,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-08-24T17:01:21+00:00,候选未提供修复 SHA，无法验证。
 1979,,,79,cross_referenced_pr_missing_details,none,pr_details_missing,2016-09-10T03:43:12+00:00,Timeline 引用了 PR #79，但本地没有该 PR 详情。
@@ -1413,6 +1476,7 @@
 1999,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-04-26T06:16:01+00:00,候选未提供修复 SHA，无法验证。
 2005,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-09-06T20:32:34+00:00,候选未提供修复 SHA，无法验证。
 2005,c4ec6954e57b1ab3cb5a0d178e6030f8bab6c149,2016-09-06T20:32:34+00:00,2006,merged_pr_closes_issue,high,verified_upstream_commit,2016-09-06T20:32:34Z,同仓库 PR #2006 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+2005,c4ec6954e57b1ab3cb5a0d178e6030f8bab6c149,2016-09-06T20:32:34+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2007,c3d49e29ea42d2f468bc780c15683ca197b50d02,2017-05-14T04:47:43+00:00,,timeline_closed_commit,high,verified_upstream_commit,2017-05-14T05:13:57+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
 2007,c3d49e29ea42d2f468bc780c15683ca197b50d02,2017-05-14T04:47:43+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 2007,969f67f46d43ae952c8b4283bf0c52b2d32492c3,,2010,unmerged_pr_reference,none,pr_not_merged,2016-09-07T05:49:16+00:00,同仓库 PR #2010 未合并，不能作为已进入上游历史的修复。
@@ -1420,6 +1484,7 @@
 2008,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-09-06T20:51:44+00:00,候选未提供修复 SHA，无法验证。
 2009,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-10-06T01:03:38+00:00,候选未提供修复 SHA，无法验证。
 2009,49ecc88d9949bed6297944cb4a3d115fa9727aab,2016-10-01T16:45:22+00:00,2046,merged_pr_cross_reference,low,verified_upstream_commit,2016-10-01T16:45:22Z,同仓库 PR #2046 已合并并交叉引用此 Issue，但未找到明确关闭语句。
+2009,49ecc88d9949bed6297944cb4a3d115fa9727aab,2016-10-01T16:45:22+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 2009,,,1,cross_referenced_pr_missing_details,none,pr_details_missing,2016-10-01T15:50:17+00:00,Timeline 引用了 PR #1，但本地没有该 PR 详情。
 2011,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-09-07T13:49:45+00:00,候选未提供修复 SHA，无法验证。
 2012,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-09-07T19:10:58+00:00,候选未提供修复 SHA，无法验证。
@@ -1440,12 +1505,14 @@
 2027,8f53971207a563a15114276636296e4b497f43b9,,2130,unmerged_pr_reference,none,pr_not_merged,2016-12-30T18:16:16+00:00,同仓库 PR #2130 未合并，不能作为已进入上游历史的修复。
 2027,56dde157c70bfc4befe0517bf68cda491f98ce5d,,2164,unmerged_pr_reference,none,pr_not_merged,2017-01-29T22:07:16+00:00,同仓库 PR #2164 未合并，不能作为已进入上游历史的修复。
 2029,d25c801a3b95551fd03eae82f916f92460cc2b34,2016-10-14T08:13:42+00:00,,timeline_closed_commit,high,verified_upstream_commit,2016-10-14T08:13:53+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+2029,d25c801a3b95551fd03eae82f916f92460cc2b34,2016-10-14T08:13:42+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2029,d25c801a3b95551fd03eae82f916f92460cc2b34,2016-10-14T08:13:42+00:00,2057,merged_pr_cross_reference,low,verified_upstream_commit,2016-10-14T08:13:42Z,同仓库 PR #2057 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 2030,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-05-31T19:14:50+00:00,候选未提供修复 SHA，无法验证。
 2032,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-09-20T20:09:54+00:00,候选未提供修复 SHA，无法验证。
 2033,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-05-16T00:11:35+00:00,候选未提供修复 SHA，无法验证。
 2033,f0a6dcfbb8cc526f19aa4e672d3b106c65cb18ca,2017-05-16T00:11:34+00:00,2284,merged_pr_closes_issue,high,verified_upstream_commit,2017-05-16T00:11:35Z,同仓库 PR #2284 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 2033,2a6579430649d6514384ca592730c6995e140c43,2017-05-15T23:58:01+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+2033,f7c35bf0d51d1ae02709e39fe29110e12f64fb87,2017-05-16T06:34:37+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2033,86b31c5784a54bc125b40f33b8e6c2ef0cba336c,,2059,unmerged_pr_reference,none,pr_not_merged,2016-10-17T13:10:32+00:00,同仓库 PR #2059 未合并，不能作为已进入上游历史的修复。
 2036,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-09-23T12:47:30+00:00,候选未提供修复 SHA，无法验证。
 2037,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-09-23T16:25:35+00:00,候选未提供修复 SHA，无法验证。
@@ -1462,6 +1529,7 @@
 2051,cd13a5cf6215914ba4c3e0963d2189fe19fed508,2016-10-08T18:34:56+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 2054,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-10-09T10:56:52+00:00,候选未提供修复 SHA，无法验证。
 2056,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-10-12T19:15:01+00:00,候选未提供修复 SHA，无法验证。
+2056,cdbd63d7de71250e0c84530c47f64bc518930ddb,2016-10-12T19:14:49+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2058,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-02-28T19:57:53+00:00,候选未提供修复 SHA，无法验证。
 2058,fa087c89298e0c91abff45b3ee7033889d2dd5d7,2016-10-30T13:34:49+00:00,2068,merged_pr_cross_reference,low,verified_upstream_commit,2016-10-30T13:34:50Z,同仓库 PR #2068 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 2062,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-10-21T03:20:46+00:00,候选未提供修复 SHA，无法验证。
@@ -1474,6 +1542,7 @@
 2086,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-06-02T15:00:50+00:00,候选未提供修复 SHA，无法验证。
 2087,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-12-21T20:08:39+00:00,候选未提供修复 SHA，无法验证。
 2087,36425d5f91b57210f7707de9564377fea93825b2,2016-12-21T20:08:38+00:00,2089,merged_pr_closes_issue,high,verified_upstream_commit,2016-12-21T20:08:39Z,同仓库 PR #2089 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+2087,36425d5f91b57210f7707de9564377fea93825b2,2016-12-21T20:08:38+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2087,,,49,cross_referenced_pr_missing_details,none,pr_details_missing,2016-11-17T15:27:57+00:00,Timeline 引用了 PR #49，但本地没有该 PR 详情。
 2096,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-11-21T17:03:25+00:00,候选未提供修复 SHA，无法验证。
 2098,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-11-24T07:33:20+00:00,候选未提供修复 SHA，无法验证。
@@ -1494,6 +1563,7 @@
 2118,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-12-25T04:15:08+00:00,候选未提供修复 SHA，无法验证。
 2118,789715adb9949f58b7b0272bed1a58d7cd0fad30,2016-12-26T02:50:47+00:00,,timeline_closed_commit,high,verified_upstream_commit,2016-12-26T02:51:24+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
 2118,789715adb9949f58b7b0272bed1a58d7cd0fad30,2016-12-26T02:50:47+00:00,2123,merged_pr_closes_issue,high,verified_upstream_commit,2016-12-26T02:50:48Z,同仓库 PR #2123 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+2118,789715adb9949f58b7b0272bed1a58d7cd0fad30,2016-12-26T02:50:47+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2121,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-12-24T04:49:41+00:00,候选未提供修复 SHA，无法验证。
 2124,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-12-27T11:18:50+00:00,候选未提供修复 SHA，无法验证。
 2125,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-12-28T11:41:56+00:00,候选未提供修复 SHA，无法验证。
@@ -1502,6 +1572,7 @@
 2129,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-12-30T09:36:14+00:00,候选未提供修复 SHA，无法验证。
 2132,,,,timeline_closed_commit,none,invalid_or_missing_sha,2016-12-31T15:31:44+00:00,候选未提供修复 SHA，无法验证。
 2132,49386ee69e92aa23edefbfff01fd425c5fbe33d1,2016-12-31T15:31:44+00:00,2135,merged_pr_closes_issue,high,verified_upstream_commit,2016-12-31T15:31:44Z,同仓库 PR #2135 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+2132,49386ee69e92aa23edefbfff01fd425c5fbe33d1,2016-12-31T15:31:44+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2132,a8e22acb8b64e5393579e84d57a6771871ae87bd,,1057,merged_pr_cross_reference,none,sha_absent_from_upstream_history,2014-05-16T14:16:13Z,同仓库 PR #1057 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 2132,b8ad819621a4de4f52535b88f2587d2375c2a4b3,,2134,unmerged_pr_reference,none,pr_not_merged,2016-12-30T21:15:20+00:00,同仓库 PR #2134 未合并，不能作为已进入上游历史的修复。
 2137,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-01-01T15:26:49+00:00,候选未提供修复 SHA，无法验证。
@@ -1554,9 +1625,11 @@
 2206,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-03-14T20:13:59+00:00,候选未提供修复 SHA，无法验证。
 2208,5b7fd9ad889e54d4d694d310b559c921d7df75cf,2017-03-16T13:37:58+00:00,,timeline_closed_commit,high,verified_upstream_commit,2017-03-16T20:43:10+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
 2208,5b7fd9ad889e54d4d694d310b559c921d7df75cf,2017-03-16T13:37:58+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+2208,6efea346dd54fa9adb65fc044d72e5ec8bdf4018,2017-03-16T20:43:01+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2208,6efea346dd54fa9adb65fc044d72e5ec8bdf4018,2017-03-16T20:43:01+00:00,2209,merged_pr_cross_reference,low,verified_upstream_commit,2017-03-16T20:43:01Z,同仓库 PR #2209 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 2208,a5ad8e16d69ee9dadb11b4e3ca81e4c8a4b13a4e,,3604,unmerged_pr_reference,none,pr_not_merged,2020-07-30T20:10:34+00:00,同仓库 PR #3604 未合并，不能作为已进入上游历史的修复。
 2212,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-05-19T19:52:04+00:00,候选未提供修复 SHA，无法验证。
+2212,5b83f11398c8d0f8f4158af05d187fc03508f01a,2017-05-09T18:04:23+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 2212,889c0ed1964f48557e532f95f9003c5ee6e2b727,2017-03-19T17:01:23+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
 2214,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-03-24T16:28:38+00:00,候选未提供修复 SHA，无法验证。
 2214,19d7e6532f9187ba8a81b2d2ad9afe03e5e5500a,2017-03-24T15:59:00+00:00,2217,merged_pr_cross_reference,low,verified_upstream_commit,2017-03-24T15:59:01Z,同仓库 PR #2217 已合并并交叉引用此 Issue，但未找到明确关闭语句。
@@ -1623,6 +1696,7 @@
 2286,378a11f99275a6b80d365a5d51d469844bf9ca17,2017-05-23T01:22:08+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
 2286,4e9d51b39b674b5c1c00081c1b457ff03ba6e76c,2017-05-23T00:42:30+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
 2286,65fc888172fbff89a8354e8926a69b4515766389,2017-05-23T00:36:55+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
+2286,cd593bf117b7747c5c5b5aec8476315f9b2fbbdb,2017-05-23T18:50:31+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 2287,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-05-23T22:18:40+00:00,候选未提供修复 SHA，无法验证。
 2287,5b0b9717da958fd6325c675d92be4f6667796112,2017-05-23T22:18:39+00:00,2306,merged_pr_closes_issue,high,verified_upstream_commit,2017-05-23T22:18:40Z,同仓库 PR #2306 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 2289,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-05-20T19:41:30+00:00,候选未提供修复 SHA，无法验证。
@@ -1669,6 +1743,7 @@
 2375,851eaa4db7cef513dae35286d816867d68a72049,2017-07-16T20:55:18+00:00,2416,merged_pr_closes_issue,high,verified_upstream_commit,2017-07-16T20:55:19Z,同仓库 PR #2416 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 2376,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-06-16T14:00:27+00:00,候选未提供修复 SHA，无法验证。
 2376,29c055a2b4327d94c5aaf66ae00514199ff146cc,2017-06-16T14:00:26+00:00,2378,merged_pr_closes_issue,high,verified_upstream_commit,2017-06-16T14:00:26Z,同仓库 PR #2378 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+2376,7c40aa9e50d97b7c412745a53c8cdc2597c46680,2017-06-15T18:27:50+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2377,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-07-15T02:59:51+00:00,候选未提供修复 SHA，无法验证。
 2377,77b98a2762b358b1e90c350a33971a91f8a9375d,2017-07-15T02:59:51+00:00,2414,merged_pr_closes_issue,high,verified_upstream_commit,2017-07-15T02:59:51Z,同仓库 PR #2414 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 2377,47e6647c9e1ed06ec2d1c4007787cbb61743b672,,2383,unmerged_pr_reference,none,pr_not_merged,2017-06-18T20:48:26+00:00,同仓库 PR #2383 未合并，不能作为已进入上游历史的修复。
@@ -1703,6 +1778,7 @@
 2410,2e17cd046a27376a1f8fde3041fb1332468fce85,,2463,unmerged_pr_reference,none,pr_not_merged,2017-09-05T07:13:46+00:00,同仓库 PR #2463 未合并，不能作为已进入上游历史的修复。
 2411,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-07-13T15:42:53+00:00,候选未提供修复 SHA，无法验证。
 2411,59f7966e3192bcf478a213ba0aa9cd3bda7da4e4,2017-07-13T15:42:53+00:00,2412,merged_pr_closes_issue,high,verified_upstream_commit,2017-07-13T15:42:53Z,同仓库 PR #2412 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+2411,59f7966e3192bcf478a213ba0aa9cd3bda7da4e4,2017-07-13T15:42:53+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2413,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-07-13T18:39:39+00:00,候选未提供修复 SHA，无法验证。
 2415,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-07-15T02:55:46+00:00,候选未提供修复 SHA，无法验证。
 2420,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-07-17T02:16:42+00:00,候选未提供修复 SHA，无法验证。
@@ -1793,7 +1869,9 @@
 2523,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-11-17T20:05:35+00:00,候选未提供修复 SHA，无法验证。
 2524,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-11-22T06:50:41+00:00,候选未提供修复 SHA，无法验证。
 2526,c52e1b7388c17466a551391cdf81964bf0b7aef0,2017-11-24T23:37:49+00:00,,timeline_closed_commit,high,verified_upstream_commit,2017-11-24T23:44:49+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+2526,c52e1b7388c17466a551391cdf81964bf0b7aef0,2017-11-24T23:37:49+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2531,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-11-26T20:55:22+00:00,候选未提供修复 SHA，无法验证。
+2531,d6df70de809a51a4e1cfbb58f486e8d97a2eb439,2017-11-26T20:50:36+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 2534,,,,timeline_closed_commit,none,invalid_or_missing_sha,2017-11-29T21:17:20+00:00,候选未提供修复 SHA，无法验证。
 2535,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-01-04T21:07:49+00:00,候选未提供修复 SHA，无法验证。
 2535,54f3d2131d2abd633288b4810eb95ba40b0a7956,2018-01-04T20:56:38+00:00,2541,merged_pr_cross_reference,low,verified_upstream_commit,2018-01-04T20:56:38Z,同仓库 PR #2541 已合并并交叉引用此 Issue，但未找到明确关闭语句。
@@ -1841,6 +1919,7 @@
 2594,8ff0cef6b9ecee2c0bc31774b33cb88632dc79db,2018-01-23T18:09:42+00:00,2606,merged_pr_closes_issue,high,verified_upstream_commit,2018-01-23T18:09:43Z,同仓库 PR #2606 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 2595,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-01-15T04:07:59+00:00,候选未提供修复 SHA，无法验证。
 2595,22708b048d224a5590fa28d86ca02bac52294f90,2018-01-15T04:07:43+00:00,2596,merged_pr_cross_reference,low,verified_upstream_commit,2018-01-15T04:07:44Z,同仓库 PR #2596 已合并并交叉引用此 Issue，但未找到明确关闭语句。
+2595,22708b048d224a5590fa28d86ca02bac52294f90,2018-01-15T04:07:43+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 2597,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-01-15T15:00:42+00:00,候选未提供修复 SHA，无法验证。
 2598,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-01-16T20:49:06+00:00,候选未提供修复 SHA，无法验证。
 2599,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-01-16T20:47:37+00:00,候选未提供修复 SHA，无法验证。
@@ -1864,6 +1943,7 @@
 2626,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-02-27T15:16:18+00:00,候选未提供修复 SHA，无法验证。
 2627,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-02-13T01:33:08+00:00,候选未提供修复 SHA，无法验证。
 2627,79f34f1769477d9909e4fe0830c48b04208c50fc,2018-02-13T01:33:08+00:00,2630,merged_pr_closes_issue,high,verified_upstream_commit,2018-02-13T01:33:08Z,同仓库 PR #2630 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+2627,575021c07be6b168ca4c3664ea484248c9ffe960,2018-02-12T22:26:02+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2628,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-02-10T15:45:59+00:00,候选未提供修复 SHA，无法验证。
 2631,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-02-16T12:23:20+00:00,候选未提供修复 SHA，无法验证。
 2632,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-02-24T16:10:26+00:00,候选未提供修复 SHA，无法验证。
@@ -1922,6 +2002,7 @@
 2706,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-04-18T15:00:28+00:00,候选未提供修复 SHA，无法验证。
 2706,e102e5cb3328e6a13aa8c1a1a492c54c4f6d7aba,2018-04-18T20:45:35+00:00,2707,merged_pr_cross_reference,low,verified_upstream_commit,2018-04-18T20:45:35Z,同仓库 PR #2707 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 2706,8f5168cb31a34c54c9a751cb386b8615e03fb148,2018-04-18T16:42:46+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
+2706,e102e5cb3328e6a13aa8c1a1a492c54c4f6d7aba,2018-04-18T20:45:35+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 2708,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-04-18T17:32:55+00:00,候选未提供修复 SHA，无法验证。
 2712,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-04-20T14:37:58+00:00,候选未提供修复 SHA，无法验证。
 2713,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-04-20T20:09:40+00:00,候选未提供修复 SHA，无法验证。
@@ -1950,6 +2031,7 @@
 2735,4c8ec8f555af8aeba5a48c3c4cd9cc39c74dce8f,2018-04-28T14:01:42+00:00,2739,merged_pr_closes_issue,high,verified_upstream_commit,2018-04-28T14:01:43Z,同仓库 PR #2739 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 2736,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-04-27T19:47:01+00:00,候选未提供修复 SHA，无法验证。
 2736,3666a584fd24dc14585648f215a82ce1e8b71baa,2018-04-27T17:49:56+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+2736,d4fb9d564e4c0afe978e5953b58dfc6ce0fd08fb,2018-04-27T18:06:54+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2736,d4fb9d564e4c0afe978e5953b58dfc6ce0fd08fb,2018-04-27T18:06:54+00:00,2737,merged_pr_cross_reference,low,verified_upstream_commit,2018-04-27T18:06:54Z,同仓库 PR #2737 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 2741,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-01-13T19:54:32+00:00,候选未提供修复 SHA，无法验证。
 2741,6638432457320fd2db9c74b9135afef370ed96f0,2020-07-31T01:48:45+00:00,3711,merged_pr_closes_issue,high,verified_upstream_commit,2020-07-31T01:48:46Z,同仓库 PR #3711 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
@@ -1970,6 +2052,7 @@
 2759,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-06-01T12:59:15+00:00,候选未提供修复 SHA，无法验证。
 2759,b61cbf8ab437574d4b041e49a214240b650eb1be,2019-06-01T12:59:01+00:00,3244,merged_pr_cross_reference,low,verified_upstream_commit,2019-06-01T12:59:02Z,同仓库 PR #3244 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 2759,a3272941ce76a212e9d8d55722a0b230b963411d,2019-05-31T19:33:06+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
+2759,b61cbf8ab437574d4b041e49a214240b650eb1be,2019-06-01T12:59:01+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 2760,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-05-06T15:31:49+00:00,候选未提供修复 SHA，无法验证。
 2761,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-05-06T13:43:59+00:00,候选未提供修复 SHA，无法验证。
 2762,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-05-07T03:27:59+00:00,候选未提供修复 SHA，无法验证。
@@ -1983,6 +2066,7 @@
 2772,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-05-12T15:20:31+00:00,候选未提供修复 SHA，无法验证。
 2773,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-05-13T13:18:09+00:00,候选未提供修复 SHA，无法验证。
 2773,03036533f021c83205be4ba5c826a33322dc4d78,2018-05-13T13:18:08+00:00,2774,merged_pr_closes_issue,high,verified_upstream_commit,2018-05-13T13:18:09Z,同仓库 PR #2774 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+2773,be8e0fcf102e3dad74f72a0a890130da42fcb8b5,2018-05-12T08:33:58+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2776,,,,timeline_closed_commit,none,invalid_or_missing_sha,2022-06-15T19:17:10+00:00,候选未提供修复 SHA，无法验证。
 2778,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-06-21T15:34:00+00:00,候选未提供修复 SHA，无法验证。
 2778,185d7cbab279ef7c27b46694b4b6d93a8d6f0421,2019-06-21T15:33:59+00:00,3266,merged_pr_closes_issue,high,verified_upstream_commit,2019-06-21T15:34:00Z,同仓库 PR #3266 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
@@ -2002,6 +2086,7 @@
 2801,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-05-26T17:22:16+00:00,候选未提供修复 SHA，无法验证。
 2802,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-05-28T19:25:07+00:00,候选未提供修复 SHA，无法验证。
 2802,79fc8e5c31cce79db0a2dbab9b9a3a46885cc450,2018-05-28T19:25:06+00:00,2806,merged_pr_closes_issue,high,verified_upstream_commit,2018-05-28T19:25:07Z,同仓库 PR #2806 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+2802,7cc71cccecace63145d83b01eadf8a95c81ad3aa,2018-05-28T19:10:55+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2802,aa011d7bc33f16fab23414c41914f1305513af2b,,2805,unmerged_pr_reference,none,pr_not_merged,2018-05-28T19:02:23+00:00,同仓库 PR #2805 未合并，不能作为已进入上游历史的修复。
 2803,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-05-28T05:04:44+00:00,候选未提供修复 SHA，无法验证。
 2810,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-06-27T23:30:42+00:00,候选未提供修复 SHA，无法验证。
@@ -2020,6 +2105,7 @@
 2823,b2ec6a33a235dbd9f57bd6265ec54cfb675243f7,2018-06-14T01:12:20+00:00,2827,merged_pr_cross_reference,low,verified_upstream_commit,2018-06-14T01:12:21Z,同仓库 PR #2827 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 2824,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-01-07T00:30:20+00:00,候选未提供修复 SHA，无法验证。
 2824,232e5c81bc722c3ea87f15d0f95f8b52f064fc4c,2019-01-07T00:30:11+00:00,2825,merged_pr_cross_reference,low,verified_upstream_commit,2019-01-07T00:30:12Z,同仓库 PR #2825 已合并并交叉引用此 Issue，但未找到明确关闭语句。
+2824,232e5c81bc722c3ea87f15d0f95f8b52f064fc4c,2019-01-07T00:30:11+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 2829,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-06-15T12:19:13+00:00,候选未提供修复 SHA，无法验证。
 2830,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-06-15T12:43:56+00:00,候选未提供修复 SHA，无法验证。
 2831,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-06-17T00:12:17+00:00,候选未提供修复 SHA，无法验证。
@@ -2074,6 +2160,7 @@
 2897,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-24T14:32:46+00:00,候选未提供修复 SHA，无法验证。
 2897,2616d97f326504b494304fe744cdd5adfc9c6d91,2019-05-24T14:32:45+00:00,2898,merged_pr_closes_issue,high,verified_upstream_commit,2019-05-24T14:32:46Z,同仓库 PR #2898 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 2897,2308cba407884996047790bfb77f90ae17bdb2bc,2019-05-23T17:47:41+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+2897,2616d97f326504b494304fe744cdd5adfc9c6d91,2019-05-24T14:32:45+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2899,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-09-01T04:15:19+00:00,候选未提供修复 SHA，无法验证。
 2900,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-17T16:05:43+00:00,候选未提供修复 SHA，无法验证。
 2900,3dc84ec4609de0c08fd159ebe991453309952fa8,2019-05-17T16:04:37+00:00,3206,merged_pr_closes_issue,high,verified_upstream_commit,2019-05-17T16:04:37Z,同仓库 PR #3206 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
@@ -2086,6 +2173,7 @@
 2906,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-12-12T17:17:49+00:00,候选未提供修复 SHA，无法验证。
 2907,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-01-06T23:43:24+00:00,候选未提供修复 SHA，无法验证。
 2907,0f56c0cb04c4f63a1ed439cbb3fc49d8c83f8f65,2019-01-06T23:43:14+00:00,2964,merged_pr_closes_issue,high,verified_upstream_commit,2019-01-06T23:43:15Z,同仓库 PR #2964 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+2907,4e280b414210ed5f1a9961bd1ba3a9f3fbd0462a,2019-01-06T23:12:53+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2908,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-09-16T01:08:19+00:00,候选未提供修复 SHA，无法验证。
 2909,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-12-12T17:02:28+00:00,候选未提供修复 SHA，无法验证。
 2911,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-09-17T15:52:51+00:00,候选未提供修复 SHA，无法验证。
@@ -2094,6 +2182,7 @@
 2925,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-09-28T16:37:36+00:00,候选未提供修复 SHA，无法验证。
 2926,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-19T18:40:55+00:00,候选未提供修复 SHA，无法验证。
 2926,d9fa28ba68809aec8df30c65d7ab1f8a5e0514c8,2019-05-19T18:40:54+00:00,2928,merged_pr_closes_issue,high,verified_upstream_commit,2019-05-19T18:40:55Z,同仓库 PR #2928 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+2926,d9fa28ba68809aec8df30c65d7ab1f8a5e0514c8,2019-05-19T18:40:54+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2927,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-10-01T15:23:06+00:00,候选未提供修复 SHA，无法验证。
 2931,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-10-04T08:06:14+00:00,候选未提供修复 SHA，无法验证。
 2931,6cd92ebc323d7f3c8584f155c445696e8a2b057c,2019-06-21T16:07:05+00:00,3269,merged_pr_closes_issue,high,verified_upstream_commit,2019-06-21T16:07:06Z,同仓库 PR #3269 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
@@ -2102,16 +2191,19 @@
 2933,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-01-07T18:02:57+00:00,候选未提供修复 SHA，无法验证。
 2933,38a391815b4936e9357834bb4924e09fc4384e9a,2019-01-07T15:22:59+00:00,2934,merged_pr_closes_issue,high,verified_upstream_commit,2019-01-07T15:22:59Z,同仓库 PR #2934 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 2933,38a391815b4936e9357834bb4924e09fc4384e9a,2019-01-07T15:22:59+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
+2933,40118e785f0ec69bb519c7f34dcceb092006aa02,2019-01-07T15:17:33+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 2933,,,6262,cross_referenced_pr_missing_details,none,pr_details_missing,2019-05-17T18:15:19+00:00,Timeline 引用了 PR #6262，但本地没有该 PR 详情。
 2935,e08bcf9f9700180a09f77f52604ea6de36fb83a8,2018-11-04T03:32:24+00:00,,timeline_closed_commit,high,verified_upstream_commit,2018-11-04T03:32:34+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
 2935,e08bcf9f9700180a09f77f52604ea6de36fb83a8,2018-11-04T03:32:24+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 2935,e08bcf9f9700180a09f77f52604ea6de36fb83a8,2018-11-04T03:32:24+00:00,2936,merged_pr_cross_reference,low,verified_upstream_commit,2018-11-04T03:32:25Z,同仓库 PR #2936 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 2937,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-19T19:03:46+00:00,候选未提供修复 SHA，无法验证。
 2937,d3e1fed7773d1a85a9e2b434c375822edb904619,2019-05-19T19:03:45+00:00,2939,merged_pr_closes_issue,high,verified_upstream_commit,2019-05-19T19:03:46Z,同仓库 PR #2939 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+2937,d3e1fed7773d1a85a9e2b434c375822edb904619,2019-05-19T19:03:45+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2937,db8cb31f2b2c39c1b0800926969c16d44b28ea38,2019-05-19T18:58:39+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 2938,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-10-11T08:11:39+00:00,候选未提供修复 SHA，无法验证。
 2941,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-10-15T17:46:58+00:00,候选未提供修复 SHA，无法验证。
 2943,4f32c6d4e37cda7a5053aa4f1527b6c340433778,2019-01-07T15:02:02+00:00,,timeline_closed_commit,high,verified_upstream_commit,2019-01-07T15:02:09+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+2943,4f32c6d4e37cda7a5053aa4f1527b6c340433778,2019-01-07T15:02:02+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2943,4f32c6d4e37cda7a5053aa4f1527b6c340433778,2019-01-07T15:02:02+00:00,2957,merged_pr_cross_reference,low,verified_upstream_commit,2019-01-07T15:02:03Z,同仓库 PR #2957 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 2945,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-10-16T14:33:10+00:00,候选未提供修复 SHA，无法验证。
 2946,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-10-17T01:43:56+00:00,候选未提供修复 SHA，无法验证。
@@ -2131,8 +2223,10 @@
 2960,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-11-04T03:38:30+00:00,候选未提供修复 SHA，无法验证。
 2960,e08bcf9f9700180a09f77f52604ea6de36fb83a8,2018-11-04T03:32:24+00:00,2936,merged_pr_cross_reference,low,verified_upstream_commit,2018-11-04T03:32:25Z,同仓库 PR #2936 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 2961,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-10-24T16:07:06+00:00,候选未提供修复 SHA，无法验证。
+2961,0038a6796feaea05d9839520eb7f31f7f976fc47,2018-10-24T16:06:39+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2961,0038a6796feaea05d9839520eb7f31f7f976fc47,2018-10-24T16:06:39+00:00,2963,merged_pr_cross_reference,low,verified_upstream_commit,2018-10-24T16:06:40Z,同仓库 PR #2963 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 2961,0038a6796feaea05d9839520eb7f31f7f976fc47,2018-10-24T16:06:39+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
+2961,c38499bbf26cfa9683e30c52139a94dc5a50dcc4,2018-10-24T15:47:41+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 2965,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-10-25T04:15:43+00:00,候选未提供修复 SHA，无法验证。
 2967,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-10-28T21:16:22+00:00,候选未提供修复 SHA，无法验证。
 2967,b2765893e6bd64787ab14b1d67eb7d29314f1bdf,2019-01-06T23:11:30+00:00,3067,merged_pr_closes_issue,high,verified_upstream_commit,2019-01-06T23:11:31Z,同仓库 PR #3067 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
@@ -2178,6 +2272,7 @@
 3020,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-12-08T00:48:37+00:00,候选未提供修复 SHA，无法验证。
 3022,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-19T04:19:58+00:00,候选未提供修复 SHA，无法验证。
 3022,7f98a28432f2059259a5b8e5088322fa8f42f829,2019-05-19T04:19:57+00:00,3185,merged_pr_closes_issue,high,verified_upstream_commit,2019-05-19T04:19:58Z,同仓库 PR #3185 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+3022,e0afff0e92a3c46e5de17e75b76ca1332d45497d,2019-05-19T04:15:09+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 3023,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-12-09T00:26:59+00:00,候选未提供修复 SHA，无法验证。
 3024,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-12-11T14:29:23+00:00,候选未提供修复 SHA，无法验证。
 3025,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-12-11T04:59:18+00:00,候选未提供修复 SHA，无法验证。
@@ -2241,6 +2336,7 @@
 3115,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-03-07T15:05:37+00:00,候选未提供修复 SHA，无法验证。
 3116,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-03-08T14:06:06+00:00,候选未提供修复 SHA，无法验证。
 3117,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-16T16:39:34+00:00,候选未提供修复 SHA，无法验证。
+3117,4091013ee1e0c126b803a2d76a085609675dc60b,2019-05-16T15:52:23+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 3117,4091013ee1e0c126b803a2d76a085609675dc60b,2019-05-16T15:52:23+00:00,3118,merged_pr_cross_reference,low,verified_upstream_commit,2019-05-16T15:52:24Z,同仓库 PR #3118 已合并并交叉引用此 Issue，但未找到明确关闭语句。
 3119,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-03-11T08:05:25+00:00,候选未提供修复 SHA，无法验证。
 3120,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-03-11T13:44:02+00:00,候选未提供修复 SHA，无法验证。
@@ -2262,6 +2358,8 @@
 3138,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-17T21:18:41+00:00,候选未提供修复 SHA，无法验证。
 3138,aade460f1557aa0546ebf248a4f323140f30759f,2019-05-17T21:18:40+00:00,3179,merged_pr_closes_issue,high,verified_upstream_commit,2019-05-17T21:18:41Z,同仓库 PR #3179 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 3138,fe41c6c8aee865ca494b91914f877319b07effd9,2019-05-23T14:55:06+00:00,3213,merged_pr_cross_reference,low,verified_upstream_commit,2019-05-23T14:55:07Z,同仓库 PR #3213 已合并并交叉引用此 Issue，但未找到明确关闭语句。
+3138,33379155f613dbdb4fe6d0918a5038a989fc18bf,2019-05-23T14:51:38+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
+3138,aade460f1557aa0546ebf248a4f323140f30759f,2019-05-17T21:18:40+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 3139,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-17T01:48:28+00:00,候选未提供修复 SHA，无法验证。
 3139,8609b7d840b2430ade985465d87cd9e2f09d477a,2019-05-16T16:55:30+00:00,3142,merged_pr_closes_issue,high,verified_upstream_commit,2019-05-16T16:55:31Z,同仓库 PR #3142 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 3140,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-04-05T21:17:49+00:00,候选未提供修复 SHA，无法验证。
@@ -2289,6 +2387,7 @@
 3168,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-17T02:23:33+00:00,候选未提供修复 SHA，无法验证。
 3168,f2c854060adf021347a6c4217fdb06a77a38bf58,2019-05-17T02:23:19+00:00,3169,merged_pr_closes_issue,high,verified_upstream_commit,2019-05-17T02:23:20Z,同仓库 PR #3169 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 3168,e2f4b53396f4676978f86492dae5d3952446df89,2019-05-17T02:03:08+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
+3168,f2c854060adf021347a6c4217fdb06a77a38bf58,2019-05-17T02:23:19+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 3187,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-08T09:24:31+00:00,候选未提供修复 SHA，无法验证。
 3188,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-07T20:39:27+00:00,候选未提供修复 SHA，无法验证。
 3189,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-10T14:23:26+00:00,候选未提供修复 SHA，无法验证。
@@ -2298,13 +2397,16 @@
 3201,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-16T14:57:22+00:00,候选未提供修复 SHA，无法验证。
 3207,976dfedaa9efdb566333ea829b12751820268f67,2019-05-31T17:05:25+00:00,,timeline_closed_commit,high,verified_upstream_commit,2019-05-31T17:58:50+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
 3207,5e15850532be5521dac7082b155b15b83e1236e8,2019-05-31T17:58:40+00:00,3232,merged_pr_closes_issue,high,verified_upstream_commit,2019-05-31T17:58:41Z,同仓库 PR #3232 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+3207,5e15850532be5521dac7082b155b15b83e1236e8,2019-05-31T17:58:40+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 3207,976dfedaa9efdb566333ea829b12751820268f67,2019-05-31T17:05:25+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
 3209,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-20T14:21:20+00:00,候选未提供修复 SHA，无法验证。
 3210,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-22T02:12:40+00:00,候选未提供修复 SHA，无法验证。
 3211,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-06-01T13:37:56+00:00,候选未提供修复 SHA，无法验证。
 3211,13b689bba6119613a2a47e8a9c84e82e69f602c4,2019-06-01T12:57:06+00:00,3242,merged_pr_cross_reference,low,verified_upstream_commit,2019-06-01T12:57:07Z,同仓库 PR #3242 已合并并交叉引用此 Issue，但未找到明确关闭语句。
+3211,13b689bba6119613a2a47e8a9c84e82e69f602c4,2019-06-01T12:57:06+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 3214,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-31T16:50:59+00:00,候选未提供修复 SHA，无法验证。
 3214,52f9aa7ed6ceee6b416eab39a4f785d958245937,2019-05-31T16:50:59+00:00,3235,merged_pr_closes_issue,high,verified_upstream_commit,2019-05-31T16:50:59Z,同仓库 PR #3235 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+3214,8bb71852849907d1b67ba7514cf1812348e11b44,2019-05-31T15:58:49+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 3215,,,,timeline_closed_commit,none,invalid_or_missing_sha,2020-08-01T14:48:58+00:00,候选未提供修复 SHA，无法验证。
 3215,632f85b65354ad573bb33c54a0a9dd3ffcef371f,2020-08-01T14:48:57+00:00,3709,merged_pr_closes_issue,high,verified_upstream_commit,2020-08-01T14:48:58Z,同仓库 PR #3709 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 3215,33d0fb92ee1552bf0a0488fbb372f4335feb48ec,,3693,unmerged_pr_reference,none,pr_not_merged,2020-07-22T19:28:25+00:00,同仓库 PR #3693 未合并，不能作为已进入上游历史的修复。
@@ -2321,15 +2423,19 @@
 3223,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-29T18:27:36+00:00,候选未提供修复 SHA，无法验证。
 3224,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-31T17:05:01+00:00,候选未提供修复 SHA，无法验证。
 3224,91e53da054c8e923ad6bf45cfb4c12de029de1b2,2019-05-31T17:05:00+00:00,3236,merged_pr_closes_issue,high,verified_upstream_commit,2019-05-31T17:05:01Z,同仓库 PR #3236 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+3224,f25b5000fd7b85418d8ff85b070821748ef14f19,2019-05-31T15:49:01+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 3225,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-31T14:58:45+00:00,候选未提供修复 SHA，无法验证。
 3225,14e9291380810d99152276c90ecb409b78504403,2019-05-31T14:58:44+00:00,3234,merged_pr_closes_issue,high,verified_upstream_commit,2019-05-31T14:58:45Z,同仓库 PR #3234 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+3225,14e9291380810d99152276c90ecb409b78504403,2019-05-31T14:58:44+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 3225,2a97d4a706c329b15b9119101254de15c80410cc,2019-05-31T14:55:08+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
 3226,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-31T17:03:17+00:00,候选未提供修复 SHA，无法验证。
+3226,524f9c32c7292d00818e17a714d062d1fb24f129,2019-05-31T16:58:44+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 3226,cd14adbc1e834b0accc3b593a77d60d3cadddc8b,2019-05-31T14:52:53+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
 3226,078f774ff93870f854b5bcedc5ad35c03a413026,,3238,unmerged_pr_reference,none,pr_not_merged,2019-05-31T15:57:29+00:00,同仓库 PR #3238 未合并，不能作为已进入上游历史的修复。
 3227,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-05-31T16:56:44+00:00,候选未提供修复 SHA，无法验证。
 3227,94e057224ce9ff68c850dbe81fc1db5503b3656a,2019-05-31T16:56:43+00:00,3239,merged_pr_closes_issue,high,verified_upstream_commit,2019-05-31T16:56:44Z,同仓库 PR #3239 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 3228,1250775a5575d40b00d1212bde1df55a9b71df04,2019-05-31T12:21:24+00:00,,timeline_closed_commit,high,verified_upstream_commit,2019-05-31T12:21:28+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+3228,1250775a5575d40b00d1212bde1df55a9b71df04,2019-05-31T12:21:24+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 3249,,,,timeline_closed_commit,none,invalid_or_missing_sha,2019-06-26T21:43:44+00:00,候选未提供修复 SHA，无法验证。
 3249,6ed68f015a50ab35b84a8ea71b0f846ca6a75281,2019-06-26T21:43:36+00:00,3272,merged_pr_closes_issue,high,verified_upstream_commit,2019-06-26T21:43:36Z,同仓库 PR #3272 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 3249,d6159c75183fca1080adc513103b0e773fda8d5e,,1592,merged_pr_cross_reference,none,sha_absent_from_upstream_history,2015-10-31T02:20:40Z,同仓库 PR #1592 已合并并交叉引用此 Issue，但未找到明确关闭语句。
@@ -2566,6 +2672,7 @@
 3556,,,,timeline_closed_commit,none,invalid_or_missing_sha,2020-04-04T23:22:09+00:00,候选未提供修复 SHA，无法验证。
 3557,,,,timeline_closed_commit,none,invalid_or_missing_sha,2021-03-08T22:17:21+00:00,候选未提供修复 SHA，无法验证。
 3557,cf5b1d028342a2f7c929a23d53367addf106064e,2020-07-06T17:45:03+00:00,3579,merged_pr_cross_reference,low,verified_upstream_commit,2020-07-06T17:45:04Z,同仓库 PR #3579 已合并并交叉引用此 Issue，但未找到明确关闭语句。
+3557,7ba35c4d4fe99418cee9c87900bd0d3b38cf5bd0,2020-07-06T12:55:19+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 3557,0d3c563654968788fe1cb9c53710dadef107e872,,3646,unmerged_pr_reference,none,pr_not_merged,2020-06-09T16:33:34+00:00,同仓库 PR #3646 未合并，不能作为已进入上游历史的修复。
 3558,,,,timeline_closed_commit,none,invalid_or_missing_sha,2020-04-06T00:30:19+00:00,候选未提供修复 SHA，无法验证。
 3559,,,,timeline_closed_commit,none,invalid_or_missing_sha,2020-04-07T20:54:01+00:00,候选未提供修复 SHA，无法验证。
@@ -2669,6 +2776,7 @@
 3735,,,,timeline_closed_commit,none,invalid_or_missing_sha,2020-08-20T11:49:31+00:00,候选未提供修复 SHA，无法验证。
 3738,1f1b65a62576bc6a2f9cd27e9a725f0554fc70c7,2020-08-23T06:56:24+00:00,,timeline_closed_commit,high,verified_upstream_commit,2020-08-23T12:18:48+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
 3738,1f1b65a62576bc6a2f9cd27e9a725f0554fc70c7,2020-08-23T06:56:24+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+3738,8952a178715c0f47f71a3600e9cfd49dd518096e,2020-08-23T12:18:26+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 3745,,,,timeline_closed_commit,none,invalid_or_missing_sha,2020-08-26T23:31:42+00:00,候选未提供修复 SHA，无法验证。
 3746,,,,timeline_closed_commit,none,invalid_or_missing_sha,2020-08-27T13:19:03+00:00,候选未提供修复 SHA，无法验证。
 3747,,,,timeline_closed_commit,none,invalid_or_missing_sha,2020-08-28T15:38:31+00:00,候选未提供修复 SHA，无法验证。
@@ -3070,6 +3178,7 @@
 4484,,,,timeline_closed_commit,none,invalid_or_missing_sha,2022-03-11T04:17:57+00:00,候选未提供修复 SHA，无法验证。
 4485,,,,timeline_closed_commit,none,invalid_or_missing_sha,2022-03-15T13:38:35+00:00,候选未提供修复 SHA，无法验证。
 4485,0ef1e65f6ab0da680d171d49e1a56a2b0ecee05d,2022-03-15T13:38:35+00:00,4486,merged_pr_closes_issue,high,verified_upstream_commit,2022-03-15T13:38:35Z,同仓库 PR #4486 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+4485,b707bf443afe856b77e09b7a41592f10d46e02df,2022-03-15T13:35:29+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 4489,,,,timeline_closed_commit,none,invalid_or_missing_sha,2022-03-20T20:32:30+00:00,候选未提供修复 SHA，无法验证。
 4490,,,,timeline_closed_commit,none,invalid_or_missing_sha,2022-03-21T02:44:59+00:00,候选未提供修复 SHA，无法验证。
 4494,,,,timeline_closed_commit,none,invalid_or_missing_sha,2022-03-25T13:03:19+00:00,候选未提供修复 SHA，无法验证。
@@ -3085,6 +3194,7 @@
 4516,,,,timeline_closed_commit,none,invalid_or_missing_sha,2022-04-01T19:54:35+00:00,候选未提供修复 SHA，无法验证。
 4519,,,,timeline_closed_commit,none,invalid_or_missing_sha,2022-04-24T16:58:09+00:00,候选未提供修复 SHA，无法验证。
 4519,dba2be9311d2abfd1b973c6bb578f416ee771fda,2022-04-24T16:58:01+00:00,4534,merged_pr_closes_issue,high,verified_upstream_commit,2022-04-24T16:58:01Z,同仓库 PR #4534 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+4519,dba2be9311d2abfd1b973c6bb578f416ee771fda,2022-04-24T16:58:01+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 4519,cf25daf483838b5810c4ad290450ed47f774af3d,,4540,unmerged_pr_reference,none,pr_not_merged,2022-04-15T01:15:02+00:00,同仓库 PR #4540 未合并，不能作为已进入上游历史的修复。
 4520,,,,timeline_closed_commit,none,invalid_or_missing_sha,2022-04-05T14:39:13+00:00,候选未提供修复 SHA，无法验证。
 4520,1e0cf3bbe102f5399a13eaae417cd096aef3e0f5,,4521,unmerged_pr_reference,none,pr_not_merged,2022-04-05T14:38:53+00:00,同仓库 PR #4521 未合并，不能作为已进入上游历史的修复。
@@ -3215,6 +3325,7 @@
 4753,,,,timeline_closed_commit,none,invalid_or_missing_sha,2022-08-08T17:30:22+00:00,候选未提供修复 SHA，无法验证。
 4756,,,,timeline_closed_commit,none,invalid_or_missing_sha,2022-08-09T14:04:15+00:00,候选未提供修复 SHA，无法验证。
 4756,5b2e9e946bd1e024795d54b9daa489ead6b7a995,2022-08-09T14:03:39+00:00,4757,merged_pr_closes_issue,high,verified_upstream_commit,2022-08-09T14:03:39Z,同仓库 PR #4757 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
+4756,00b07c863ec147256b68f71c3fe9b6b2f9dbe6bc,2022-08-09T07:48:02+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 4763,,,,timeline_closed_commit,none,invalid_or_missing_sha,2022-08-15T04:52:13+00:00,候选未提供修复 SHA，无法验证。
 4763,b4d76472e500bb3ac12beee093fbef4c413a1418,,4764,unmerged_pr_reference,none,pr_not_merged,2022-08-15T04:50:47+00:00,同仓库 PR #4764 未合并，不能作为已进入上游历史的修复。
 4771,,,,timeline_closed_commit,none,invalid_or_missing_sha,2022-08-17T16:25:06+00:00,候选未提供修复 SHA，无法验证。
@@ -3246,6 +3357,7 @@
 4831,cc66213e579d6b35d9951c21b685d0078f373c44,2022-10-30T14:55:51+00:00,4840,merged_pr_closes_issue,high,verified_upstream_commit,2022-10-30T14:55:51Z,同仓库 PR #4840 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 4831,,,30,cross_referenced_pr_missing_details,none,pr_details_missing,2022-10-03T04:17:22+00:00,Timeline 引用了 PR #30，但本地没有该 PR 详情。
 4834,d7b6c1f6703df405c69da45e7e0ba3d1aed512ce,2023-01-04T16:19:52+00:00,,timeline_closed_commit,high,verified_upstream_commit,2023-01-04T21:07:05+00:00,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
+4834,d7b6c1f6703df405c69da45e7e0ba3d1aed512ce,2023-01-04T16:19:52+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 4834,7afc927cb48410a6ca30d97ceb760a17d226e74c,,4855,unmerged_pr_reference,none,pr_not_merged,2022-10-26T10:37:46+00:00,同仓库 PR #4855 未合并，不能作为已进入上游历史的修复。
 4834,8f0bb9009d8f1bd21c33cf262ad30aaf51eb4eae,,4856,unmerged_pr_reference,none,pr_not_merged,2022-10-31T08:51:43+00:00,同仓库 PR #4856 未合并，不能作为已进入上游历史的修复。
 4836,,,,timeline_closed_commit,none,invalid_or_missing_sha,2022-10-05T13:21:11+00:00,候选未提供修复 SHA，无法验证。

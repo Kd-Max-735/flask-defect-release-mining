@@ -1,10 +1,10 @@
 {
   "method": "lifelines.multivariate_logrank_test",
-  "sample_count": 67,
-  "event_count": 64,
+  "sample_count": 64,
+  "event_count": 61,
   "group_count": 3,
   "degrees_of_freedom": 2,
-  "test_statistic": 1.4131196772610823,
-  "p_value": 0.4933384454088483,
+  "test_statistic": 2.176866176196931,
+  "p_value": 0.33674372828941296,
   "status": "estimated"
 }

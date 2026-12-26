@@ -53,8 +53,9 @@ class ReproductionTests(unittest.TestCase):
 
     def test_model_and_ast_denominators(self):
         model = summary("factor_summary.json")
-        self.assertEqual(model["sample_count"], len(self.cohort))
-        self.assertEqual(model["event_count"], self.cohort.event_observed.sum())
+        # #8 早于首个正式标签，没有“距上次正式发布”的协变量，Cox 完整案例少 1 条。
+        self.assertEqual(model["sample_count"], len(self.cohort) - 1)
+        self.assertEqual(model["event_count"], self.cohort.event_observed.sum() - 1)
         ast = pd.read_csv(DATA / "ast_summary.csv")
         self.assertCountEqual(ast.issue_number, self.cohort.issue_number)
         self.assertTrue((ast.parsed_files + ast.parse_failed_files == ast.changed_python_files).all())
