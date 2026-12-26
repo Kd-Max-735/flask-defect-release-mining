@@ -5,7 +5,7 @@
   "status": "descriptive_point_estimates",
   "contains_intervals": false,
   "protocol_version": "v1.3",
-  "generated_at": "2026-12-26T06:41:28+00:00",
+  "generated_at": "2026-12-26T08:04:50+00:00",
   "generator": "python -m scripts.build_rq3_release_level_metrics",
   "functions": {
     "release_level_metrics": "analysis.rq3_release_metrics:release_level_metrics",
@@ -14,14 +14,14 @@
   "inputs": {
     "release_windows": {
       "path": "data/processed/rq3_release_windows.csv",
-      "sha256": "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068",
-      "bytes": 33875,
+      "sha256": "0e476c04f6d2e1a88097bb34f42e647056e309a1c388f5d1b36b0af1ab58d802",
+      "bytes": 34057,
       "rows": 704,
       "releases": 44
     },
     "release_windows_meta": {
       "path": "data/processed/rq3_release_windows_meta.json",
-      "sha256": "f83203b8f1a46536efbb1acfad5d553392e0cbf0638f6ba06b724065b0fdcd2d",
+      "sha256": "b79f3bc1714a655364370aa47c4b7b1d86b67a92649719d6782604cede6a0f2d",
       "bytes": 8327,
       "included_releases": 44
     }
@@ -29,7 +29,7 @@
   "source_snapshot": {
     "snapshot_manifest": {
       "path": "MANIFEST.json",
-      "sha256": "3fafdce2750f5f29185c82984d8eed2b64dfbe662cb014f73b32d2011489524b",
+      "sha256": "3ab093b8ec397a0bce57ae90fac4c3201b210c2ec9095e5733761f205c9d6779",
       "bytes": 3344
     },
     "issues_snapshot": {
@@ -62,9 +62,9 @@
     },
     "is_bug_rule": {
       "source": "scripts/build_dataset.py（仓库既有共享实现）",
-      "source_sha256": "c3452c1d059d6f0ea2807f1e6f9af46518724ae5b479d6ffdfaee54d38ae1e15",
+      "source_sha256": "7cfe8aa58b3deca8179cae78a21ed557fbd57d2560fb0965338318d848a6720c",
       "definition": "有标签时用 is_bug_label，否则用标题关键词 is_bug_keyword（docs/methodology.md §4）",
-      "eligible_issue_count": 698,
+      "eligible_issue_count": 638,
       "confirmed_by_p2": false,
       "status": "P2 冻结 is_bug 版本未交付；P3 本地重建使用仓库既有实现，不是 P2 确认的冻结版本"
     },
@@ -78,7 +78,7 @@
     "excluded_releases": 0,
     "exclusions_from_source_meta": [],
     "baseline_nonpositive_count": 0,
-    "baseline_lt_1_count": 28,
+    "baseline_lt_1_count": 30,
     "handling": "rq3_release_windows.csv 只含通过 D3 C1–C6 的主分析纳入 release；不完整窗口与零/负基线等由 D3 逐条留痕排除，本入口不重新纳入、不静默删除。低基线（<1）与窗口重叠不是排除理由，主口径保留全部纳入 release。"
   },
   "method": {
@@ -137,7 +137,7 @@
       "patch": 34
     },
     "all_included_flag_true": true,
-    "audit_max_abs_difference_vs_windows": 8.881784197001252e-16,
+    "audit_max_abs_difference_vs_windows": 4.440892098500626e-16,
     "audit_rule": "直接从周级 bug_count / baseline_weekly_bugs 分组重算 Pre/Post/Δ，最大绝对差须 ≤ 1e-12。"
   },
   "columns": {

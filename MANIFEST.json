@@ -1,6 +1,6 @@
 {
   "counts": {
-    "bugs": 698,
+    "bugs": 638,
     "git_commits": 5607,
     "git_tags": 69,
     "issues": 2783,
@@ -22,17 +22,17 @@
   "files": {
     "processed": [
       {
-        "bytes": 315,
+        "bytes": 289,
         "path": "data/processed/dataset_summary.json",
         "rows": null,
-        "sha256": "d45c4fd3b17d83f792878d187f4afb7c6f3097c2374113eb7cd12794887f0b57",
+        "sha256": "71f1d6f89b162b40d1c3a8836a243ecfc2c6e59144f6c3197a78c26fb4ad35f5",
         "tracked": true
       },
       {
-        "bytes": 874447,
+        "bytes": 874634,
         "path": "data/processed/issues.csv",
         "rows": 5658,
-        "sha256": "099b3b66aa53693057845c4dfd64b0928a63fa7f7c7759d955e465621974f7aa",
+        "sha256": "c10ad6fb8fd65f27247b4afbf0734ee2870fb82c3733ad897316115d5fd1773b",
         "tracked": true
       }
     ],

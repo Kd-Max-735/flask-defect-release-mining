@@ -1,12 +1,12 @@
 {
   "table": "rq2_event_study",
-  "generated_at": "2026-12-26T06:38:30+00:00",
+  "generated_at": "2026-12-26T08:04:47+00:00",
   "generator": "python -m analysis.02_release_event_study",
   "analysis_start": "2015-01-01T00:00:00Z",
   "data_snapshot": {
     "file": "MANIFEST.json",
     "snapshot_id": "2026-12-22T08:19:31Z",
-    "sha256": "3fafdce2750f5f29185c82984d8eed2b64dfbe662cb014f73b32d2011489524b",
+    "sha256": "3ab093b8ec397a0bce57ae90fac4c3201b210c2ec9095e5733761f205c9d6779",
     "coverage": {
       "C_end": "2026-12-22T08:19:31Z",
       "C_start": "2010-04-13T03:31:11Z",
@@ -21,7 +21,7 @@
   "inputs": {
     "issues": {
       "path": "data/processed/issues.csv",
-      "sha256": "099b3b66aa53693057845c4dfd64b0928a63fa7f7c7759d955e465621974f7aa",
+      "sha256": "c10ad6fb8fd65f27247b4afbf0734ee2870fb82c3733ad897316115d5fd1773b",
       "rows": 5658
     },
     "release_inventory": {
@@ -58,10 +58,13 @@
     "half_open": "[anchor+k周, anchor+(k+1)周)，UTC"
   },
   "summary": {
-    "releases_total": 704,
+    "candidate_releases": 44,
+    "releases_total": 44,
     "releases_with_positive_baseline": 44,
+    "excluded_zero_baseline": 0,
+    "excluded_incomplete_coverage": 0,
     "overlap_any_releases": 41,
-    "low_baseline_releases": 28,
+    "low_baseline_releases": 30,
     "greedy_nonoverlap_releases": 16
   },
   "bootstrap": {
@@ -89,7 +92,7 @@
     "R2_baseline_ge_1": {
       "label": "R2：排除基线周均 <1 的 release",
       "role": "robustness",
-      "n_releases": 16,
+      "n_releases": 14,
       "estimator": "mean"
     },
     "R3_greedy_nonoverlap": {

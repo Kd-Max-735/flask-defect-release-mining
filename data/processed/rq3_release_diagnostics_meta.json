@@ -2,19 +2,19 @@
   "table": "rq3_release_diagnostics",
   "description": "RQ3 D4 发布窗口诊断：每个主分析纳入 release 一行；仅描述窗口重叠、贪心非重叠子集、低基线与数据覆盖，不删除样本、不报告发布效应。",
   "protocol_version": "v1.3",
-  "generated_at": "2026-12-26T06:41:27+00:00",
+  "generated_at": "2026-12-26T08:04:49+00:00",
   "generator": "python -m scripts.build_rq3_release_diagnostics",
   "inputs": {
     "release_windows": {
       "path": "data/processed/rq3_release_windows.csv",
-      "sha256": "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068",
-      "bytes": 33875,
+      "sha256": "0e476c04f6d2e1a88097bb34f42e647056e309a1c388f5d1b36b0af1ab58d802",
+      "bytes": 34057,
       "rows": 704,
       "releases": 44
     },
     "release_windows_meta": {
       "path": "data/processed/rq3_release_windows_meta.json",
-      "sha256": "f83203b8f1a46536efbb1acfad5d553392e0cbf0638f6ba06b724065b0fdcd2d",
+      "sha256": "b79f3bc1714a655364370aa47c4b7b1d86b67a92649719d6782604cede6a0f2d",
       "bytes": 8327,
       "included_releases": 44
     }
@@ -45,8 +45,8 @@
     "overlap_count_mean": 3.0,
     "overlap_fraction_mean": 0.7623648571841932,
     "overlap_fraction_max": 1.0,
-    "low_baseline_count": 28,
-    "low_baseline_proportion": 0.6363636363636364,
+    "low_baseline_count": 30,
+    "low_baseline_proportion": 0.6818181818181818,
     "greedy_nonoverlap_count": 16,
     "coverage_complete_count": 44,
     "coverage_incomplete_tags": [],
@@ -62,13 +62,13 @@
       "minor": {
         "releases": 7,
         "overlaps_any": 6,
-        "low_baseline": 3,
+        "low_baseline": 4,
         "greedy_nonoverlap": 3
       },
       "patch": {
         "releases": 34,
         "overlaps_any": 32,
-        "low_baseline": 23,
+        "low_baseline": 24,
         "greedy_nonoverlap": 12
       }
     },
@@ -116,8 +116,10 @@
       "3.1.2"
     ],
     "low_baseline_tags": [
+      "0.11",
       "0.11.1",
       "0.12.1",
+      "0.12.2",
       "1.0.3",
       "1.0.4",
       "1.1.0",

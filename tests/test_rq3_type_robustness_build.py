@@ -98,7 +98,7 @@ class FinalRobustnessArtifactTests(unittest.TestCase):
                 "R1_median": 44,
                 "R2_baseline_13": 40,
                 "R2_baseline_52": 44,
-                "R3_baseline_ge_1": 16,
+                "R3_baseline_ge_1": 14,
                 "R4_greedy_nonoverlap": 16,
                 "R5_legacy_kind": 44,
             },
@@ -118,7 +118,8 @@ class FinalRobustnessArtifactTests(unittest.TestCase):
         # R1 中位数与 R5 旧分类的 minor−patch 点估计均为正，但 CI 含义不同。
         contrasts = table.loc[table["row_type"] == "contrast"].set_index(["scenario", "contrast"])
         self.assertEqual(
-            str(contrasts.loc[("R1_median", "minor-patch"), "ci_vs_zero"]), "includes_zero"
+            str(contrasts.loc[("R1_median", "minor-patch"), "ci_vs_zero"]),
+            "excludes_zero_positive",
         )
         self.assertEqual(
             str(contrasts.loc[("R5_legacy_kind", "minor-patch"), "ci_vs_zero"]),

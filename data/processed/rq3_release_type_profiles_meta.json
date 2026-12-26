@@ -9,7 +9,7 @@
   "inference_status": "exploratory_not_causal",
   "description": "RQ3 D7 R4 最终分组周曲线的数据底表：三型周对齐 ratio 的 release 等权点估计，以及每个 kind × week_offset 的百分位 95% CI 区间带（同一套主分层 release 级 bootstrap）。同入口输出最终分组主图 figures/rq3_release_type_profiles.png 与类型差值森林图 figures/rq3_type_contrasts.png（森林图直接读取 D7 R3 对比表）。仅为探索性描述，不宣称显著或因果。",
   "protocol_version": "v1.3",
-  "generated_at": "2026-12-26T06:41:31+00:00",
+  "generated_at": "2026-12-26T08:04:53+00:00",
   "generator": "python analysis/03_release_type_compare.py（等价：python -m analysis.03_release_type_compare）",
   "functions": {
     "weekly_profiles_with_ci": "analysis.rq3_release_bootstrap:weekly_profiles_with_ci",
@@ -19,14 +19,14 @@
   "inputs": {
     "release_windows": {
       "path": "data/processed/rq3_release_windows.csv",
-      "sha256": "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068",
-      "bytes": 33875,
+      "sha256": "0e476c04f6d2e1a88097bb34f42e647056e309a1c388f5d1b36b0af1ab58d802",
+      "bytes": 34057,
       "rows": 704,
       "releases": 44
     },
     "type_contrasts": {
       "path": "data/processed/rq3_type_contrasts.csv",
-      "sha256": "e654d7709e69a19474964a0b3c041a4685fc8916bf83f6ab1785a13f8381db7e",
+      "sha256": "3efac306ba35bd2592849414c9f32c55c18735ef2ed155e8e55c2e2e4a85c646",
       "bytes": 581,
       "rows": 3,
       "note": "D7 R3 主对比表；森林图逐行用其 estimate/ci_low/ci_high/n/kind 绘制，保证图值对表。"
@@ -79,10 +79,10 @@
     },
     "estimable_interval_groups": 3,
     "all_three_bands_estimable": true,
-    "min_mean_ratio": 0.25006251562890724,
-    "max_mean_ratio": 6.8704413294180275,
+    "min_mean_ratio": 0.17149717029669012,
+    "max_mean_ratio": 7.49946578048187,
     "min_ci_low": 0.0,
-    "max_ci_high": 12.589928057553955,
+    "max_ci_high": 14.0,
     "audit_max_abs_difference_vs_windows": 8.881784197001252e-16,
     "audit_rule": "直接由窗口底表按 kind × week_offset groupby 求 mean(ratio)，最大绝对差须 ≤ 1e-12。",
     "interval_audit_rule": "estimable 组各偏移点估计/CI 端点有限且 ci_low<=ci_high；single_release/empty_group 的 CI 必须全为 NA；固定 48 行、kind/offset 顺序与 n 一致。",

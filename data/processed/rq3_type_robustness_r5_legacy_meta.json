@@ -6,7 +6,7 @@
   "inference_status": "exploratory_not_causal",
   "protocol_version": "v1.3",
   "description": "RQ3 D8 R5 旧 release_kind 替代分类敏感性：在主分析纳入集合 M 上仅将 kind 替换为冻结旧实现 legacy_release_kind（main@be5215a 的 release_kind），逐 release 的周计数、主基线、ratio、Pre/Post/Δ 完全不变；按旧分类重做三组均值、n、两两 Δ 均值差与分层 bootstrap CI，并列出全部改判 tag。",
-  "generated_at": "2026-12-26T06:41:34+00:00",
+  "generated_at": "2026-12-26T08:04:57+00:00",
   "generator": "python -m scripts.build_rq3_robustness_legacy",
   "scenario": "R5_legacy_kind",
   "scenario_label": "R5：旧 release_kind 替代分类（样本、计数、基线、ratio 不变）",
@@ -21,21 +21,21 @@
   "inputs": {
     "release_level_metrics": {
       "path": "data/processed/rq3_release_level_metrics.csv",
-      "sha256": "4dea2eac5a0e99606389cb9f3d3a3772aa166bec09e06186095f34a107b04e38",
-      "bytes": 6925,
+      "sha256": "9bf9c91097b961e10230a93b3da404b4e4d1715168a5d80e731b3c1eac37f8d9",
+      "bytes": 6928,
       "rows": 44,
-      "snapshot_sha256": "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068"
+      "snapshot_sha256": "0e476c04f6d2e1a88097bb34f42e647056e309a1c388f5d1b36b0af1ab58d802"
     },
     "release_level_metrics_meta": {
       "path": "data/processed/rq3_release_level_metrics_meta.json",
-      "sha256": "0a002f7a5c9ac6ad879312f5687e411cbb12e6d1fa012111e42bf8ead579d1f2",
+      "sha256": "5eb3c8d136c81f086cbd1bbfb0225fdf13c4a04bf4400b3bd890c3dc7007f398",
       "bytes": 5819,
       "included_releases": 44
     }
   },
   "source_snapshot": {
     "input_windows_sha256": [
-      "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068"
+      "0e476c04f6d2e1a88097bb34f42e647056e309a1c388f5d1b36b0af1ab58d802"
     ],
     "note": "来自 D6 R1 release 级指标表；R5 不改周计数/基线/ratio，只替换 kind。"
   },
@@ -140,41 +140,41 @@
     "group_estimates": {
       "major": {
         "n_releases": 3,
-        "pre": 1.3128668285,
-        "post": 2.6220900058,
-        "delta": 1.3092231773333334,
-        "pre_ci_low": 1.031507877,
+        "pre": 1.3944587759666665,
+        "post": 2.760418791833333,
+        "delta": 1.3659600159,
+        "pre_ci_low": 1.1252045827,
         "pre_ci_high": 1.5581717452,
         "post_ci_low": 0.5193905817,
-        "post_ci_high": 4.7212230216,
+        "post_ci_high": 5.0,
         "delta_ci_low": -1.0387811634,
-        "delta_ci_high": 3.3723021583,
+        "delta_ci_high": 3.5,
         "ci_status": "estimable"
       },
       "minor": {
         "n_releases": 5,
-        "pre": 0.97227683122,
-        "post": 1.67582161286,
-        "delta": 0.70354478166,
-        "pre_ci_low": 0.3600360036,
-        "pre_ci_high": 1.6334256743154785,
-        "post_ci_low": 1.31168723418,
-        "post_ci_high": 2.0399559915400003,
-        "delta_ci_low": 0.31485615827999996,
-        "delta_ci_high": 1.0633514134,
+        "pre": 1.2699449197,
+        "post": 2.3071487532,
+        "delta": 1.0372038335,
+        "pre_ci_low": 0.3787878788,
+        "pre_ci_high": 2.542903719930987,
+        "post_ci_low": 1.35541441232,
+        "post_ci_high": 3.82466655554,
+        "delta_ci_low": 0.81174047678,
+        "delta_ci_high": 1.2944033424999999,
         "ci_status": "estimable"
       },
       "patch": {
         "n_releases": 36,
-        "pre": 1.440425893552778,
-        "post": 1.6828268604166665,
-        "delta": 0.2424009668666668,
-        "pre_ci_low": 1.189997841688542,
-        "pre_ci_high": 1.7133104545997222,
-        "post_ci_low": 1.3814606149925,
-        "post_ci_high": 2.0128912159706247,
-        "delta_ci_low": 0.004539929662222234,
-        "delta_ci_high": 0.4681945523111805,
+        "pre": 1.7462590602,
+        "post": 1.9542829136055557,
+        "delta": 0.2080238534083333,
+        "pre_ci_low": 1.2980111888154167,
+        "pre_ci_high": 2.26749947972493,
+        "post_ci_low": 1.5330638313873615,
+        "post_ci_high": 2.4239723993786115,
+        "delta_ci_low": -0.18509617208062487,
+        "delta_ci_high": 0.5319228498392361,
         "ci_status": "estimable"
       }
     },
@@ -182,31 +182,31 @@
       "major-minor": {
         "n_a": 3,
         "n_b": 5,
-        "delta_a": 1.3092231773333334,
-        "delta_b": 0.70354478166,
-        "estimate": 0.6056783956733334,
-        "ci_low": -1.6688981967199998,
-        "ci_high": 2.5951323288795,
+        "delta_a": 1.3659600159,
+        "delta_b": 1.0372038335,
+        "estimate": 0.32875618240000004,
+        "ci_low": -2.03134055712,
+        "ci_high": 2.4211075905,
         "ci_status": "estimable"
       },
       "major-patch": {
         "n_a": 3,
         "n_b": 36,
-        "delta_a": 1.3092231773333334,
-        "delta_b": 0.2424009668666668,
-        "estimate": 1.0668222104666665,
-        "ci_low": -1.2372953660343056,
-        "ci_high": 3.0883354939084025,
+        "delta_a": 1.3659600159,
+        "delta_b": 0.2080238534083333,
+        "estimate": 1.1579361624916666,
+        "ci_low": -1.1948953094934716,
+        "ci_high": 3.2245131210213884,
         "ci_status": "estimable"
       },
       "minor-patch": {
         "n_a": 5,
         "n_b": 36,
-        "delta_a": 0.70354478166,
-        "delta_b": 0.2424009668666668,
-        "estimate": 0.4611438147933332,
-        "ci_low": 0.005240319944139092,
-        "ci_high": 0.8822048946233747,
+        "delta_a": 1.0372038335,
+        "delta_b": 0.2080238534083333,
+        "estimate": 0.8291799800916667,
+        "ci_low": 0.42092680912981945,
+        "ci_high": 1.2824444259876802,
         "ci_status": "estimable"
       }
     },

@@ -2,19 +2,19 @@
   "table": "rq1_timeseries",
   "stage": "RQ1",
   "status": "descriptive_exploratory",
-  "generated_at": "2026-12-24T12:06:41+00:00",
+  "generated_at": "2026-12-26T08:04:44+00:00",
   "generator": "python -m analysis.01_overview",
   "snapshot": {
     "snapshot_id": "2026-12-22T08:19:31Z",
     "C_start": "2010-04-13T03:31:11Z",
     "C_end": "2026-12-22T08:19:31Z",
     "manifest": "MANIFEST.json",
-    "manifest_sha256": "3fafdce2750f5f29185c82984d8eed2b64dfbe662cb014f73b32d2011489524b"
+    "manifest_sha256": "3ab093b8ec397a0bce57ae90fac4c3201b210c2ec9095e5733761f205c9d6779"
   },
   "inputs": {
     "issues": {
       "path": "data/processed/issues.csv",
-      "sha256": "099b3b66aa53693057845c4dfd64b0928a63fa7f7c7759d955e465621974f7aa",
+      "sha256": "c10ad6fb8fd65f27247b4afbf0734ee2870fb82c3733ad897316115d5fd1773b",
       "rows": 5658
     },
     "release_inventory": {
@@ -50,7 +50,7 @@
     "end": "2026-11-30",
     "rolling": "13 周滚动均值/合计（min_periods=13）；计数为周均，占比为 13 周合计 bugs / total",
     "zero_issue_week_ratio": 0.098229,
-    "zero_defect_week_ratio": 0.47504,
+    "zero_defect_week_ratio": 0.505636,
     "usage": "描述性分辨率补充，不输入 PELT；PELT 仍使用月度计数"
   },
   "behavior_drift_diagnostics": {
@@ -79,10 +79,10 @@
   "results": {
     "bugs": {
       "5": [
-        "2024-03"
+        "2022-07"
       ],
       "10": [
-        "2024-03"
+        "2022-07"
       ],
       "20": []
     },
@@ -98,10 +98,10 @@
     },
     "bugs_keyword": {
       "5": [
-        "2023-10"
+        "2022-07"
       ],
       "10": [
-        "2023-10"
+        "2022-07"
       ],
       "20": []
     }
@@ -126,10 +126,10 @@
       "2015-01": {
         "bugs": {
           "5": [
-            "2024-03"
+            "2022-07"
           ],
           "10": [
-            "2024-03"
+            "2022-07"
           ],
           "20": []
         },
@@ -145,10 +145,10 @@
         },
         "bugs_keyword": {
           "5": [
-            "2023-10"
+            "2022-07"
           ],
           "10": [
-            "2023-10"
+            "2022-07"
           ],
           "20": []
         }
@@ -156,10 +156,10 @@
       "2018-01": {
         "bugs": {
           "5": [
-            "2024-04"
+            "2024-09"
           ],
           "10": [
-            "2024-04"
+            "2024-09"
           ],
           "20": []
         },
@@ -174,10 +174,10 @@
         },
         "bugs_keyword": {
           "5": [
-            "2024-04"
+            "2022-08"
           ],
           "10": [
-            "2024-04"
+            "2022-08"
           ],
           "20": []
         }
@@ -185,7 +185,7 @@
     }
   },
   "primary_candidates": [
-    "2024-03"
+    "2022-07"
   ],
   "major_releases": [
     {

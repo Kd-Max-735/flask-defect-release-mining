@@ -8,7 +8,7 @@
   "inference_status": "exploratory_not_causal",
   "description": "RQ3 D7 R3 三个预设类型间两两 Δ 均值差表（主对比族）：major−minor、major−patch、minor−patch，方向为前者减后者。点估计 = 两组 Δ̄ 的差（Δ_r = Post_r − Pre_r）；95% CI 为同一套按 kind 分层、release 级有放回bootstrap（seed=20261216，B=10,000）的 2.5%/97.5% 百分位。仅探索性不确定性描述，不计算 p 值，不宣称确认性显著或因果。",
   "protocol_version": "v1.3",
-  "generated_at": "2026-12-26T06:41:29+00:00",
+  "generated_at": "2026-12-26T08:04:51+00:00",
   "generator": "python -m scripts.build_rq3_type_contrasts",
   "functions": {
     "bootstrap_inference": "analysis.rq3_release_bootstrap:bootstrap_inference",
@@ -18,21 +18,21 @@
   "inputs": {
     "release_level_metrics": {
       "path": "data/processed/rq3_release_level_metrics.csv",
-      "sha256": "4dea2eac5a0e99606389cb9f3d3a3772aa166bec09e06186095f34a107b04e38",
-      "bytes": 6925,
+      "sha256": "9bf9c91097b961e10230a93b3da404b4e4d1715168a5d80e731b3c1eac37f8d9",
+      "bytes": 6928,
       "rows": 44,
       "releases": 44,
-      "snapshot_sha256": "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068"
+      "snapshot_sha256": "0e476c04f6d2e1a88097bb34f42e647056e309a1c388f5d1b36b0af1ab58d802"
     },
     "release_level_metrics_meta": {
       "path": "data/processed/rq3_release_level_metrics_meta.json",
-      "sha256": "0a002f7a5c9ac6ad879312f5687e411cbb12e6d1fa012111e42bf8ead579d1f2",
+      "sha256": "5eb3c8d136c81f086cbd1bbfb0225fdf13c4a04bf4400b3bd890c3dc7007f398",
       "bytes": 5819,
       "included_releases": 44
     },
     "release_type_summary": {
       "path": "data/processed/rq3_release_type_summary.csv",
-      "sha256": "5b8c6383fc42d124fb47c440c6531bfd218656e95603144e22b1c6e316dc2b25",
+      "sha256": "1c4383a21be8da692d169cfd6ac6f1f403bbef086e52892c463367c1cf635673",
       "bytes": 753,
       "rows": 3,
       "note": "D7 R2 组内点估计与 95% CI；本入口用同一套重采样重算并逐值核对一致后才写出对比表。"
@@ -40,7 +40,7 @@
   },
   "source_snapshot": {
     "input_windows_sha256": [
-      "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068"
+      "0e476c04f6d2e1a88097bb34f42e647056e309a1c388f5d1b36b0af1ab58d802"
     ],
     "note": "输入快照哈希转录自 release 级指标表；完整快照/覆盖/分类器信息见 rq3_release_level_metrics_meta.json。"
   },
@@ -88,8 +88,8 @@
   },
   "audits": {
     "max_abs_point_vs_group_delta": 0.0,
-    "max_abs_algebra_residual_major_patch_vs_sum": 0.0,
-    "max_abs_group_ci_reproduction_vs_summary_csv": 4.285705124118522e-11,
+    "max_abs_algebra_residual_major_patch_vs_sum": 2.220446049250313e-16,
+    "max_abs_group_ci_reproduction_vs_summary_csv": 4.433786671143025e-11,
     "group_ci_reproduction_tolerance": 1e-08,
     "same_resampling_as_summary_csv": true,
     "direction_definition": "estimate = delta_a − delta_b；delta_a/delta_b 与三组汇总完全一致；不是 Post 差。",
@@ -108,11 +108,11 @@
         "kind_b": "minor",
         "n_a": 3,
         "n_b": 7,
-        "delta_a": 1.3092231773333334,
-        "delta_b": 0.6535139836285714,
-        "estimate": 0.655709193704762,
-        "ci_low": -1.6288468877714286,
-        "ci_high": 2.665359171466429,
+        "delta_a": 1.3659600159,
+        "delta_b": 0.9177018664285713,
+        "estimate": 0.4482581494714287,
+        "ci_low": -1.9045460674753565,
+        "ci_high": 2.5432281715014287,
         "ci_status": "estimable"
       },
       "major-patch": {
@@ -120,11 +120,11 @@
         "kind_b": "patch",
         "n_a": 3,
         "n_b": 34,
-        "delta_a": 1.3092231773333334,
-        "delta_b": 0.22557531853235305,
-        "estimate": 1.0836478588009804,
-        "ci_low": -1.2208273254391175,
-        "ci_high": 3.0954804742668376,
+        "delta_a": 1.3659600159,
+        "delta_b": 0.18385190662352943,
+        "estimate": 1.1821081092764707,
+        "ci_low": -1.1584270976536755,
+        "ci_high": 3.2365505056131614,
         "ci_status": "estimable"
       },
       "minor-patch": {
@@ -132,11 +132,11 @@
         "kind_b": "patch",
         "n_a": 7,
         "n_b": 34,
-        "delta_a": 0.6535139836285714,
-        "delta_b": 0.22557531853235305,
-        "estimate": 0.42793866509621836,
-        "ci_low": 0.048297247534401386,
-        "ci_high": 0.8003161270120798,
+        "delta_a": 0.9177018664285713,
+        "delta_b": 0.18385190662352943,
+        "estimate": 0.7338499598050419,
+        "ci_low": 0.299911284460977,
+        "ci_high": 1.1976944506271845,
         "ci_status": "estimable"
       }
     },

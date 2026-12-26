@@ -2,7 +2,7 @@
   "table": "rq3_release_windows",
   "description": "RQ3 发布类型事件窗口底表：仅纳入主分析的正式 release × 16 个 UTC 周桶；kind 取共享分类器。",
   "protocol_version": "v1.3",
-  "generated_at": "2026-12-26T06:41:26+00:00",
+  "generated_at": "2026-12-26T08:04:48+00:00",
   "generator": "python -m scripts.build_rq3_release_windows",
   "window": {
     "offsets": [
@@ -47,24 +47,24 @@
   },
   "is_bug_rule": {
     "source": "scripts/build_dataset.py（仓库既有共享实现）",
-    "source_sha256": "c3452c1d059d6f0ea2807f1e6f9af46518724ae5b479d6ffdfaee54d38ae1e15",
+    "source_sha256": "7cfe8aa58b3deca8179cae78a21ed557fbd57d2560fb0965338318d848a6720c",
     "definition": "有标签时用 is_bug_label，否则用标题关键词 is_bug_keyword（docs/methodology.md §4）",
-    "eligible_issue_count": 698,
+    "eligible_issue_count": 638,
     "confirmed_by_p2": false,
     "status": "P2 冻结 is_bug 版本未交付；P3 本地重建使用仓库既有实现，不是 P2 确认的冻结版本"
   },
   "inputs": {
     "rq2_event_windows": {
       "path": "data/processed/rq2_event_windows.csv",
-      "sha256": "5fcb6e8a07b1ef33fcf07fc73a851c705a29a586f69e68d04b52f95df536ad16",
-      "bytes": 37392,
+      "sha256": "db4ca938da3fa8082c69f805c7616d6a562c66deda5f22295658f9ac8ef3ca3b",
+      "bytes": 37574,
       "rows": 704,
       "releases": 44
     },
     "issues": {
       "path": "data/processed/issues.csv",
-      "sha256": "099b3b66aa53693057845c4dfd64b0928a63fa7f7c7759d955e465621974f7aa",
-      "bytes": 874447,
+      "sha256": "c10ad6fb8fd65f27247b4afbf0734ee2870fb82c3733ad897316115d5fd1773b",
+      "bytes": 874634,
       "rows": 5658
     },
     "release_inventory": {
@@ -75,7 +75,7 @@
     },
     "snapshot_manifest": {
       "path": "MANIFEST.json",
-      "sha256": "3fafdce2750f5f29185c82984d8eed2b64dfbe662cb014f73b32d2011489524b",
+      "sha256": "3ab093b8ec397a0bce57ae90fac4c3201b210c2ec9095e5733761f205c9d6779",
       "bytes": 3344,
       "issues": {
         "first_created_at": "2010-04-13T03:31:11Z",
@@ -121,14 +121,14 @@
       "minor": 112,
       "patch": 544
     },
-    "bug_count_total": 869,
+    "bug_count_total": 812,
     "bug_count_by_kind": {
-      "major": 78,
-      "minor": 119,
-      "patch": 672
+      "major": 76,
+      "minor": 111,
+      "patch": 625
     },
     "baseline_nonpositive_count": 0,
-    "baseline_lt_1_count": 28,
+    "baseline_lt_1_count": 30,
     "notes": "baseline < 1 的 release 主分析仍纳入（D8 R3 才做敏感性排除）。"
   },
   "included_tags": [
@@ -280,17 +280,17 @@
     "ok": true,
     "table_releases": 44,
     "table_rows": 704,
-    "table_total_bug_count": 869,
-    "recounted_total_bug_count": 869,
+    "table_total_bug_count": 812,
+    "recounted_total_bug_count": 812,
     "table_bug_count_by_kind": {
-      "major": 78,
-      "minor": 119,
-      "patch": 672
+      "major": 76,
+      "minor": 111,
+      "patch": 625
     },
     "recounted_bug_count_by_kind": {
-      "major": 78,
-      "minor": 119,
-      "patch": 672
+      "major": 76,
+      "minor": 111,
+      "patch": 625
     }
   },
   "columns": {

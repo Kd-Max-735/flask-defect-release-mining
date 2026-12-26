@@ -9,7 +9,7 @@
   "inference_status": "exploratory_not_causal",
   "description": "RQ3 D7 R2 三类发布汇总：按 release 等权的 Pre/Post/Δ 点估计与组内百分位 95% bootstrap CI（按 kind 分层、release 级有放回重采样，seed=20261216，B=10,000）。区间仅作探索性不确定性描述；两两 Δ 差值在 rq3_type_contrasts.csv 单独报告，本表不计算 p 值、不宣称确认性显著或因果。",
   "protocol_version": "v1.3",
-  "generated_at": "2026-12-26T06:41:28+00:00",
+  "generated_at": "2026-12-26T08:04:51+00:00",
   "generator": "python -m scripts.build_rq3_release_type_summary",
   "functions": {
     "summarize_groups_with_ci": "analysis.rq3_release_bootstrap:summarize_groups_with_ci",
@@ -19,22 +19,22 @@
   "inputs": {
     "release_level_metrics": {
       "path": "data/processed/rq3_release_level_metrics.csv",
-      "sha256": "4dea2eac5a0e99606389cb9f3d3a3772aa166bec09e06186095f34a107b04e38",
-      "bytes": 6925,
+      "sha256": "9bf9c91097b961e10230a93b3da404b4e4d1715168a5d80e731b3c1eac37f8d9",
+      "bytes": 6928,
       "rows": 44,
       "releases": 44,
-      "snapshot_sha256": "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068"
+      "snapshot_sha256": "0e476c04f6d2e1a88097bb34f42e647056e309a1c388f5d1b36b0af1ab58d802"
     },
     "release_level_metrics_meta": {
       "path": "data/processed/rq3_release_level_metrics_meta.json",
-      "sha256": "0a002f7a5c9ac6ad879312f5687e411cbb12e6d1fa012111e42bf8ead579d1f2",
+      "sha256": "5eb3c8d136c81f086cbd1bbfb0225fdf13c4a04bf4400b3bd890c3dc7007f398",
       "bytes": 5819,
       "included_releases": 44
     }
   },
   "source_snapshot": {
     "input_windows_sha256": [
-      "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068"
+      "0e476c04f6d2e1a88097bb34f42e647056e309a1c388f5d1b36b0af1ab58d802"
     ],
     "note": "输入快照哈希转录自 release 级指标表；完整快照/覆盖/分类器信息见 rq3_release_level_metrics_meta.json。"
   },
@@ -104,21 +104,21 @@
     "point_estimates": {
       "major": {
         "n_releases": 3,
-        "pre": 1.3128668285,
-        "post": 2.6220900058,
-        "delta": 1.3092231773333334
+        "pre": 1.3944587759666665,
+        "post": 2.760418791833333,
+        "delta": 1.3659600159
       },
       "minor": {
         "n_releases": 7,
-        "pre": 0.9282629692285714,
-        "post": 1.5817769528428571,
-        "delta": 0.6535139836285714
+        "pre": 1.1428928278714285,
+        "post": 2.0605946942857143,
+        "delta": 0.9177018664285713
       },
       "patch": {
         "n_releases": 34,
-        "pre": 1.4770257511588238,
-        "post": 1.7026010696882352,
-        "delta": 0.22557531853235305
+        "pre": 1.8004353226647059,
+        "post": 1.9842872292882352,
+        "delta": 0.18385190662352943
       }
     },
     "interval_estimates": {
@@ -126,18 +126,18 @@
         "n_releases": 3,
         "ci_status": "estimable",
         "pre": {
-          "ci_low": 1.031507877,
+          "ci_low": 1.1252045827,
           "ci_high": 1.5581717452,
           "estimable": true
         },
         "post": {
           "ci_low": 0.5193905817,
-          "ci_high": 4.7212230216,
+          "ci_high": 5.0,
           "estimable": true
         },
         "delta": {
           "ci_low": -1.0387811634,
-          "ci_high": 3.3723021583,
+          "ci_high": 3.5,
           "estimable": true
         }
       },
@@ -145,18 +145,18 @@
         "n_releases": 7,
         "ci_status": "estimable",
         "pre": {
-          "ci_low": 0.4674672262142857,
-          "ci_high": 1.456936024514286,
+          "ci_low": 0.46531557160000003,
+          "ci_high": 2.099470495496071,
           "estimable": true
         },
         "post": {
-          "ci_low": 1.2241091768828583,
-          "ci_high": 1.9390340005142856,
+          "ci_low": 1.2593788850285712,
+          "ci_high": 3.2204390643571434,
           "estimable": true
         },
         "delta": {
-          "ci_low": 0.35655921637142857,
-          "ci_high": 0.9311355615571429,
+          "ci_low": 0.6639623033271428,
+          "ci_high": 1.173499366685714,
           "estimable": true
         }
       },
@@ -164,18 +164,18 @@
         "n_releases": 34,
         "ci_status": "estimable",
         "pre": {
-          "ci_low": 1.2173582666858087,
-          "ci_high": 1.7604556917976468,
+          "ci_low": 1.3212671577038975,
+          "ci_high": 2.3386461722798533,
           "estimable": true
         },
         "post": {
-          "ci_low": 1.3899499801796322,
-          "ci_high": 2.0495648784146323,
+          "ci_low": 1.5402658645234562,
+          "ci_high": 2.470711142055662,
           "estimable": true
         },
         "delta": {
-          "ci_low": -0.01948137653345584,
-          "ci_high": 0.4723186964169117,
+          "ci_low": -0.21762739383323526,
+          "ci_high": 0.5281538141316909,
           "estimable": true
         }
       }
@@ -187,7 +187,7 @@
     },
     "estimable_interval_groups": 3,
     "all_estimable": true,
-    "audit_max_abs_difference_vs_groupby": 2.220446049250313e-16,
+    "audit_max_abs_difference_vs_groupby": 1.1102230246251565e-16,
     "audit_rule": "直接从 release 级指标表按 kind 分组求均值与计数，最大绝对差须 ≤ 1e-9。",
     "interval_audit_rule": "estimable 组三段点估计/CI 端点必须有限且 ci_low<=ci_high；single_release/empty_group 的 CI 必须全为 NA；seed/次数/水平/方法必须等于冻结值。"
   },
