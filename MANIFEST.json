@@ -20,74 +20,557 @@
   },
   "dataset": "flask-defect-release-mining",
   "files": {
-    "processed": [
+    "figures": [
       {
-        "bytes": 289,
-        "path": "data/processed/dataset_summary.json",
+        "bytes": 527772,
+        "path": "figures/rq1_bug_share.png",
         "rows": null,
-        "sha256": "71f1d6f89b162b40d1c3a8836a243ecfc2c6e59144f6c3197a78c26fb4ad35f5",
+        "sha256": "7c8f0120946502de2684fb350ce73d7f8f49e382033bb22e8f1763daa916b31a",
         "tracked": true
       },
+      {
+        "bytes": 156756,
+        "path": "figures/rq1_changepoint_sensitivity.png",
+        "rows": null,
+        "sha256": "0af762d0c70613faaa6458b9f122dcdbe32af31935a9de246f482fc800f046f4",
+        "tracked": true
+      },
+      {
+        "bytes": 355583,
+        "path": "figures/rq1_monthly_activity.png",
+        "rows": null,
+        "sha256": "64c51196106253edddf25cfb9f95eae4873c061622253039a5c10c7cde6094f9",
+        "tracked": true
+      },
+      {
+        "bytes": 382984,
+        "path": "figures/rq1_weekly_activity.png",
+        "rows": null,
+        "sha256": "98075e1b008cf8cb6f524a85900100c9bea53ef19fcc9d956fd0b7c215d1e4f8",
+        "tracked": true
+      },
+      {
+        "bytes": 198569,
+        "path": "figures/rq2_event_window.png",
+        "rows": null,
+        "sha256": "8ee76519dd2f4ad3967ace29a8b620d43bce6c6b9e1c091230c733a07f2e8f36",
+        "tracked": true
+      },
+      {
+        "bytes": 150784,
+        "path": "figures/rq2_robustness.png",
+        "rows": null,
+        "sha256": "527b403adb4a6ffc9c2f1a927ab50af8653cd4049d3a349cc38be6109627a42b",
+        "tracked": true
+      },
+      {
+        "bytes": 544260,
+        "path": "figures/rq3_release_type_profiles.png",
+        "rows": null,
+        "sha256": "cd099da8bda38706578355058877b5bd4ee53f3c33cdc15833dfe8d9535c3130",
+        "tracked": true
+      },
+      {
+        "bytes": 269791,
+        "path": "figures/rq3_type_contrasts.png",
+        "rows": null,
+        "sha256": "427e8a4fc85de0f9b97819adb6b974a63eca2a5f5e1fff59e4f00b21b4743385",
+        "tracked": true
+      },
+      {
+        "bytes": 830982,
+        "path": "figures/rq3_type_robustness.png",
+        "rows": null,
+        "sha256": "32307f48fc1e1773d5df5709e39aa3327b813bac2c0d9644f8e33e15d3cb901c",
+        "tracked": true
+      },
+      {
+        "bytes": 161463,
+        "path": "figures/rq4/coverage_by_year.png",
+        "rows": null,
+        "sha256": "faae6442e88a8b21d3bc1f3ccbcb96d5b52a20d62353f8ec770bb60229c6219c",
+        "tracked": true
+      },
+      {
+        "bytes": 174910,
+        "path": "figures/rq4/evidence_survival.png",
+        "rows": null,
+        "sha256": "8acdb64e642967deb20d341a5d2edfb5a96bf2744fb1c07c1ff55b9cdd31b2bc",
+        "tracked": true
+      },
+      {
+        "bytes": 67043,
+        "path": "figures/rq4/factor_effects.png",
+        "rows": null,
+        "sha256": "92526fcc49b01edb88bd9c0d1a503e4e6894d4816f060c156d2c90cedd858e9b",
+        "tracked": true
+      },
+      {
+        "bytes": 75029,
+        "path": "figures/rq4/lifecycle_distribution.png",
+        "rows": null,
+        "sha256": "8060f8a9f685b3022240975d145d5471b7d110660c8c8573541cfe6ad0bddaff",
+        "tracked": true
+      },
+      {
+        "bytes": 129348,
+        "path": "figures/rq4/survival_curve.png",
+        "rows": null,
+        "sha256": "d29290c06fcfe88cba32127373adbb81c4ea13177edad02695d3d0790225b92b",
+        "tracked": true
+      },
+      {
+        "bytes": 120886,
+        "path": "figures/rq4/survival_groups.png",
+        "rows": null,
+        "sha256": "f2e531b70b756ee9ba4969e8f768ce38d42ceb9cbcb30ea14ff5f53610da106a",
+        "tracked": true
+      }
+    ],
+    "processed": [
       {
         "bytes": 874634,
         "path": "data/processed/issues.csv",
         "rows": 5658,
         "sha256": "c10ad6fb8fd65f27247b4afbf0734ee2870fb82c3733ad897316115d5fd1773b",
         "tracked": true
-      }
-    ],
-    "raw": [
-      {
-        "bytes": 660,
-        "path": "data/raw/MANIFEST.json",
-        "rows": null,
-        "sha256": "4ba6d1a37ae7d735b8f01319a2e009350815494b1b728971a82c171e86b56db2",
-        "tracked": false
       },
       {
-        "bytes": 1279190,
-        "path": "data/raw/git_commits.csv",
-        "rows": 5607,
-        "sha256": "7fa5cf3b4e87734befea86467f59556d81d0c27a8d7da5c3b23c6aa19cc9e010",
-        "tracked": false
+        "bytes": 380,
+        "path": "data/processed/rq1_changepoints.csv",
+        "rows": 10,
+        "sha256": "59dcb701f223d8d0d910ba3261de4a1839754ca645a60210cbad36468e10480f",
+        "tracked": true
+      },
+      {
+        "bytes": 24709,
+        "path": "data/processed/rq1_monthly.csv",
+        "rows": 201,
+        "sha256": "9011c64b85bdc4f2a45f9d01466b50e373af7650de7b8e865387978c2d497504",
+        "tracked": true
+      },
+      {
+        "bytes": 580,
+        "path": "data/processed/rq1_shift_summary.csv",
+        "rows": 7,
+        "sha256": "39c569f82f848605e4d44faa8fe1701e0d27a0c43bd8bf6f6e45b60b84a29ced",
+        "tracked": true
+      },
+      {
+        "bytes": 117985,
+        "path": "data/processed/rq1_weekly.csv",
+        "rows": 872,
+        "sha256": "4702da27f7ea103ea6474c3520be81b85f6dd1621298d7bff39ed734242c770f",
+        "tracked": true
+      },
+      {
+        "bytes": 1222,
+        "path": "data/processed/rq1_window_sensitivity.csv",
+        "rows": 19,
+        "sha256": "52b90ee4273fb64a510f433a3c631dfd3fd6767378effdda9959e7065eee9bd2",
+        "tracked": true
+      },
+      {
+        "bytes": 37574,
+        "path": "data/processed/rq2_event_windows.csv",
+        "rows": 704,
+        "sha256": "db4ca938da3fa8082c69f805c7616d6a562c66deda5f22295658f9ac8ef3ca3b",
+        "tracked": true
+      },
+      {
+        "bytes": 2271,
+        "path": "data/processed/rq2_overall_effect.csv",
+        "rows": 8,
+        "sha256": "415729bee93ce1c88b1f17a49b46919837480ed83aba433d19d329406422db71",
+        "tracked": true
+      },
+      {
+        "bytes": 37333,
+        "path": "data/processed/rq2_placebo_windows.csv",
+        "rows": 704,
+        "sha256": "8214b484e91ef88be65f36392231bff0f3b684c0d4b17611b3f68f2ffa55c184",
+        "tracked": true
+      },
+      {
+        "bytes": 6916,
+        "path": "data/processed/rq2_release_metrics.csv",
+        "rows": 44,
+        "sha256": "1e60f6cf107734803f8ec631646fc6deedeaf97f15f119c4f3ff6effc70186d2",
+        "tracked": true
+      },
+      {
+        "bytes": 347,
+        "path": "data/processed/rq2_rule_diagnostic.csv",
+        "rows": 1,
+        "sha256": "ad5172ccbcba0405eccc0304297b59e4f0cfc1bac611ed6604d0e64fad2b5109",
+        "tracked": true
+      },
+      {
+        "bytes": 20886,
+        "path": "data/processed/rq2_scenario_members.csv",
+        "rows": 352,
+        "sha256": "3dde2c0fab89fc43dfd44135b5b657a3e72a04541902b36ef86e90b9c6057d1b",
+        "tracked": true
+      },
+      {
+        "bytes": 402,
+        "path": "data/processed/rq2_unnormalized_summary.csv",
+        "rows": 1,
+        "sha256": "0cf67ab549dda85c0a51256f21f72f4be3df5c641adb2e53480a8d3a2590b254",
+        "tracked": true
+      },
+      {
+        "bytes": 984,
+        "path": "data/processed/rq2_weekly_profile.csv",
+        "rows": 16,
+        "sha256": "ff1973452bd683f42f583df1ca80d9acce4f006467bf1d66b1ca642664557513",
+        "tracked": true
+      },
+      {
+        "bytes": 8705,
+        "path": "data/processed/rq3_release_diagnostics.csv",
+        "rows": 44,
+        "sha256": "32999237d813e4a089555d9e6e50a556f20d02292eceb2f01c4eb2d9f1a1e32e",
+        "tracked": true
+      },
+      {
+        "bytes": 2714,
+        "path": "data/processed/rq3_release_inventory.csv",
+        "rows": 60,
+        "sha256": "89bb0c74de17ba003aa718dcdb3c95de3abb5a0ce74f64131cc00da3f22860a7",
+        "tracked": true
+      },
+      {
+        "bytes": 6928,
+        "path": "data/processed/rq3_release_level_metrics.csv",
+        "rows": 44,
+        "sha256": "9bf9c91097b961e10230a93b3da404b4e4d1715168a5d80e731b3c1eac37f8d9",
+        "tracked": true
+      },
+      {
+        "bytes": 2941,
+        "path": "data/processed/rq3_release_type_profiles.csv",
+        "rows": 48,
+        "sha256": "3da7cd2d639ccf92fe88df83ccfd532f3d844c3898632378014767198eb135ac",
+        "tracked": true
+      },
+      {
+        "bytes": 753,
+        "path": "data/processed/rq3_release_type_summary.csv",
+        "rows": 3,
+        "sha256": "1c4383a21be8da692d169cfd6ac6f1f403bbef086e52892c463367c1cf635673",
+        "tracked": true
+      },
+      {
+        "bytes": 34057,
+        "path": "data/processed/rq3_release_windows.csv",
+        "rows": 704,
+        "sha256": "0e476c04f6d2e1a88097bb34f42e647056e309a1c388f5d1b36b0af1ab58d802",
+        "tracked": true
+      },
+      {
+        "bytes": 581,
+        "path": "data/processed/rq3_type_contrasts.csv",
+        "rows": 3,
+        "sha256": "3efac306ba35bd2592849414c9f32c55c18735ef2ed155e8e55c2e2e4a85c646",
+        "tracked": true
+      },
+      {
+        "bytes": 13571,
+        "path": "data/processed/rq3_type_robustness.csv",
+        "rows": 42,
+        "sha256": "effe7972813e452888d212c9a293e498cef95ffd08532dfd348fa7d79a41d4c6",
+        "tracked": true
+      },
+      {
+        "bytes": 2148,
+        "path": "data/processed/rq3_type_robustness_r1_median.csv",
+        "rows": 6,
+        "sha256": "f680a74812d17455039b218b2faf09f28c3fc80c4379eba996fb4aa0795c0e6e",
+        "tracked": true
+      },
+      {
+        "bytes": 3852,
+        "path": "data/processed/rq3_type_robustness_r2_baseline.csv",
+        "rows": 12,
+        "sha256": "2be8ef2c23610ed5a8be6302cd19c37d05fee6c489ad1a4d7f58ce12b816e4ec",
+        "tracked": true
+      },
+      {
+        "bytes": 12224,
+        "path": "data/processed/rq3_type_robustness_r2_releases.csv",
+        "rows": 88,
+        "sha256": "60754a866ed8145ce0dc0a918fa122574b5477c5bb887b643b99e7b1eeae1e01",
+        "tracked": true
+      },
+      {
+        "bytes": 3668,
+        "path": "data/processed/rq3_type_robustness_r3_r4_subsets.csv",
+        "rows": 12,
+        "sha256": "4281f11d9b9d7205b9f5e5c273cd3e3fd72f632c2e14e528a52b816d6012b285",
+        "tracked": true
+      },
+      {
+        "bytes": 2124,
+        "path": "data/processed/rq3_type_robustness_r5_legacy.csv",
+        "rows": 6,
+        "sha256": "86200eed06b5d3db51096c3386b5bd6e492d5d461ff4ca34df3067c4241bb990",
+        "tracked": true
+      },
+      {
+        "bytes": 260,
+        "path": "data/processed/rq3_type_robustness_r5_reclassified.csv",
+        "rows": 2,
+        "sha256": "2934f775214448524f4b69cb867c6d41151524ba17793c38b789a741e2867a70",
+        "tracked": true
+      },
+      {
+        "bytes": 10171,
+        "path": "data/processed/rq3_type_robustness_subset_members.csv",
+        "rows": 88,
+        "sha256": "40956d571958a312319e9912abd6dfe2ae5913a0dbad1dcc4cb4d43577f1def1",
+        "tracked": true
+      },
+      {
+        "bytes": 385,
+        "path": "data/processed/rq4/ast_group_summary.json",
+        "rows": null,
+        "sha256": "fdd3c522013b1a6938f220f255c100d21c34b964764c7fe238e626654f3d8fa6",
+        "tracked": true
+      },
+      {
+        "bytes": 9329,
+        "path": "data/processed/rq4/ast_summary.csv",
+        "rows": 64,
+        "sha256": "781b8b01e3db113ab2422ced33e4b0455926549172b99343092ba39bd0e4f54d",
+        "tracked": true
+      },
+      {
+        "bytes": 989,
+        "path": "data/processed/rq4/coverage_by_year.csv",
+        "rows": 17,
+        "sha256": "725bf6b321ca7bfc1346e21725f7b6bfa5632baa77de2c75d7561a6c99be0260",
+        "tracked": true
+      },
+      {
+        "bytes": 395,
+        "path": "data/processed/rq4/coverage_missing_evidence.csv",
+        "rows": 10,
+        "sha256": "c65d4f6844cee188938e5997406d84967190b6f2efb84ca127f59b34da974d08",
+        "tracked": true
+      },
+      {
+        "bytes": 316,
+        "path": "data/processed/rq4/coverage_screening.csv",
+        "rows": 11,
+        "sha256": "36e0f555b44c55910bee0470565c8c33ae821d11b6d33283f639781ea6cb3351",
+        "tracked": true
+      },
+      {
+        "bytes": 56,
+        "path": "data/processed/rq4/coverage_unmatched.csv",
+        "rows": 0,
+        "sha256": "df862d8bad3816f2fe09ed68f7684d580d61e7dbb3a2b93b18c4bc5a31a738d1",
+        "tracked": true
       },
       {
         "bytes": 242,
-        "path": "data/raw/git_meta.json",
+        "path": "data/processed/rq4/evidence_logrank.json",
         "rows": null,
-        "sha256": "ce7add75279946330e12bc5365896477c0befd51cfcd09478d4230dcef1b2c07",
-        "tracked": false
+        "sha256": "49a0c7e236336b85fb5588453e503ab533a77fe3d116c5f265c6bde62571df3e",
+        "tracked": true
       },
       {
-        "bytes": 9267,
-        "path": "data/raw/git_tags.csv",
-        "rows": 69,
-        "sha256": "1d37f56509d6fef7e206d08e9a8e70c8ecf172343b4fb70058d37623678293d0",
-        "tracked": false
+        "bytes": 459,
+        "path": "data/processed/rq4/evidence_survival.csv",
+        "rows": 3,
+        "sha256": "a995d17c070cf7667ccec73a78f5ca28ded437d2ba9dd670b0b7f093c10320fb",
+        "tracked": true
       },
       {
-        "bytes": 27362076,
-        "path": "data/raw/issues.jsonl",
-        "rows": 5658,
-        "sha256": "457cc87f5d939657e3360a4233af4e3beff90541036692c06687c1311c7201ae",
-        "tracked": false
+        "bytes": 173,
+        "path": "data/processed/rq4/factor_effects.csv",
+        "rows": 1,
+        "sha256": "832df766bc66b40990f0314e37d09e0e3232db0bd89bfd2cf75bf47939e8a5da",
+        "tracked": true
+      },
+      {
+        "bytes": 1566,
+        "path": "data/processed/rq4/factor_summary.json",
+        "rows": null,
+        "sha256": "7ffecc5a607f9f20dbfc1c08be79d653c90195ba3780274469a2254e3ac1fa2b",
+        "tracked": true
+      },
+      {
+        "bytes": 606777,
+        "path": "data/processed/rq4/issue_fix_candidates.csv",
+        "rows": 3858,
+        "sha256": "75d54779515881d96806fa3cce0fad5a447632f122ee1d9c0c4b41ccd1af680b",
+        "tracked": true
+      },
+      {
+        "bytes": 339746,
+        "path": "data/processed/rq4/issue_fix_links.csv",
+        "rows": 2782,
+        "sha256": "9a3cf9b623bc6020a013e5d9194ecb142d035226c883546b90180f8cebceee95",
+        "tracked": true
+      },
+      {
+        "bytes": 348934,
+        "path": "data/processed/rq4/issue_release_mapping.csv",
+        "rows": 2782,
+        "sha256": "368b998ed44db9beae3d06846269e43dcf3be6102b4261834e1176c21b38596c",
+        "tracked": true
+      },
+      {
+        "bytes": 525865,
+        "path": "data/processed/rq4/lifecycle.csv",
+        "rows": 2782,
+        "sha256": "8ce7af50483305623da41af727d82a75810abb0e92563c34fe1bdf90d8481b92",
+        "tracked": true
+      },
+      {
+        "bytes": 534,
+        "path": "data/processed/rq4/linkage_summary.csv",
+        "rows": 9,
+        "sha256": "727c5cdf9fa3359bd173cfb02f27190775cfe272e48500d1f6ea2eafaec080f3",
+        "tracked": true
+      },
+      {
+        "bytes": 1678842,
+        "path": "data/processed/rq4/release_candidates.csv",
+        "rows": 11208,
+        "sha256": "a6e248330d5410b5ddb957121cc8d78037adc30f18de3e7b2131ca1e857b1519",
+        "tracked": true
+      },
+      {
+        "bytes": 145,
+        "path": "data/processed/rq4/reporter_groups.csv",
+        "rows": 3,
+        "sha256": "8f02b320dc93439fe65d7c72be6e78210478c36441a8581778756d605467f146",
+        "tracked": true
+      },
+      {
+        "bytes": 19503,
+        "path": "data/processed/rq4/survival_cohort.csv",
+        "rows": 64,
+        "sha256": "2b4cef4189b2679f7022f6e41722de484bb018d49b18fcec5ee57008c7c85c03",
+        "tracked": true
+      },
+      {
+        "bytes": 449,
+        "path": "data/processed/rq4/survival_summary.csv",
+        "rows": 10,
+        "sha256": "75f9138680ff1c2233aa25bf0c01f816395cc43e56f5e75359043af14a6dbaf0",
+        "tracked": true
+      },
+      {
+        "bytes": 2879,
+        "path": "data/processed/rq4/survival_summary.json",
+        "rows": null,
+        "sha256": "42d6893ce9b3d8e44228058ae4201a64dc3f5384ebbfdd60baa3f64e4b0bef87",
+        "tracked": true
+      }
+    ],
+    "reports": [
+      {
+        "bytes": 9383,
+        "path": "README.md",
+        "rows": null,
+        "sha256": "22b25c9158fe7ee23f5c5290045c39864e3d9fde116be6d5a624e142f14db4fe",
+        "tracked": true
+      },
+      {
+        "bytes": 45173,
+        "path": "docs/data-dictionary.md",
+        "rows": null,
+        "sha256": "04bcd5d4e36f3164469fa3c9e0d660ce98957af478856137803c0035d09017ad",
+        "tracked": true
+      },
+      {
+        "bytes": 36179,
+        "path": "docs/findings.md",
+        "rows": null,
+        "sha256": "a22ecbc1d670968d048427adfbdbdb3807f1570267dd7ad7e693985f839baa99",
+        "tracked": true
+      },
+      {
+        "bytes": 29874,
+        "path": "docs/methodology.md",
+        "rows": null,
+        "sha256": "c5d64496ab45a3eca6cd96fbe50d512430fa761917dab1863d5c2aff04bf8567",
+        "tracked": true
+      },
+      {
+        "bytes": 3201,
+        "path": "docs/rq2-runbook.md",
+        "rows": null,
+        "sha256": "10d80364bca3993be4087f7acca7cd29659f53ae7167c7315c06e56257933965",
+        "tracked": true
+      },
+      {
+        "bytes": 17123,
+        "path": "docs/threats-to-validity.md",
+        "rows": null,
+        "sha256": "f33384f5aed23e975a828d3add4b112584efefb26316214b3ea759a80afbb6dc",
+        "tracked": true
+      },
+      {
+        "bytes": 28747,
+        "path": "report/main.md",
+        "rows": null,
+        "sha256": "66e703b514dfc4b952f63b739de8f2f839818dbb26ad040bd77476125b8f4f44",
+        "tracked": true
+      },
+      {
+        "bytes": 20185,
+        "path": "report/p4_rq4.md",
+        "rows": null,
+        "sha256": "720f43f8a038a5fcd4d063924ee95796fc6f0de078f32ebc63de780f6199c708",
+        "tracked": true
       }
     ]
   },
-  "manifest_schema": 1,
+  "manifest_schema": 2,
   "notes": [
-    "raw 文件不入库；本清单记录其 SHA-256，供重新采集后核对。",
-    "采集与派生文本统一用 LF 写出；清单哈希按工作区字节计算，跨平台重新生成应得到同一哈希。",
-    "C_start/C_end 是团队 RQ2/RQ3 窗口覆盖契约的正式字段，来源见 coverage.derived_from。",
-    "processed/issues.csv 是本次快照的公开分析表；其行数已与原始 JSONL 独立对账。"
+    "清单哈希覆盖已跟踪的 processed 表、图及文档；不包含清单自身、源代码和未分发的原始快照。",
+    "data/raw 与 RQ4 独立工作目录均不入库；重新采集得到的是新快照，不是对本冻结输入的复原。",
+    "C_start/C_end 是原始数据快照的观察覆盖元数据；排序与哈希统一按工作区字节和 LF 计算。"
   ],
+  "provenance": {
+    "kind": "frozen_derived_deliverables",
+    "raw_snapshot_included": false,
+    "raw_snapshot_note": "2026-12-22 的原始 API/Git 快照未随仓库分发；本清单只证明入库交付物之间的字节一致性，不能替代对原始采集的复核。本地 data/raw 可能是另行采集的旧快照，不属于本清单。",
+    "volatile_audit_files": [
+      "data/processed/dataset_summary.json",
+      "data/processed/rq1_changepoints_meta.json",
+      "data/processed/rq2_event_study_meta.json",
+      "data/processed/rq2_rule_diagnostic.json",
+      "data/processed/rq3_release_diagnostics_meta.json",
+      "data/processed/rq3_release_inventory_meta.json",
+      "data/processed/rq3_release_level_metrics_meta.json",
+      "data/processed/rq3_release_type_profiles_meta.json",
+      "data/processed/rq3_release_type_summary_meta.json",
+      "data/processed/rq3_release_windows_meta.json",
+      "data/processed/rq3_type_contrasts_meta.json",
+      "data/processed/rq3_type_robustness_meta.json",
+      "data/processed/rq3_type_robustness_r1_median_meta.json",
+      "data/processed/rq3_type_robustness_r2_baseline_meta.json",
+      "data/processed/rq3_type_robustness_r3_r4_subsets_meta.json",
+      "data/processed/rq3_type_robustness_r5_legacy_meta.json",
+      "data/processed/rq4/lifecycle_summary.json",
+      "data/processed/rq4/linkage_summary.json",
+      "data/processed/rq4/release_mapping_summary.json"
+    ]
+  },
   "release_tag_pattern": "^\\d+(?:\\.\\d+){1,2}$",
   "scope": {
     "git_commits": true,
     "git_tags": true,
     "issues": true,
     "pull_requests": true,
-    "timeline": false
+    "timeline": false,
+    "tracked_deliverables": true
   },
   "snapshot_id": "2026-12-22T08:19:31Z",
   "source": {

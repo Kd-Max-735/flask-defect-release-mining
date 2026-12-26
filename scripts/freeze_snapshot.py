@@ -14,6 +14,7 @@ import argparse
 import csv
 import hashlib
 import json
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -24,8 +25,10 @@ if __package__ in (None, ""):
 
 from scripts.config import ROOT, SLUG, RELEASE_TAG_RE, bootstrap  # noqa: E402
 
-MANIFEST_SCHEMA = 1
+MANIFEST_SCHEMA = 2
 MANIFEST_FILENAME = "MANIFEST.json"
+DELIVERABLE_ROOTS = ("data/processed", "figures", "report", "docs", "README.md")
+DELIVERABLE_SUFFIXES = {".csv", ".json", ".png", ".md", ".pdf", ".docx", ".svg"}
 
 #: 公开清单中列出、且必须能由原始采集解释的文件（路径相对仓库根目录）
 RAW_FILES = (
@@ -264,8 +267,140 @@ def render_manifest(manifest: dict[str, Any]) -> str:
     return json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
 
 
+def _deliverable_paths(root: Path) -> list[str]:
+    """只取已跟踪交付物；被忽略的本地旧产物不能混入冻结清单。"""
+
+    if (root / ".git").exists():
+        proc = subprocess.run(
+            ["git", "-C", str(root), "ls-files", "-z", "--", *DELIVERABLE_ROOTS],
+            capture_output=True,
+            check=False,
+        )
+        if proc.returncode == 0:
+            names = [
+                name
+                for name in proc.stdout.decode("utf-8", errors="replace").split("\0")
+                if name
+            ]
+            return sorted(
+                name
+                for name in names
+                if (root / name).is_file()
+                and (root / name).suffix.lower() in DELIVERABLE_SUFFIXES
+                and not name.endswith(".gitkeep")
+            )
+    names = []
+    for item in DELIVERABLE_ROOTS:
+        path = root / item
+        candidates = [path] if path.is_file() else list(path.rglob("*")) if path.exists() else []
+        for candidate in candidates:
+            relative = candidate.relative_to(root).as_posix()
+            if (
+                candidate.is_file()
+                and candidate.suffix.lower() in DELIVERABLE_SUFFIXES
+                and not relative.endswith(".gitkeep")
+            ):
+                names.append(relative)
+    return sorted(names)
+
+
+def _rows_for_path(path: Path) -> int | None:
+    if path.suffix.lower() == ".csv":
+        return count_csv_rows(path)
+    return None
+
+
+def build_deliverable_manifest(root: Path = ROOT) -> dict[str, Any]:
+    """从已跟踪交付物构建可验证清单；无需、也不采信本地 `data/raw`。"""
+
+    root = Path(root)
+    previous = _json_load(root / MANIFEST_FILENAME)
+    processed_path: list[dict[str, Any]] = []
+    figures_path: list[dict[str, Any]] = []
+    reports_path: list[dict[str, Any]] = []
+    volatile_audit_files: list[str] = []
+    for relative in _deliverable_paths(root):
+        path = root / relative
+        if path.suffix.lower() == ".json":
+            try:
+                payload = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                payload = None
+            if isinstance(payload, dict) and "generated_at" in payload:
+                # 审计元数据每次重放都会更新时间及下游哈希链，不能反向纳入内容冻结。
+                volatile_audit_files.append(relative)
+                continue
+        entry = file_entry(path, root, tracked=True, rows=_rows_for_path(path))
+        if relative.startswith("data/processed/"):
+            processed_path.append(entry)
+        elif relative.startswith("figures/"):
+            figures_path.append(entry)
+        else:
+            reports_path.append(entry)
+
+    issues_path = root / "data" / "processed" / "issues.csv"
+    issues = pull_requests = bugs = labeled_issues = 0
+    with issues_path.open(encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            if row.get("kind") == "issue":
+                issues += 1
+                if str(row.get("label_count", "0")).strip() not in {"", "0", "0.0"}:
+                    labeled_issues += 1
+                if str(row.get("is_bug", "")).strip().lower() in {"true", "1", "1.0"}:
+                    bugs += 1
+            elif row.get("kind") == "pr":
+                pull_requests += 1
+    counts = dict(previous.get("counts") or {})
+    counts.update(
+        {
+            "issues": issues,
+            "pull_requests": pull_requests,
+            "bugs": bugs,
+            "label_coverage": round(labeled_issues / issues, 4) if issues else None,
+            "timeline_issues": None,
+        }
+    )
+    return {
+        "manifest_schema": MANIFEST_SCHEMA,
+        "dataset": previous.get("dataset", "flask-defect-release-mining"),
+        "snapshot_id": previous.get("snapshot_id"),
+        "scope": {
+            "issues": True,
+            "pull_requests": True,
+            "git_tags": True,
+            "git_commits": True,
+            "timeline": False,
+            "tracked_deliverables": True,
+        },
+        "coverage": previous.get("coverage"),
+        "source": previous.get("source"),
+        "counts": counts,
+        "release_tag_pattern": previous.get("release_tag_pattern", RELEASE_TAG_RE),
+        "provenance": {
+            "kind": "frozen_derived_deliverables",
+            "raw_snapshot_included": False,
+            "raw_snapshot_note": (
+                "2026-12-22 的原始 API/Git 快照未随仓库分发；本清单只证明入库交付物"
+                "之间的字节一致性，不能替代对原始采集的复核。本地 data/raw 可能是"
+                "另行采集的旧快照，不属于本清单。"
+            ),
+            "volatile_audit_files": volatile_audit_files,
+        },
+        "files": {
+            "processed": processed_path,
+            "figures": figures_path,
+            "reports": reports_path,
+        },
+        "notes": [
+            "清单哈希覆盖已跟踪的 processed 表、图及文档；不包含清单自身、源代码和未分发的原始快照。",
+            "data/raw 与 RQ4 独立工作目录均不入库；重新采集得到的是新快照，不是对本冻结输入的复原。",
+            "C_start/C_end 是原始数据快照的观察覆盖元数据；排序与哈希统一按工作区字节和 LF 计算。",
+        ],
+    }
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="校验并冻结 P1 快照 MANIFEST.json")
+    parser = argparse.ArgumentParser(description="校验并冻结入库交付物的 MANIFEST.json")
     parser.add_argument(
         "--out",
         default=str(ROOT / MANIFEST_FILENAME),
@@ -274,13 +409,20 @@ def main() -> int:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="只检查现有清单是否与当前 raw/processed 一致，不写入",
+        help="只检查现有清单是否与当前入库交付物一致，不写入",
+    )
+    parser.add_argument(
+        "--from-raw",
+        action="store_true",
+        help="兼容旧流程：要求完整 raw 并据此生成清单，不能用于当前无 raw 的公开检出",
     )
     args = parser.parse_args()
 
     bootstrap()
+    if args.from_raw and args.check:
+        raise SystemExit("--from-raw 与 --check 不能同时使用")
     # raw/processed 始终相对仓库根解析，--out 只决定清单写到哪里。
-    manifest = build_snapshot_manifest(ROOT)
+    manifest = build_snapshot_manifest(ROOT) if args.from_raw else build_deliverable_manifest(ROOT)
     text = render_manifest(manifest)
     out = Path(args.out)
 

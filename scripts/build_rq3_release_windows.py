@@ -47,7 +47,7 @@ from analysis.release_windows import (  # noqa: E402
     read_rq2_event_windows,
     reconcile_with_issues,
 )
-from scripts.config import PROCESSED, RAW, ROOT, bootstrap  # noqa: E402
+from scripts.config import PROCESSED, ROOT, bootstrap  # noqa: E402
 
 ANALYSIS_START = pd.Timestamp("2015-01-01T00:00:00Z")
 WINDOW_COLUMNS = [
@@ -357,12 +357,11 @@ def main() -> int:
         .to_dict("records")
     )
 
-    raw_issues_snapshot = RAW / "issues.jsonl"
-    raw_snapshot_record = (
-        _input_record(raw_issues_snapshot, tracked=False, rows=len(issues))
-        if raw_issues_snapshot.exists()
-        else {"path": "data/raw/issues.jsonl", "exists": False, "note": "本地原始快照未入库"}
-    )
+    # 本地 data/raw 可能是另一次采集。它即使存在也不能冒充本次冻结输入。
+    raw_snapshot_record = {
+        "included": False,
+        "note": "原始 API/Git 快照未随仓库分发；本表仅由已入库冻结输入重算，不引用本地 data/raw。",
+    }
     inputs: dict[str, object] = {
         "rq2_event_windows": _input_record(
             args.windows,
@@ -371,11 +370,12 @@ def main() -> int:
         ),
         "issues": _input_record(args.issues, rows=int(len(issues))),
         "release_inventory": _input_record(args.inventory, rows=int(len(inventory))),
-        "snapshot_manifest": _input_record(
-            args.manifest,
-            issues=issues_meta,
-            git=manifest.get("git") or manifest.get("source"),
-        ),
+        # 根清单反过来还要哈希本元数据，不能在此记录它的字节哈希，否则形成环。
+        "snapshot_manifest": {
+            "path": args.manifest.resolve().relative_to(ROOT.resolve()).as_posix(),
+            "issues": issues_meta,
+            "git": manifest.get("git") or manifest.get("source"),
+        },
         "raw_issues_snapshot": raw_snapshot_record,
     }
 

@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from scripts.freeze_snapshot import (  # noqa: E402
+    build_deliverable_manifest,
     build_snapshot_manifest,
     count_jsonl_rows,
     render_manifest,
@@ -127,7 +128,7 @@ class FreezeSnapshotTest(unittest.TestCase):
     def test_builds_public_manifest_with_counts_and_hashes(self) -> None:
         self._fixture()
         manifest = build_snapshot_manifest(self.root)
-        self.assertEqual(manifest["manifest_schema"], 1)
+        self.assertEqual(manifest["manifest_schema"], 2)
         self.assertEqual(manifest["snapshot_id"], "2020-04-01T00:00:00Z")
         self.assertEqual(manifest["coverage"]["C_start"], "2020-01-01T00:00:00Z")
         self.assertEqual(manifest["coverage"]["C_end"], "2020-04-01T00:00:00Z")
@@ -211,6 +212,37 @@ class FreezeSnapshotTest(unittest.TestCase):
         self.assertEqual(to_utc_z("2020-01-01T08:00:00+08:00"), "2020-01-01T00:00:00Z")
         path = self._write("data/raw/nums.jsonl", '{"x": 1}\n\n{"x": 2}\n')
         self.assertEqual(count_jsonl_rows(path), 2)
+
+    def test_deliverable_manifest_hashes_only_tracked_style_outputs(self) -> None:
+        self._fixture()
+        self._write(
+            "MANIFEST.json",
+            json.dumps({
+                "snapshot_id": "2020-04-01T00:00:00Z",
+                "coverage": {"C_start": "2020-01-01T00:00:00Z", "C_end": "2020-04-01T00:00:00Z"},
+                "counts": {"git_tags": 2, "git_commits": 2},
+                "source": {"repository": "pallets/flask"},
+            }),
+        )
+        self._write("figures/example.png", "not-a-real-png")
+        self._write(
+            "data/processed/issues.csv",
+            "number,kind,created_at,label_count,is_bug\n"
+            "1,issue,2020-01-01T00:00:00Z,1,true\n"
+            "2,issue,2020-02-01T00:00:00Z,0,false\n"
+            "3,pr,2020-03-01T00:00:00Z,0,false\n",
+        )
+        manifest = build_deliverable_manifest(self.root)
+        self.assertEqual(manifest["manifest_schema"], 2)
+        self.assertNotIn("raw", manifest["files"])
+        processed = {entry["path"]: entry for entry in manifest["files"]["processed"]}
+        self.assertIn("data/processed/issues.csv", processed)
+        self.assertNotIn("data/raw/issues.jsonl", processed)
+        self.assertEqual(manifest["counts"]["bugs"], 1)
+        self.assertTrue(manifest["provenance"]["raw_snapshot_included"] is False)
+        expected = hashlib.sha256((self.root / "data/processed/issues.csv").read_bytes()).hexdigest()
+        self.assertEqual(processed["data/processed/issues.csv"]["sha256"], expected)
+        self.assertEqual(render_manifest(manifest), render_manifest(build_deliverable_manifest(self.root)))
 
 
 if __name__ == "__main__":

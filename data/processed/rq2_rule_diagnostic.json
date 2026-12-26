@@ -33,7 +33,7 @@
     "标签覆盖为 13.58%，且标签可能漏标/过时；κ 描述标签与关键词两种仓库信号的一致性，不是人工标注者间信度。",
     "无标签的 2405 条 issue 由标题关键词单独判定，尚无人工复核。"
   ],
-  "generated_at": "2026-12-26T08:04:42+00:00",
+  "generated_at": "2026-12-26T08:17:06+00:00",
   "generator": "python -m scripts.evaluate_defect_rule",
   "input": {
     "path": "data/processed/issues.csv",

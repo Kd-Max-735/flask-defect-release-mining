@@ -5,7 +5,7 @@
   "status": "descriptive_point_estimates",
   "contains_intervals": false,
   "protocol_version": "v1.3",
-  "generated_at": "2026-12-26T08:04:50+00:00",
+  "generated_at": "2026-12-26T08:17:14+00:00",
   "generator": "python -m scripts.build_rq3_release_level_metrics",
   "functions": {
     "release_level_metrics": "analysis.rq3_release_metrics:release_level_metrics",
@@ -21,16 +21,14 @@
     },
     "release_windows_meta": {
       "path": "data/processed/rq3_release_windows_meta.json",
-      "sha256": "b79f3bc1714a655364370aa47c4b7b1d86b67a92649719d6782604cede6a0f2d",
-      "bytes": 8327,
+      "sha256": "1a6a44ce3642ad0eb131b113b71bc748710754b419f050d2b60dbc94b900694a",
+      "bytes": 8184,
       "included_releases": 44
     }
   },
   "source_snapshot": {
     "snapshot_manifest": {
-      "path": "MANIFEST.json",
-      "sha256": "3ab093b8ec397a0bce57ae90fac4c3201b210c2ec9095e5733761f205c9d6779",
-      "bytes": 3344
+      "path": "MANIFEST.json"
     },
     "issues_snapshot": {
       "issues": 2783,

@@ -143,8 +143,6 @@ def _source_snapshot(windows_meta: dict[str, object]) -> dict[str, object]:
     return {
         "snapshot_manifest": {
             "path": manifest.get("path"),
-            "sha256": manifest.get("sha256"),
-            "bytes": manifest.get("bytes"),
         },
         "issues_snapshot": {
             "issues": issues_info.get("issues"),

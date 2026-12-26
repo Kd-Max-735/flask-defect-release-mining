@@ -2,14 +2,13 @@
   "table": "rq1_timeseries",
   "stage": "RQ1",
   "status": "descriptive_exploratory",
-  "generated_at": "2026-12-26T08:04:44+00:00",
+  "generated_at": "2026-12-26T08:17:08+00:00",
   "generator": "python -m analysis.01_overview",
   "snapshot": {
     "snapshot_id": "2026-12-22T08:19:31Z",
     "C_start": "2010-04-13T03:31:11Z",
     "C_end": "2026-12-22T08:19:31Z",
-    "manifest": "MANIFEST.json",
-    "manifest_sha256": "3ab093b8ec397a0bce57ae90fac4c3201b210c2ec9095e5733761f205c9d6779"
+    "manifest": "MANIFEST.json"
   },
   "inputs": {
     "issues": {

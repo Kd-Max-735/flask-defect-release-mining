@@ -596,7 +596,6 @@ def _build_meta(
             "C_start": snapshot.get("coverage", {}).get("C_start"),
             "C_end": snapshot.get("coverage", {}).get("C_end"),
             "manifest": "MANIFEST.json",
-            "manifest_sha256": sha256_file(MANIFEST_PATH),
         },
         "inputs": {
             "issues": _input_hash(issues_path),

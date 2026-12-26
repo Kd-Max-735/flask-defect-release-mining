@@ -2,7 +2,7 @@
   "table": "rq3_release_diagnostics",
   "description": "RQ3 D4 发布窗口诊断：每个主分析纳入 release 一行；仅描述窗口重叠、贪心非重叠子集、低基线与数据覆盖，不删除样本、不报告发布效应。",
   "protocol_version": "v1.3",
-  "generated_at": "2026-12-26T08:04:49+00:00",
+  "generated_at": "2026-12-26T08:17:13+00:00",
   "generator": "python -m scripts.build_rq3_release_diagnostics",
   "inputs": {
     "release_windows": {
@@ -14,8 +14,8 @@
     },
     "release_windows_meta": {
       "path": "data/processed/rq3_release_windows_meta.json",
-      "sha256": "b79f3bc1714a655364370aa47c4b7b1d86b67a92649719d6782604cede6a0f2d",
-      "bytes": 8327,
+      "sha256": "1a6a44ce3642ad0eb131b113b71bc748710754b419f050d2b60dbc94b900694a",
+      "bytes": 8184,
       "included_releases": 44
     }
   },
