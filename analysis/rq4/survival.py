@@ -130,7 +130,12 @@ def run(
     cohort = load_cohort(lifecycle_path, issues_path)
     summary = summarize(cohort, cutoff)
     output_dir.mkdir(parents=True, exist_ok=True)
-    cohort.to_csv(output_dir / "survival_cohort.csv", index=False, encoding="utf-8-sig")
+    cohort.to_csv(
+        output_dir / "survival_cohort.csv",
+        index=False,
+        encoding="utf-8-sig",
+        lineterminator="\n",
+    )
     (output_dir / "survival_summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
@@ -138,7 +143,7 @@ def run(
     )
     save_figures(cohort, figure_dir)
     with (output_dir / "survival_summary.csv").open("w", newline="", encoding="utf-8-sig") as handle:
-        writer = csv.writer(handle)
+        writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(["metric", "value"])
         for key, value in summary.items():
             if isinstance(value, (int, float, str)) or value is None:

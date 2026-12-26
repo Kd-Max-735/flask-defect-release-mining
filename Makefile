@@ -1,35 +1,19 @@
-# 便捷入口。Windows 没装 GNU make 时，直接用 `python scripts/run_all.py`。
+# 便捷入口；Windows 没有 GNU make 时直接运行 scripts/run_all.py。
 PY ?= python
 
-.PHONY: help all collect link dataset analyze validate clean
+.PHONY: help all analyze validate clean
 
 help:
-	@echo "make all        全流程：采集 -> 关联 -> 建表 -> 校验 -> 出图"
-	@echo "make collect    仅采集（issue / timeline / git），需要 .env 中的 GITHUB_TOKEN"
-	@echo "make link       仅做 issue -> 修复提交 -> 发布版本 关联"
-	@echo "make dataset    仅重建 processed 表"
-	@echo "make analyze    仅出图"
-	@echo "make validate   结题自检（--strict）"
-	@echo "make clean      清空 data/interim"
+	@echo "make all       从冻结输入离线重放当前 RQ1-RQ4 主链并严格自检"
+	@echo "make analyze   重放全部分析阶段（不含最后 validate）"
+	@echo "make validate  严格文档/仓库/跨 RQ 自检"
+	@echo "make clean     仅清空 data/interim（不删除冻结输入或产物）"
 
 all:
 	$(PY) scripts/run_all.py
 
-collect:
-	$(PY) -m scripts.collect_issues
-	$(PY) -m scripts.collect_timeline
-	$(PY) -m scripts.collect_git
-
-link:
-	$(PY) -m scripts.link_issue_to_release
-
-dataset:
-	$(PY) -m scripts.build_dataset
-
 analyze:
-	$(PY) analysis/01_overview.py
-	$(PY) analysis/02_release_event_study.py
-	$(PY) analysis/03_lifecycle_survival.py
+	$(PY) scripts/run_all.py --to rq4-reporters
 
 validate:
 	$(PY) -m scripts.validate --strict
