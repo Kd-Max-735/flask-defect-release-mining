@@ -44,7 +44,7 @@ GitHub 的 `/issues` 端点同时返回 PR。判定规则：**存在 `pull_reque
 两段式规则：
 
 1. `is_bug_label`：labels 命中 `bug`、`type: bug`、`defect`、`regression` 等；
-2. `is_bug_keyword`：**标题**命中 `error / crash / exception / traceback / fail / broken / regression / 报错` 等词；
+2. `is_bug_keyword`：**标题**命中 `error / crash / exception / traceback / fail / broken / regression / 报错` 等词。英文普通词按词边界匹配并兼容常见词尾，`bug` 不再匹配 `debug / debugger / debugging` 等词内的子串；`TypeError`、`HTTPException` 等异常类名和中文词仍按语义命中；
 3. `is_bug`：**有标签时用标签，无标签时退化为关键词**。
 
 选择理由：Flask 的 label 覆盖率并非 100%，只靠标签会漏掉大量早期 issue；只靠关键词会把

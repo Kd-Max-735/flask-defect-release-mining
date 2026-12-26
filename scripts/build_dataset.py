@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -54,7 +55,32 @@ BUG_KEYWORDS = (
     "报错",
     "错误",
 )
+# 关键词按英文词边界匹配，避免把 debug / debugger 里的 bug 当作缺陷。
+# 词尾只接受常见屈折和 bugfix，保留原有词表的语义。
+BUG_KEYWORD_PATTERNS = (
+    # Error / HTTPException 等异常类名常把关键词嵌在标识符末尾，不能套 \b。
+    re.compile(r"errors?", re.IGNORECASE),
+    re.compile(r"\bcrash(?:es|ed|ing)?\b", re.IGNORECASE),
+    re.compile(r"exceptions?", re.IGNORECASE),
+    re.compile(r"\btracebacks?\b", re.IGNORECASE),
+    re.compile(r"\bfail(?:s|ed|ing|ure|ures)?\b", re.IGNORECASE),
+    re.compile(r"\bbroken\b", re.IGNORECASE),
+    re.compile(r"\bwrong(?:ly)?\b", re.IGNORECASE),
+    re.compile(r"\bbug(?:s|gy|fix(?:es|ing)?)?\b", re.IGNORECASE),
+    re.compile(r"\bregressions?\b", re.IGNORECASE),
+    re.compile(r"\bdoesn't work\b", re.IGNORECASE),
+    re.compile(r"\bdoes not work\b", re.IGNORECASE),
+    re.compile(r"\bnot working\b", re.IGNORECASE),
+    re.compile(r"报错", re.IGNORECASE),
+    re.compile(r"错误", re.IGNORECASE),
+)
 CORE_ASSOCIATIONS = {"OWNER", "MEMBER", "COLLABORATOR"}
+
+
+def has_bug_keyword(title: str) -> bool:
+    """判断标题是否命中缺陷关键词；英文按词边界匹配。"""
+
+    return any(pattern.search(title) for pattern in BUG_KEYWORD_PATTERNS)
 
 
 def load_raw_issues() -> pd.DataFrame:
@@ -71,8 +97,7 @@ def load_raw_issues() -> pd.DataFrame:
             is_pr = "pull_request" in item
             pr = item.get("pull_request") or {}
             bug_label = any(lab.strip().lower() in BUG_LABELS for lab in labels)
-            lowered = title.lower()
-            bug_keyword = any(word in lowered for word in BUG_KEYWORDS)
+            bug_keyword = has_bug_keyword(title)
             records.append(
                 {
                     "number": item["number"],
