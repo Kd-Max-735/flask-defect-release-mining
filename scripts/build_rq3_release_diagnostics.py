@@ -275,7 +275,9 @@ def main() -> int:
     }
     args.meta_output.parent.mkdir(parents=True, exist_ok=True)
     args.meta_output.write_text(
-        json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
 
     print(f"诊断 release {n_releases} 个，窗口行 {len(windows)} 行（与底表一一对应，未删样本）")

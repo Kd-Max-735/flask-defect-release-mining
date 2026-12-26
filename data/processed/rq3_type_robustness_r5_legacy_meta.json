@@ -6,7 +6,7 @@
   "inference_status": "exploratory_not_causal",
   "protocol_version": "v1.3",
   "description": "RQ3 D8 R5 旧 release_kind 替代分类敏感性：在主分析纳入集合 M 上仅将 kind 替换为冻结旧实现 legacy_release_kind（main@be5215a 的 release_kind），逐 release 的周计数、主基线、ratio、Pre/Post/Δ 完全不变；按旧分类重做三组均值、n、两两 Δ 均值差与分层 bootstrap CI，并列出全部改判 tag。",
-  "generated_at": "2026-12-24T04:06:02+00:00",
+  "generated_at": "2026-12-26T06:41:34+00:00",
   "generator": "python -m scripts.build_rq3_robustness_legacy",
   "scenario": "R5_legacy_kind",
   "scenario_label": "R5：旧 release_kind 替代分类（样本、计数、基线、ratio 不变）",
@@ -28,8 +28,8 @@
     },
     "release_level_metrics_meta": {
       "path": "data/processed/rq3_release_level_metrics_meta.json",
-      "sha256": "1cde5b0c65f97569b25444fa61844506d03d628f682273818d7d5225e4a65e96",
-      "bytes": 6147,
+      "sha256": "0a002f7a5c9ac6ad879312f5687e411cbb12e6d1fa012111e42bf8ead579d1f2",
+      "bytes": 5819,
       "included_releases": 44
     }
   },

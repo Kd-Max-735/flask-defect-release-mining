@@ -36,10 +36,14 @@ processed/  派生小表。入库，供分析脚本与复核使用。
 
 只放**分析脚本真正读取的**小表：
 
-- `issues.csv`、`issue_lifecycle.csv`、`issue_fix_release.csv`
-- 各 RQ 的中间表（`rq1_monthly.csv` 等）
-- `link_report.json`、`dataset_summary.json`
+- `issues.csv`（共享分类主表）与 `dataset_summary.json`
+- `rq1_monthly.csv`、`rq1_weekly.csv`、`rq1_changepoints.csv` 等 RQ1 表
+- `rq2_event_windows.csv`、`rq2_release_metrics.csv`、`rq2_overall_effect.csv` 等 RQ2 总体事件研究表与 `rq2_rule_diagnostic.json`
+- `rq3_release_windows.csv`、`rq3_release_type_summary.csv`、`rq3_type_contrasts.csv`、`rq3_type_robustness.csv` 等 RQ3 表
+- `rq4/` 下的关联、发布映射、生命周期、生存/覆盖/因素/审计表
 - P1 的冻结公开清单在仓库根 `MANIFEST.json`，不放在 `processed/`，避免与采集工作清单混淆
+
+旧三问脚手架的 `issue_lifecycle.csv`、`issue_fix_release.csv`、`link_report.json` 已不再属于现行交付；原 P2 的 `data/rq2/`、`data/processed/rq2/` 与 `data/annotations/rq2/` 已删除。
 
 体积控制在 10 MB 以内；超过就说明放错了位置，应该去 `interim/`。
 

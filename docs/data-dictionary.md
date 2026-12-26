@@ -90,36 +90,13 @@
 | `is_core_author` | bool | `author_association` 属于 OWNER/MEMBER/COLLABORATOR |
 | `time_to_close_days` | float | 关闭耗时（天），未关闭为空 |
 
-### `issue_fix_release.csv` — issue → 修复提交 → 发布
+### 旧 P1 关联表（已不在现行主链）
 
-| 字段 | 类型 | 说明 |
-|---|---|---|
-| `number` | int | issue 编号 |
-| `link_source` | str | `timeline_closed` / `cross_referenced_pr` / `commit_message` |
-| `commit_sha` | str | 判定为修复提交的 SHA |
-| `first_tag` | str | **首个包含该提交的正式版本（版本号升序）** |
-| `first_tag_date` | datetime | 该版本的发布时间 |
-| `first_tag_by_date` | str | 按发布时间最早口径的首个包含版本 |
-| `created_at` / `closed_at` | datetime | issue 时间 |
-| `author_association` | str | 上报者身份 |
-
-### `issue_lifecycle.csv` — 生命周期输入（旧三问编号遗留；现归 RQ4）
-
-旧三问编号时期该表曾标为“RQ3 输入”；现行 RQ3 是发布类型异质性（输入为 `rq3_release_windows.csv`），生命周期/生存分析归 RQ4。该表在 `issues.csv` 基础上去掉 PR、只留 `is_bug`，并合并上表字段，新增：
-
-| 字段 | 类型 | 说明 |
-|---|---|---|
-| `days_to_first_release` | float | 从上报到首个正式版本的天数 |
-| `has_release` | bool | 是否成功关联到发布（False 即生存分析的删失样本） |
-
-### `link_report.json`
-
-关联质量报告：总 issue 数、有修复提交的 issue 数及比例、按来源分布、按年份分布、
-未进入任何发布的修复提交数。**报告必须引用这里的关联率。**
+`issue_fix_release.csv`、`issue_lifecycle.csv` 与 `link_report.json` 是早期三问脚手架的旧口径，已由 RQ4 的独立关联/发布/生命周期表替代，**不是现行主链交付，也不要求入库**。现行关联质量与样本筛选请看 `data/processed/rq4/linkage_summary.json`、`lifecycle_summary.json`、`coverage_screening.csv` 及 `analysis/rq4/README.md`。校验器已不再把旧三表缺失当警告。
 
 ### `dataset_summary.json`
 
-数据规模摘要：issue / PR 数、时间范围、缺陷数、标签覆盖率。
+数据规模摘要：issue / PR 数、时间范围、规则缺陷数、标签覆盖率。缺陷是共享 `is_bug` 规则口径，不是人工验证真值。
 
 ### `rq1_monthly.csv` — RQ1 月度面板
 
@@ -220,19 +197,34 @@
 `window_sensitivity`（2015-01 / 2018-01 起点的窗口信息与各窗口结果）、主候选月份、
 major 发布日期和解释边界。主候选只来自主口径 `bugs` 的默认 `pen`；没有检出的组合写成空列表，不写缺失。
 
-### `rq2_event_windows.csv`
+### `rq2_event_windows.csv` — RQ2/RQ3 共享事件窗口（2026-12-22 快照）
 
 | 字段 | 说明 |
 |---|---|
-| `tag` / `release_date` / `kind` | 发布版本、时间、类型（major/minor/patch） |
-| `week_offset` | 相对发布日的周偏移（-8…+7） |
-| `bug_count` | 该周缺陷 issue 数 |
-| `baseline_weekly_bugs` | 发布前 26 周（剔除窗口）的周均缺陷数 |
-| `ratio` | `bug_count / baseline_weekly_bugs` |
+| `tag` / `release_date` / `kind` | 共享正式发布清单的 tag、UTC 锚点、`classify_release` 类型（major/minor/patch） |
+| `week_offset` | 相对发布锚点的周偏移（-8…+7，共 16 个 UTC 半开周桶） |
+| `bug_count` | 该周 `kind=issue` 且 `is_bug` 为真的记录数（不含 PR） |
+| `baseline_weekly_bugs` | 发布前 -26…-9 共 18 周的周均缺陷数（不含事件窗） |
+| `ratio` | `bug_count / baseline_weekly_bugs`（三小数；零基线时为空） |
+
+由 `python -m analysis.02_release_event_study` 从 `issues.csv` 与共享发布清单生成并入库；旧版本曾由 P3 临时生成且不入库，现已统一到当前快照。
+
+### RQ2 总体事件研究新增表
+
+| 文件 | 字段/内容 |
+|---|---|
+| `rq2_release_metrics.csv` | 每个 release 的 `tag, release_date, kind, baseline_weekly_bugs, pre, post, delta, input_snapshot_sha256`；`delta=post-pre` |
+| `rq2_weekly_profile.csv` | 每个周偏移 `week_offset` 的 `n_releases, mean_ratio, ci_low, ci_high, mean_bug_count`；区间为 release 级 bootstrap |
+| `rq2_overall_effect.csv` | `scenario, scenario_label, role, n_releases, estimator, pre, post, delta, pre_ci_*, post_ci_*, delta_ci_*, delta_interval_position, ci_status, ci_level, ci_method, ci_seed, ci_n_bootstrap`；含主口径、R1–R5、P1 安慰剂与一个 `raw_weekly_counts` 对照 |
+| `rq2_unnormalized_summary.csv` | 未归一化每周缺陷计数（bugs/week）的 Pre/Post/Δ 与 bootstrap 区间，仅作量级对照 |
+| `rq2_scenario_members.csv` | 每个情景 × release 的纳入标记（`included`）和审计字段 |
+| `rq2_placebo_windows.csv` | 伪锚点前移 26 周的窗口计数；`release_date` 是伪锚点，不是真实发布日期 |
+| `rq2_event_study_meta.json` | 输入哈希、窗口、bootstrap/情景定义与限制 |
+| `rq2_rule_diagnostic.csv/.json` | 有标签子集上标签 vs 标题关键词的混淆矩阵/指标/κ 及覆盖说明（非人工金标准） |
 
 ### `rq3_release_inventory.csv` — RQ3 正式发布清单（D2 R3）
 
-由 `python -m scripts.build_rq3_release_inventory` 从本地冻结的 `data/raw/git_tags.csv` 生成；只含完全匹配共享 `RELEASE_TAG_RE` 的正式标签，一个标签一行，按 `release_date` UTC 升序、`tag` 升序排列。非正式标签不进入本表，只在伴随的 `rq3_release_inventory_meta.json` 中列出。
+由 `python -m scripts.build_rq3_release_inventory` 从本地冻结的 `data/raw/git_tags.csv` 生成；该构建步骤需要原始标签快照，而入库后的清单可直接供 RQ2/RQ3 使用，`run_all.py` 不重采/重建它。只含完全匹配共享 `RELEASE_TAG_RE` 的正式标签，一个标签一行，按 `release_date` UTC 升序、`tag` 升序排列。非正式标签不进入本表，只在伴随的 `rq3_release_inventory_meta.json` 中列出。
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
@@ -246,7 +238,7 @@ major 发布日期和解释边界。主候选只来自主口径 `bugs` 的默认
 
 ### `rq3_release_windows.csv` — RQ3 发布类型事件窗口底表（D3 R3）
 
-由 `python -m scripts.build_rq3_release_windows` 读取 P2 的 `rq2_event_windows.csv`，经输入契约校验、共享 `kind` 连接与独立对账后生成；只含**纳入主分析的 release × 16 个周桶**（一行一个 `tag × week_offset`，按 `release_date`、`tag`、`week_offset` 升序）。`kind` 一律来自共享 `analysis.release_types.classify_release`，P2 旧 `kind` 的改判见 meta（`0.11`、`0.12` 由旧 `patch` 改为 `minor`）。
+由 `python -m scripts.build_rq3_release_windows` 读取 RQ2 的 `rq2_event_windows.csv`，经输入契约校验、共享 `kind` 连接与独立对账后生成；只含**纳入主分析的 release × 16 个周桶**（一行一个 `tag × week_offset`，按 `release_date`、`tag`、`week_offset` 升序）。`kind` 一律来自共享 `analysis.release_types.classify_release`。现行 RQ2 窗口已直接用共享分类器，因此 `kind_p2` 对账改判为 0；R5 的旧 `release_kind` 敏感性仍会改判 `0.11`、`0.12`。
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
@@ -254,11 +246,11 @@ major 发布日期和解释边界。主候选只来自主口径 `bugs` 的默认
 | `release_date` | datetime | tag `creator_date` 的 UTC 锚点，ISO 8601（`Z` 结尾） |
 | `kind` | str | 共享分类器的 `major` / `minor` / `patch` |
 | `week_offset` | int | 周偏移，-8…+7（16 个 UTC 半开周桶 `[anchor+k周, anchor+(k+1)周)`） |
-| `bug_count` | int | 该周桶内 `kind == issue` 且 `is_bug` 为真的 issue 数（取自 P2 窗口表，不含 PR） |
-| `baseline_weekly_bugs` | float | 基线窗 -26…-9 共 18 周的周均缺陷数（取自 P2 窗口表） |
-| `ratio` | float | `bug_count / baseline_weekly_bugs`（取自 P2 窗口表；基线为 0 时缺失） |
+| `bug_count` | int | 该周桶内 `kind == issue` 且 `is_bug` 为真的 issue 数（取自 RQ2 窗口表，不含 PR） |
+| `baseline_weekly_bugs` | float | 基线窗 -26…-9 共 18 周的周均缺陷数（取自 RQ2 窗口表） |
+| `ratio` | float | `bug_count / baseline_weekly_bugs`（取自 RQ2 窗口表；基线为 0 时缺失） |
 
-伴随文件 `rq3_release_windows_meta.json` 记录输入 `rq2_event_windows.csv`、`issues.csv`、`rq3_release_inventory.csv` 与 `data/raw/MANIFEST.json` 的 SHA-256/行数、观测覆盖 `C_start = issues.first_created_at` 与 `C_end = issues.collected_at`、纳入/排除名单与原因、三类 release 数与缺陷数、共享分类对 P2 旧 `kind` 的改判，以及独立重算的对账结果（总 `bug_count` 与分类型合计）。2015 前正式标签只记为 `background`，不属于主分析排除；`baseline < 1` 的 release 主分析仍纳入（D8 R3 才做敏感性排除）。
+伴随文件 `rq3_release_windows_meta.json` 记录输入 `rq2_event_windows.csv`、`issues.csv`、`rq3_release_inventory.csv` 与根 `MANIFEST.json` 的 SHA-256/行数、观测覆盖 `C_start = issues.first_created_at` 与 `C_end = issues.collected_at`、纳入/排除名单与原因、三类 release 数与缺陷数，以及独立重算的对账结果（总 `bug_count` 与分类型合计）。2026-12-26 后在统一 2026-12-22 快照重跑，数值和图不变；2015 前正式标签只记为 `background`，不属于主分析排除；`baseline < 1` 的 release 主分析仍纳入（D8 R3 才做敏感性排除）。
 
 ### `rq3_release_diagnostics.csv` — RQ3 发布窗口重叠、低基线与覆盖诊断（D4 R2）
 
@@ -390,7 +382,7 @@ major 发布日期和解释边界。主候选只来自主口径 `bugs` 的默认
 
 ### `rq3_survival_input.csv`（旧 RQ3 生存分析遗留；现归 RQ4）
 
-> 以下两项是旧三问编号时期的 RQ3 生存分析输出，不属于现行 RQ3“发布类型异质性”；现行 RQ4 生存分析产物见 `data/processed/rq4/`、`figures/rq4/` 与报告 §5.4（P4 报告文件 `report/p4_rq4.md`）。
+> 以下两项是旧三问编号时期的 RQ3 生存分析输出，不属于现行 RQ3“发布类型异质性”，也不再是现行 RQ4 的交付；现行 RQ4 生存分析产物见 `data/processed/rq4/`、`figures/rq4/` 与独立报告 `report/p4_rq4.md`（尚未并入主报告）。
 
 | 字段 | 说明 |
 |---|---|
@@ -425,7 +417,7 @@ Cox 模型系数表（`lifelines` 输出），含 `coef`、`exp(coef)`、`p`。
 
 ### `issue_fix_links.csv`
 
-每个纳入范围的非 PR Issue 一行。含 `issue_number`、`sample_scope`、`fix_sha`、`fix_time`、`pr_number`、`evidence_type`、`confidence`、`linkage_status`、候选数量和选择理由。多项不同的高可信 SHA 标记为 `ambiguous` 并留空最终 SHA。正式 P2 缺陷编号尚未提供时，`sample_scope` 为 `exploratory_all_issues`。
+每个纳入范围的非 PR Issue 一行。含 `issue_number`、`sample_scope`、`fix_sha`、`fix_time`、`pr_number`、`evidence_type`、`confidence`、`linkage_status`、候选数量和选择理由。多项不同的高可信 SHA 标记为 `ambiguous` 并留空最终 SHA。经人工确认的缺陷编号清单尚未提供时，`sample_scope` 为 `exploratory_all_issues`。
 
 ### `linkage_summary.json`
 
@@ -452,11 +444,11 @@ Cox 模型系数表（`lifelines` 输出），含 `coef`、`exp(coef)`、`p`。
 
 RQ4 生命周期表每个唯一非 PR Issue 一行。`created_at`、`closed_at`、`fix_time`、`release_time` 与 `observation_end` 是 ISO 8601 UTC 时间；`time_to_fix`、`time_to_close`、`time_to_release`、`release_wait` 和 `duration_days` 以实际经过秒数除以 86,400 计算，保留小数。`event_observed=1` 表示首次正式发布时间不晚于共同观察截止，`0` 表示确认修复后截至截止时间仍未观察到发布；空值表示该行未进入生存队列。`lifecycle_status` 区分已发布、右删失、缺失关联、未确认修复、异常和重复记录；`exclusion_reason` 记录排除原因。主要生存队列只包括确认修复的 Issue，不能外推到全部缺陷。
 
-`lifecycle_summary.json` 记录观察截止来源、UTC 时区、队列范围及可核对的状态计数。`rq4/linkage_summary.csv` 用 `metric,count,notes` 汇总输入、正式缺陷、修复、发布、删失和排除数量。P2 正式缺陷编号清单尚未提供时，正式缺陷数量留空。
+`lifecycle_summary.json` 记录观察截止来源、UTC 时区、队列范围及可核对的状态计数。`rq4/linkage_summary.csv` 用 `metric,count,notes` 汇总输入、正式缺陷、修复、发布、删失和排除数量。经人工确认的缺陷编号清单尚未提供时，正式缺陷数量留空。
 
 ### RQ4 生存分析输出
 
-`survival_cohort.csv` 为按 P2 `is_bug=True` 分类连接后进入生存分析的缺陷队列，保留生命周期字段并仅包括已观察发布和右删失状态。`survival_summary.json` 与 `survival_summary.csv` 保存样本数、事件数、删失数、已发布样本的上报至发布/上报至修复/修复至发布描述统计、KM 中位生存时间及可支持时间点的估计。`km_at_days` 中生存概率表示仍未发布概率，累计发布概率为其补数，两者的 95% 区间均为 Greenwood 对数-对数区间。图表写入 `figures/rq4/survival_curve.png` 和 `figures/rq4/lifecycle_distribution.png`。
+`survival_cohort.csv` 为按共享 `is_bug=True` 规则连接后进入生存分析的缺陷队列，保留生命周期字段并仅包括已观察发布和右删失状态。`survival_summary.json` 与 `survival_summary.csv` 保存样本数、事件数、删失数、已发布样本的上报至发布/上报至修复/修复至发布描述统计、KM 中位生存时间及可支持时间点的估计。`km_at_days` 中生存概率表示仍未发布概率，累计发布概率为其补数，两者的 95% 区间均为 Greenwood 对数－对数区间。图表写入 `figures/rq4/survival_curve.png` 和 `figures/rq4/lifecycle_distribution.png`。
 
 ### RQ4 缺陷筛选与覆盖率输出
 

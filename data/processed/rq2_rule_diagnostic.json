@@ -1,0 +1,43 @@
+{
+  "overall": {
+    "issue_count": 2783,
+    "labeled_count": 378,
+    "unlabeled_count": 2405,
+    "label_coverage": 0.13582464965864174,
+    "label_bug_count": 36,
+    "keyword_bug_count": 752,
+    "selected_rule_bug_count": 698,
+    "selected_rule_bug_share": 0.2508084800574919,
+    "unlabeled_keyword_bug_count": 662,
+    "is_bug_matches_label_when_labeled": true
+  },
+  "labeled_vs_keyword": {
+    "reference": "is_bug_label（仓库标签，仅作参照，不是人工金标准）",
+    "prediction": "is_bug_keyword（标题关键词）",
+    "n": 378,
+    "tp": 22,
+    "tn": 274,
+    "fp": 68,
+    "fn": 14,
+    "accuracy": 0.783068783068783,
+    "precision": 0.24444444444444444,
+    "recall": 0.6111111111111112,
+    "specificity": 0.8011695906432749,
+    "f1": 0.3492063492063492,
+    "observed_agreement": 0.783068783068783,
+    "expected_agreement": 0.7120181405895691,
+    "kappa": 0.2467191601049868
+  },
+  "notes": [
+    "有标签时 is_bug 取 is_bug_label，故 is_bug 与标签在有标签子集完全一致是构造使然，不是验证结果。",
+    "标签覆盖为 13.58%，且标签可能漏标/过时；κ 描述标签与关键词两种仓库信号的一致性，不是人工标注者间信度。",
+    "无标签的 2405 条 issue 由标题关键词单独判定，尚无人工复核。"
+  ],
+  "generated_at": "2026-12-26T06:40:04+00:00",
+  "generator": "python -m scripts.evaluate_defect_rule",
+  "input": {
+    "path": "data/processed/issues.csv",
+    "sha256": "099b3b66aa53693057845c4dfd64b0928a63fa7f7c7759d955e465621974f7aa",
+    "rows": 5658
+  }
+}

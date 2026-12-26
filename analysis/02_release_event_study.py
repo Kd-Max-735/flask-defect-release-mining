@@ -1,154 +1,480 @@
-"""RQ2：发布事件前后缺陷上报的事件研究。
+"""RQ2：Flask 正式发布前后的总体缺陷上报事件研究。
 
-设计：以每个正式发布为锚点，取 ±8 周窗口，按周对齐后聚合。
-关键在**归一化**：直接画发布后的原始计数没有意义，因为项目整体活跃度
-本身随年份变化。这里用"该发布前 26 周的周均缺陷量"作为局部基线，
-画的是相对基线的比值 —— 1.0 表示与发布前半年持平。
+数据：统一使用 ``data/processed/issues.csv`` 的 2026-12-22 冻结快照，以及
+``data/processed/rq3_release_inventory.csv`` 的共享正式发布清单。这里的
+``rq3_`` 只是历史文件名，发布清单/分类器本身是四个 RQ 的共享输入。
 
-输出：
-  figures/rq2_event_window.png        按发布类型分组的周对齐曲线
-  data/processed/rq2_event_windows.csv 每个发布 × 每个偏移周的明细
+分析单位是 release。主口径把 44 个正式发布（所有类型合并）等权汇总：
+局部基线为锚点前 26 周中剔除 ±8 周事件窗后的 18 周周均缺陷数，输出周对齐
+ratio 与 release 级 ``Pre/Post/Delta``。RQ3 的 major/minor/patch 对比是另一个
+研究问题，不在本脚本重复。
+
+输出（入库）：
+  data/processed/rq2_event_windows.csv
+  data/processed/rq2_release_metrics.csv
+  data/processed/rq2_weekly_profile.csv
+  data/processed/rq2_overall_effect.csv
+  data/processed/rq2_unnormalized_summary.csv
+  data/processed/rq2_scenario_members.csv
+  data/processed/rq2_placebo_windows.csv
+  data/processed/rq2_event_study_meta.json
+  figures/rq2_event_window.png
+  figures/rq2_robustness.png
 """
 
 from __future__ import annotations
 
-import argparse
-import csv
+import hashlib
+import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import matplotlib.pyplot as plt
-import pandas as pd
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
 
-from analysis.common import PALETTE, footnote, load, save, setup
-from scripts.config import PROCESSED, RAW, RELEASE_TAG_RE
+from analysis.common import PALETTE, footnote, save, setup  # noqa: E402
+from analysis.release_windows import (  # noqa: E402
+    BASELINE_WEEKS,
+    EXPECTED_OFFSETS,
+    WINDOW_WEEKS,
+)
+from analysis.rq2_event_study import (  # noqa: E402
+    BOOTSTRAP_SEED,
+    N_BOOTSTRAP,
+    PLACEBO_SHIFT_WEEKS,
+    POST_OFFSETS,
+    EventStudyInputError,
+    bootstrap_release_metrics,
+    bootstrap_weekly_profile,
+    build_event_windows,
+    release_level_metrics,
+    release_weekly_counts,
+    scenario_masks,
+    score_interval,
+    selected_metrics,
+)
+from analysis.rq3_diagnostics import diagnose_release_windows  # noqa: E402
+from scripts.config import PROCESSED, ROOT  # noqa: E402
 
-WINDOW_WEEKS = 8
-BASELINE_WEEKS = 26
-
-
-def release_kind(tag: str) -> str:
-    parts = [int(p) for p in tag.split(".")]
-    if len(parts) == 3 and parts[1] == 0 and parts[2] == 0:
-        return "major"
-    if len(parts) >= 2 and parts[1] == 0 and len(parts) == 2:
-        return "major"
-    if len(parts) == 3 and parts[2] == 0:
-        return "minor"
-    return "patch"
-
-
-def load_releases() -> pd.DataFrame:
-    path = RAW / "git_tags.csv"
-    if not path.exists():
-        raise SystemExit(f"缺少 {path}，请先运行：python -m scripts.collect_git")
-    rows = []
-    with path.open(encoding="utf-8-sig", newline="") as fh:
-        for row in csv.DictReader(fh):
-            if not pd.Series([row["tag"]]).str.match(RELEASE_TAG_RE).iloc[0]:
-                continue
-            rows.append(
-                {
-                    "tag": row["tag"],
-                    "release_date": pd.to_datetime(row["creator_date"], utc=True, errors="coerce"),
-                }
-            )
-    frame = pd.DataFrame(rows).dropna(subset=["release_date"]).sort_values("release_date")
-    frame["kind"] = frame["tag"].map(release_kind)
-    return frame.reset_index(drop=True)
+ANALYSIS_START = pd.Timestamp("2015-01-01T00:00:00Z")
+ROOT_MANIFEST = ROOT / "MANIFEST.json"
+SEED = BOOTSTRAP_SEED
+B = N_BOOTSTRAP
 
 
-def build_windows(issues: pd.DataFrame, releases: pd.DataFrame) -> pd.DataFrame:
-    frame = issues[(issues["kind"] == "issue") & issues["is_bug"]].copy()
-    created = pd.to_datetime(frame["created_at"], utc=True)
-
-    records = []
-    for _, release in releases.iterrows():
-        anchor = release["release_date"]
-        lower = anchor - pd.Timedelta(weeks=BASELINE_WEEKS)
-        baseline = ((created >= lower) & (created < anchor - pd.Timedelta(weeks=WINDOW_WEEKS))).sum()
-        baseline_weekly = baseline / (BASELINE_WEEKS - WINDOW_WEEKS)
-        for offset in range(-WINDOW_WEEKS, WINDOW_WEEKS):
-            start = anchor + pd.Timedelta(weeks=offset)
-            end = start + pd.Timedelta(weeks=1)
-            count = int(((created >= start) & (created < end)).sum())
-            records.append(
-                {
-                    "tag": release["tag"],
-                    "release_date": anchor,
-                    "kind": release["kind"],
-                    "week_offset": offset,
-                    "bug_count": count,
-                    "baseline_weekly_bugs": round(baseline_weekly, 3),
-                    "ratio": round(count / baseline_weekly, 3) if baseline_weekly > 0 else None,
-                }
-            )
-    return pd.DataFrame.from_records(records)
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="RQ2 发布事件研究")
-    parser.add_argument("--min-date", default="2015-01-01",
-                        help="分析起始日期（早期上报渠道不同，默认剔除）")
-    parser.add_argument("--ymax", type=float, default=6.0,
-                        help="纵轴上限（基线接近 0 时比值会爆掉，截断并把说明写进脚注）")
-    args = parser.parse_args()
+def _write_csv(frame: pd.DataFrame, path: Path, float_format: str | None = None) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    frame.to_csv(
+        path,
+        index=False,
+        encoding="utf-8",
+        lineterminator="\n",
+        float_format=float_format,
+    )
 
-    setup()
-    issues = load("issues.csv", parse_dates=["created_at"])
-    issues = issues[pd.to_datetime(issues["created_at"], utc=True) >= pd.Timestamp(args.min_date, tz="UTC")]
-    releases = load_releases()
-    releases = releases[releases["release_date"] >= pd.Timestamp(args.min_date, tz="UTC")]
 
-    if releases.empty:
-        raise SystemExit("分析窗口内没有正式发布，检查 --min-date 或 git_tags.csv")
+def _scenario_row(
+    scenario: str,
+    label: str,
+    role: str,
+    metrics: pd.DataFrame,
+    *,
+    estimator: str = "mean",
+) -> dict[str, object]:
+    result = bootstrap_release_metrics(metrics, estimator=estimator, n_bootstrap=B, seed=SEED)
+    row: dict[str, object] = {
+        "scenario": scenario,
+        "scenario_label": label,
+        "role": role,
+        "n_releases": int(result["n_releases"]),
+        "estimator": estimator,
+        "pre": result["pre"],
+        "post": result["post"],
+        "delta": result["delta"],
+        "pre_ci_low": result["pre_ci_low"],
+        "pre_ci_high": result["pre_ci_high"],
+        "post_ci_low": result["post_ci_low"],
+        "post_ci_high": result["post_ci_high"],
+        "delta_ci_low": result["delta_ci_low"],
+        "delta_ci_high": result["delta_ci_high"],
+        "delta_interval_position": score_interval(
+            float(result["delta"]),
+            float(result["delta_ci_low"]),
+            float(result["delta_ci_high"]),
+        ),
+        "ci_status": result["ci_status"],
+        "ci_level": result["ci_level"],
+        "ci_method": result["ci_method"],
+        "ci_seed": result["ci_seed"],
+        "ci_n_bootstrap": result["ci_n_bootstrap"],
+    }
+    return row
 
-    windows = build_windows(issues, releases)
-    windows.to_csv(PROCESSED / "rq2_event_windows.csv", index=False, encoding="utf-8-sig")
 
-    figure, ax = plt.subplots(figsize=(9, 5))
-    colors = {"major": PALETTE[1], "minor": PALETTE[0], "patch": PALETTE[2]}
-    for kind, group in windows.groupby("kind"):
-        if kind not in colors:
-            continue
-        agg = group.groupby("week_offset")["ratio"].agg(["mean", "count", "std"]).reset_index()
-        agg["sem"] = agg["std"] / agg["count"] ** 0.5
-        ax.plot(agg["week_offset"], agg["mean"], marker="o", markersize=4,
-                color=colors[kind], label=f"{kind}（n={int(group['tag'].nunique())} 次发布）")
-        ax.fill_between(
-            agg["week_offset"],
-            agg["mean"] - 1.96 * agg["sem"],
-            agg["mean"] + 1.96 * agg["sem"],
-            color=colors[kind],
-            alpha=0.15,
-            linewidth=0,
-        )
+def _member_rows(
+    scenario: str,
+    metrics: pd.DataFrame,
+    included_tags: set[str],
+) -> list[dict[str, object]]:
+    return [
+        {
+            "scenario": scenario,
+            "tag": str(row.tag),
+            "release_date": row.release_date,
+            "kind": str(row.kind),
+            "included": str(row.tag) in included_tags,
+        }
+        for row in metrics.itertuples(index=False)
+    ]
 
-    ax.set_xlabel("相对发布日的周偏移（0 = 发布当周）")
-    ax.set_ylabel("缺陷上报量 / 发布前基线")
-    ax.set_title("RQ2  发布事件前后的缺陷上报（周对齐，阴影为 95% 置信区间）")
-    ax.set_ylim(0, args.ymax)
-    ax.axvline(0, color="#333333", linewidth=1.2, linestyle="-")
-    ax.axhline(1.0, color="#888888", linewidth=1.0, linestyle="--")
-    ax.annotate("发布", xy=(0.2, args.ymax * 0.95), fontsize=9, color="#333333")
+
+def _make_figures(profile: pd.DataFrame, effects: pd.DataFrame) -> None:
+    figure, ax = plt.subplots(figsize=(9, 5.2))
+    x = profile["week_offset"].astype(int).to_numpy()
+    ax.fill_between(
+        x,
+        profile["ci_low"].astype(float),
+        profile["ci_high"].astype(float),
+        color=PALETTE[0],
+        alpha=0.18,
+        linewidth=0,
+        label="release 级 bootstrap 95% 区间",
+    )
+    ax.plot(
+        x,
+        profile["mean_ratio"].astype(float),
+        color=PALETTE[0],
+        marker="o",
+        markersize=4,
+        linewidth=2,
+        label="各偏移周的 release 等权均值",
+    )
+    ax.axhline(1.0, color="#888888", linestyle="--", linewidth=1, label="发布前局部基线 1.0")
+    ax.axvline(0, color="#333333", linewidth=1.2)
+    ax.set_xlabel("相对发布锚点的周偏移（0 = 发布当周）")
+    ax.set_ylabel("缺陷 issue 上报量 / 局部基线")
+    n_releases = int(profile["n_releases"].iloc[0])
+    ax.set_title(f"RQ2  Flask 正式发布前后的总体缺陷 issue 上报（n={n_releases} 次发布）")
     ax.legend(loc="upper left")
     footnote(
         ax,
-        f"基线 = 各发布前 {BASELINE_WEEKS} 周的周均缺陷数（剔除窗口期）；"
-        f"窗口 ±{WINDOW_WEEKS} 周；样本起点 {args.min_date}；比值 1.0 表示与基线持平。"
-        f"纵轴截断于 {args.ymax}——基线接近 0 时比值会异常放大，截断部分属小样本噪声。"
-        "发布窗口可能互相重叠，解读时需注意。",
+        "数据：2026-12-22 pallets/flask 快照；缺陷口径为共享 is_bug 规则。"
+        "基线 = 发布前 -26…-9 周（18 桶）周均缺陷数；事件窗 = -8…+7 周。"
+        "区间来自 release 级有放回 bootstrap（B=10,000，seed=20261216）；周不是独立观测。",
     )
     save(figure, "rq2_event_window.png")
 
-    print(f"纳入发布 {len(releases)} 次，事件窗口样本 {len(windows)} 行")
-    for kind, group in windows.groupby("kind"):
-        pre = group[group["week_offset"] < 0]["ratio"].mean()
-        post = group[group["week_offset"] >= 0]["ratio"].mean()
-        print(f"  {kind:6s} 发布前均值 {pre:.2f}，发布后均值 {post:.2f}")
+    ordered = effects.loc[effects["scenario"] != "raw_weekly_counts"].copy()
+    display_order = [
+        "main",
+        "R1_median",
+        "R2_baseline_ge_1",
+        "R3_greedy_nonoverlap",
+        "R4_exclude_release_week",
+        "R5_baseline_13",
+        "R5_baseline_52",
+        "P1_placebo_shift_26w",
+    ]
+    ordered["_order"] = ordered["scenario"].map({name: index for index, name in enumerate(display_order)})
+    ordered = ordered.sort_values("_order", ascending=False)
+    colors = [
+        PALETTE[1]
+        if role == "primary"
+        else ("#777777" if role == "placebo" else PALETTE[0])
+        for role in ordered["role"]
+    ]
+    figure, ax = plt.subplots(figsize=(9, 5.6))
+    y = np.arange(len(ordered))
+    for index, row in enumerate(ordered.itertuples(index=False)):
+        low = float(row.delta_ci_low)
+        high = float(row.delta_ci_high)
+        ax.errorbar(
+            float(row.delta),
+            index,
+            xerr=[[float(row.delta) - low], [high - float(row.delta)]],
+            fmt="o",
+            color=colors[index],
+            capsize=3,
+            markersize=6,
+            linewidth=1.6,
+        )
+    ax.axvline(0, color="#333333", linewidth=1.1, linestyle="--")
+    ax.set_yticks(y, ordered["scenario_label"].astype(str))
+    ax.set_xlabel("Delta = 发布后 8 周平均 ratio − 发布前 8 周平均 ratio")
+    ax.set_title("RQ2  总体发布前后差异的预设稳健性与负向时间安慰剂")
+    footnote(
+        ax,
+        "点为 release 等权汇总，横线为 95% percentile bootstrap 区间；中位数为替代估计量。"
+        "各情景样本/口径不同，不按区间是否跨 0 筛选主结果；安慰剂把伪锚点前移 26 周。",
+    )
+    save(figure, "rq2_robustness.png")
+
+
+def run_analysis() -> dict[str, object]:
+    issues_path = PROCESSED / "issues.csv"
+    inventory_path = PROCESSED / "rq3_release_inventory.csv"
+    if not issues_path.exists() or not inventory_path.exists():
+        raise SystemExit("缺少 RQ2 输入；请先准备 data/processed/issues.csv 与共享发布清单")
+
+    issues = pd.read_csv(issues_path, encoding="utf-8-sig")
+    inventory = pd.read_csv(inventory_path, encoding="utf-8-sig")
+    inventory["release_date"] = pd.to_datetime(inventory["release_date"], utc=True, errors="raise")
+    releases = inventory.loc[
+        inventory["release_date"] >= ANALYSIS_START, ["tag", "release_date"]
+    ].copy()
+    if releases.empty:
+        raise EventStudyInputError("2015-01-01 之后没有正式发布")
+
+    # 主窗口只由已入库的 issues.csv + 共享发布清单重建；无需 raw git_tags.csv。
+    primary = build_event_windows(issues, releases)
+    if sorted(primary["week_offset"].unique().tolist()) != list(EXPECTED_OFFSETS):
+        raise EventStudyInputError("主窗口周偏移不完整")
+    if primary.duplicated(["tag", "week_offset"]).any():
+        raise EventStudyInputError("主窗口存在重复 release × offset")
+
+    manifest = json.loads(ROOT_MANIFEST.read_text(encoding="utf-8"))
+    coverage = manifest["coverage"]
+    coverage_start = pd.Timestamp(coverage["C_start"]).tz_convert("UTC")
+    coverage_end = pd.Timestamp(coverage["C_end"]).tz_convert("UTC")
+    eligible = primary.loc[primary["baseline_weekly_bugs"] > 0].copy()
+    diagnostics = diagnose_release_windows(
+        eligible, coverage_start=coverage_start, coverage_end=coverage_end
+    )
+
+    base_metrics = release_level_metrics(eligible)
+    masks = scenario_masks(eligible, diagnostics=diagnostics)
+    effects: list[dict[str, object]] = []
+    members: list[dict[str, object]] = []
+    retained_tags = set(eligible["tag"].astype(str))
+
+    def add(
+        scenario: str,
+        label: str,
+        role: str,
+        metrics: pd.DataFrame,
+        included_tags: set[str],
+        *,
+        estimator: str = "mean",
+    ) -> None:
+        effects.append(_scenario_row(scenario, label, role, metrics, estimator=estimator))
+        members.extend(_member_rows(scenario, base_metrics, included_tags))
+
+    # 月/日均不分组：所有 release 等权。主口径在脚本运行前已固定，不被事后情景替换。
+    add("main", "主口径：全部 release", "primary", selected_metrics(base_metrics, masks["all"]), retained_tags)
+    add(
+        "R1_median",
+        "R1：类型内(总体)中位数汇总",
+        "robustness",
+        base_metrics,
+        retained_tags,
+        estimator="median",
+    )
+    for scenario, label in (
+        ("R2_baseline_ge_1", "R2：排除基线周均 <1 的 release"),
+        ("R3_greedy_nonoverlap", "R3：贪心非重叠日历窗口子集"),
+    ):
+        subset = selected_metrics(base_metrics, masks[scenario])
+        add(scenario, label, "robustness", subset, set(subset["tag"].astype(str)))
+    excluded_release_week = release_level_metrics(
+        eligible, post_offsets=tuple(offset for offset in POST_OFFSETS if offset != 0)
+    )
+    add(
+        "R4_exclude_release_week",
+        "R4：剔除发布当周（0）",
+        "robustness",
+        excluded_release_week,
+        retained_tags,
+    )
+
+    for lookback in (13, 52):
+        windows_l = build_event_windows(issues, releases, baseline_lookback_weeks=lookback)
+        metrics_l_all = release_level_metrics(windows_l.loc[windows_l["baseline_weekly_bugs"] > 0])
+        included_l = set(metrics_l_all["tag"].astype(str))
+        add(
+            f"R5_baseline_{lookback}",
+            f"R5：局部基线回看 {lookback} 周",
+            "robustness",
+            metrics_l_all,
+            included_l,
+        )
+
+    placebo_windows = build_event_windows(
+        issues, releases, shift_weeks=-PLACEBO_SHIFT_WEEKS
+    )
+    placebo_metrics = release_level_metrics(placebo_windows)
+    add(
+        "P1_placebo_shift_26w",
+        "P1：假锚点前移 26 周（安慰剂）",
+        "placebo",
+        placebo_metrics,
+        retained_tags,
+    )
+
+    effects_frame = pd.DataFrame.from_records(effects)
+    effect_columns = [
+        "scenario",
+        "scenario_label",
+        "role",
+        "n_releases",
+        "estimator",
+        "pre",
+        "post",
+        "delta",
+        "pre_ci_low",
+        "pre_ci_high",
+        "post_ci_low",
+        "post_ci_high",
+        "delta_ci_low",
+        "delta_ci_high",
+        "delta_interval_position",
+        "ci_status",
+        "ci_level",
+        "ci_method",
+        "ci_seed",
+        "ci_n_bootstrap",
+    ]
+    effects_frame = effects_frame.loc[:, effect_columns]
+
+    raw_counts = release_weekly_counts(eligible)
+    raw_result = bootstrap_release_metrics(raw_counts, n_bootstrap=B, seed=SEED)
+    raw_frame = pd.DataFrame(
+        [
+            {
+                "scenario": "raw_weekly_counts",
+                "scenario_label": "未归一化：每周缺陷 issue 数",
+                "n_releases": raw_result["n_releases"],
+                **{key: raw_result[key] for key in ("pre", "post", "delta")},
+                "pre_ci_low": raw_result["pre_ci_low"],
+                "pre_ci_high": raw_result["pre_ci_high"],
+                "post_ci_low": raw_result["post_ci_low"],
+                "post_ci_high": raw_result["post_ci_high"],
+                "delta_ci_low": raw_result["delta_ci_low"],
+                "delta_ci_high": raw_result["delta_ci_high"],
+                "ci_status": raw_result["ci_status"],
+                "ci_method": raw_result["ci_method"],
+                "ci_level": raw_result["ci_level"],
+                "ci_seed": raw_result["ci_seed"],
+                "ci_n_bootstrap": raw_result["ci_n_bootstrap"],
+            }
+        ]
+    )
+    profile = bootstrap_weekly_profile(eligible, n_bootstrap=B, seed=SEED)
+    members_frame = pd.DataFrame.from_records(members)
+    primary_metrics = base_metrics.copy()
+    primary_metrics["input_snapshot_sha256"] = _sha256(issues_path)
+
+    _write_csv(primary, PROCESSED / "rq2_event_windows.csv")
+    _write_csv(primary_metrics, PROCESSED / "rq2_release_metrics.csv", "%.10f")
+    _write_csv(profile, PROCESSED / "rq2_weekly_profile.csv", "%.10f")
+    _write_csv(effects_frame, PROCESSED / "rq2_overall_effect.csv", "%.10f")
+    _write_csv(raw_frame, PROCESSED / "rq2_unnormalized_summary.csv", "%.10f")
+    _write_csv(members_frame, PROCESSED / "rq2_scenario_members.csv")
+    _write_csv(placebo_windows, PROCESSED / "rq2_placebo_windows.csv")
+
+    meta: dict[str, object] = {
+        "table": "rq2_event_study",
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generator": "python -m analysis.02_release_event_study",
+        "analysis_start": "2015-01-01T00:00:00Z",
+        "data_snapshot": {
+            "file": "MANIFEST.json",
+            "snapshot_id": manifest.get("snapshot_id"),
+            "sha256": _sha256(ROOT_MANIFEST),
+            "coverage": manifest.get("coverage"),
+        },
+        "inputs": {
+            "issues": {
+                "path": "data/processed/issues.csv",
+                "sha256": _sha256(issues_path),
+                "rows": int(len(issues)),
+            },
+            "release_inventory": {
+                "path": "data/processed/rq3_release_inventory.csv",
+                "sha256": _sha256(inventory_path),
+                "rows": int(len(inventory)),
+                "note": "rq3_ 为历史文件名；该清单使用共享正式 tag 与 classify_release 分类。",
+            },
+        },
+        "defect_definition": "kind == issue 且 is_bug 为真；is_bug 为共享规则口径，尚未人工验证。",
+        "window": {
+            "window_weeks": WINDOW_WEEKS,
+            "offsets": list(EXPECTED_OFFSETS),
+            "baseline_weeks": BASELINE_WEEKS,
+            "baseline_buckets": BASELINE_WEEKS - WINDOW_WEEKS,
+            "baseline_offsets": "-26…-9（不含事件窗）",
+            "half_open": "[anchor+k周, anchor+(k+1)周)，UTC",
+        },
+        "summary": {
+            "releases_total": int(len(eligible)),
+            "releases_with_positive_baseline": int((eligible.groupby("tag")["baseline_weekly_bugs"].first() > 0).sum()),
+            "overlap_any_releases": int(diagnostics["overlaps_any"].sum()),
+            "low_baseline_releases": int(diagnostics["low_baseline"].sum()),
+            "greedy_nonoverlap_releases": int(diagnostics["greedy_nonoverlap"].sum()),
+        },
+        "bootstrap": {
+            "unit": "release",
+            "seed": SEED,
+            "n_bootstrap": B,
+            "rng": "PCG64",
+            "ci_level": 0.95,
+            "method": "percentile",
+            "quantile_method": "linear",
+        },
+        "scenarios": {
+            row["scenario"]: {
+                "label": row["scenario_label"],
+                "role": row["role"],
+                "n_releases": int(row["n_releases"]),
+                "estimator": row["estimator"],
+            }
+            for row in effects
+        },
+        "interpretation_limits": [
+            "release 等权、周不是独立观测；置信区间不修复窗口重叠带来的时间依赖。",
+            "主口径是探索性描述，不作发布导致缺陷的因果解释；不得以区间是否跨 0 替换预设主口径。",
+            "安慰剂检验只把一个固定的负向伪锚点前移 26 周，不等同于随机化检验。",
+            "覆盖 41/44 窗口重叠、28/44 低基线等限制须与 RQ3 共同披露。",
+        ],
+    }
+    (PROCESSED / "rq2_event_study_meta.json").write_text(
+        json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
+    try:
+        _make_figures(profile, effects_frame)
+    except Exception as exc:  # 图是交付物，失败必须让入口失败，不能静默跳过
+        raise RuntimeError("RQ2 图生成失败") from exc
+    return {
+        "main": effects_frame.loc[effects_frame["scenario"] == "main"].iloc[0].to_dict(),
+        "raw": raw_frame.iloc[0].to_dict(),
+        "counts": meta["summary"],
+    }
+
+
+def main() -> int:
+    setup()
+    result = run_analysis()
+    main_row = result["main"]
+    raw_row = result["raw"]
+    print(
+        "RQ2 主口径："
+        f"n={int(main_row['n_releases'])}，Pre={main_row['pre']:.6f}，"
+        f"Post={main_row['post']:.6f}，Delta={main_row['delta']:.6f} "
+        f"95% CI [{main_row['delta_ci_low']:.6f}, {main_row['delta_ci_high']:.6f}]"
+    )
+    print(
+        "未归一化计数/周："
+        f"Pre={raw_row['pre']:.6f}，Post={raw_row['post']:.6f}，"
+        f"Delta={raw_row['delta']:.6f} [{raw_row['delta_ci_low']:.6f}, {raw_row['delta_ci_high']:.6f}]"
+    )
     return 0
 
 

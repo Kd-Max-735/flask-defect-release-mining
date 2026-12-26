@@ -1,0 +1,132 @@
+{
+  "table": "rq2_event_study",
+  "generated_at": "2026-12-26T06:38:30+00:00",
+  "generator": "python -m analysis.02_release_event_study",
+  "analysis_start": "2015-01-01T00:00:00Z",
+  "data_snapshot": {
+    "file": "MANIFEST.json",
+    "snapshot_id": "2026-12-22T08:19:31Z",
+    "sha256": "3fafdce2750f5f29185c82984d8eed2b64dfbe662cb014f73b32d2011489524b",
+    "coverage": {
+      "C_end": "2026-12-22T08:19:31Z",
+      "C_start": "2010-04-13T03:31:11Z",
+      "definition": "观察区间是 UTC 半开区间；左端为 issue 快照中最早的创建时间，右端为本次 issue 列表采集完成时间。区间内 issue 创建事件视为完整观察，不得把区间外缺失当作 0。",
+      "derived_from": {
+        "C_end": "issues.collected_at",
+        "C_start": "issues.first_created_at"
+      },
+      "interval": "[C_start, C_end)"
+    }
+  },
+  "inputs": {
+    "issues": {
+      "path": "data/processed/issues.csv",
+      "sha256": "099b3b66aa53693057845c4dfd64b0928a63fa7f7c7759d955e465621974f7aa",
+      "rows": 5658
+    },
+    "release_inventory": {
+      "path": "data/processed/rq3_release_inventory.csv",
+      "sha256": "89bb0c74de17ba003aa718dcdb3c95de3abb5a0ce74f64131cc00da3f22860a7",
+      "rows": 60,
+      "note": "rq3_ 为历史文件名；该清单使用共享正式 tag 与 classify_release 分类。"
+    }
+  },
+  "defect_definition": "kind == issue 且 is_bug 为真；is_bug 为共享规则口径，尚未人工验证。",
+  "window": {
+    "window_weeks": 8,
+    "offsets": [
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "baseline_weeks": 26,
+    "baseline_buckets": 18,
+    "baseline_offsets": "-26…-9（不含事件窗）",
+    "half_open": "[anchor+k周, anchor+(k+1)周)，UTC"
+  },
+  "summary": {
+    "releases_total": 704,
+    "releases_with_positive_baseline": 44,
+    "overlap_any_releases": 41,
+    "low_baseline_releases": 28,
+    "greedy_nonoverlap_releases": 16
+  },
+  "bootstrap": {
+    "unit": "release",
+    "seed": 20261216,
+    "n_bootstrap": 10000,
+    "rng": "PCG64",
+    "ci_level": 0.95,
+    "method": "percentile",
+    "quantile_method": "linear"
+  },
+  "scenarios": {
+    "main": {
+      "label": "主口径：全部 release",
+      "role": "primary",
+      "n_releases": 44,
+      "estimator": "mean"
+    },
+    "R1_median": {
+      "label": "R1：类型内(总体)中位数汇总",
+      "role": "robustness",
+      "n_releases": 44,
+      "estimator": "median"
+    },
+    "R2_baseline_ge_1": {
+      "label": "R2：排除基线周均 <1 的 release",
+      "role": "robustness",
+      "n_releases": 16,
+      "estimator": "mean"
+    },
+    "R3_greedy_nonoverlap": {
+      "label": "R3：贪心非重叠日历窗口子集",
+      "role": "robustness",
+      "n_releases": 16,
+      "estimator": "mean"
+    },
+    "R4_exclude_release_week": {
+      "label": "R4：剔除发布当周（0）",
+      "role": "robustness",
+      "n_releases": 44,
+      "estimator": "mean"
+    },
+    "R5_baseline_13": {
+      "label": "R5：局部基线回看 13 周",
+      "role": "robustness",
+      "n_releases": 40,
+      "estimator": "mean"
+    },
+    "R5_baseline_52": {
+      "label": "R5：局部基线回看 52 周",
+      "role": "robustness",
+      "n_releases": 44,
+      "estimator": "mean"
+    },
+    "P1_placebo_shift_26w": {
+      "label": "P1：假锚点前移 26 周（安慰剂）",
+      "role": "placebo",
+      "n_releases": 44,
+      "estimator": "mean"
+    }
+  },
+  "interpretation_limits": [
+    "release 等权、周不是独立观测；置信区间不修复窗口重叠带来的时间依赖。",
+    "主口径是探索性描述，不作发布导致缺陷的因果解释；不得以区间是否跨 0 替换预设主口径。",
+    "安慰剂检验只把一个固定的负向伪锚点前移 26 周，不等同于随机化检验。",
+    "覆盖 41/44 窗口重叠、28/44 低基线等限制须与 RQ3 共同披露。"
+  ]
+}

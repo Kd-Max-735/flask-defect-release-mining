@@ -6,7 +6,7 @@
   "inference_status": "exploratory_not_causal",
   "protocol_version": "v1.3",
   "description": "RQ3 D8 R2 基线回看长度敏感性（协议 §6 R2）：按 P3 可执行解释，R2-13 回看 13 周并剔除事件窗，有效基线 -13…-9 共 5 桶（分母 5）；R2-52 为 -52…-9 共 44 桶（分母 44）。同一 is_bug、同一合格 issue 与事件计数，重新点算替代基线、ratio、Pre/Post/Δ、三组均值与两两 Δ 均值差及分层 bootstrap 区间；实际 n 按每个 L 重算。",
-  "generated_at": "2026-12-24T04:04:12+00:00",
+  "generated_at": "2026-12-26T06:41:33+00:00",
   "generator": "python -m scripts.build_rq3_robustness_baseline",
   "interpretation_status": "P3 协议 v1.3 §6 R2 的可执行解释（回看 L 周再剔除事件窗，分母 L−8）；P1/P2 的书面确认未取得，不声称 R2 偏移已由团队冻结；按用户指示的自解阻口径执行。",
   "scenarios": [
@@ -39,10 +39,10 @@
     },
     "rq3_release_windows_meta": {
       "path": "data/processed/rq3_release_windows_meta.json",
-      "sha256": "c4872a42e4d5e6e61c4cf06ee8bc215396cece66af944a265ba00640072e55f0",
-      "bytes": 8431,
+      "sha256": "f83203b8f1a46536efbb1acfad5d553392e0cbf0638f6ba06b724065b0fdcd2d",
+      "bytes": 8327,
       "c_start": "2010-04-13T03:31:11Z",
-      "c_end": "2026-12-18T10:48:48Z"
+      "c_end": "2026-12-22T08:19:31Z"
     },
     "release_level_metrics": {
       "path": "data/processed/rq3_release_level_metrics.csv",
@@ -53,8 +53,8 @@
     },
     "release_level_metrics_meta": {
       "path": "data/processed/rq3_release_level_metrics_meta.json",
-      "sha256": "1cde5b0c65f97569b25444fa61844506d03d628f682273818d7d5225e4a65e96",
-      "bytes": 6147,
+      "sha256": "0a002f7a5c9ac6ad879312f5687e411cbb12e6d1fa012111e42bf8ead579d1f2",
+      "bytes": 5819,
       "included_releases": 44
     }
   },
@@ -63,7 +63,7 @@
       "a829909986b423b0c3e1013c79a12aaba68e807911cdd04ce918eea275c3f068"
     ],
     "coverage_start": "2010-04-13T03:31:11Z",
-    "coverage_end": "2026-12-18T10:48:48Z",
+    "coverage_end": "2026-12-22T08:19:31Z",
     "note": "与 D3/D7 同一冻结输入；原始 issues 快照不入库，哈希见 inputs。"
   },
   "method": {

@@ -6,7 +6,7 @@
   "inference_status": "exploratory_not_causal",
   "protocol_version": "v1.3",
   "description": "RQ3 D8 R3–R4 子集稳健性：R3 从主分析纳入集合排除主基线周均 <1 的 release；R4 按 D4 预定义贪心规则取非重叠子集。两情景都保留主口径逐 release 指标，仅改变参与汇总的 release 集合，再按主式重算三组均值/两两 Δ 均值差与分层 bootstrap CI；子集结果不替换主口径。",
-  "generated_at": "2026-12-24T04:05:17+00:00",
+  "generated_at": "2026-12-26T06:41:34+00:00",
   "generator": "python -m scripts.build_rq3_robustness_subsets",
   "scenarios": [
     "R3_baseline_ge_1",
@@ -32,8 +32,8 @@
     },
     "release_level_metrics_meta": {
       "path": "data/processed/rq3_release_level_metrics_meta.json",
-      "sha256": "1cde5b0c65f97569b25444fa61844506d03d628f682273818d7d5225e4a65e96",
-      "bytes": 6147,
+      "sha256": "0a002f7a5c9ac6ad879312f5687e411cbb12e6d1fa012111e42bf8ead579d1f2",
+      "bytes": 5819,
       "included_releases": 44
     },
     "release_diagnostics": {
@@ -45,7 +45,7 @@
     },
     "release_diagnostics_meta": {
       "path": "data/processed/rq3_release_diagnostics_meta.json",
-      "sha256": "fa2d45664098f243af68db0001b75d541fc81cfd463ffa9268755d1e7dc8080c",
+      "sha256": "dce2d7239f9b7b766c1421739c7c2adb41e88d83c17bf09414a1aa41c41c6705",
       "bytes": 7196,
       "exists": true
     }
