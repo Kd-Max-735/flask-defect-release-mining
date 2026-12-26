@@ -30,11 +30,9 @@ REQUIRED_DOCS = [
     "MANIFEST.json",
     "analysis/README.md",
     "analysis/rq4/README.md",
-    "docs/proposal.md",
     "docs/methodology.md",
     "docs/data-dictionary.md",
     "docs/threats-to-validity.md",
-    "docs/contributions.md",
     "docs/rq2-runbook.md",
 ]
 

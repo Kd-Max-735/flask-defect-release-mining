@@ -1,6 +1,6 @@
 # 基于 Git 本地历史与 GitHub Issue 的 Flask 缺陷上报与版本发布时序规律研究
 
-<!-- 各章节负责人见 docs/contributions.md。提交前删除本注释与所有 TODO。 -->
+<!-- 提交前删除本注释与所有 TODO。 -->
 
 ## 摘要
 
@@ -114,7 +114,7 @@ RQ1 关注缺陷上报量如何随时间变化，变化的形态是持续的结�
 
 RQ3 关注的是：在统一的事件窗口与归一化口径下，patch、minor、major 三类正式发布前后，经 `is_bug` 规则识别出的缺陷 issue 上报变化是否不同。它估计的是三类发布之间的差异，不重复估计 RQ2 的总体发布前后效应；其因变量只是被规则识别为缺陷的 issue 上报量，不是潜在缺陷总数，也不是发布造成缺陷的因果效应。本节全部结果为**探索性描述**，不计算 p 值、不使用“显著”“导致”等确认性或因果措辞。
 
-**数据与口径。** RQ3 已于 2026-12-26 在统一的 `pallets/flask` 2026-12-22 快照上重跑：2,783 个 issue、2,875 个 PR，`issues.csv` 5,658 行，`C_end=2026-12-22T08:19:31Z`，上游 Git HEAD `49943b5a…`；数值、CSV 与三张主图均与旧 12-18 版一致，仅审计元数据更新。`is_bug` 是共享规则（有标签时按标签，否则按标题关键词），尚未经人工验证；有标签子集的标签/关键词 κ=0.2467，仅作规则一致性诊断。正式发布沿用 `^\d+(?:\.\d+){1,2}$`，锚点为 tag 的 `creator_date`（UTC）；类型规则先把两段式 `x.y` 补为 `x.y.0`，再按 `y=0 且 z=0` → major、`z=0 且 y>0` → minor、`z>0` → patch 判定。对每个 release，以锚点为起点定义 `week_offset=k` 的 UTC 半开周桶 `[anchor+k周, anchor+(k+1)周)`，主事件窗口为 `-8…+7` 共 16 桶；基线为发布前 `-26…-9` 共 18 桶的周均缺陷 issue 数（窗口内合计 / 18），周 `ratio = 该周 bug_count / baseline_weekly_bugs`。只计 `kind == issue` 且 `is_bug` 为真的记录，按 `created_at` 的 UTC 时刻归桶，不计 PR。完整口径见 `docs/methodology.md` 与 `docs/rq3-release-type-plan.md`（协议 v1.3）。
+**数据与口径。** RQ3 已于 2026-12-26 在统一的 `pallets/flask` 2026-12-22 快照上重跑：2,783 个 issue、2,875 个 PR，`issues.csv` 5,658 行，`C_end=2026-12-22T08:19:31Z`，上游 Git HEAD `49943b5a…`；数值、CSV 与三张主图均与旧 12-18 版一致，仅审计元数据更新。`is_bug` 是共享规则（有标签时按标签，否则按标题关键词），尚未经人工验证；有标签子集的标签/关键词 κ=0.2467，仅作规则一致性诊断。正式发布沿用 `^\d+(?:\.\d+){1,2}$`，锚点为 tag 的 `creator_date`（UTC）；类型规则先把两段式 `x.y` 补为 `x.y.0`，再按 `y=0 且 z=0` → major、`z=0 且 y>0` → minor、`z>0` → patch 判定。对每个 release，以锚点为起点定义 `week_offset=k` 的 UTC 半开周桶 `[anchor+k周, anchor+(k+1)周)`，主事件窗口为 `-8…+7` 共 16 桶；基线为发布前 `-26…-9` 共 18 桶的周均缺陷 issue 数（窗口内合计 / 18），周 `ratio = 该周 bug_count / baseline_weekly_bugs`。只计 `kind == issue` 且 `is_bug` 为真的记录，按 `created_at` 的 UTC 时刻归桶，不计 PR。完整口径见 `docs/methodology.md` 的 RQ3 节。
 
 **样本流程。** 69 个原始标签中 60 个为正式发布；其中 16 个早于 2015-01-01，仅作背景，不进入主分析。2015-01-01 起的 44 个候选 release 全部通过窗口完整、覆盖完整与基线可归一校验并纳入主分析（排除 0 个），其中 major 3 个、minor 7 个、patch 34 个；窗口底表共 44 × 16 = 704 行。样本流程见表 RQ3-1；发布清单见 `data/processed/rq3_release_inventory.csv`，输入哈希、逐条排除记录（本快照为空）与独立对账见 `data/processed/rq3_release_windows_meta.json`。
 
