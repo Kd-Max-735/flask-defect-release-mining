@@ -34,6 +34,17 @@ REQUIRED_DOCS = [
     "docs/data-dictionary.md",
     "docs/threats-to-validity.md",
     "docs/rq2-runbook.md",
+    "report/main.md",
+    "report/p4_rq4.md",
+]
+
+REQUIRED_OUTPUTS = [
+    "data/processed/rq3_type_robustness.csv",
+    "data/processed/rq4/factor_summary.json",
+    "data/processed/rq4/ast_summary.csv",
+    "data/processed/rq4/evidence_survival.csv",
+    "data/processed/rq4/coverage_by_year.csv",
+    "figures/rq4/survival_groups.png",
 ]
 
 REQUIRED_COLUMNS: dict[str, list[str]] = {
@@ -129,6 +140,23 @@ def check_docs(report: Report) -> None:
     for relative in REQUIRED_DOCS:
         path = ROOT / relative
         report.check(f"文档存在：{relative}", path.exists() and path.stat().st_size > 0)
+    for relative in REQUIRED_OUTPUTS:
+        path = ROOT / relative
+        report.check(f"交付物存在：{relative}", path.exists() and path.stat().st_size > 0)
+
+
+def check_manifest(report: Report) -> None:
+    """根清单必须真实覆盖稳定交付物；不再要求未分发的 raw。"""
+
+    from scripts.freeze_snapshot import build_deliverable_manifest, render_manifest
+
+    manifest_path = ROOT / "MANIFEST.json"
+    try:
+        expected = render_manifest(build_deliverable_manifest(ROOT))
+        current = manifest_path.read_text(encoding="utf-8")
+        report.check("MANIFEST.json 与入库交付物哈希一致", current == expected)
+    except Exception as exc:  # noqa: BLE001 - 校验结果需要直接展示原因
+        report.fail(f"MANIFEST.json 无法校验：{exc}")
 
 
 def check_hygiene(report: Report) -> None:
@@ -302,6 +330,8 @@ def main() -> int:
     check_docs(report)
     print("\n== 仓库纪律 ==")
     check_hygiene(report)
+    print("\n== 公开清单 ==")
+    check_manifest(report)
     print("\n== 必需数据表 ==")
     check_tables(report)
     print("\n== 共享发布窗口 ==")

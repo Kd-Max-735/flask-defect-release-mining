@@ -25,12 +25,19 @@ from scripts.manifest import update_manifest
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="采集 issue 与 PR 列表")
-    parser.add_argument("--refresh", action="store_true", help="忽略磁盘缓存，重新请求")
+    cache_group = parser.add_mutually_exclusive_group()
+    cache_group.add_argument("--refresh", action="store_true", help="重新请求（现为默认）")
+    cache_group.add_argument(
+        "--resume-cache",
+        action="store_true",
+        help="限流或中断后续采时复用旧页；完成后仍需用 --refresh 取得新增 issue",
+    )
     parser.add_argument("--state", default="all", choices=["all", "open", "closed"])
     args = parser.parse_args()
 
     bootstrap()
-    client = GitHubClient(refresh=args.refresh)
+    # 普通新采集必须绕过旧缓存：旧末页可能不足 100 条，短页会掩盖后续新增记录。
+    client = GitHubClient(refresh=not args.resume_cache)
 
     out = RAW / "issues.jsonl"
     tmp = out.with_suffix(".jsonl.tmp")

@@ -82,6 +82,9 @@ def main() -> int:
     numbers = load_target_numbers(issues_path, args.include_prs)
     out = RAW / "timeline.jsonl"
     done = load_done(out)
+    if args.refresh:
+        out.unlink(missing_ok=True)
+        done = set()
     todo = [n for n in numbers if n not in done]
     if args.limit:
         todo = todo[: args.limit]

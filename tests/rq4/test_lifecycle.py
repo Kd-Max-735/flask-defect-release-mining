@@ -1,7 +1,10 @@
 from datetime import datetime, timezone
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
-from analysis.rq4.lifecycle import build_lifecycle
+from analysis.rq4.lifecycle import build_lifecycle, observation_end
 
 
 class LifecycleTests(unittest.TestCase):
@@ -44,7 +47,8 @@ class LifecycleTests(unittest.TestCase):
 
     def test_unreleased_confirmed_fix_is_right_censored(self):
         rows, summary = build_lifecycle(
-            [self.issue(closed="")], [self.link()], [self.release("1", "unreleased", "")], self.end
+            [self.issue(closed="")], [self.link()],
+            [self.release(status="unreleased", release_time="")], self.end,
         )
         self.assertEqual(rows[0]["lifecycle_status"], "right_censored_unreleased")
         self.assertEqual(rows[0]["event_observed"], 0)
@@ -92,6 +96,33 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(rows[0]["lifecycle_status"], "excluded_duplicate")
         self.assertEqual(summary["duplicate_issue_numbers"], 1)
         self.assertEqual(summary["excluded_count"], 1)
+
+    def test_linked_issue_without_release_record_is_not_silently_censored(self):
+        rows, _ = build_lifecycle([self.issue(closed="")], [self.link()], [], self.end)
+        self.assertEqual(rows[0]["lifecycle_status"], "excluded_invalid_data")
+        self.assertEqual(rows[0]["event_observed"], None)
+        self.assertEqual(rows[0]["exclusion_reason"], "release_mapping_record_missing")
+
+    def test_observation_end_requires_complete_timeline(self):
+        stamp = "2024-01-03T00:00:00+00:00"
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            payload = {
+                "issues": {"completed_at": stamp},
+                "git": {"collected_at": stamp},
+                "timeline": {
+                    "complete": False,
+                    "collection_range": {"latest": stamp},
+                },
+            }
+            (work / "MANIFEST.json").write_text(json.dumps(payload), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Timeline 快照不完整"):
+                observation_end(work)
+            payload["timeline"]["complete"] = True
+            (work / "MANIFEST.json").write_text(json.dumps(payload), encoding="utf-8")
+            end, source = observation_end(work)
+            self.assertEqual(end, self.end)
+            self.assertEqual(source["timestamp"], self.end.isoformat())
 
 
 if __name__ == "__main__":

@@ -40,6 +40,8 @@ def days(start: datetime, end: datetime) -> float:
 
 def observation_end(work: Path) -> tuple[datetime, dict]:
     manifest = json.loads((work / "MANIFEST.json").read_text(encoding="utf-8"))
+    if manifest.get("timeline", {}).get("complete") is not True:
+        raise ValueError("Timeline 快照不完整，不能生成生命周期表")
     source = {
         "issue_snapshot_completed_at": utc(manifest.get("issues", {}).get("completed_at")),
         "git_snapshot_collected_at": utc(manifest.get("git", {}).get("collected_at")),
@@ -89,6 +91,8 @@ def build_lifecycle(
                 status, reason = "excluded_invalid_data", "linked_fix_time_missing_or_invalid"
             elif fixed < created:
                 status, reason = "excluded_invalid_data", "fix_before_created"
+            elif not release:
+                status, reason = "excluded_invalid_data", "release_mapping_record_missing"
             elif release.get("release_status") == "published" and released is None:
                 status, reason = (
                     "excluded_invalid_data",
