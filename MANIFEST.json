@@ -474,10 +474,17 @@
     ],
     "reports": [
       {
-        "bytes": 10173,
+        "bytes": 10554,
         "path": "README.md",
         "rows": null,
-        "sha256": "e38fde72cc023935dff1fafea43ed9fa81bde8d3384db6138de41ab825651db7",
+        "sha256": "17049a98f86ee13428ba659427aa5a9e71b7efb027f5050ca2272a6241da3c4d",
+        "tracked": true
+      },
+      {
+        "bytes": 1731,
+        "path": "docs/annotation-guide.md",
+        "rows": null,
+        "sha256": "5923db21d2e113f86d8026cfdfcaed90e28fee3f8d5de836076e68f268a74a34",
         "tracked": true
       },
       {

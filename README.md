@@ -118,6 +118,8 @@ python -m scripts.validate --strict
 
 2026-12-26 实跑：全量测试通过；`ruff check scripts analysis tests` 通过；`scripts/run_all.py` 全链退出 0；严格自检 0 失败、0 警告。CI 运行 lint、编译、pytest、根清单校验、`run_all.py`、数值表回放差异检查与严格自检。当前测试数量以 `pytest --collect-only` 为准，不在文档中硬编码。
 
+人工缺陷验证已准备独立的盲标与一致性工具，见 [`docs/annotation-guide.md`](docs/annotation-guide.md)：`python -m scripts.defect_annotation prepare` 生成不泄露规则预测的双人标注表，`score` 计算标注者间 Cohen's κ 与规则参考指标。工具不会生成人工标签；在真实双人独立标注完成前，仍不得引用人工 κ。
+
 ## 5. 现行结果边界（简述，详见各报告节）
 
 - **RQ1**：2015-01–2026-11 的 143 个完整月中，主口径 `is_bug` 在 `pen=5/10` 下候选变点为 2022-07，但 `pen=20` 未检出；2018 起窗口主口径为 2024-09，不能称稳健结构断点。
