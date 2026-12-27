@@ -18,7 +18,7 @@
 | **RQ3** | patch/minor/major 三类发布的发布前后变化是否不同？ | 同一窗口底表、三组 Pre/Post/Δ、分层 bootstrap、R1–R5 | `analysis/03_release_type_compare.py`、`report/main.md` §5.3 |
 | **RQ4** | 缺陷从上报到进入首个正式版本要多久？受何影响？ | 修复证据核验、Git 可达性、KM/Cox、AST、覆盖率与案例 | `analysis/04_lifecycle_survival.py`、`report/p4_rq4.md` |
 
-**口径说明**：GitLab Runner 的旧数据、120 条标注、Word 报告及其代码已从当前工作树移除，**但删除提交的父提交仍保留在 Git 历史中**，不能视为已彻底清除；这些旧材料不能用于任何 Flask 研究问题。现行 RQ2 使用 Flask 冻结数据；缺陷分类仍是共享 `is_bug` 规则，**没有完成 Flask 双人独立人工标注和人工 κ**，详见第 4 节。
+**口径说明**：GitLab Runner 的旧数据、120 条标注、Word 报告及其代码已从当前工作树和全部分支历史中移除（2026-12-27 重写历史并同步全部远端分支）；但 GitHub 侧旧提交缓存与 PR 引用是否已彻底清除，普通 Git 推送无法保证，需必要时联系 GitHub Support。旧材料不能用于任何 Flask 研究问题。现行 RQ2 使用 Flask 冻结数据；缺陷分类仍是共享 `is_bug` 规则，**没有完成 Flask 双人独立人工标注和人工 κ**，详见第 4 节。
 
 ## 2. 数据版本与口径
 
@@ -132,7 +132,7 @@ python -m scripts.validate --strict
 ## 6. 数据纪律与许可
 
 - 禁止直接提交 `.env`、`data/raw/`、`data/interim/` 或原始 issue 正文；派生表只保留结构化字段。
-- 旧的 GitLab Runner 原始缓存、标注及处理结果已从当前树删除，但 Git 历史仍可访问；彻底清除需要经确认的历史重写与远端协作者同步，不能只删当前文件。
+- 旧的 GitLab Runner 原始缓存、标注及处理结果已从当前树和全部分支历史清理，并已重写、强推全部远端分支；远端旧对象缓存或 PR 引用如仍可访问，需交 GitHub Support 处理。其他协作者应重新克隆，不要继续使用旧克隆的历史。
 - 安全与合规边界见 `SECURITY.md`；离线重放不需要 GitHub token，采集也应使用最小权限的只读凭据。
 - 代码 MIT；派生数据与报告 CC BY 4.0；上游 Flask BSD-3-Clause；只使用公开元数据，不对个人贡献者做负面排名。
 

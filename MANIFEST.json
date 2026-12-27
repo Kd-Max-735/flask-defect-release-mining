@@ -474,10 +474,10 @@
     ],
     "reports": [
       {
-        "bytes": 10554,
+        "bytes": 10765,
         "path": "README.md",
         "rows": null,
-        "sha256": "17049a98f86ee13428ba659427aa5a9e71b7efb027f5050ca2272a6241da3c4d",
+        "sha256": "0c654704ebff18be4b409aa96d646a3232181c10ccc28ac5f25c2bd35e4eb84d",
         "tracked": true
       },
       {
@@ -502,24 +502,24 @@
         "tracked": true
       },
       {
-        "bytes": 30870,
+        "bytes": 30953,
         "path": "docs/methodology.md",
         "rows": null,
-        "sha256": "637b1b70c05fb6a814d933f89a079f5b641bfa985ec3dc25af20046988a79465",
+        "sha256": "9e70945eeba91a14b0d2b164bc35848ef86b93c4dc94230e338916769d4e598d",
         "tracked": true
       },
       {
-        "bytes": 3242,
+        "bytes": 3246,
         "path": "docs/rq2-runbook.md",
         "rows": null,
-        "sha256": "a498d875eac361d751e5c20dfb2dbcf84c9df9e64acd76faba1f34a607f61049",
+        "sha256": "47ae139475842510a365ee020c0e499bc85a3160be65edf3cdf43e0cc9603e46",
         "tracked": true
       },
       {
-        "bytes": 17237,
+        "bytes": 17248,
         "path": "docs/threats-to-validity.md",
         "rows": null,
-        "sha256": "1045faaba65a3324bfcd7070b9d61f0d4b4bfc29a44f67512a7aaf578d48d756",
+        "sha256": "583ceba3f717949d459111a292a59ebc602c02b774ad9ec054a3d97d368f52e7",
         "tracked": true
       },
       {

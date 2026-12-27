@@ -41,7 +41,7 @@ processed/  派生小表。入库，供分析脚本与复核使用。
 - `rq4/` 下的关联、发布映射、生命周期、生存/覆盖/因素/审计表
 - P1 的冻结公开清单在仓库根 `MANIFEST.json`，不放在 `processed/`，避免与采集工作清单混淆
 
-旧三问脚手架的 `issue_lifecycle.csv`、`issue_fix_release.csv`、`link_report.json` 已不再属于现行交付；原 P2 的 `data/rq2/`、`data/processed/rq2/` 与 `data/annotations/rq2/` 已从当前树删除，但 Git 历史仍可访问，未完成历史重写。
+旧三问脚手架的 `issue_lifecycle.csv`、`issue_fix_release.csv`、`link_report.json` 已不再属于现行交付；原 P2 的 `data/rq2/`、`data/processed/rq2/` 与 `data/annotations/rq2/` 已从当前树和重写后的分支历史删除。其他协作者需重新克隆；远端旧对象缓存见 `SECURITY.md`。
 
 体积控制在 10 MB 以内；超过就说明放错了位置，应该去 `interim/`。
 
