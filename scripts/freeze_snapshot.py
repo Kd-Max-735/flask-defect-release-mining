@@ -406,9 +406,9 @@ def build_deliverable_manifest(root: Path = ROOT) -> dict[str, Any]:
             "kind": "frozen_derived_deliverables",
             "raw_snapshot_included": False,
             "raw_snapshot_note": (
-                "2026-12-22 的原始 API/Git 快照未随仓库分发；本清单只证明入库交付物"
-                "之间的字节一致性，不能替代对原始采集的复核。本地 data/raw 可能是"
-                "另行采集的旧快照，不属于本清单。"
+                "原始 API/Git 快照未随仓库分发；本清单只证明入库交付物之间的字节"
+                "一致性，不能替代对原始采集的复核。本地 raw 是否对应同一快照，"
+                "须另用采集清单与 quality 检查确认。"
             ),
             "volatile_audit_files": volatile_audit_files,
         },

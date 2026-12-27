@@ -77,7 +77,7 @@ python -m analysis.rq4.reporter_groups --input-dir data/processed/rq4 --output-d
 python -m unittest discover -s tests/rq4 -q
 ```
 
-这一步从已提交的 lifecycle.csv、lifecycle_summary.json 和上一级 issues.csv 重算队列、KM 与分布图，并从仓库内对应版本的关联表、生命周期表和生存队列复算覆盖率。全程离线。已有的 Cox、AST 与证据分组可直接检查，重建它们另需标签表或上游 Git 对象库。当前仓库未分发原始 Timeline/PR 缓存，也不再保留无法重算的 `case_audit.json`；案例核验脚本仍需完整独立快照才能重新生成。
+这一步从已提交的 lifecycle.csv、lifecycle_summary.json 和上一级 issues.csv 重算队列、KM 与分布图，并从仓库内对应版本的关联表、生命周期表和生存队列复算覆盖率。全程离线。已有的 Cox、AST、证据分组和 `case_audit.json` 可直接检查；重建它们另需新采集的完整独立快照。当前工作区在 2026-12-27 已完成新快照全量采集并重新生成了案例审计，原始缓存不随公开仓库分发。
 
 ### 从本地快照重建全部表和图
 
@@ -105,7 +105,7 @@ python -m analysis.rq4.reporter_groups --issues data/processed/issues.csv --inpu
 python -m analysis.rq4.case_audit --work-dir $work --issues data/processed/issues.csv --input-dir $d --output-dir $d
 ```
 
-当前冻结结果应以 data/processed/rq4 和 figures/rq4 为准：联表前按 2,782 条 Issue 保留排除原因，按 637 条规则缺陷对账，联表后应得到 64 条记录、61 次发布、3 条删失。CSV 比较前统一换行，JSON 只去掉顶层 generated_at 后比较；PNG 受字体与依赖版本影响，跨机需检查坐标和数值来源。重新采集会改变历史状态和可见引用，不能保证复原冻结快照。
+当前冻结结果应以 data/processed/rq4 和 figures/rq4 为准：2026-12-27 快照按 2,784 条非 PR Issue 保留排除原因，按 637 条规则缺陷对账，联表后得到 64 条记录、61 次发布、3 条删失。CSV 比较前统一换行，JSON 只去掉顶层 generated_at 后比较；PNG 受字体与依赖版本影响，跨机需检查坐标和数值来源。重新采集会改变历史状态和可见引用，不能保证复原冻结快照。
 
 ## 规则缺陷筛选与年度覆盖率
 
@@ -121,4 +121,4 @@ python -m analysis.rq4.case_audit --work-dir $work --issues data/processed/issue
 
 - `evidence_survival` 将正式队列逐编号连到最终修复关联，校验高可信状态及 SHA。终点仍是首次正式发布，绘图使用 lifelines KM，使用风险集乘积精确判断何时首次到达 0.5。超出该组随访范围的 90/365 天概率留空。图中风险人数含该时点发生事件或删失的记录。
 - `reporter_groups` 对规则缺陷使用分类快照中的上报者字段。显式解析布尔值，缺失或未知身份单列。输出匿名计数，不在小样本中拟合速度差异。
-- `case_audit` 用冻结 Issue、Timeline 和 PR 缓存回查案例。独立对全部队列执行 `git cat-file`、`git tag --contains`，核验正式标签时间及观察时长。此模块需完整冻结快照；当前公开仓库没有对应缓存，故其输出不属于入库交付。其余入口只需要已提交的派生表和分类表。
+- `case_audit` 用冻结 Issue、Timeline 和 PR 缓存回查案例。2026-12-27 新快照已重新生成并入库，独立对全部 64 条队列执行 `git cat-file`、`git tag --contains`，核验正式标签时间及观察时长。此模块需完整冻结快照；其余入口只需要已提交的派生表和分类表。

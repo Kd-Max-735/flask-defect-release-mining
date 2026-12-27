@@ -14,21 +14,21 @@
 13,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 14,exploratory_all_issues,ef34638f5d24c07a5582cbb60755fd4dfbec9a79,2010-04-24T15:46:06+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 15,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
-16,exploratory_all_issues,36717b02731ad7d86ba8effbe27e70405e48cd9b,2010-04-27T12:32:09+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+16,exploratory_all_issues,36717b02731ad7d86ba8effbe27e70405e48cd9b,2010-04-27T12:32:09+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 17,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
-18,exploratory_all_issues,8d49440d8b881b2df2c10085a58d3a4e4085147e,2010-05-02T09:45:40+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
-19,exploratory_all_issues,a9284afde97c30d136e8ec675794c7cdcf4ca277,2010-05-02T09:38:40+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
-20,exploratory_all_issues,f1603d33f266ab24eda604f76632fa604b91e3f9,2010-05-02T09:36:42+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
-21,exploratory_all_issues,31493850de3d7765d09419aa49b98089f79da3c2,2010-05-02T09:32:14+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+18,exploratory_all_issues,8d49440d8b881b2df2c10085a58d3a4e4085147e,2010-05-02T09:45:40+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
+19,exploratory_all_issues,a9284afde97c30d136e8ec675794c7cdcf4ca277,2010-05-02T09:38:40+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
+20,exploratory_all_issues,f1603d33f266ab24eda604f76632fa604b91e3f9,2010-05-02T09:36:42+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
+21,exploratory_all_issues,31493850de3d7765d09419aa49b98089f79da3c2,2010-05-02T09:32:14+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 22,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 23,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
-24,exploratory_all_issues,9248a7baca5bc616a60f9b63b525e872fbfddef2,2010-05-03T11:07:30+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+24,exploratory_all_issues,9248a7baca5bc616a60f9b63b525e872fbfddef2,2010-05-03T11:07:30+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 25,exploratory_all_issues,745638e774063de206aae930df71789de13e7c73,2010-05-04T09:51:07+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 26,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 27,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 28,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
-29,exploratory_all_issues,a921aef6c47cecbacef5173f03c07c52e6bc8fea,2010-05-04T09:41:54+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
-30,exploratory_all_issues,f6da77e894a939b838e02fb744fa3031abfc96ec,2010-05-04T09:43:19+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+29,exploratory_all_issues,a921aef6c47cecbacef5173f03c07c52e6bc8fea,2010-05-04T09:41:54+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
+30,exploratory_all_issues,f6da77e894a939b838e02fb744fa3031abfc96ec,2010-05-04T09:43:19+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 31,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 32,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 33,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -37,15 +37,15 @@
 36,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 37,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 38,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
-39,exploratory_all_issues,c6e6792cd52022add8455fc792b2ca73c62d3d65,2010-05-17T00:01:23+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+39,exploratory_all_issues,c6e6792cd52022add8455fc792b2ca73c62d3d65,2010-05-17T00:01:23+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 40,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-41,exploratory_all_issues,854e0e26d16408760072308c44b9160a9fb39abd,2010-05-18T16:05:05+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
-42,exploratory_all_issues,9d98ad5e079b88fd9da87e47d55a11e465ab6bb0,2010-05-24T13:24:17+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+41,exploratory_all_issues,854e0e26d16408760072308c44b9160a9fb39abd,2010-05-18T16:05:05+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
+42,exploratory_all_issues,9d98ad5e079b88fd9da87e47d55a11e465ab6bb0,2010-05-24T13:24:17+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 43,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
-44,exploratory_all_issues,cc8332e9d99c08b77614e5acd7bd0e6d08dc29b6,2010-05-24T13:08:35+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
-45,exploratory_all_issues,6c095deda51efb34cd18bd23411ebd6f2a0cdfe0,2010-05-25T06:17:55+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+44,exploratory_all_issues,cc8332e9d99c08b77614e5acd7bd0e6d08dc29b6,2010-05-24T13:08:35+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
+45,exploratory_all_issues,6c095deda51efb34cd18bd23411ebd6f2a0cdfe0,2010-05-25T06:17:55+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 46,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
-47,exploratory_all_issues,1264c458ae808d306aa03c51f70103e52dca107b,2010-05-26T13:19:08+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+47,exploratory_all_issues,1264c458ae808d306aa03c51f70103e52dca107b,2010-05-26T13:19:08+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 48,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 49,exploratory_all_issues,9d19b77acf413de77b39ed1c6d972fb1e5fef1c3,2010-05-26T12:49:01+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 50,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
@@ -54,43 +54,43 @@
 53,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 54,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 55,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
-56,exploratory_all_issues,707b30749daf407c07b5b265bd892564576ad80a,2010-05-31T15:53:10+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
-57,exploratory_all_issues,a6617f44c0416c6877d930b312e1f64df08eca0e,2010-05-31T15:50:31+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
-58,exploratory_all_issues,f5fb4576577cbedcedba9eb16d9fdace18c9292c,2010-06-06T22:56:02+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+56,exploratory_all_issues,707b30749daf407c07b5b265bd892564576ad80a,2010-05-31T15:53:10+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
+57,exploratory_all_issues,a6617f44c0416c6877d930b312e1f64df08eca0e,2010-05-31T15:50:31+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
+58,exploratory_all_issues,f5fb4576577cbedcedba9eb16d9fdace18c9292c,2010-06-06T22:56:02+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 59,exploratory_all_issues,,,,,none,ambiguous,2,2,存在 2 个不同的高可信修复 SHA，保留候选并暂不选择。
 60,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 61,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 62,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
-63,exploratory_all_issues,fe35105bec80bbb7cbba1b1d6414612fe85873cd,2010-06-18T15:03:31+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+63,exploratory_all_issues,fe35105bec80bbb7cbba1b1d6414612fe85873cd,2010-06-18T15:03:31+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 64,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 65,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 66,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
-67,exploratory_all_issues,387be22f26b8065d29e311723bb8a50a74248534,2010-06-17T17:01:32+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+67,exploratory_all_issues,387be22f26b8065d29e311723bb8a50a74248534,2010-06-17T17:01:32+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 68,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 69,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
-70,exploratory_all_issues,3ab318a7ddca819e13d6d161b008b62b6583453e,2010-07-01T10:56:34+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
-71,exploratory_all_issues,7ea1b801cc1f7d09ee18e8d70957c9d34b870700,2010-06-28T23:32:02+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+70,exploratory_all_issues,3ab318a7ddca819e13d6d161b008b62b6583453e,2010-07-01T10:56:34+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
+71,exploratory_all_issues,7ea1b801cc1f7d09ee18e8d70957c9d34b870700,2010-06-28T23:32:02+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 72,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
-73,exploratory_all_issues,d0357b44b02324b85af42052487eab13d0b75f81,2010-06-30T23:22:46+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
-74,exploratory_all_issues,bc662a546ed9028d93482f79314e64beae19a1d6,2010-06-30T23:45:39+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
-75,exploratory_all_issues,a154c87cfca3e21316552b2ec558029f9c96122a,2010-07-02T17:45:26+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+73,exploratory_all_issues,d0357b44b02324b85af42052487eab13d0b75f81,2010-06-30T23:22:46+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
+74,exploratory_all_issues,bc662a546ed9028d93482f79314e64beae19a1d6,2010-06-30T23:45:39+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
+75,exploratory_all_issues,a154c87cfca3e21316552b2ec558029f9c96122a,2010-07-02T17:45:26+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 76,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
-77,exploratory_all_issues,9e1111c2fbc2c7670eb489df0262a90417b96019,2010-07-04T15:21:13+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+77,exploratory_all_issues,9e1111c2fbc2c7670eb489df0262a90417b96019,2010-07-04T15:21:13+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 78,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
-79,exploratory_all_issues,da514b398429653dbd368c6da48c9863d3c2632f,2010-07-06T08:42:36+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+79,exploratory_all_issues,da514b398429653dbd368c6da48c9863d3c2632f,2010-07-06T08:42:36+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 80,exploratory_all_issues,,,,,none,unverified_candidate,1,0,只有普通引用证据，不能据此认定修复提交。
-81,exploratory_all_issues,ed16ae2183ad44a7ba89aedd331a180455ed0836,2010-07-13T21:14:53+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
-82,exploratory_all_issues,d12d73263f5d1664a65a42f71f19158b7e07ef2c,2010-07-12T16:04:10+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+81,exploratory_all_issues,ed16ae2183ad44a7ba89aedd331a180455ed0836,2010-07-13T21:14:53+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
+82,exploratory_all_issues,d12d73263f5d1664a65a42f71f19158b7e07ef2c,2010-07-12T16:04:10+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 83,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 84,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 85,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
-86,exploratory_all_issues,f5b8c082847baa8a902cef22c43a5d50d7a55bdc,2010-07-15T12:35:02+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
-87,exploratory_all_issues,70dc2b66a0d02a23546ad8d48b7fca1c21997ae6,2010-07-16T11:14:54+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
-88,exploratory_all_issues,a3a72e2d8d8df53164689fd84a5db2c6cd04f28a,2010-07-17T13:39:24+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+86,exploratory_all_issues,f5b8c082847baa8a902cef22c43a5d50d7a55bdc,2010-07-15T12:35:02+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
+87,exploratory_all_issues,70dc2b66a0d02a23546ad8d48b7fca1c21997ae6,2010-07-16T11:14:54+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
+88,exploratory_all_issues,a3a72e2d8d8df53164689fd84a5db2c6cd04f28a,2010-07-17T13:39:24+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 89,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
-90,exploratory_all_issues,e5008386b1a7e0ef3ebb5a4082bf2176d7169ab9,2010-07-17T13:41:05+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+90,exploratory_all_issues,e5008386b1a7e0ef3ebb5a4082bf2176d7169ab9,2010-07-17T13:41:05+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 91,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-92,exploratory_all_issues,4a2d2ba3b8259165a97dc80890547f97d7e35ff5,2010-07-17T23:30:28+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+92,exploratory_all_issues,4a2d2ba3b8259165a97dc80890547f97d7e35ff5,2010-07-17T23:30:28+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 93,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 94,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 95,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
@@ -98,13 +98,13 @@
 97,exploratory_all_issues,,,,,none,ambiguous,2,2,存在 2 个不同的高可信修复 SHA，保留候选并暂不选择。
 98,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 99,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
-100,exploratory_all_issues,d17b6d738a0e9f8a3dcf4996a65de6e3347acae6,2010-08-03T10:17:36+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+100,exploratory_all_issues,d17b6d738a0e9f8a3dcf4996a65de6e3347acae6,2010-08-03T10:17:36+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 101,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-102,exploratory_all_issues,38107c752cf959ad69cf4f35886946bc947f2bd3,2010-08-07T11:41:06+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+102,exploratory_all_issues,38107c752cf959ad69cf4f35886946bc947f2bd3,2010-08-07T11:41:06+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 103,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-104,exploratory_all_issues,fda14678c07d036ef3a1984a4e346e793cc5a63c,2010-08-07T11:36:39+00:00,,commit_message_closes_issue,high,linked,2,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
-105,exploratory_all_issues,faa1c71e455a99e9b098aa9bb4667c07a1bab6aa,2010-08-07T11:02:53+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
-106,exploratory_all_issues,d903f55e835dd143afb6e0079376525718ffb5a9,2010-08-18T19:58:04+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+104,exploratory_all_issues,fda14678c07d036ef3a1984a4e346e793cc5a63c,2010-08-07T11:36:39+00:00,,commit_message_closes_issue,high,linked,2,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
+105,exploratory_all_issues,faa1c71e455a99e9b098aa9bb4667c07a1bab6aa,2010-08-07T11:02:53+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
+106,exploratory_all_issues,d903f55e835dd143afb6e0079376525718ffb5a9,2010-08-18T19:58:04+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 107,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 108,exploratory_all_issues,,,,,none,ambiguous,4,2,存在 2 个不同的高可信修复 SHA，保留候选并暂不选择。
 109,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
@@ -116,13 +116,13 @@
 126,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 129,exploratory_all_issues,,,,,none,missing_data,2,0,同仓库 PR #1873 未合并，不能作为已进入上游历史的修复。
 131,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-133,exploratory_all_issues,1c24b62727704016813a44d7c677ead0b6638c91,2010-11-01T23:03:50+00:00,,commit_message_closes_issue,high,linked,2,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+133,exploratory_all_issues,1c24b62727704016813a44d7c677ead0b6638c91,2010-11-01T23:03:50+00:00,,commit_message_closes_issue,high,linked,2,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 134,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 140,exploratory_all_issues,,,,,none,missing_data,2,0,同仓库 PR #239 未合并，不能作为已进入上游历史的修复。
 141,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-143,exploratory_all_issues,2ac1b7d4388209d8e1309ed5b43ebe8d023eaa53,2010-11-19T12:25:45+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+143,exploratory_all_issues,2ac1b7d4388209d8e1309ed5b43ebe8d023eaa53,2010-11-19T12:25:45+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 147,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-148,exploratory_all_issues,4b65c7ed5a31d56e194817231eb88e1083ba285d,2010-12-06T02:16:13+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+148,exploratory_all_issues,4b65c7ed5a31d56e194817231eb88e1083ba285d,2010-12-06T02:16:13+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 149,exploratory_all_issues,,,,,none,missing_data,2,0,同仓库 PR #463 未合并，不能作为已进入上游历史的修复。
 150,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 152,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
@@ -130,7 +130,7 @@
 155,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 157,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 163,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-164,exploratory_all_issues,0bf777ed81d5296fb722931d35e5db4333e3de39,2011-02-05T16:41:02+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+164,exploratory_all_issues,0bf777ed81d5296fb722931d35e5db4333e3de39,2011-02-05T16:41:02+00:00,,commit_message_closes_issue,high,linked,1,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 166,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 168,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 169,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -196,7 +196,7 @@
 270,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 278,exploratory_all_issues,9d899cd63e539b92262bbc6f101e7b5408bb31fc,2011-07-13T12:04:23+00:00,,timeline_closed_commit,high,linked,2,1,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
 279,exploratory_all_issues,df1dd57045b38ea7dcca44622744ab24e53e399e,2011-09-25T16:49:00+00:00,,timeline_closed_commit,high,linked,2,1,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
-283,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #225，但本地没有该 PR 详情。
+283,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #225 的详情，无法验证合并状态。
 286,exploratory_all_issues,,,,,none,reopened,1,0,Issue 在旧修复候选后被重新打开，当前快照虽为 closed 但未找到重新关闭后的修复提交。
 287,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 289,exploratory_all_issues,12d3f4fdf0b91a1b367dcda0421dfcd0774b6dd2,2022-06-28T23:38:09+00:00,4658,merged_pr_closes_issue,high,linked,2,1,同仓库 PR #4658 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
@@ -240,7 +240,7 @@
 362,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 363,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 364,exploratory_all_issues,,,,,none,ambiguous,3,2,存在 2 个不同的高可信修复 SHA，保留候选并暂不选择。
-367,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #2181，但本地没有该 PR 详情。
+367,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #2181 的详情，无法验证合并状态。
 368,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 370,exploratory_all_issues,065afe53a6f72e42428c4373ed10d082868f25d6,2011-12-27T18:08:44+00:00,,timeline_closed_commit,high,linked,2,1,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
 371,exploratory_all_issues,,,,,none,missing_data,2,0,候选未提供修复 SHA，无法验证。
@@ -278,11 +278,11 @@
 429,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 432,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 434,exploratory_all_issues,,,,,none,missing_data,3,0,候选未提供修复 SHA，无法验证。
-443,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #222，但本地没有该 PR 详情。
+443,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #222 的详情，无法验证合并状态。
 448,exploratory_all_issues,,,,,none,reopened,1,0,Issue 在旧修复候选后被重新打开，当前快照虽为 closed 但未找到重新关闭后的修复提交。
 449,exploratory_all_issues,,,,,none,missing_data,2,0,候选未提供修复 SHA，无法验证。
 452,exploratory_all_issues,,,,,none,reopened,2,0,Issue 在旧修复候选后被重新打开，当前快照虽为 closed 但未找到重新关闭后的修复提交。
-454,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #150，但本地没有该 PR 详情。
+454,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #150 的详情，无法验证合并状态。
 456,exploratory_all_issues,,,,,none,missing_data,2,0,候选未提供修复 SHA，无法验证。
 459,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 460,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -303,7 +303,7 @@
 495,exploratory_all_issues,,,,,none,missing_data,2,0,候选未提供修复 SHA，无法验证。
 500,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 501,exploratory_all_issues,3afcbf160eff2a5ab6ac35a82e0719f972df8972,2012-10-07T20:58:41+00:00,,timeline_closed_commit,high,linked,2,1,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
-503,exploratory_all_issues,,,,,none,missing_data,4,0,Timeline 引用了 PR #68，但本地没有该 PR 详情。
+503,exploratory_all_issues,,,,,none,missing_data,4,0,GitHub 没有提供 PR #68 的详情，无法验证合并状态。
 507,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 508,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 510,exploratory_all_issues,,,,,none,missing_data,3,0,候选未提供修复 SHA，无法验证。
@@ -358,7 +358,7 @@
 612,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 615,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 616,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-618,exploratory_all_issues,1e39871d681bd41451cf8694cd67fffe017fa522,2012-10-20T16:21:48+00:00,,commit_message_closes_issue,high,linked,4,1,上游提交主题包含明确的 Fixes/Closes/Resolves #N 语句。
+618,exploratory_all_issues,1e39871d681bd41451cf8694cd67fffe017fa522,2012-10-20T16:21:48+00:00,,commit_message_closes_issue,high,linked,4,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 620,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 621,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 622,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -391,7 +391,7 @@
 677,exploratory_all_issues,,,,,none,ambiguous,3,2,存在 2 个不同的高可信修复 SHA，保留候选并暂不选择。
 678,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 679,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-680,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #266，但本地没有该 PR 详情。
+680,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #266 的详情，无法验证合并状态。
 682,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 685,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 686,exploratory_all_issues,,,,,none,missing_data,2,0,同仓库 PR #696 未合并，不能作为已进入上游历史的修复。
@@ -407,11 +407,11 @@
 716,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 718,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 720,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-721,exploratory_all_issues,,,,,none,missing_data,3,0,Timeline 引用了 PR #17，但本地没有该 PR 详情。
+721,exploratory_all_issues,,,,,none,missing_data,3,0,GitHub 没有提供 PR #17 的详情，无法验证合并状态。
 722,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 725,exploratory_all_issues,3d9055b3b73b1d09f933bfd070f704e9e8bdff2a,2013-05-31T23:20:00+00:00,,timeline_closed_commit,high,linked,2,1,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
 728,exploratory_all_issues,,,,,none,reopened,1,0,Issue 在旧修复候选后被重新打开，当前快照虽为 closed 但未找到重新关闭后的修复提交。
-729,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #75，但本地没有该 PR 详情。
+729,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #75 的详情，无法验证合并状态。
 738,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 748,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 749,exploratory_all_issues,,,,,none,reopened,1,0,Issue 在旧修复候选后被重新打开，当前快照虽为 closed 但未找到重新关闭后的修复提交。
@@ -419,7 +419,7 @@
 754,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 755,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 757,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-758,exploratory_all_issues,,,,,none,missing_data,3,0,Timeline 引用了 PR #452，但本地没有该 PR 详情。
+758,exploratory_all_issues,,,,,none,missing_data,3,0,GitHub 没有提供 PR #452 的详情，无法验证合并状态。
 759,exploratory_all_issues,c889fbc231af08a0cd28a9694b60ffde9e1ff650,2013-06-09T11:06:33+00:00,,timeline_closed_commit,high,linked,2,1,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
 760,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 762,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -427,7 +427,7 @@
 765,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 769,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 771,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-772,exploratory_all_issues,,,,,none,missing_data,3,0,Timeline 引用了 PR #88，但本地没有该 PR 详情。
+772,exploratory_all_issues,,,,,none,missing_data,3,0,GitHub 没有提供 PR #88 的详情，无法验证合并状态。
 773,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 774,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 777,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -490,7 +490,7 @@
 892,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 896,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 898,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-900,exploratory_all_issues,,,,,none,missing_data,7,0,Timeline 引用了 PR #478，但本地没有该 PR 详情。
+900,exploratory_all_issues,,,,,none,missing_data,7,0,GitHub 没有提供 PR #478 的详情，无法验证合并状态。
 901,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 902,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 903,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -505,7 +505,7 @@
 918,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 920,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 922,exploratory_all_issues,,,,,none,ambiguous,4,2,存在 2 个不同的高可信修复 SHA，保留候选并暂不选择。
-923,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #8，但本地没有该 PR 详情。
+923,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #8 的详情，无法验证合并状态。
 925,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 926,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 927,exploratory_all_issues,,,,,none,missing_data,2,0,同仓库 PR #928 未合并，不能作为已进入上游历史的修复。
@@ -537,7 +537,7 @@
 986,exploratory_all_issues,e401a83fc5e57c6ac12175edcf3ef9157f094d7e,2014-09-25T13:35:46+00:00,,commit_message_closes_issue,high,linked,4,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 988,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 989,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-990,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #3，但本地没有该 PR 详情。
+990,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #3 的详情，无法验证合并状态。
 993,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 995,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 996,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -563,13 +563,13 @@
 1033,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1034,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1036,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-1037,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #5，但本地没有该 PR 详情。
+1037,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #5 的详情，无法验证合并状态。
 1038,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1041,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1042,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1043,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1044,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-1045,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #289，但本地没有该 PR 详情。
+1045,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #289 的详情，无法验证合并状态。
 1046,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1047,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1048,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -594,14 +594,14 @@
 1084,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1087,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1091,exploratory_all_issues,255461d8950fab51a44c84f33cfba1e4fb239a7d,2021-05-21T14:09:02+00:00,4074,merged_pr_closes_issue,high,linked,3,1,同仓库 PR #4074 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
-1092,exploratory_all_issues,,,,,none,missing_data,5,0,Timeline 引用了 PR #68，但本地没有该 PR 详情。
+1092,exploratory_all_issues,,,,,none,missing_data,5,0,GitHub 没有提供 PR #68 的详情，无法验证合并状态。
 1094,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1095,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1098,exploratory_all_issues,,,,,none,reopened,1,0,Issue 在旧修复候选后被重新打开，当前快照虽为 closed 但未找到重新关闭后的修复提交。
 1101,exploratory_all_issues,931be87475634c79deae584b7fa8d2bd6d6c55c0,2014-07-10T14:01:32+00:00,,commit_message_closes_issue,high,linked,3,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 1102,exploratory_all_issues,,,,,none,missing_data,4,0,同仓库 PR #1826 未合并，不能作为已进入上游历史的修复。
 1104,exploratory_all_issues,,,,,none,reopened,1,0,Issue 在旧修复候选后被重新打开，当前快照虽为 closed 但未找到重新关闭后的修复提交。
-1106,exploratory_all_issues,,,,,none,missing_data,4,0,Timeline 引用了 PR #52，但本地没有该 PR 详情。
+1106,exploratory_all_issues,,,,,none,missing_data,4,0,GitHub 没有提供 PR #52 的详情，无法验证合并状态。
 1108,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1113,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1114,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -618,9 +618,9 @@
 1131,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1133,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1134,exploratory_all_issues,,,,,none,missing_data,5,0,同仓库 PR #1116 未合并，不能作为已进入上游历史的修复。
-1135,exploratory_all_issues,,,,,none,missing_data,42,0,Timeline 引用了 PR #111，但本地没有该 PR 详情。
+1135,exploratory_all_issues,,,,,none,missing_data,42,0,GitHub 没有提供 PR #111 的详情，无法验证合并状态。
 1139,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-1140,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #205，但本地没有该 PR 详情。
+1140,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #205 的详情，无法验证合并状态。
 1143,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1145,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1146,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -641,9 +641,9 @@
 1173,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1174,exploratory_all_issues,,,,,none,missing_data,1,0,候选 SHA 格式有效，但不在 Flask 上游完整 Git 历史中。
 1177,exploratory_all_issues,,,,,none,missing_data,2,0,候选未提供修复 SHA，无法验证。
-1179,exploratory_all_issues,,,,,none,missing_data,3,0,Timeline 引用了 PR #55，但本地没有该 PR 详情。
+1179,exploratory_all_issues,,,,,none,missing_data,3,0,GitHub 没有提供 PR #55 的详情，无法验证合并状态。
 1180,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-1182,exploratory_all_issues,,,,,none,missing_data,6,0,Timeline 引用了 PR #98，但本地没有该 PR 详情。
+1182,exploratory_all_issues,,,,,none,missing_data,6,0,GitHub 没有提供 PR #98 的详情，无法验证合并状态。
 1188,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1189,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1190,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -711,7 +711,7 @@
 1312,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1314,exploratory_all_issues,,,,,none,reopened,1,0,Issue 在旧修复候选后被重新打开，当前快照虽为 closed 但未找到重新关闭后的修复提交。
 1316,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-1317,exploratory_all_issues,,,,,none,missing_data,3,0,Timeline 引用了 PR #12，但本地没有该 PR 详情。
+1317,exploratory_all_issues,,,,,none,missing_data,3,0,GitHub 没有提供 PR #12 的详情，无法验证合并状态。
 1319,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1321,exploratory_all_issues,af515cc7ea561292b07195c6a93662b7ca189e21,2016-06-05T17:59:17+00:00,,timeline_closed_commit,high,linked,2,1,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
 1322,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -719,7 +719,7 @@
 1324,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1327,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1328,exploratory_all_issues,,,,,none,reopened,1,0,Issue 在旧修复候选后被重新打开，当前快照虽为 closed 但未找到重新关闭后的修复提交。
-1329,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #720，但本地没有该 PR 详情。
+1329,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #720 的详情，无法验证合并状态。
 1330,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1333,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1334,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -727,13 +727,13 @@
 1340,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1344,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1345,exploratory_all_issues,6521c36c681500d94ff3b624b6c633be98844adc,2015-02-08T12:42:37+00:00,,timeline_closed_commit,high,linked,2,1,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
-1347,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #401，但本地没有该 PR 详情。
+1347,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #401 的详情，无法验证合并状态。
 1348,exploratory_all_issues,,,,,none,ambiguous,3,2,存在 2 个不同的高可信修复 SHA，保留候选并暂不选择。
 1350,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1351,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1352,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1353,exploratory_all_issues,,,,,none,missing_data,2,0,候选未提供修复 SHA，无法验证。
-1355,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #722，但本地没有该 PR 详情。
+1355,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #722 的详情，无法验证合并状态。
 1356,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1357,exploratory_all_issues,b83760675ded7124f8a7c2cc49fa8d7eea438233,2019-05-24T21:47:48+00:00,2784,merged_pr_closes_issue,high,linked,6,1,同仓库 PR #2784 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 1359,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -763,11 +763,11 @@
 1409,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1410,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1411,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-1412,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #316，但本地没有该 PR 详情。
+1412,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #316 的详情，无法验证合并状态。
 1415,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1417,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1420,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-1421,exploratory_all_issues,,,,,none,missing_data,4,0,Timeline 引用了 PR #5，但本地没有该 PR 详情。
+1421,exploratory_all_issues,,,,,none,missing_data,4,0,GitHub 没有提供 PR #5 的详情，无法验证合并状态。
 1423,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1424,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1425,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -848,14 +848,14 @@
 1556,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1559,exploratory_all_issues,00d6e339ec789e7b92007297e840a671a5e38a7b,2017-04-07T14:31:54+00:00,1560,merged_pr_closes_issue,high,linked,4,1,同仓库 PR #1560 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 1561,exploratory_all_issues,,,,,none,missing_data,2,0,同仓库 PR #1585 未合并，不能作为已进入上游历史的修复。
-1562,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #6，但本地没有该 PR 详情。
+1562,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #6 的详情，无法验证合并状态。
 1563,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1564,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1569,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1570,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1571,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1572,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-1574,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #141，但本地没有该 PR 详情。
+1574,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #141 的详情，无法验证合并状态。
 1575,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1576,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1578,exploratory_all_issues,00c200eeaa6af7c5c25c37471ab0313ae26651b4,2016-06-05T22:25:35+00:00,,timeline_closed_commit,high,linked,3,1,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
@@ -923,7 +923,7 @@
 1691,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1692,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1693,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-1694,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #871，但本地没有该 PR 详情。
+1694,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #871 的详情，无法验证合并状态。
 1695,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1697,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1699,exploratory_all_issues,,,,,none,reopened,1,0,Issue 在旧修复候选后被重新打开，当前快照虽为 closed 但未找到重新关闭后的修复提交。
@@ -1006,7 +1006,7 @@
 1845,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1846,exploratory_all_issues,,,,,none,reopened,3,0,Issue 在旧修复候选后被重新打开，当前快照虽为 closed 但未找到重新关闭后的修复提交。
 1847,exploratory_all_issues,,,,,none,reopened,2,0,Issue 在旧修复候选后被重新打开，当前快照虽为 closed 但未找到重新关闭后的修复提交。
-1877,exploratory_all_issues,,,,,none,missing_data,3,0,Timeline 引用了 PR #9，但本地没有该 PR 详情。
+1877,exploratory_all_issues,,,,,none,missing_data,3,0,GitHub 没有提供 PR #9 的详情，无法验证合并状态。
 1879,exploratory_all_issues,,,,,none,missing_data,2,0,同仓库 PR #2035 未合并，不能作为已进入上游历史的修复。
 1880,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1893,exploratory_all_issues,,,,,none,missing_data,2,0,候选未提供修复 SHA，无法验证。
@@ -1033,12 +1033,12 @@
 1929,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1931,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1933,exploratory_all_issues,,,,,none,missing_data,2,0,同仓库 PR #1939 未合并，不能作为已进入上游历史的修复。
-1935,exploratory_all_issues,,,,,none,missing_data,5,0,Timeline 引用了 PR #2816，但本地没有该 PR 详情。
+1935,exploratory_all_issues,,,,,none,missing_data,5,0,GitHub 没有提供 PR #2816 的详情，无法验证合并状态。
 1938,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1941,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1943,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1947,exploratory_all_issues,1e5746bb2b0ca82d2bd77edf1f153fdcca70503f,2016-07-06T15:02:13+00:00,,timeline_closed_commit,high,linked,2,1,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
-1948,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #13，但本地没有该 PR 详情。
+1948,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #13 的详情，无法验证合并状态。
 1949,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1952,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1955,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -1056,7 +1056,7 @@
 1974,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1975,exploratory_all_issues,e6d7a43ccd8e13ba5e4e3f7c1e95e90de6500b52,2016-08-03T16:22:14+00:00,1976,merged_pr_closes_issue,high,linked,3,1,同仓库 PR #1976 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 1978,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-1979,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #79，但本地没有该 PR 详情。
+1979,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #79 的详情，无法验证合并状态。
 1980,exploratory_all_issues,,,,,none,missing_data,3,0,候选未提供修复 SHA，无法验证。
 1982,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 1983,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -1071,11 +1071,11 @@
 2005,exploratory_all_issues,c4ec6954e57b1ab3cb5a0d178e6030f8bab6c149,2016-09-06T20:32:34+00:00,2006,merged_pr_closes_issue,high,linked,3,1,同仓库 PR #2006 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 2007,exploratory_all_issues,c3d49e29ea42d2f468bc780c15683ca197b50d02,2017-05-14T04:47:43+00:00,,timeline_closed_commit,high,linked,4,1,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
 2008,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-2009,exploratory_all_issues,,,,,none,missing_data,4,0,Timeline 引用了 PR #1，但本地没有该 PR 详情。
+2009,exploratory_all_issues,,,,,none,missing_data,4,0,GitHub 没有提供 PR #1 的详情，无法验证合并状态。
 2011,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-2012,exploratory_all_issues,,,,,none,missing_data,3,0,Timeline 引用了 PR #722，但本地没有该 PR 详情。
+2012,exploratory_all_issues,,,,,none,missing_data,3,0,GitHub 没有提供 PR #722 的详情，无法验证合并状态。
 2016,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-2020,exploratory_all_issues,,,,,none,missing_data,4,0,Timeline 引用了 PR #109，但本地没有该 PR 详情。
+2020,exploratory_all_issues,,,,,none,missing_data,4,0,GitHub 没有提供 PR #109 的详情，无法验证合并状态。
 2023,exploratory_all_issues,,,,,none,missing_data,3,0,同仓库 PR #1367 未合并，不能作为已进入上游历史的修复。
 2027,exploratory_all_issues,0932d8f428ae6c7cb6615a6a146e417eb182ec4d,2017-10-10T18:59:28+00:00,2490,merged_pr_closes_issue,high,linked,6,1,同仓库 PR #2490 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 2029,exploratory_all_issues,d25c801a3b95551fd03eae82f916f92460cc2b34,2016-10-14T08:13:42+00:00,,timeline_closed_commit,high,linked,3,1,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
@@ -1090,7 +1090,7 @@
 2044,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2045,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2048,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-2049,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #2763，但本地没有该 PR 详情。
+2049,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #2763 的详情，无法验证合并状态。
 2050,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2051,exploratory_all_issues,cd13a5cf6215914ba4c3e0963d2189fe19fed508,2016-10-08T18:34:56+00:00,,timeline_closed_commit,high,linked,2,1,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
 2054,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -1117,7 +1117,7 @@
 2110,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2111,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2112,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-2113,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #1617，但本地没有该 PR 详情。
+2113,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #1617 的详情，无法验证合并状态。
 2114,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2118,exploratory_all_issues,789715adb9949f58b7b0272bed1a58d7cd0fad30,2016-12-26T02:50:47+00:00,,timeline_closed_commit,high,linked,4,1,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
 2121,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -1133,7 +1133,7 @@
 2142,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2143,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2145,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-2150,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #2867，但本地没有该 PR 详情。
+2150,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #2867 的详情，无法验证合并状态。
 2156,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2158,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2159,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -1158,7 +1158,7 @@
 2188,exploratory_all_issues,,,,,none,reopened,2,0,Issue 在旧修复候选后被重新打开，当前快照虽为 closed 但未找到重新关闭后的修复提交。
 2189,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2190,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-2194,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #1081，但本地没有该 PR 详情。
+2194,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #1081 的详情，无法验证合并状态。
 2195,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2197,exploratory_all_issues,,,,,none,missing_data,2,0,同仓库 PR #2304 未合并，不能作为已进入上游历史的修复。
 2198,exploratory_all_issues,,,,,none,missing_data,3,0,同仓库 PR #3507 未合并，不能作为已进入上游历史的修复。
@@ -1240,11 +1240,11 @@
 2380,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2382,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2384,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-2385,exploratory_all_issues,,,,,none,missing_data,6,0,Timeline 引用了 PR #1，但本地没有该 PR 详情。
+2385,exploratory_all_issues,,,,,none,missing_data,6,0,GitHub 没有提供 PR #1 的详情，无法验证合并状态。
 2387,exploratory_all_issues,,,,,none,reopened,1,0,Issue 在旧修复候选后被重新打开，当前快照虽为 closed 但未找到重新关闭后的修复提交。
 2388,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2389,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-2390,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #1139，但本地没有该 PR 详情。
+2390,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #1139 的详情，无法验证合并状态。
 2391,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2392,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2400,exploratory_all_issues,8207b1563e1878d8943471d74c9b311bcb195bf7,2017-06-29T02:55:39+00:00,,timeline_closed_commit,high,linked,3,1,GitHub Timeline closed 事件提供 commit_id，且完整 SHA 存在于 Flask 上游历史。
@@ -1260,7 +1260,7 @@
 2415,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2420,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2421,exploratory_all_issues,,,,,none,missing_data,2,0,同仓库 PR #2425 未合并，不能作为已进入上游历史的修复。
-2423,exploratory_all_issues,,,,,none,missing_data,4,0,Timeline 引用了 PR #5142，但本地没有该 PR 详情。
+2423,exploratory_all_issues,,,,,none,missing_data,4,0,GitHub 没有提供 PR #5142 的详情，无法验证合并状态。
 2424,exploratory_all_issues,94aaa2457927c59d4df2a616d24f640ee8454966,2018-01-28T22:48:38+00:00,2610,merged_pr_closes_issue,high,linked,2,1,同仓库 PR #2610 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 2426,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2427,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -1269,7 +1269,7 @@
 2431,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2432,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2433,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-2434,exploratory_all_issues,,,,,none,missing_data,3,0,Timeline 引用了 PR #14，但本地没有该 PR 详情。
+2434,exploratory_all_issues,,,,,none,missing_data,3,0,GitHub 没有提供 PR #14 的详情，无法验证合并状态。
 2435,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2437,exploratory_all_issues,,,,,none,missing_data,2,0,候选未提供修复 SHA，无法验证。
 2440,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -1289,7 +1289,7 @@
 2462,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2464,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2466,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-2468,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #57，但本地没有该 PR 详情。
+2468,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #57 的详情，无法验证合并状态。
 2469,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2471,exploratory_all_issues,,,,,none,reopened,1,0,Issue 在旧修复候选后被重新打开，当前快照虽为 closed 但未找到重新关闭后的修复提交。
 2472,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -1359,7 +1359,7 @@
 2595,exploratory_all_issues,,,,,none,missing_data,3,0,候选未提供修复 SHA，无法验证。
 2597,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2598,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-2599,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #225，但本地没有该 PR 详情。
+2599,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #225 的详情，无法验证合并状态。
 2601,exploratory_all_issues,32e813f728ca5d8ac662231d8fb1aceafcd85412,2018-04-27T17:11:41+00:00,2729,merged_pr_closes_issue,high,linked,2,1,同仓库 PR #2729 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 2602,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2604,exploratory_all_issues,,,,,none,missing_data,2,0,同仓库 PR #2608 未合并，不能作为已进入上游历史的修复。
@@ -1370,7 +1370,7 @@
 2616,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2617,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2618,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-2620,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #13，但本地没有该 PR 详情。
+2620,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #13 的详情，无法验证合并状态。
 2621,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2625,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2626,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -1433,11 +1433,11 @@
 2715,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2716,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2718,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-2722,exploratory_all_issues,,,,,none,missing_data,4,0,Timeline 引用了 PR #62，但本地没有该 PR 详情。
+2722,exploratory_all_issues,,,,,none,missing_data,4,0,GitHub 没有提供 PR #62 的详情，无法验证合并状态。
 2723,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2725,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2726,exploratory_all_issues,,,,,none,reopened,1,0,Issue 在旧修复候选后被重新打开，当前快照虽为 closed 但未找到重新关闭后的修复提交。
-2728,exploratory_all_issues,,,,,none,missing_data,4,0,Timeline 引用了 PR #3385，但本地没有该 PR 详情。
+2728,exploratory_all_issues,,,,,none,missing_data,4,0,GitHub 没有提供 PR #3385 的详情，无法验证合并状态。
 2731,exploratory_all_issues,27d56c1df5fc977e17806b466dc74dfa9a98689b,2018-04-27T19:46:37+00:00,2738,merged_pr_closes_issue,high,linked,2,1,同仓库 PR #2738 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 2732,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2734,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -1445,7 +1445,7 @@
 2736,exploratory_all_issues,,,,,none,ambiguous,4,2,存在 2 个不同的高可信修复 SHA，保留候选并暂不选择。
 2741,exploratory_all_issues,6638432457320fd2db9c74b9135afef370ed96f0,2020-07-31T01:48:45+00:00,3711,merged_pr_closes_issue,high,linked,3,1,同仓库 PR #3711 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 2742,exploratory_all_issues,73bf519dad9932b7d9d34206cdb5cc0218109c6c,2018-04-29T22:46:58+00:00,2746,merged_pr_closes_issue,high,linked,3,1,同仓库 PR #2746 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
-2743,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #3，但本地没有该 PR 详情。
+2743,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #3 的详情，无法验证合并状态。
 2744,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2750,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2751,exploratory_all_issues,,,,,none,missing_data,2,0,候选未提供修复 SHA，无法验证。
@@ -1562,7 +1562,7 @@
 2949,exploratory_all_issues,,,,,none,missing_data,2,0,候选未提供修复 SHA，无法验证。
 2950,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2951,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-2952,exploratory_all_issues,,,,,none,missing_data,3,0,Timeline 引用了 PR #67，但本地没有该 PR 详情。
+2952,exploratory_all_issues,,,,,none,missing_data,3,0,GitHub 没有提供 PR #67 的详情，无法验证合并状态。
 2954,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2956,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2958,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -1639,7 +1639,7 @@
 3090,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 3091,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 3092,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-3093,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #5，但本地没有该 PR 详情。
+3093,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #5 的详情，无法验证合并状态。
 3094,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 3095,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 3097,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -1676,7 +1676,7 @@
 3145,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 3146,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 3148,exploratory_all_issues,,,,,none,missing_data,2,0,同仓库 PR #842 未合并，不能作为已进入上游历史的修复。
-3151,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #5098，但本地没有该 PR 详情。
+3151,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #5098 的详情，无法验证合并状态。
 3153,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 3158,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 3160,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -1808,7 +1808,7 @@
 3418,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 3420,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 3422,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-3423,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #17，但本地没有该 PR 详情。
+3423,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #17 的详情，无法验证合并状态。
 3424,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 3428,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 3429,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -1920,7 +1920,7 @@
 3596,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 3597,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 3598,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-3599,exploratory_all_issues,,,,,none,missing_data,3,0,Timeline 引用了 PR #8742，但本地没有该 PR 详情。
+3599,exploratory_all_issues,,,,,none,missing_data,3,0,GitHub 没有提供 PR #8742 的详情，无法验证合并状态。
 3602,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 3607,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 3608,exploratory_all_issues,,,,,none,missing_data,2,0,同仓库 PR #3609 未合并，不能作为已进入上游历史的修复。
@@ -2025,8 +2025,8 @@
 3853,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 3863,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 3864,exploratory_all_issues,,,,,none,missing_data,2,0,同仓库 PR #451 未合并，不能作为已进入上游历史的修复。
-3865,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #901，但本地没有该 PR 详情。
-3869,exploratory_all_issues,,,,,none,missing_data,3,0,Timeline 引用了 PR #189，但本地没有该 PR 详情。
+3865,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #901 的详情，无法验证合并状态。
+3869,exploratory_all_issues,,,,,none,missing_data,3,0,GitHub 没有提供 PR #189 的详情，无法验证合并状态。
 3870,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 3871,exploratory_all_issues,ab76703532939d0bbb6257abb9284eb229ed01d4,2022-05-23T17:19:59+00:00,4581,merged_pr_closes_issue,high,linked,3,1,同仓库 PR #4581 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 3872,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -2080,7 +2080,7 @@
 3998,exploratory_all_issues,28262c34c67eb1adeefb847c27b8cefa090970fa,2021-05-11T06:50:04+00:00,3999,merged_pr_closes_issue,high,linked,2,1,同仓库 PR #3999 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 4000,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 4004,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-4009,exploratory_all_issues,,,,,none,missing_data,3,0,Timeline 引用了 PR #913，但本地没有该 PR 详情。
+4009,exploratory_all_issues,,,,,none,missing_data,3,0,GitHub 没有提供 PR #913 的详情，无法验证合并状态。
 4012,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 4015,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 4017,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -2171,7 +2171,7 @@
 4213,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 4215,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 4216,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-4219,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #216，但本地没有该 PR 详情。
+4219,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #216 的详情，无法验证合并状态。
 4220,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 4222,exploratory_all_issues,,,,,none,missing_data,2,0,同仓库 PR #4223 未合并，不能作为已进入上游历史的修复。
 4226,exploratory_all_issues,9c91bb3ce2965174bca5ae080a62912f964ebcd6,2021-08-10T13:18:38+00:00,4227,merged_pr_closes_issue,high,linked,2,1,同仓库 PR #4227 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
@@ -2253,8 +2253,8 @@
 4450,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 4452,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 4453,exploratory_all_issues,3897a518014931a82c77a353e1e9c2248529b856,2022-02-19T15:12:40+00:00,4454,merged_pr_closes_issue,high,linked,2,1,同仓库 PR #4454 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
-4455,exploratory_all_issues,,,,,none,missing_data,7,0,Timeline 引用了 PR #1465，但本地没有该 PR 详情。
-4456,exploratory_all_issues,,,,,none,missing_data,3,0,Timeline 引用了 PR #5259，但本地没有该 PR 详情。
+4455,exploratory_all_issues,,,,,none,missing_data,7,0,GitHub 没有提供 PR #1465 的详情，无法验证合并状态。
+4456,exploratory_all_issues,,,,,none,missing_data,3,0,GitHub 没有提供 PR #5259 的详情，无法验证合并状态。
 4457,exploratory_all_issues,,,,,none,unlinked,0,0,没有找到可验证的关闭提交、明确关闭 Issue 的已合并 PR 或关闭型提交信息。
 4459,exploratory_all_issues,2ec11930951d91dfa9cf02ad80a7da33b9b919b6,2022-04-24T17:07:31+00:00,4544,merged_pr_closes_issue,high,linked,2,1,同仓库 PR #4544 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 4460,exploratory_all_issues,4843590c4a7f2225fd18bd10963139a6f29a2a59,2022-02-23T03:13:29+00:00,4461,merged_pr_closes_issue,high,linked,2,1,同仓库 PR #4461 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
@@ -2285,7 +2285,7 @@
 4529,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 4531,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 4532,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-4538,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #7542，但本地没有该 PR 详情。
+4538,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #7542 的详情，无法验证合并状态。
 4541,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 4542,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 4543,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -2294,7 +2294,7 @@
 4548,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 4549,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 4550,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-4552,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #332，但本地没有该 PR 详情。
+4552,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #332 的详情，无法验证合并状态。
 4553,exploratory_all_issues,a0bb10b8d299c446559b6f95dd599230edc457ac,2022-04-28T16:35:49+00:00,4555,merged_pr_closes_issue,high,linked,2,1,同仓库 PR #4555 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 4556,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 4557,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -2308,7 +2308,7 @@
 4574,exploratory_all_issues,fb89745408cc02515815c792355c7e883b2d08a4,2022-06-05T22:54:08+00:00,4579,merged_pr_closes_issue,high,linked,3,1,同仓库 PR #4579 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 4584,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 4587,exploratory_all_issues,,,,,none,missing_data,2,0,同仓库 PR #4588 未合并，不能作为已进入上游历史的修复。
-4589,exploratory_all_issues,,,,,none,missing_data,2,0,Timeline 引用了 PR #60，但本地没有该 PR 详情。
+4589,exploratory_all_issues,,,,,none,missing_data,2,0,GitHub 没有提供 PR #60 的详情，无法验证合并状态。
 4590,exploratory_all_issues,,,,,none,ambiguous,3,2,存在 2 个不同的高可信修复 SHA，保留候选并暂不选择。
 4592,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 4594,exploratory_all_issues,60ac0c509202b99ca9a5e3ea04addd93194ca5d0,2022-05-23T17:44:48+00:00,4595,merged_pr_closes_issue,high,linked,2,1,同仓库 PR #4595 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
@@ -2696,7 +2696,7 @@
 5817,exploratory_all_issues,,,,,none,reopened,2,0,Issue 在旧修复候选后被重新打开，当前快照虽为 closed 但未找到重新关闭后的修复提交。
 5819,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 5825,exploratory_all_issues,30da640ffe23b6e461fa91d387ffea6b9d9fa847,2026-01-25T02:46:56+00:00,5827,merged_pr_closes_issue,high,linked,6,1,同仓库 PR #5827 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
-5836,exploratory_all_issues,,,,,none,missing_data,5,0,Timeline 引用了 PR #454434，但本地没有该 PR 详情。
+5836,exploratory_all_issues,,,,,none,missing_data,5,0,GitHub 没有提供 PR #454434 的详情，无法验证合并状态。
 5839,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 5848,exploratory_all_issues,,,,,none,missing_data,3,0,同仓库 PR #5849 未合并，不能作为已进入上游历史的修复。
 5851,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -2733,7 +2733,7 @@
 6001,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 6002,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 6023,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-6025,exploratory_all_issues,,,,,none,missing_data,3,0,Timeline 引用了 PR #3484，但本地没有该 PR 详情。
+6025,exploratory_all_issues,,,,,none,missing_data,3,0,GitHub 没有提供 PR #3484 的详情，无法验证合并状态。
 6031,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 6042,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 6044,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -2744,7 +2744,7 @@
 6051,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 6054,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 6059,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
-6065,exploratory_all_issues,,,,,none,missing_data,5,0,Timeline 引用了 PR #1，但本地没有该 PR 详情。
+6065,exploratory_all_issues,,,,,none,missing_data,5,0,GitHub 没有提供 PR #1 的详情，无法验证合并状态。
 6068,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 6071,exploratory_all_issues,548994ea0c61465574cbfdd636a894a692f54b94,2026-07-30T17:05:04+00:00,6095,merged_pr_closes_issue,high,linked,5,1,同仓库 PR #6095 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 6092,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
@@ -2780,4 +2780,6 @@
 6187,exploratory_all_issues,,,,,none,reopened,1,0,Issue 在旧修复候选后被重新打开，当前快照虽为 closed 但未找到重新关闭后的修复提交。
 6188,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 6190,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
+6192,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 6195,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
+6203,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。

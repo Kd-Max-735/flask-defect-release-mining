@@ -196,7 +196,7 @@ CSV 为 UTF-8，多数派生表带 BOM 方便 Excel 打开，部分分析输出�
 `window_sensitivity`（2015-01 / 2018-01 起点的窗口信息与各窗口结果）、主候选月份、
 major 发布日期和解释边界。主候选只来自主口径 `bugs` 的默认 `pen`；没有检出的组合写成空列表，不写缺失。
 
-### `rq2_event_windows.csv` — RQ2/RQ3 共享事件窗口（2026-12-22 快照）
+### `rq2_event_windows.csv` — RQ2/RQ3 共享事件窗口（2026-12-27 快照）
 
 | 字段 | 说明 |
 |---|---|
@@ -249,7 +249,7 @@ major 发布日期和解释边界。主候选只来自主口径 `bugs` 的默认
 | `baseline_weekly_bugs` | float | 基线窗 -26…-9 共 18 周的周均缺陷数（取自 RQ2 窗口表） |
 | `ratio` | float | `bug_count / baseline_weekly_bugs`（取自 RQ2 窗口表；基线为 0 时缺失） |
 
-伴随文件 `rq3_release_windows_meta.json` 记录输入 `rq2_event_windows.csv`、`issues.csv`、`rq3_release_inventory.csv` 与根 `MANIFEST.json` 的 SHA-256/行数、观测覆盖 `C_start = issues.first_created_at` 与 `C_end = issues.collected_at`、纳入/排除名单与原因、三类 release 数与缺陷数，以及独立重算的对账结果（总 `bug_count` 与分类型合计）。2026-12-26 后在统一 2026-12-22 快照重跑，数值和图不变；2015 前正式标签只记为 `background`，不属于主分析排除；`baseline < 1` 的 release 主分析仍纳入（D8 R3 才做敏感性排除）。
+伴随文件 `rq3_release_windows_meta.json` 记录输入 `rq2_event_windows.csv`、`issues.csv`、`rq3_release_inventory.csv` 与根 `MANIFEST.json` 的观测覆盖、纳入/排除名单与原因、三类 release 数与缺陷数，以及独立重算的对账结果（总 `bug_count` 与分类型合计）。2026-12-27 新快照重跑后 RQ2/RQ3 结果保持稳定；2015 前正式标签只记为 `background`，不属于主分析排除；`baseline < 1` 的 release 主分析仍纳入（D8 R3 才做敏感性排除）。
 
 ### `rq3_release_diagnostics.csv` — RQ3 发布窗口重叠、低基线与覆盖诊断（D4 R2）
 
@@ -469,4 +469,4 @@ RQ4 生命周期表每个唯一非 PR Issue 一行。`created_at`、`closed_at`�
 - `evidence_survival.csv` 按唯一的最终 `evidence_type` 分组，记录 `cohort_count`、`event_count`、`censored_count`、`km_median_days`、`max_followup_days`、`release_probability_90d` 和 `release_probability_365d`。概率范围为 0–1。中位点未达到、组为空或估计日超出组内随访时，相应字段留空。
 - `evidence_logrank.json` 记录三组总体检验的方法、事件数、样本量、统计量、自由度、p 值和估计状态。
 - `reporter_groups.csv` 按 `reporter_group` 聚合，含规则缺陷数、队列数、覆盖率、发布数和删失数。核心、其他和未知互斥。分母为零时覆盖率留空。
-- `case_audit.json` 仅在拥有完整原始 Timeline/PR 缓存时由 `analysis.rq4.case_audit` 重新生成，记录案例类别、证据链接、时间源、冻结 Timeline 证据和生命周期字段。当前仓库未分发该缓存，因此该文件不属于当前交付，避免保留无法重算的旧队列审计。
+- `case_audit.json` 由 `analysis.rq4.case_audit` 使用完整的原始 Timeline/PR 缓存重新生成（2026-12-27 新快照），记录案例类别、证据链接、时间源、冻结 Timeline 证据和生命周期字段；当前覆盖全部 64 条队列。

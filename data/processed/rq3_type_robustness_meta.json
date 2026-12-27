@@ -6,7 +6,7 @@
   "inference_status": "exploratory_not_causal",
   "protocol_version": "v1.3",
   "description": "RQ3 D8 预设稳健性汇总长表：main 参考 + R1 中位数、R2 基线 13/52 周、R3 排除低基线、R4 贪心非重叠子集、R5 旧 release_kind 替代分类，全部预先固定并如实报告。每情景 3 个 group 行（各组 n、Pre/Post/Δ 与 95% CI）和 3 个 contrast 行（两两 Δ 差值/ R1 为 Δ 中位数差与 95% CI）。主口径始终保留、未被替换；全部为探索性描述，不计算 p 值、不作因果或确认性显著表述。",
-  "generated_at": "2026-12-27T07:21:16+00:00",
+  "generated_at": "2026-12-27T08:07:39+00:00",
   "generator": "python -m scripts.build_rq3_type_robustness",
   "primary_design": {
     "scenario": "main",
@@ -199,7 +199,7 @@
     },
     "release_level_metrics_meta": {
       "path": "data/processed/rq3_release_level_metrics_meta.json",
-      "sha256": "d402558e650163590aa97fd53c60ad5f2e5e32b3183216dee2891f14f00edb0a",
+      "sha256": "93da5d7a20575170d187930fbb75b2c968452a1bec5cc5e30adaa91c4123bc20",
       "bytes": 5714
     },
     "main_summary": {
@@ -222,7 +222,7 @@
     },
     "part_R1_meta": {
       "path": "data/processed/rq3_type_robustness_r1_median_meta.json",
-      "sha256": "6b7ab20a9faa6fbc8ea48303655b9c211c771530045ea5e4f7df430b3cd0d828",
+      "sha256": "c4b700f0c4a18bb208cabf6b5f091d598fb870b303e07b2f530b7e86c33c595b",
       "bytes": 11986
     },
     "part_R2": {
@@ -233,7 +233,7 @@
     },
     "part_R2_meta": {
       "path": "data/processed/rq3_type_robustness_r2_baseline_meta.json",
-      "sha256": "a98f2547ccb796beb32e1b7c6015f03a066a8d75f58d3eea7cddbbd60c91ca70",
+      "sha256": "90795d4a38e8f700e231d25e6dbb43816735620f749355e8a9ffcb1beba53a05",
       "bytes": 18345
     },
     "part_R3_R4": {
@@ -244,7 +244,7 @@
     },
     "part_R3_R4_meta": {
       "path": "data/processed/rq3_type_robustness_r3_r4_subsets_meta.json",
-      "sha256": "b70dc634f50a3991079ebcef53f0452db055b6f3e561f2b17ecd1238f7ded721",
+      "sha256": "8ccf99fd6c7fd2960a3c80fbe3d50afa27d18df6824ddea3d895ec8623851ba4",
       "bytes": 22565
     },
     "part_R5": {
@@ -255,7 +255,7 @@
     },
     "part_R5_meta": {
       "path": "data/processed/rq3_type_robustness_r5_legacy_meta.json",
-      "sha256": "9530db0e231b7fdc5c0775084ce53fa9f2dc0e29910819014b1ba4eec80eeb46",
+      "sha256": "a01e98285688883e5d3feb7bfaa53346874ff476e2b114fda3f854cf58082a37",
       "bytes": 11803
     }
   },

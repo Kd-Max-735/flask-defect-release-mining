@@ -2,19 +2,19 @@
   "table": "rq1_timeseries",
   "stage": "RQ1",
   "status": "descriptive_exploratory",
-  "generated_at": "2026-12-27T07:21:02+00:00",
+  "generated_at": "2026-12-27T08:07:25+00:00",
   "generator": "python -m analysis.01_overview",
   "snapshot": {
-    "snapshot_id": "2026-12-22T08:19:31Z",
+    "snapshot_id": "2026-12-27T07:46:47Z",
     "C_start": "2010-04-13T03:31:11Z",
-    "C_end": "2026-12-22T08:19:31Z",
+    "C_end": "2026-12-27T07:46:47Z",
     "manifest": "MANIFEST.json"
   },
   "inputs": {
     "issues": {
       "path": "data/processed/issues.csv",
-      "sha256": "2e7b6042a3d21ef67ace7efc2e6c5487fc9c6944a689055f532b976cc7c5de8c",
-      "rows": 5658
+      "sha256": "e329035cd10dd4be9c698e01bf4c4235d68626ecc745f518ca065784a1f2366c",
+      "rows": 5659
     },
     "release_inventory": {
       "path": "data/processed/rq3_release_inventory.csv",

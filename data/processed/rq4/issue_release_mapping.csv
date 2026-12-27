@@ -2780,4 +2780,6 @@
 6187,,,,,issue_reopened,,0,修复提交关联状态为 reopened，没有确定的可映射 SHA。
 6188,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 6190,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
+6192,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
 6195,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。
+6203,,,,,fix_link_data_incomplete,,0,修复提交关联状态为 missing_data，没有确定的可映射 SHA。

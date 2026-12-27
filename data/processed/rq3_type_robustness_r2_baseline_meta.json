@@ -6,7 +6,7 @@
   "inference_status": "exploratory_not_causal",
   "protocol_version": "v1.3",
   "description": "RQ3 D8 R2 基线回看长度敏感性（协议 §6 R2）：按 P3 可执行解释，R2-13 回看 13 周并剔除事件窗，有效基线 -13…-9 共 5 桶（分母 5）；R2-52 为 -52…-9 共 44 桶（分母 44）。同一 is_bug、同一合格 issue 与事件计数，重新点算替代基线、ratio、Pre/Post/Δ、三组均值与两两 Δ 均值差及分层 bootstrap 区间；实际 n 按每个 L 重算。",
-  "generated_at": "2026-12-27T07:21:13+00:00",
+  "generated_at": "2026-12-27T08:07:36+00:00",
   "generator": "python -m scripts.build_rq3_robustness_baseline",
   "interpretation_status": "P3 协议 v1.3 §6 R2 的可执行解释（回看 L 周再剔除事件窗，分母 L−8）；P1/P2 的书面确认未取得，不声称 R2 偏移已由团队冻结；按用户指示的自解阻口径执行。",
   "scenarios": [
@@ -26,9 +26,9 @@
   "inputs": {
     "issues": {
       "path": "data/processed/issues.csv",
-      "sha256": "2e7b6042a3d21ef67ace7efc2e6c5487fc9c6944a689055f532b976cc7c5de8c",
-      "bytes": 874643,
-      "rows": 5658
+      "sha256": "e329035cd10dd4be9c698e01bf4c4235d68626ecc745f518ca065784a1f2366c",
+      "bytes": 874806,
+      "rows": 5659
     },
     "rq3_release_windows": {
       "path": "data/processed/rq3_release_windows.csv",
@@ -39,10 +39,10 @@
     },
     "rq3_release_windows_meta": {
       "path": "data/processed/rq3_release_windows_meta.json",
-      "sha256": "883235af79554069bd2480c5a34f1525fe3682873f81a8895db5689b7d603582",
+      "sha256": "b213eabdb544d23f668227d4cebf850ce8c719babbdc159127a3bd1b1fa763e5",
       "bytes": 8184,
       "c_start": "2010-04-13T03:31:11Z",
-      "c_end": "2026-12-22T08:19:31Z"
+      "c_end": "2026-12-27T07:46:47Z"
     },
     "release_level_metrics": {
       "path": "data/processed/rq3_release_level_metrics.csv",
@@ -53,7 +53,7 @@
     },
     "release_level_metrics_meta": {
       "path": "data/processed/rq3_release_level_metrics_meta.json",
-      "sha256": "d402558e650163590aa97fd53c60ad5f2e5e32b3183216dee2891f14f00edb0a",
+      "sha256": "93da5d7a20575170d187930fbb75b2c968452a1bec5cc5e30adaa91c4123bc20",
       "bytes": 5714,
       "included_releases": 44
     }
@@ -63,7 +63,7 @@
       "0e476c04f6d2e1a88097bb34f42e647056e309a1c388f5d1b36b0af1ab58d802"
     ],
     "coverage_start": "2010-04-13T03:31:11Z",
-    "coverage_end": "2026-12-22T08:19:31Z",
+    "coverage_end": "2026-12-27T07:46:47Z",
     "note": "与 D3/D7 同一冻结输入；原始 issues 快照不入库，哈希见 inputs。"
   },
   "method": {

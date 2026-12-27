@@ -20,7 +20,7 @@ processed/  派生小表。入库，供分析脚本与复核使用。
 
 ## 根目录 `MANIFEST.json`（公开冻结清单）
 
-`raw/MANIFEST.json` 只描述本机那次采集；当前工作区的本地 raw 可能是另一次采集，不能当成公开冻结快照。`python -m scripts.freeze_snapshot` 现在只对已跟踪的稳定交付物构建和校验仓库根清单：
+`raw/MANIFEST.json` 只描述本机那次采集；2026-12-27 已在本地重新采集并核验完整快照（`issues.jsonl`、`git_*`；RQ4 的完整 Issue/Timeline/PR/upstream 位于被忽略的 `tmp/rq4-snapshot-20261227/`），但不随 Git 分发。`python -m scripts.freeze_snapshot` 只对已跟踪的稳定交付物构建和校验仓库根清单：
 
 - `snapshot_id`、`C_start` / `C_end` 与 `[C_start, C_end)` 覆盖契约；
 - issue、PR、Git tag、commit 的数量与上游 HEAD；
@@ -28,7 +28,7 @@ processed/  派生小表。入库，供分析脚本与复核使用。
 - 明确标注 `scope.timeline`：P1 的冻结快照目前覆盖 issue 列表与 Git 元数据，
   timeline 由 RQ4 自己的数据流程负责，不在这里冒充完整。
 
-清单不含 issue 正文、token 或 raw 文件本身；原始快照未分发时，根清单不能证明原始 API/Git 内容，只证明入库交付物之间的字节一致。本地 raw 不参与当前清单，不再将其误记为当前快照；`--from-raw` 是需完整 raw 的显式旧接口。
+清单不含 issue 正文、token 或 raw 文件本身；根清单只证明入库交付物之间的字节一致，不能替代原始采集复核。本地 raw 不参与当前清单；`--from-raw` 是需完整 raw 的显式旧接口，本次新快照已用其完整性检查与 `analysis.rq4.collect check` 独立核验。
 
 ## processed 里放什么
 

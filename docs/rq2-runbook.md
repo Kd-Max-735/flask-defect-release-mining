@@ -1,7 +1,7 @@
 # RQ2（Flask 缺陷识别与发布效应）运行说明
 
 RQ2 的研究对象是 **`pallets/flask`**，不再使用 GitLab Runner 的旧缓存或旧报告。
-统一输入为 `data/processed/issues.csv`（2026-12-22 冻结快照）与共享正式发布清单
+统一输入为 `data/processed/issues.csv`（2026-12-27 新快照）与共享正式发布清单
 `data/processed/rq3_release_inventory.csv`。
 
 ## 1. 总体发布事件研究
@@ -49,9 +49,9 @@ python -m scripts.evaluate_defect_rule
 ```
 
 输出 `data/processed/rq2_rule_diagnostic.json` 与 `.csv`。脚本在带标签的
-378 条 issue 上比较 `is_bug_label` 与 `is_bug_keyword`，报告混淆矩阵、
+379 条 issue 上比较 `is_bug_label` 与 `is_bug_keyword`，报告混淆矩阵、
 precision/recall/F1 和 Cohen's κ。这里标签仅是仓库参照，**不是人工金标准**；
-κ 也不是两名标注者之间的信度。标签覆盖只有 13.58%，未标注的 issue 仍由标题
+κ 也不是两名标注者之间的信度。标签覆盖只有 13.61%，未标注的 issue 仍由标题
 关键词判定。
 
 原 P2 的 GitLab Runner 结果、120 条标注和旧 Word 报告已从当前树及重写后的全部分支历史移除，不能作为 Flask 的人工验证结果。现阶段不得把规则诊断写成“人工标注 250 条”或

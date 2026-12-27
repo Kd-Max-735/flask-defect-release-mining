@@ -24,10 +24,10 @@
 
 | 用途 | 版本/文件 | 说明 |
 |---|---|---|
-| RQ1、RQ2、RQ3 | `MANIFEST.json`：2026-12-22T08:19:31Z | 2,783 个 issue、2,875 个 PR，`issues.csv` 5,658 行、637 条规则缺陷；R1–RQ3 已于 2026-12-26 在修正关键词后重算 |
-| 共享发布清单 | `data/processed/rq3_release_inventory.csv` | 源自 2026-12-18 的 Git 标签快照（上游 HEAD 与 12-22 清单相同）：69 个原始标签 → 60 个正式发布；2015 起 44 个纳入 RQ2/RQ3（major 3 / minor 7 / patch 34）；类型由 `analysis/release_types.py` 共享判定 |
+| RQ1、RQ2、RQ3 | `MANIFEST.json`：2026-12-27T07:46:47Z | 2,784 个 issue、2,875 个 PR，`issues.csv` 5,659 行、637 条规则缺陷；R1–RQ3 已在新快照上重算 |
+| 共享发布清单 | `data/processed/rq3_release_inventory.csv` | 源自 2026-12-27 的 Git 标签快照：69 个原始标签 → 60 个正式发布；2015 起 44 个纳入 RQ2/RQ3（major 3 / minor 7 / patch 34）；类型由 `analysis/release_types.py` 共享判定 |
 | RQ2/RQ3 周窗口 | `data/processed/rq2_event_windows.csv` | 44 release × 16 个 UTC 半开周桶；基线 `-26…-9` 共 18 桶，事件窗 `-8…+7`；`rq3_release_windows.csv` 与它的缺陷计数逐行一致 |
-| RQ4 | 2026-12-15 的修复/Timeline 快照 + 2026-12-22 的规则缺陷表 | 观察截止取 2026-12-15T13:27:15Z；637 条规则缺陷中 64 条入组（61 发布、3 右删失），其余为证据不足/未确认修复，不能当删失 |
+| RQ4 | 2026-12-27 的完整修复/Timeline 快照 + 同日规则缺陷表 | 观察截止取 2026-12-27T07:46:47Z；2,784 个非 PR Issue、2,784 条 Timeline 全覆盖；637 条规则缺陷中 64 条入组（61 发布、3 右删失），其余为证据不足/未确认修复，不能当删失 |
 
 时间统一为 UTC；正式版本只取 `x.y` / `x.y.z` 标签，锚点为 `creator_date`（annotated 取 tagger 时间，lightweight 取目标提交时间）。完整定义见 `docs/methodology.md`、`docs/data-dictionary.md`。
 
@@ -35,8 +35,8 @@
 
 `is_bug` 是共享规则：有标签时用 `is_bug_label`（`bug`、`type: bug`、`defect`、`regression` 等），无标签时退回标题关键词。英文普通词按词边界匹配，`debug/debugger/debugging` 不会因含 `bug` 子串而命中；异常类名仍可命中。2026-12-26 修订后的规则诊断：
 
-- 2,783 条 issue 中 378 条至少有一个标签（覆盖 13.58%），共识别出 637 条规则缺陷（22.9%）；
-- 在有标签子集上，标签与标题关键词的 acc=0.7937、precision=0.2439、recall=0.5556、F1=0.3390、κ=0.2381；
+- 2,784 条 issue 中 379 条至少有一个标签（覆盖 13.61%），共识别出 637 条规则缺陷（22.9%）；
+- 在有标签子集上，标签与标题关键词的 acc=0.7942、precision=0.2439、recall=0.5556、F1=0.3390、κ=0.2384；
 - 这里标签只是仓库参照，**不是人工金标准**，该 κ 也不是标注者间信度；未标注 issue 没有人工复核。
 
 详见 `docs/rq2-runbook.md`、`data/processed/rq2_rule_diagnostic.json`。所有“缺陷”结论都应理解为“规则识别出的缺陷 issue”，不能当作缺陷真值。
@@ -107,7 +107,7 @@ python -m analysis.rq4.evidence_survival
 python -m analysis.rq4.reporter_groups
 ```
 
-RQ4 的**从原始快照全量重建**（关联、发布映射、Cox、AST、案例审计）需要独立 workdir 中的 issue/timeline/Git/PR 缓存，不随 tracked 仓库分发；步骤见 `analysis/rq4/README.md`。仓库能离线重算的是已冻结的生存/覆盖/证据分组/上报者结果。
+RQ4 的**从原始快照全量重建**（关联、发布映射、Cox、AST、案例审计）需要独立 workdir 中的 issue/timeline/Git/PR 缓存。2026-12-27 已在本地重新采集完整快照（2,784 条 Issue、2,784 条 Timeline、843 个被引用 PR 详情、完整 Git 历史）并逐阶段重建全部分析；原始缓存位于被 Git 忽略的本地目录，不随仓库分发。外部复核者可按 `analysis/rq4/README.md` 采集新快照重跑；仓库内的离线入口只重算冻结派生表的统计。
 
 ### 测试与自检
 
@@ -116,7 +116,7 @@ python -m pytest -q
 python -m scripts.validate --strict
 ```
 
-2026-12-26 实跑：全量测试通过；`ruff check scripts analysis tests` 通过；`scripts/run_all.py` 全链退出 0；严格自检 0 失败、0 警告。CI 运行 lint、编译、pytest、根清单校验、`run_all.py`、数值表回放差异检查与严格自检。当前测试数量以 `pytest --collect-only` 为准，不在文档中硬编码。
+2026-12-27 实跑：全量测试通过；`ruff check scripts analysis tests` 通过；`scripts/run_all.py` 全链退出 0；严格自检 0 失败、0 警告。CI 运行 lint、编译、pytest、根清单校验、`run_all.py`、数值表回放差异检查与严格自检。当前测试数量以 `pytest --collect-only` 为准，不在文档中硬编码。
 
 人工缺陷验证已准备独立的盲标与一致性工具，见 [`docs/annotation-guide.md`](docs/annotation-guide.md)：`python -m scripts.defect_annotation prepare` 生成不泄露规则预测的双人标注表，`score` 计算标注者间 Cohen's κ 与规则参考指标。工具不会生成人工标签；在真实双人独立标注完成前，仍不得引用人工 κ。
 

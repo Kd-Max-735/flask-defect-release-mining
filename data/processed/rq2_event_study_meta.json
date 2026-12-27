@@ -1,14 +1,14 @@
 {
   "table": "rq2_event_study",
-  "generated_at": "2026-12-27T07:21:05+00:00",
+  "generated_at": "2026-12-27T08:07:28+00:00",
   "generator": "python -m analysis.02_release_event_study",
   "analysis_start": "2015-01-01T00:00:00Z",
   "data_snapshot": {
     "file": "MANIFEST.json",
-    "snapshot_id": "2026-12-22T08:19:31Z",
-    "sha256": "e30eccc884dda43810bcef73b38a7a06c31484e1345d944e47bd36abd0ae26af",
+    "snapshot_id": "2026-12-27T07:46:47Z",
+    "sha256": "5a57242cd29b512250bb110c379df196759212bef8c3a652fd18b6388f1639c0",
     "coverage": {
-      "C_end": "2026-12-22T08:19:31Z",
+      "C_end": "2026-12-27T07:46:47Z",
       "C_start": "2010-04-13T03:31:11Z",
       "definition": "观察区间是 UTC 半开区间；左端为 issue 快照中最早的创建时间，右端为本次 issue 列表采集完成时间。区间内 issue 创建事件视为完整观察，不得把区间外缺失当作 0。",
       "derived_from": {
@@ -21,8 +21,8 @@
   "inputs": {
     "issues": {
       "path": "data/processed/issues.csv",
-      "sha256": "2e7b6042a3d21ef67ace7efc2e6c5487fc9c6944a689055f532b976cc7c5de8c",
-      "rows": 5658
+      "sha256": "e329035cd10dd4be9c698e01bf4c4235d68626ecc745f518ca065784a1f2366c",
+      "rows": 5659
     },
     "release_inventory": {
       "path": "data/processed/rq3_release_inventory.csv",

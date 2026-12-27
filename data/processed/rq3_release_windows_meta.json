@@ -2,7 +2,7 @@
   "table": "rq3_release_windows",
   "description": "RQ3 发布类型事件窗口底表：仅纳入主分析的正式 release × 16 个 UTC 周桶；kind 取共享分类器。",
   "protocol_version": "v1.3",
-  "generated_at": "2026-12-27T07:21:06+00:00",
+  "generated_at": "2026-12-27T08:07:29+00:00",
   "generator": "python -m scripts.build_rq3_release_windows",
   "window": {
     "offsets": [
@@ -40,7 +40,7 @@
   },
   "coverage": {
     "c_start": "2010-04-13T03:31:11Z",
-    "c_end": "2026-12-22T08:19:31Z",
+    "c_end": "2026-12-27T07:46:47Z",
     "c_start_derivation": "MANIFEST.issues.first_created_at：快照中最早 issue 的创建时间",
     "c_end_derivation": "MANIFEST.issues.collected_at：issues 列表采集完成的 UTC 时间",
     "criterion": "C_start <= anchor - 26 周 且 C_end >= anchor + 8 周"
@@ -63,9 +63,9 @@
     },
     "issues": {
       "path": "data/processed/issues.csv",
-      "sha256": "2e7b6042a3d21ef67ace7efc2e6c5487fc9c6944a689055f532b976cc7c5de8c",
-      "bytes": 874643,
-      "rows": 5658
+      "sha256": "e329035cd10dd4be9c698e01bf4c4235d68626ecc745f518ca065784a1f2366c",
+      "bytes": 874806,
+      "rows": 5659
     },
     "release_inventory": {
       "path": "data/processed/rq3_release_inventory.csv",
@@ -77,8 +77,8 @@
       "path": "MANIFEST.json",
       "issues": {
         "first_created_at": "2010-04-13T03:31:11Z",
-        "collected_at": "2026-12-22T08:19:31Z",
-        "issues": 2783,
+        "collected_at": "2026-12-27T07:46:47Z",
+        "issues": 2784,
         "pull_requests": 2875,
         "coverage_derivation": {
           "C_end": "issues.collected_at",

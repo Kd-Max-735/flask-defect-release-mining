@@ -3,13 +3,13 @@
     "bugs": 637,
     "git_commits": 5607,
     "git_tags": 69,
-    "issues": 2783,
-    "label_coverage": 0.1358,
+    "issues": 2784,
+    "label_coverage": 0.1361,
     "pull_requests": 2875,
     "timeline_issues": null
   },
   "coverage": {
-    "C_end": "2026-12-22T08:19:31Z",
+    "C_end": "2026-12-27T07:46:47Z",
     "C_start": "2010-04-13T03:31:11Z",
     "definition": "观察区间是 UTC 半开区间；左端为 issue 快照中最早的创建时间，右端为本次 issue 列表采集完成时间。区间内 issue 创建事件视为完整观察，不得把区间外缺失当作 0。",
     "derived_from": {
@@ -36,17 +36,17 @@
         "tracked": true
       },
       {
-        "bytes": 355572,
+        "bytes": 355972,
         "path": "figures/rq1_monthly_activity.png",
         "rows": null,
-        "sha256": "8fdc03097a15549273db6498cb4eae3dfc2bc6bc4ae36b9389bd8611d8517dae",
+        "sha256": "b1e80b7b44249675d945b5e24c65866945def9efdb8ebac2517ba0c1de9982b5",
         "tracked": true
       },
       {
-        "bytes": 382984,
+        "bytes": 383008,
         "path": "figures/rq1_weekly_activity.png",
         "rows": null,
-        "sha256": "98075e1b008cf8cb6f524a85900100c9bea53ef19fcc9d956fd0b7c215d1e4f8",
+        "sha256": "8bfc17cd82e52a0723d0ae81f68db39bb8c1d29940154c98cd65aa57e589a2db",
         "tracked": true
       },
       {
@@ -92,10 +92,10 @@
         "tracked": true
       },
       {
-        "bytes": 174910,
+        "bytes": 174940,
         "path": "figures/rq4/evidence_survival.png",
         "rows": null,
-        "sha256": "8acdb64e642967deb20d341a5d2edfb5a96bf2744fb1c07c1ff55b9cdd31b2bc",
+        "sha256": "3f384f48090754b4e8a1e77aefda04489db9a46b50d29dc678aa0ea175062b28",
         "tracked": true
       },
       {
@@ -113,26 +113,26 @@
         "tracked": true
       },
       {
-        "bytes": 129348,
+        "bytes": 129322,
         "path": "figures/rq4/survival_curve.png",
         "rows": null,
-        "sha256": "d29290c06fcfe88cba32127373adbb81c4ea13177edad02695d3d0790225b92b",
+        "sha256": "b6d6b80e9dcaf41fe526d268d2b151eaf78c03131e13f4caf961fa790041bd96",
         "tracked": true
       },
       {
-        "bytes": 120886,
+        "bytes": 120774,
         "path": "figures/rq4/survival_groups.png",
         "rows": null,
-        "sha256": "f2e531b70b756ee9ba4969e8f768ce38d42ceb9cbcb30ea14ff5f53610da106a",
+        "sha256": "151f316144797b8c2407edd50aa2f833de76fbe06181b0a777b3366ff68407f4",
         "tracked": true
       }
     ],
     "processed": [
       {
-        "bytes": 874643,
+        "bytes": 874806,
         "path": "data/processed/issues.csv",
-        "rows": 5658,
-        "sha256": "2e7b6042a3d21ef67ace7efc2e6c5487fc9c6944a689055f532b976cc7c5de8c",
+        "rows": 5659,
+        "sha256": "e329035cd10dd4be9c698e01bf4c4235d68626ecc745f518ca065784a1f2366c",
         "tracked": true
       },
       {
@@ -146,7 +146,7 @@
         "bytes": 24729,
         "path": "data/processed/rq1_monthly.csv",
         "rows": 201,
-        "sha256": "6e349d9a715a6a65ca997d7135b1fd03ed01604f608bc8cf9f0fa1bbda8ca314",
+        "sha256": "663b6c9cdb0e4e53d7ea19e49577ef302f0af1972073b982a1063f4496a7b753",
         "tracked": true
       },
       {
@@ -157,10 +157,10 @@
         "tracked": true
       },
       {
-        "bytes": 117977,
+        "bytes": 117986,
         "path": "data/processed/rq1_weekly.csv",
         "rows": 872,
-        "sha256": "009df5d70138204cdb8def159bd7f2841ccce2e0252236fb83b02b75361d6168",
+        "sha256": "87c98060022b04e77ad6b0ee6f0e8b26c9c3fac4e23e810ca65e0b5614927a38",
         "tracked": true
       },
       {
@@ -195,14 +195,14 @@
         "bytes": 6916,
         "path": "data/processed/rq2_release_metrics.csv",
         "rows": 44,
-        "sha256": "b049c9ea39c34ff3514e592ce31bc8d3e4374442729cb11cabf9eae0653b5b51",
+        "sha256": "4299eb89ee87f56a871a9c68a76702ec5d58e08b5d395b5a1c23c6610c0dc714",
         "tracked": true
       },
       {
         "bytes": 347,
         "path": "data/processed/rq2_rule_diagnostic.csv",
         "rows": 1,
-        "sha256": "ad5172ccbcba0405eccc0304297b59e4f0cfc1bac611ed6604d0e64fad2b5109",
+        "sha256": "d73cce09bcb1ef7693dea7ce0adca30ebb6a00ba8fb87e66fbd1739ea858d93a",
         "tracked": true
       },
       {
@@ -335,14 +335,21 @@
         "bytes": 385,
         "path": "data/processed/rq4/ast_group_summary.json",
         "rows": null,
-        "sha256": "fdd3c522013b1a6938f220f255c100d21c34b964764c7fe238e626654f3d8fa6",
+        "sha256": "352647b0ee9f02fdb39c2674cc53e106bbb0569d3094f37347817f5c56428de5",
         "tracked": true
       },
       {
-        "bytes": 9264,
+        "bytes": 9265,
         "path": "data/processed/rq4/ast_summary.csv",
         "rows": 64,
-        "sha256": "d821e80c3a82c6363447974eb44ec6c0c3e98e4ccbf249eff5e6e49dde100524",
+        "sha256": "45a70a7a5948a8c88d806cb1104a21cf924ce6e4b76bd293af3fbd7a6eee3bdf",
+        "tracked": true
+      },
+      {
+        "bytes": 7632,
+        "path": "data/processed/rq4/case_audit.json",
+        "rows": null,
+        "sha256": "670917b28589b73e6598f3fd81c342df34b44a9e4ca09ef88bb8a07e060043a2",
         "tracked": true
       },
       {
@@ -356,7 +363,7 @@
         "bytes": 395,
         "path": "data/processed/rq4/coverage_missing_evidence.csv",
         "rows": 10,
-        "sha256": "b7fd126f124b704d5a50123098f5bff5b33f8532d6374e8e4889f8f3633df166",
+        "sha256": "61dbb44f2a00e9475da4bce1523165c45d014b763cae364b953fd2844c3b9365",
         "tracked": true
       },
       {
@@ -402,38 +409,38 @@
         "tracked": true
       },
       {
-        "bytes": 606605,
+        "bytes": 608425,
         "path": "data/processed/rq4/issue_fix_candidates.csv",
-        "rows": 3857,
-        "sha256": "36ed22ab8d7887df7f421bcbd1ab11d6a59e8f8e2dd1ba0c2ee36e7fd1ade955",
+        "rows": 3859,
+        "sha256": "1f8cec84b2a21a45cc6a511ee59dd146132cc326540ddd7854cff5741d957989",
         "tracked": true
       },
       {
-        "bytes": 339746,
+        "bytes": 340418,
         "path": "data/processed/rq4/issue_fix_links.csv",
-        "rows": 2782,
-        "sha256": "25353b639d0ddff1c79b53bc4c3765d5b493e4d9211735d29da9a8f4b0da3e2f",
+        "rows": 2784,
+        "sha256": "367c7c8d3f19e6815a335185d5e98033c79d979e83e6a36da054758d3ce213f7",
         "tracked": true
       },
       {
-        "bytes": 346151,
+        "bytes": 346375,
         "path": "data/processed/rq4/issue_release_mapping.csv",
-        "rows": 2782,
-        "sha256": "8af0f41c2b34a485e4ac08bd1076fa103bcaa2e68d8eba67156b467b1465b54d",
+        "rows": 2784,
+        "sha256": "2a82d818a88d1e1b3839f83bd6afbed99c32e82591951271e11d395f693503f6",
         "tracked": true
       },
       {
-        "bytes": 523082,
+        "bytes": 523417,
         "path": "data/processed/rq4/lifecycle.csv",
-        "rows": 2782,
-        "sha256": "1385feff57ef0ca7ba51f480f832cd1df66b783f6c691fe931739bc7721a1d3e",
+        "rows": 2784,
+        "sha256": "6ba8fb61f3a10a277da0a473d0b190fb801688ef328b5dc9b8d13bcb9fd202a4",
         "tracked": true
       },
       {
         "bytes": 524,
         "path": "data/processed/rq4/linkage_summary.csv",
         "rows": 9,
-        "sha256": "8a4b4660ddce556edd2e1e58cf44449e825a680a1a9f5e64d2276e0f2b5440d4",
+        "sha256": "1d00cca369541a29b476e5a55c9146a01ca2b4d5a0472d7751a27b8fb2d36973",
         "tracked": true
       },
       {
@@ -454,30 +461,30 @@
         "bytes": 19503,
         "path": "data/processed/rq4/survival_cohort.csv",
         "rows": 64,
-        "sha256": "2b4cef4189b2679f7022f6e41722de484bb018d49b18fcec5ee57008c7c85c03",
+        "sha256": "de4b305d9b8d26858c8f518c79d4316fdfc64451f71d6789173c58368383bc1b",
         "tracked": true
       },
       {
         "bytes": 449,
         "path": "data/processed/rq4/survival_summary.csv",
         "rows": 10,
-        "sha256": "75f9138680ff1c2233aa25bf0c01f816395cc43e56f5e75359043af14a6dbaf0",
+        "sha256": "e508219b1240b33f9f3d9bc106fe0161a831b7cbc1329d003b0e949c6338bc3f",
         "tracked": true
       },
       {
         "bytes": 2879,
         "path": "data/processed/rq4/survival_summary.json",
         "rows": null,
-        "sha256": "42d6893ce9b3d8e44228058ae4201a64dc3f5384ebbfdd60baa3f64e4b0bef87",
+        "sha256": "d28d6aff814df5a9befe55f51a34ed7b2e26fde595b459918fa59c74c01eb6c0",
         "tracked": true
       }
     ],
     "reports": [
       {
-        "bytes": 10765,
+        "bytes": 10979,
         "path": "README.md",
         "rows": null,
-        "sha256": "0c654704ebff18be4b409aa96d646a3232181c10ccc28ac5f25c2bd35e4eb84d",
+        "sha256": "eb7d8a1508ae0c12cb8e92e6e7175ce63cf96fbaca72dfb2c9344cd0b681663e",
         "tracked": true
       },
       {
@@ -488,52 +495,52 @@
         "tracked": true
       },
       {
-        "bytes": 44552,
+        "bytes": 44389,
         "path": "docs/data-dictionary.md",
         "rows": null,
-        "sha256": "e61df697969c3356fd0c71e57b04a8cad5532e7805304c7ef8f62610c2fe7d69",
+        "sha256": "45e8201a77594a4757960564b9251bf01a066e295d59974441bb5229eb02609c",
         "tracked": true
       },
       {
-        "bytes": 6188,
+        "bytes": 6202,
         "path": "docs/findings.md",
         "rows": null,
-        "sha256": "de9f2f06e05e06d3fbfc7f2077d8b06f0a192bb9ea74380b8a908de599edc71e",
+        "sha256": "4822dd2b72211fdff8448dfa1805b11bce8eda8ef85a8f4491d180b92188caa9",
         "tracked": true
       },
       {
-        "bytes": 30953,
+        "bytes": 30874,
         "path": "docs/methodology.md",
         "rows": null,
-        "sha256": "9e70945eeba91a14b0d2b164bc35848ef86b93c4dc94230e338916769d4e598d",
+        "sha256": "415c8bddb0f0e64a5d1c43b2a4330527f9bd5f77c3d138508331abaab1c9a7bf",
         "tracked": true
       },
       {
-        "bytes": 3246,
+        "bytes": 3243,
         "path": "docs/rq2-runbook.md",
         "rows": null,
-        "sha256": "47ae139475842510a365ee020c0e499bc85a3160be65edf3cdf43e0cc9603e46",
+        "sha256": "a357593d6f13ef5bc8c7455f8e7a6e3c1762f09fa219afce54db91e1b6fd8da9",
         "tracked": true
       },
       {
-        "bytes": 17248,
+        "bytes": 17221,
         "path": "docs/threats-to-validity.md",
         "rows": null,
-        "sha256": "583ceba3f717949d459111a292a59ebc602c02b774ad9ec054a3d97d368f52e7",
+        "sha256": "d54ccc23ac02b35374e1cf6e144e09c673ef6f0ed8999445f42bcf78ec4e5d0b",
         "tracked": true
       },
       {
-        "bytes": 25706,
+        "bytes": 25789,
         "path": "report/main.md",
         "rows": null,
-        "sha256": "8786d0c043795f4faa4e75fb54fb8465786fccac3f9ba21b47313cbf6ad001e9",
+        "sha256": "1bdae66c01d3c6e2f524ef2731e52abe0fee405c40e93f3324e8cf8a84d2491c",
         "tracked": true
       },
       {
-        "bytes": 14142,
+        "bytes": 14164,
         "path": "report/p4_rq4.md",
         "rows": null,
-        "sha256": "51a7177cf1dfd6a710d8540d92de912a652f8d5703444d74d7b5a6125f23a324",
+        "sha256": "fb502f5a62e8bdf4eb5fcde11bd572cf6c8928cc5d09c3d79f26c12ce9e811b1",
         "tracked": true
       }
     ]
@@ -547,7 +554,7 @@
   "provenance": {
     "kind": "frozen_derived_deliverables",
     "raw_snapshot_included": false,
-    "raw_snapshot_note": "2026-12-22 的原始 API/Git 快照未随仓库分发；本清单只证明入库交付物之间的字节一致性，不能替代对原始采集的复核。本地 data/raw 可能是另行采集的旧快照，不属于本清单。",
+    "raw_snapshot_note": "原始 API/Git 快照未随仓库分发；本清单只证明入库交付物之间的字节一致性，不能替代对原始采集的复核。本地 raw 是否对应同一快照，须另用采集清单与 quality 检查确认。",
     "volatile_audit_files": [
       "data/processed/dataset_summary.json",
       "data/processed/rq1_changepoints_meta.json",
@@ -579,7 +586,7 @@
     "timeline": false,
     "tracked_deliverables": true
   },
-  "snapshot_id": "2026-12-22T08:19:31Z",
+  "snapshot_id": "2026-12-27T07:46:47Z",
   "source": {
     "git_head_describe": "3.1.3-103-g49943b5a",
     "git_head_sha": "49943b5a94413a530761350f04e896f76e8d620e",

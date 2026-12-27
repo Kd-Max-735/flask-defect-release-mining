@@ -2,8 +2,8 @@ candidate_status,issue_count,fraction_of_missing_data
 commit_from_external_repository,0,0.0
 invalid_or_missing_sha,520,1.0
 invalid_sha_format,0,0.0
-pr_details_missing,18,0.03461538
-pr_details_unavailable,0,0.0
+pr_details_missing,0,0.0
+pr_details_unavailable,18,0.03461538
 pr_not_merged,31,0.05961538
 pr_targets_external_repository,0,0.0
 sha_absent_from_upstream_history,11,0.02115385

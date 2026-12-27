@@ -2,7 +2,7 @@
   "table": "rq3_release_inventory",
   "description": "RQ3 正式发布清单：共享 RELEASE_TAG_RE 完整匹配的每个正式标签一行，类型由 analysis.release_types 判定。",
   "protocol_version": "v1.2",
-  "generated_at": "2026-12-18T10:33:41+00:00",
+  "generated_at": "2026-12-27T08:11:17+00:00",
   "generator": "python -m scripts.build_rq3_release_inventory",
   "classifier": {
     "module": "analysis.release_types",
@@ -11,17 +11,18 @@
   },
   "input": {
     "path": "data/raw/git_tags.csv",
-    "sha256": "6a0a41ce501b10f78191354f90181a4abcbe4aaf65b8d356dd350591a70da7ff",
-    "bytes": 9337,
+    "sha256": "9230b8c34d2ad3e29d4db9352700b082cfbc71f6fec4dbf2f4bab03ab9ce5cbb",
+    "bytes": 10177,
     "rows": 69,
-    "snapshot_created_at": "2026-12-18T10:30:01+00:00",
+    "snapshot_created_at": "2026-12-27T07:45:08+00:00",
     "git_meta": {
-      "remote": "https://github.com/pallets/flask.git",
+      "upstream": "https://github.com/pallets/flask.git",
       "head_sha": "49943b5a94413a530761350f04e896f76e8d620e",
-      "head_describe": "3.1.3-103-g49943b5a",
-      "tag_count": 69,
+      "collected_at": "2026-12-27T07:56:21+00:00",
       "commit_count": 5607,
-      "cloned_at": "2026-12-18T10:30:01+00:00"
+      "tag_count": 69,
+      "shallow": false,
+      "fsck_passed": true
     }
   },
   "summary": {

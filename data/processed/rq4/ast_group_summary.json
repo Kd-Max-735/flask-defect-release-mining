@@ -12,7 +12,7 @@
   "cutoff_changed_python_files": 2,
   "definition": "small <= sample median changed Python files; large > median",
   "logrank": {
-    "test_statistic": 0.06416409142676463,
-    "p_value": 0.8000315131787736
+    "test_statistic": 0.06943344487193988,
+    "p_value": 0.7921634762320755
   }
 }

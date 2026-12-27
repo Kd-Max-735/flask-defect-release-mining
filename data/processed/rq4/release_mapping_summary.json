@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-26T08:11:26+00:00",
+  "generated_at": "2026-12-27T08:07:14+00:00",
   "upstream": "pallets/flask",
-  "issue_count": 2782,
+  "issue_count": 2784,
   "confirmed_fix_commit_count": 365,
   "published_count": 355,
   "unreleased_count": 10,
@@ -9,7 +9,7 @@
   "release_coverage": 0.9726027397260274,
   "status_counts": {
     "ambiguous_fix_commit": 47,
-    "fix_link_data_incomplete": 2198,
+    "fix_link_data_incomplete": 2200,
     "fix_sha_unverified": 3,
     "issue_reopened": 63,
     "no_fix_commit": 106,

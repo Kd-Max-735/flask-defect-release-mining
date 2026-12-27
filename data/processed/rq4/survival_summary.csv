@@ -1,6 +1,6 @@
 ﻿metric,value
 population,P2 is_bug=True Flask issues with unique confirmed fix links and valid lifecycle observations
-observation_cutoff_utc,2026-12-15T13:27:15+00:00
+observation_cutoff_utc,2026-12-27T07:46:47+00:00
 sample_count,64
 event_count,61
 right_censored_count,3
