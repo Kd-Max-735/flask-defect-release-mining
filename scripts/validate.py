@@ -152,15 +152,20 @@ def check_docs(report: Report) -> None:
 
 
 def check_manifest(report: Report) -> None:
-    """根清单必须真实覆盖稳定交付物；不再要求未分发的 raw。"""
+    """校验数据与文档的清单内容；环境相关的图表字节由 freeze_snapshot --check 校验。
 
-    from scripts.freeze_snapshot import build_deliverable_manifest, render_manifest
+    run_all 会在不同字体/依赖的机器上重绘 PNG，因此末尾的自检不能要求重绘
+    后 PNG 与提交时的字节仍相同；CI 在重放前仍会执行完整的 freeze --check。
+    """
+
+    from scripts.freeze_snapshot import build_deliverable_manifest
 
     manifest_path = ROOT / "MANIFEST.json"
     try:
-        expected = render_manifest(build_deliverable_manifest(ROOT))
-        current = manifest_path.read_text(encoding="utf-8")
-        report.check("MANIFEST.json 与入库交付物哈希一致", current == expected)
+        saved = json.loads(manifest_path.read_text(encoding="utf-8"))
+        built = build_deliverable_manifest(ROOT)
+        built["files"]["figures"] = saved.get("files", {}).get("figures", [])
+        report.check("MANIFEST.json 与入库数据、文档哈希一致", saved == built)
     except Exception as exc:  # noqa: BLE001 - 校验结果需要直接展示原因
         report.fail(f"MANIFEST.json 无法校验：{exc}")
 
