@@ -1568,7 +1568,7 @@
 2958,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2959,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2960,exploratory_all_issues,,,,,none,missing_data,2,0,候选未提供修复 SHA，无法验证。
-2961,exploratory_all_issues,0038a6796feaea05d9839520eb7f31f7f976fc47,2018-10-24T16:06:39+00:00,,commit_message_closes_issue,high,linked,5,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
+2961,exploratory_all_issues,0038a6796feaea05d9839520eb7f31f7f976fc47,2018-10-24T16:06:39+00:00,,commit_message_closes_issue,high,linked,4,1,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2965,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。
 2967,exploratory_all_issues,b2765893e6bd64787ab14b1d67eb7d29314f1bdf,2019-01-06T23:11:30+00:00,3067,merged_pr_closes_issue,high,linked,4,1,同仓库 PR #3067 已合并，PR 正文明确关闭此 Issue，merge_commit_sha 存在于上游历史。
 2972,exploratory_all_issues,,,,,none,missing_data,1,0,候选未提供修复 SHA，无法验证。

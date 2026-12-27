@@ -11,7 +11,7 @@
   "missing_evidence_issues": 106,
   "issues_with_incomplete_candidate_data": 2569,
   "missing_data_issues": 2198,
-  "candidate_rows": 3858,
+  "candidate_rows": 3857,
   "issues_with_candidate": 2676,
   "fix_sha_not_verified": 3078,
   "evidence_types": {
@@ -20,7 +20,7 @@
     "external_commit_reference": 3,
     "merged_pr_closes_issue": 295,
     "merged_pr_cross_reference": 205,
-    "ordinary_reference": 109,
+    "ordinary_reference": 108,
     "timeline_closed_commit": 2620,
     "unmerged_pr_reference": 295
   },
@@ -30,7 +30,7 @@
     "pr_details_missing": 142,
     "pr_not_merged": 295,
     "sha_absent_from_upstream_history": 90,
-    "verified_upstream_commit": 780
+    "verified_upstream_commit": 779
   },
   "linkage_statuses": {
     "ambiguous": 47,

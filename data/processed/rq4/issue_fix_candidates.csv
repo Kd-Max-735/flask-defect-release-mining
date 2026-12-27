@@ -2225,7 +2225,6 @@
 2961,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-10-24T16:07:06+00:00,候选未提供修复 SHA，无法验证。
 2961,0038a6796feaea05d9839520eb7f31f7f976fc47,2018-10-24T16:06:39+00:00,,commit_message_closes_issue,high,verified_upstream_commit,,上游提交信息包含明确的 Fixes/Closes/Resolves #N 语句。
 2961,0038a6796feaea05d9839520eb7f31f7f976fc47,2018-10-24T16:06:39+00:00,2963,merged_pr_cross_reference,low,verified_upstream_commit,2018-10-24T16:06:40Z,同仓库 PR #2963 已合并并交叉引用此 Issue，但未找到明确关闭语句。
-2961,0038a6796feaea05d9839520eb7f31f7f976fc47,2018-10-24T16:06:39+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交主题仅普通引用 Issue 编号。
 2961,c38499bbf26cfa9683e30c52139a94dc5a50dcc4,2018-10-24T15:47:41+00:00,,ordinary_reference,low,verified_upstream_commit,,上游提交信息仅普通引用 Issue 编号。
 2965,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-10-25T04:15:43+00:00,候选未提供修复 SHA，无法验证。
 2967,,,,timeline_closed_commit,none,invalid_or_missing_sha,2018-10-28T21:16:22+00:00,候选未提供修复 SHA，无法验证。
