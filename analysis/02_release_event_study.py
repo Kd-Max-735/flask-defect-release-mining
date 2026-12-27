@@ -305,8 +305,12 @@ def run_analysis() -> dict[str, object]:
 
     for lookback in (13, 52):
         windows_l = build_event_windows(issues, releases, baseline_lookback_weeks=lookback)
+        # diagnose_release_windows 固定按 26 周判断覆盖起点；平移输入边界后，
+        # 它等价于要求 C_start <= anchor - lookback 周（13 周更宽，52 周更严）。
         diagnostics_l = diagnose_release_windows(
-            windows_l, coverage_start=coverage_start, coverage_end=coverage_end
+            windows_l,
+            coverage_start=coverage_start + (BASELINE_WEEKS - lookback) * week,
+            coverage_end=coverage_end,
         )
         tags_l = eligible_release_tags(windows_l, diagnostics_l)
         metrics_l_all = release_level_metrics(
