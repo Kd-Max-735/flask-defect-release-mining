@@ -165,7 +165,31 @@ def check_manifest(report: Report) -> None:
         saved = json.loads(manifest_path.read_text(encoding="utf-8"))
         built = build_deliverable_manifest(ROOT)
         built["files"]["figures"] = saved.get("files", {}).get("figures", [])
-        report.check("MANIFEST.json 与入库数据、文档哈希一致", saved == built)
+        if saved == built:
+            report.ok("MANIFEST.json 与入库数据、文档哈希一致")
+        else:
+            changed = [
+                key for key in sorted(set(saved) | set(built)) if saved.get(key) != built.get(key)
+            ]
+            details = ",".join(changed)
+            if "files" in changed:
+                paths = []
+                for group in ("processed", "reports"):
+                    old_entries = {
+                        item["path"]: item
+                        for item in saved.get("files", {}).get(group, [])
+                    }
+                    new_entries = {
+                        item["path"]: item
+                        for item in built.get("files", {}).get(group, [])
+                    }
+                    paths.extend(
+                        path
+                        for path in sorted(set(old_entries) | set(new_entries))
+                        if old_entries.get(path) != new_entries.get(path)
+                    )
+                details += ":" + ",".join(paths[:20])
+            report.fail(f"MANIFEST.json 与入库数据、文档哈希一致（差异：{details}）")
     except Exception as exc:  # noqa: BLE001 - 校验结果需要直接展示原因
         report.fail(f"MANIFEST.json 无法校验：{exc}")
 
