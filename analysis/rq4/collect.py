@@ -347,6 +347,12 @@ def main() -> int:
             write_json(work / "MANIFEST.json", manifest)
             write_json(work / "quality.json", quality)
             print(json.dumps(quality, ensure_ascii=False, indent=2))
+            if not (
+                quality.get("issue_list_complete")
+                and quality.get("git_history", {}).get("complete")
+                and quality.get("timeline", {}).get("complete")
+            ):
+                raise ValueError("快照不完整，不能作为修复关联与生命周期的冻结输入")
     except (OSError, ValueError, RuntimeError) as exc:
         parser.exit(1, f"{args.command}：{exc}\n")
     except KeyboardInterrupt:

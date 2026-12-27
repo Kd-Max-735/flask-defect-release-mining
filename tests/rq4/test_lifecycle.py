@@ -109,7 +109,7 @@ class LifecycleTests(unittest.TestCase):
             work = Path(directory)
             payload = {
                 "issues": {"completed_at": stamp},
-                "git": {"collected_at": stamp},
+                "git": {"collected_at": stamp, "shallow": False, "fsck_passed": True},
                 "timeline": {
                     "complete": False,
                     "collection_range": {"latest": stamp},
@@ -123,6 +123,10 @@ class LifecycleTests(unittest.TestCase):
             end, source = observation_end(work)
             self.assertEqual(end, self.end)
             self.assertEqual(source["timestamp"], self.end.isoformat())
+            payload["git"]["shallow"] = True
+            (work / "MANIFEST.json").write_text(json.dumps(payload), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Git 快照不完整"):
+                observation_end(work)
 
 
 if __name__ == "__main__":

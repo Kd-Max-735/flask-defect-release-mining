@@ -42,9 +42,12 @@ def observation_end(work: Path) -> tuple[datetime, dict]:
     manifest = json.loads((work / "MANIFEST.json").read_text(encoding="utf-8"))
     if manifest.get("timeline", {}).get("complete") is not True:
         raise ValueError("Timeline 快照不完整，不能生成生命周期表")
+    git_meta = manifest.get("git", {})
+    if git_meta.get("shallow") is not False or git_meta.get("fsck_passed") is not True:
+        raise ValueError("Git 快照不完整，不能生成生命周期表")
     source = {
         "issue_snapshot_completed_at": utc(manifest.get("issues", {}).get("completed_at")),
-        "git_snapshot_collected_at": utc(manifest.get("git", {}).get("collected_at")),
+        "git_snapshot_collected_at": utc(git_meta.get("collected_at")),
         "timeline_collection_latest": utc(
             manifest.get("timeline", {}).get("collection_range", {}).get("latest")
         ),

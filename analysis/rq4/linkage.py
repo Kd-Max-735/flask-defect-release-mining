@@ -430,6 +430,12 @@ def main() -> int:
         finally:
             client.session.close()
     issues, timelines, commits, prs = _read_inputs(work)
+    missing_message = sum(not row.get("message") for row in commits)
+    if missing_message:
+        raise ValueError(
+            f"git_commits.csv 有 {missing_message}/{len(commits)} 条缺少完整 message；"
+            "旧的主题级快照不能继续生成正文关联结果，请用当前采集流程重采"
+        )
     scope = "formal_p2_defects" if args.defects_file else "exploratory_all_issues"
     if args.defects_file:
         numbers = set(json.loads(args.defects_file.read_text(encoding="utf-8")))
