@@ -4,7 +4,7 @@
 
 ## 数据与规则诊断
 
-共享 `is_bug` 规则在无标签时使用标题关键词；英文普通词按词边界并兼容常见词尾，`bug` 不再匹配 `debug/debugger/debugging` 内的子串，`TypeError`、`HTTPException` 等异常类名和中文词仍可命中。修订后 2,783 条 issue 中有 638 条规则缺陷（22.9%）。
+共享 `is_bug` 规则在无标签时使用标题关键词；英文普通词按词边界并兼容常见词尾，`bug` 不再匹配 `debug/debugger/debugging` 内的子串，`TypeError`、`HTTPException` 等异常类名和中文词仍可命中。修订后 2,783 条 issue 中有 637 条规则缺陷（22.9%）。
 
 378 条有标签 issue 上，标签 `is_bug_label` 对关键词 `is_bug_keyword` 的诊断为 TP=20、TN=280、FP=62、FN=16；accuracy=0.7937、precision=0.2439、recall=0.5556、F1=0.3390、Cohen's κ=0.2381。该 κ 是两种仓库信号的一致性，不是人工标注者间信度；Flask 双人独立人工标注/人工 κ 仍未完成，无标签的 2,405 条 issue 由关键词规则判定，不能当成人工验证通过的缺陷真值。
 

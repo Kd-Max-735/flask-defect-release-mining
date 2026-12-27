@@ -13,6 +13,8 @@ class BugKeywordTests(unittest.TestCase):
             "Allow debugger to be controlled from application configuration",
             "Improve alt text for Debug Mode interactive debugger image",
             "Flask Bugtracker is not obvious",
+            "Review Flask-Exceptional for approval.",
+            "A terror happened during setup",
         ):
             with self.subTest(title=title):
                 self.assertFalse(has_bug_keyword(title))
@@ -29,6 +31,8 @@ class BugKeywordTests(unittest.TestCase):
             "Request parsing raises exceptions",
             "AttributeError when parsing the request",
             "HTTPException is raised by the routing layer",
+            "TRAP_BAD_REQUEST_ERRORS is enabled by default",
+            "handle_exception does not catch everything",
             "Regression in session handling",
             "Relative import doesn't work",
             "Flask 启动时错误",

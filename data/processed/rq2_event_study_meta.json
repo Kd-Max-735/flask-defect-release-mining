@@ -1,12 +1,12 @@
 {
   "table": "rq2_event_study",
-  "generated_at": "2026-12-26T08:36:07+00:00",
+  "generated_at": "2026-12-27T07:21:05+00:00",
   "generator": "python -m analysis.02_release_event_study",
   "analysis_start": "2015-01-01T00:00:00Z",
   "data_snapshot": {
     "file": "MANIFEST.json",
     "snapshot_id": "2026-12-22T08:19:31Z",
-    "sha256": "6a2ce7ac7bab97b9a28189b958f04296b55ecfbe08aea37aff9faf512f4c7c29",
+    "sha256": "e30eccc884dda43810bcef73b38a7a06c31484e1345d944e47bd36abd0ae26af",
     "coverage": {
       "C_end": "2026-12-22T08:19:31Z",
       "C_start": "2010-04-13T03:31:11Z",
@@ -21,7 +21,7 @@
   "inputs": {
     "issues": {
       "path": "data/processed/issues.csv",
-      "sha256": "c10ad6fb8fd65f27247b4afbf0734ee2870fb82c3733ad897316115d5fd1773b",
+      "sha256": "2e7b6042a3d21ef67ace7efc2e6c5487fc9c6944a689055f532b976cc7c5de8c",
       "rows": 5658
     },
     "release_inventory": {

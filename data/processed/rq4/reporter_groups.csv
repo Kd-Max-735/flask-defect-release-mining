@@ -1,4 +1,4 @@
 reporter_group,defect_count,cohort_count,coverage_rate,event_count,censored_count
 core,5,2,0.4,1,1
-other,633,62,0.09794629,60,2
+other,632,62,0.09810127,60,2
 unknown,0,0,,0,0

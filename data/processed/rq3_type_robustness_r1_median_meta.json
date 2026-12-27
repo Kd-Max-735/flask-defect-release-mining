@@ -6,7 +6,7 @@
   "inference_status": "exploratory_not_causal",
   "protocol_version": "v1.3",
   "description": "RQ3 D8 R1 中位数替代均值（协议 §6 R1）：逐 release 的 Pre/Post/Δ 不变，只把类型内汇总改为样本中位数；区间仍按 kind 分层的 release 级有放回 bootstrap，每次重新计算中位数；两两差值为 Δ 中位数差（替代对比量，非主对比）。主口径均值保留，未被替换。",
-  "generated_at": "2026-12-26T08:17:18+00:00",
+  "generated_at": "2026-12-27T07:21:12+00:00",
   "generator": "python -m scripts.build_rq3_robustness_median",
   "scenario": "R1_median",
   "scenario_label": "R1：类型内样本中位数替代算术均值（同一样本与 release 级指标）",
@@ -26,7 +26,7 @@
     },
     "release_level_metrics_meta": {
       "path": "data/processed/rq3_release_level_metrics_meta.json",
-      "sha256": "542499adde70be3d5f1ee5aa3f912de5a2036ae6d8f3718bfe76e46d41d93e95",
+      "sha256": "d402558e650163590aa97fd53c60ad5f2e5e32b3183216dee2891f14f00edb0a",
       "bytes": 5714,
       "included_releases": 44
     },

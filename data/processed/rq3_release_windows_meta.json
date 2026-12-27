@@ -2,7 +2,7 @@
   "table": "rq3_release_windows",
   "description": "RQ3 发布类型事件窗口底表：仅纳入主分析的正式 release × 16 个 UTC 周桶；kind 取共享分类器。",
   "protocol_version": "v1.3",
-  "generated_at": "2026-12-26T08:17:12+00:00",
+  "generated_at": "2026-12-27T07:21:06+00:00",
   "generator": "python -m scripts.build_rq3_release_windows",
   "window": {
     "offsets": [
@@ -47,9 +47,9 @@
   },
   "is_bug_rule": {
     "source": "scripts/build_dataset.py（仓库既有共享实现）",
-    "source_sha256": "7cfe8aa58b3deca8179cae78a21ed557fbd57d2560fb0965338318d848a6720c",
+    "source_sha256": "46109d0400a0bd41e9ab9cd6c220bb5b6f5661f775a4269e1efff8a7855f68b7",
     "definition": "有标签时用 is_bug_label，否则用标题关键词 is_bug_keyword（docs/methodology.md §4）",
-    "eligible_issue_count": 638,
+    "eligible_issue_count": 637,
     "confirmed_by_p2": false,
     "status": "P2 冻结 is_bug 版本未交付；P3 本地重建使用仓库既有实现，不是 P2 确认的冻结版本"
   },
@@ -63,8 +63,8 @@
     },
     "issues": {
       "path": "data/processed/issues.csv",
-      "sha256": "c10ad6fb8fd65f27247b4afbf0734ee2870fb82c3733ad897316115d5fd1773b",
-      "bytes": 874634,
+      "sha256": "2e7b6042a3d21ef67ace7efc2e6c5487fc9c6944a689055f532b976cc7c5de8c",
+      "bytes": 874643,
       "rows": 5658
     },
     "release_inventory": {

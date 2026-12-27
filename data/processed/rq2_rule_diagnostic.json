@@ -5,10 +5,10 @@
     "unlabeled_count": 2405,
     "label_coverage": 0.13582464965864174,
     "label_bug_count": 36,
-    "keyword_bug_count": 684,
-    "selected_rule_bug_count": 638,
-    "selected_rule_bug_share": 0.22924901185770752,
-    "unlabeled_keyword_bug_count": 602,
+    "keyword_bug_count": 683,
+    "selected_rule_bug_count": 637,
+    "selected_rule_bug_share": 0.2288896873877111,
+    "unlabeled_keyword_bug_count": 601,
     "is_bug_matches_label_when_labeled": true
   },
   "labeled_vs_keyword": {
@@ -33,11 +33,11 @@
     "标签覆盖为 13.58%，且标签可能漏标/过时；κ 描述标签与关键词两种仓库信号的一致性，不是人工标注者间信度。",
     "无标签的 2405 条 issue 由标题关键词单独判定，尚无人工复核。"
   ],
-  "generated_at": "2026-12-26T08:17:06+00:00",
+  "generated_at": "2026-12-27T07:21:00+00:00",
   "generator": "python -m scripts.evaluate_defect_rule",
   "input": {
     "path": "data/processed/issues.csv",
-    "sha256": "c10ad6fb8fd65f27247b4afbf0734ee2870fb82c3733ad897316115d5fd1773b",
+    "sha256": "2e7b6042a3d21ef67ace7efc2e6c5487fc9c6944a689055f532b976cc7c5de8c",
     "rows": 5658
   }
 }

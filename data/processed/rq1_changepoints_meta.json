@@ -2,7 +2,7 @@
   "table": "rq1_timeseries",
   "stage": "RQ1",
   "status": "descriptive_exploratory",
-  "generated_at": "2026-12-26T08:17:08+00:00",
+  "generated_at": "2026-12-27T07:21:02+00:00",
   "generator": "python -m analysis.01_overview",
   "snapshot": {
     "snapshot_id": "2026-12-22T08:19:31Z",
@@ -13,7 +13,7 @@
   "inputs": {
     "issues": {
       "path": "data/processed/issues.csv",
-      "sha256": "c10ad6fb8fd65f27247b4afbf0734ee2870fb82c3733ad897316115d5fd1773b",
+      "sha256": "2e7b6042a3d21ef67ace7efc2e6c5487fc9c6944a689055f532b976cc7c5de8c",
       "rows": 5658
     },
     "release_inventory": {

@@ -105,7 +105,7 @@ python -m analysis.rq4.reporter_groups --issues data/processed/issues.csv --inpu
 python -m analysis.rq4.case_audit --work-dir $work --issues data/processed/issues.csv --input-dir $d --output-dir $d
 ```
 
-当前冻结结果应以 data/processed/rq4 和 figures/rq4 为准：联表前按 2,782 条 Issue 保留排除原因，按 638 条规则缺陷对账，联表后应得到 64 条记录、61 次发布、3 条删失。CSV 比较前统一换行，JSON 只去掉顶层 generated_at 后比较；PNG 受字体与依赖版本影响，跨机需检查坐标和数值来源。重新采集会改变历史状态和可见引用，不能保证复原冻结快照。
+当前冻结结果应以 data/processed/rq4 和 figures/rq4 为准：联表前按 2,782 条 Issue 保留排除原因，按 637 条规则缺陷对账，联表后应得到 64 条记录、61 次发布、3 条删失。CSV 比较前统一换行，JSON 只去掉顶层 generated_at 后比较；PNG 受字体与依赖版本影响，跨机需检查坐标和数值来源。重新采集会改变历史状态和可见引用，不能保证复原冻结快照。
 
 ## 规则缺陷筛选与年度覆盖率
 

@@ -1,6 +1,6 @@
 {
   "counts": {
-    "bugs": 638,
+    "bugs": 637,
     "git_commits": 5607,
     "git_tags": 69,
     "issues": 2783,
@@ -22,10 +22,10 @@
   "files": {
     "figures": [
       {
-        "bytes": 527772,
+        "bytes": 528271,
         "path": "figures/rq1_bug_share.png",
         "rows": null,
-        "sha256": "7c8f0120946502de2684fb350ce73d7f8f49e382033bb22e8f1763daa916b31a",
+        "sha256": "8a7ccf1f8fe5074d1ab6581440216eef3b164df79ea5ee2f19d8590ad3b38d9f",
         "tracked": true
       },
       {
@@ -36,10 +36,10 @@
         "tracked": true
       },
       {
-        "bytes": 355583,
+        "bytes": 355572,
         "path": "figures/rq1_monthly_activity.png",
         "rows": null,
-        "sha256": "64c51196106253edddf25cfb9f95eae4873c061622253039a5c10c7cde6094f9",
+        "sha256": "8fdc03097a15549273db6498cb4eae3dfc2bc6bc4ae36b9389bd8611d8517dae",
         "tracked": true
       },
       {
@@ -85,10 +85,10 @@
         "tracked": true
       },
       {
-        "bytes": 161463,
+        "bytes": 160780,
         "path": "figures/rq4/coverage_by_year.png",
         "rows": null,
-        "sha256": "faae6442e88a8b21d3bc1f3ccbcb96d5b52a20d62353f8ec770bb60229c6219c",
+        "sha256": "c3c3e0b1f16978d51d27c9101565cd28393d95f323c9a5a6f06f3235850b815d",
         "tracked": true
       },
       {
@@ -129,10 +129,10 @@
     ],
     "processed": [
       {
-        "bytes": 874634,
+        "bytes": 874643,
         "path": "data/processed/issues.csv",
         "rows": 5658,
-        "sha256": "c10ad6fb8fd65f27247b4afbf0734ee2870fb82c3733ad897316115d5fd1773b",
+        "sha256": "2e7b6042a3d21ef67ace7efc2e6c5487fc9c6944a689055f532b976cc7c5de8c",
         "tracked": true
       },
       {
@@ -143,10 +143,10 @@
         "tracked": true
       },
       {
-        "bytes": 24709,
+        "bytes": 24729,
         "path": "data/processed/rq1_monthly.csv",
         "rows": 201,
-        "sha256": "9011c64b85bdc4f2a45f9d01466b50e373af7650de7b8e865387978c2d497504",
+        "sha256": "6e349d9a715a6a65ca997d7135b1fd03ed01604f608bc8cf9f0fa1bbda8ca314",
         "tracked": true
       },
       {
@@ -157,10 +157,10 @@
         "tracked": true
       },
       {
-        "bytes": 117985,
+        "bytes": 117977,
         "path": "data/processed/rq1_weekly.csv",
         "rows": 872,
-        "sha256": "4702da27f7ea103ea6474c3520be81b85f6dd1621298d7bff39ed734242c770f",
+        "sha256": "009df5d70138204cdb8def159bd7f2841ccce2e0252236fb83b02b75361d6168",
         "tracked": true
       },
       {
@@ -195,7 +195,7 @@
         "bytes": 6916,
         "path": "data/processed/rq2_release_metrics.csv",
         "rows": 44,
-        "sha256": "1e60f6cf107734803f8ec631646fc6deedeaf97f15f119c4f3ff6effc70186d2",
+        "sha256": "b049c9ea39c34ff3514e592ce31bc8d3e4374442729cb11cabf9eae0653b5b51",
         "tracked": true
       },
       {
@@ -349,21 +349,21 @@
         "bytes": 989,
         "path": "data/processed/rq4/coverage_by_year.csv",
         "rows": 17,
-        "sha256": "725bf6b321ca7bfc1346e21725f7b6bfa5632baa77de2c75d7561a6c99be0260",
+        "sha256": "ac06b8a7f7c31b53c91b61a040b3d258a2b46d88ebbebdd53753cf81f2717300",
         "tracked": true
       },
       {
         "bytes": 395,
         "path": "data/processed/rq4/coverage_missing_evidence.csv",
         "rows": 10,
-        "sha256": "c65d4f6844cee188938e5997406d84967190b6f2efb84ca127f59b34da974d08",
+        "sha256": "b7fd126f124b704d5a50123098f5bff5b33f8532d6374e8e4889f8f3633df166",
         "tracked": true
       },
       {
-        "bytes": 316,
+        "bytes": 317,
         "path": "data/processed/rq4/coverage_screening.csv",
         "rows": 11,
-        "sha256": "36e0f555b44c55910bee0470565c8c33ae821d11b6d33283f639781ea6cb3351",
+        "sha256": "90d4a8adac42836dcbc9e4add6140b684f2eceb9d5bb7ebd1b9506bf2bf65175",
         "tracked": true
       },
       {
@@ -447,7 +447,7 @@
         "bytes": 145,
         "path": "data/processed/rq4/reporter_groups.csv",
         "rows": 3,
-        "sha256": "8f02b320dc93439fe65d7c72be6e78210478c36441a8581778756d605467f146",
+        "sha256": "e29dbbcdd1e6871dd99dd89472c74de1dc66da2a4770f4e8944e1b461c23f6a0",
         "tracked": true
       },
       {
@@ -477,7 +477,7 @@
         "bytes": 10173,
         "path": "README.md",
         "rows": null,
-        "sha256": "9e605e7bdc846e69165016acdaa608968ca2380c35f9b8aa41a866d667daa77d",
+        "sha256": "e38fde72cc023935dff1fafea43ed9fa81bde8d3384db6138de41ab825651db7",
         "tracked": true
       },
       {
@@ -491,14 +491,14 @@
         "bytes": 6188,
         "path": "docs/findings.md",
         "rows": null,
-        "sha256": "97441abdc5c30ba8b1bed1c7ed18782857398ed10d0f3e1db42984b4fe8b97c5",
+        "sha256": "de9f2f06e05e06d3fbfc7f2077d8b06f0a192bb9ea74380b8a908de599edc71e",
         "tracked": true
       },
       {
-        "bytes": 30820,
+        "bytes": 30870,
         "path": "docs/methodology.md",
         "rows": null,
-        "sha256": "fa6fc7b13d3c978c68809ca2be8442c749911b6c3424f78047e1b6387ddca533",
+        "sha256": "637b1b70c05fb6a814d933f89a079f5b641bfa985ec3dc25af20046988a79465",
         "tracked": true
       },
       {
@@ -512,21 +512,21 @@
         "bytes": 17237,
         "path": "docs/threats-to-validity.md",
         "rows": null,
-        "sha256": "670abd2588c6254cb4db0b2e59601439a976817281f7ea620df3f4a5f3641453",
+        "sha256": "1045faaba65a3324bfcd7070b9d61f0d4b4bfc29a44f67512a7aaf578d48d756",
         "tracked": true
       },
       {
-        "bytes": 25640,
+        "bytes": 25706,
         "path": "report/main.md",
         "rows": null,
-        "sha256": "7e16a3c672c01f19c69fc0d7c1419ac8818c9aabd6213d424d08d1bbab2521d6",
+        "sha256": "8786d0c043795f4faa4e75fb54fb8465786fccac3f9ba21b47313cbf6ad001e9",
         "tracked": true
       },
       {
         "bytes": 14142,
         "path": "report/p4_rq4.md",
         "rows": null,
-        "sha256": "cde6215d18016ffcd5f28e9d56269ba3aba8936c4333533d490ec48d1ec2f665",
+        "sha256": "51a7177cf1dfd6a710d8540d92de912a652f8d5703444d74d7b5a6125f23a324",
         "tracked": true
       }
     ]

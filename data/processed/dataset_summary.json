@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-26T08:04:15+00:00",
+  "generated_at": "2026-12-27T07:20:55+00:00",
   "issues": 2783,
   "pull_requests": 2875,
   "created_range": [
     "2010-04-13 03:31:11+00:00",
     "2026-12-13 15:53:09+00:00"
   ],
-  "bugs_total": 638,
+  "bugs_total": 637,
   "bugs_with_label": 36,
-  "bugs_by_keyword_only": 602,
+  "bugs_by_keyword_only": 601,
   "label_coverage": 0.1358
 }

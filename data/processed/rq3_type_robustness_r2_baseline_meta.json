@@ -6,7 +6,7 @@
   "inference_status": "exploratory_not_causal",
   "protocol_version": "v1.3",
   "description": "RQ3 D8 R2 基线回看长度敏感性（协议 §6 R2）：按 P3 可执行解释，R2-13 回看 13 周并剔除事件窗，有效基线 -13…-9 共 5 桶（分母 5）；R2-52 为 -52…-9 共 44 桶（分母 44）。同一 is_bug、同一合格 issue 与事件计数，重新点算替代基线、ratio、Pre/Post/Δ、三组均值与两两 Δ 均值差及分层 bootstrap 区间；实际 n 按每个 L 重算。",
-  "generated_at": "2026-12-26T08:17:19+00:00",
+  "generated_at": "2026-12-27T07:21:13+00:00",
   "generator": "python -m scripts.build_rq3_robustness_baseline",
   "interpretation_status": "P3 协议 v1.3 §6 R2 的可执行解释（回看 L 周再剔除事件窗，分母 L−8）；P1/P2 的书面确认未取得，不声称 R2 偏移已由团队冻结；按用户指示的自解阻口径执行。",
   "scenarios": [
@@ -26,8 +26,8 @@
   "inputs": {
     "issues": {
       "path": "data/processed/issues.csv",
-      "sha256": "c10ad6fb8fd65f27247b4afbf0734ee2870fb82c3733ad897316115d5fd1773b",
-      "bytes": 874634,
+      "sha256": "2e7b6042a3d21ef67ace7efc2e6c5487fc9c6944a689055f532b976cc7c5de8c",
+      "bytes": 874643,
       "rows": 5658
     },
     "rq3_release_windows": {
@@ -39,7 +39,7 @@
     },
     "rq3_release_windows_meta": {
       "path": "data/processed/rq3_release_windows_meta.json",
-      "sha256": "1a6a44ce3642ad0eb131b113b71bc748710754b419f050d2b60dbc94b900694a",
+      "sha256": "883235af79554069bd2480c5a34f1525fe3682873f81a8895db5689b7d603582",
       "bytes": 8184,
       "c_start": "2010-04-13T03:31:11Z",
       "c_end": "2026-12-22T08:19:31Z"
@@ -53,7 +53,7 @@
     },
     "release_level_metrics_meta": {
       "path": "data/processed/rq3_release_level_metrics_meta.json",
-      "sha256": "542499adde70be3d5f1ee5aa3f912de5a2036ae6d8f3718bfe76e46d41d93e95",
+      "sha256": "d402558e650163590aa97fd53c60ad5f2e5e32b3183216dee2891f14f00edb0a",
       "bytes": 5714,
       "included_releases": 44
     }

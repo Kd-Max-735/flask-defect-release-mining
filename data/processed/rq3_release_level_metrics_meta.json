@@ -5,7 +5,7 @@
   "status": "descriptive_point_estimates",
   "contains_intervals": false,
   "protocol_version": "v1.3",
-  "generated_at": "2026-12-26T08:17:14+00:00",
+  "generated_at": "2026-12-27T07:21:08+00:00",
   "generator": "python -m scripts.build_rq3_release_level_metrics",
   "functions": {
     "release_level_metrics": "analysis.rq3_release_metrics:release_level_metrics",
@@ -21,7 +21,7 @@
     },
     "release_windows_meta": {
       "path": "data/processed/rq3_release_windows_meta.json",
-      "sha256": "1a6a44ce3642ad0eb131b113b71bc748710754b419f050d2b60dbc94b900694a",
+      "sha256": "883235af79554069bd2480c5a34f1525fe3682873f81a8895db5689b7d603582",
       "bytes": 8184,
       "included_releases": 44
     }
@@ -60,9 +60,9 @@
     },
     "is_bug_rule": {
       "source": "scripts/build_dataset.py（仓库既有共享实现）",
-      "source_sha256": "7cfe8aa58b3deca8179cae78a21ed557fbd57d2560fb0965338318d848a6720c",
+      "source_sha256": "46109d0400a0bd41e9ab9cd6c220bb5b6f5661f775a4269e1efff8a7855f68b7",
       "definition": "有标签时用 is_bug_label，否则用标题关键词 is_bug_keyword（docs/methodology.md §4）",
-      "eligible_issue_count": 638,
+      "eligible_issue_count": 637,
       "confirmed_by_p2": false,
       "status": "P2 冻结 is_bug 版本未交付；P3 本地重建使用仓库既有实现，不是 P2 确认的冻结版本"
     },

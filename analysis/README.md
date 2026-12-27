@@ -60,7 +60,7 @@ python -m analysis.rq4.evidence_survival
 python -m analysis.rq4.reporter_groups
 ```
 
-完整原始快照重建（关联、发布映射、Cox、AST）需要本地独立 workdir 及原始 Git/Timeline/PR 缓存，步骤见 `analysis/rq4/README.md`；这些原始文件不入库。当前离线入口只重算已冻结派生表的统计，不冒称重新完成原始采集；案例独立回查因缓存缺失已移除。现行结果覆盖 64/638 条规则缺陷（10.03%），详见 `report/p4_rq4.md`。
+完整原始快照重建（关联、发布映射、Cox、AST）需要本地独立 workdir 及原始 Git/Timeline/PR 缓存，步骤见 `analysis/rq4/README.md`；这些原始文件不入库。当前离线入口只重算已冻结派生表的统计，不冒称重新完成原始采集；案例独立回查因缓存缺失已移除。现行结果覆盖 64/637 条规则缺陷（10.05%），详见 `report/p4_rq4.md`。
 
 ## 通用约定
 

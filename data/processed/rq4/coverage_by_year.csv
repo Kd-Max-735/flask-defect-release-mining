@@ -1,6 +1,6 @@
 report_year,incomplete_year,defect_count,cohort_count,released_count,right_censored_count,missing_data,unlinked,reopened,ambiguous,unverified_candidate,issue_open,excluded_invalid_data,excluded_duplicate,unmatched,cohort_fraction
 2010,0,17,12,12,0,3,2,0,0,0,0,0,0,0,0.70588235
-2011,0,23,3,3,0,17,1,1,0,1,0,0,0,0,0.13043478
+2011,0,22,3,3,0,16,1,1,0,1,0,0,0,0,0.13636364
 2012,0,25,2,2,0,20,0,1,2,0,0,0,0,0,0.08
 2013,0,22,3,3,0,17,0,2,0,0,0,0,0,0,0.13636364
 2014,0,42,1,1,0,37,0,3,1,0,0,0,0,0,0.02380952

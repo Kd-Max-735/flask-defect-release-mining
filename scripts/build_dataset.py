@@ -58,10 +58,17 @@ BUG_KEYWORDS = (
 # 关键词按英文词边界匹配，避免把 debug / debugger 里的 bug 当作缺陷。
 # 词尾只接受常见屈折和 bugfix，保留原有词表的语义。
 BUG_KEYWORD_PATTERNS = (
-    # Error / HTTPException 等异常类名常把关键词嵌在标识符末尾，不能套 \b。
-    re.compile(r"errors?", re.IGNORECASE),
+    # 普通词按词边界；同时保留 TypeError、HTTPException 等驼峰类名、
+    # 大写配置名及 errorhandler / *_exception 等明确属于错误处理的标识符。
+    re.compile(
+        r"\berrors?\b|Errors?\b|ERRORS?\b|"
+        r"(?i:\b(?:error|errors)(?:handler|handlers|handling)\b)|"
+        r"(?<![A-Za-z])(?:error|errors)_\w+|\b\w+_errors?\b"
+    ),
     re.compile(r"\bcrash(?:es|ed|ing)?\b", re.IGNORECASE),
-    re.compile(r"exceptions?", re.IGNORECASE),
+    re.compile(
+        r"\bexceptions?\b|Exceptions?\b|EXCEPTIONS?\b|\b\w+_exceptions?\b"
+    ),
     re.compile(r"\btracebacks?\b", re.IGNORECASE),
     re.compile(r"\bfail(?:s|ed|ing|ure|ures)?\b", re.IGNORECASE),
     re.compile(r"\bbroken\b", re.IGNORECASE),
