@@ -68,6 +68,47 @@ class _StripNestedDefinitions(ast.NodeTransformer):
     def visit_ClassDef(self, node: ast.ClassDef) -> None:
         return None
 
+    def _keep_block(self, node):
+        self.generic_visit(node)
+        has_else = bool(getattr(node, "orelse", None))
+        if not node.body and not has_else:
+            return None
+        if not node.body:
+            node.body = [ast.Pass()]
+        return node
+
+    def visit_If(self, node: ast.If):
+        if not node.orelse and all(isinstance(stmt, ast.Pass) for stmt in node.body):
+            return None
+        return self._keep_block(node)
+
+    def visit_For(self, node: ast.For):
+        return self._keep_block(node)
+
+    def visit_AsyncFor(self, node: ast.AsyncFor):
+        return self._keep_block(node)
+
+    def visit_While(self, node: ast.While):
+        return self._keep_block(node)
+
+    def visit_With(self, node: ast.With):
+        return self._keep_block(node)
+
+    def visit_AsyncWith(self, node: ast.AsyncWith):
+        return self._keep_block(node)
+
+    def visit_Try(self, node: ast.Try):
+        self.generic_visit(node)
+        has_handlers = any(handler.body for handler in node.handlers)
+        if not any((node.body, node.orelse, node.finalbody, has_handlers)):
+            return None
+        if not node.body:
+            node.body = [ast.Pass()]
+        for handler in node.handlers:
+            if not handler.body:
+                handler.body = [ast.Pass()]
+        return node
+
 
 def structure(source: str) -> tuple[dict[str, str], set[str], set[str]]:
     tree = ast.parse(source)
