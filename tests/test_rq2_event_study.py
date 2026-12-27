@@ -11,6 +11,7 @@ from analysis.rq2_event_study import (
     EventStudyInputError,
     bootstrap_release_metrics,
     build_event_windows,
+    coverage_start_for_lookback,
     eligible_release_tags,
     release_level_metrics,
     release_weekly_counts,
@@ -221,6 +222,17 @@ class BootstrapAndScenarioTests(unittest.TestCase):
         )
         with self.assertRaises(EventStudyInputError):
             eligible_release_tags(windows, diagnostics)
+
+    def test_lookback_coverage_start_translation_matches_required_window(self):
+        # 原覆盖起点只够看到锚点前 20 周：应满足 13 周基线，不满足 52 周基线。
+        coverage = ANCHOR - pd.Timedelta(weeks=20)
+        for lookback in (13, 52):
+            translated = coverage_start_for_lookback(coverage, lookback)
+            diagnostic_pass = translated <= ANCHOR - pd.Timedelta(weeks=26)
+            expected = coverage <= ANCHOR - pd.Timedelta(weeks=lookback)
+            self.assertEqual(diagnostic_pass, expected, msg=f"lookback={lookback}")
+        self.assertLess(coverage_start_for_lookback(coverage, 13), coverage)
+        self.assertGreater(coverage_start_for_lookback(coverage, 52), coverage)
 
 
 class CommittedRq2BundleTests(unittest.TestCase):

@@ -69,6 +69,20 @@ class AstMetricsTests(unittest.TestCase):
         self.assertEqual(result["functions_added"], 1)
         self.assertEqual(result["functions_modified"], 0)
 
+    def test_helper_added_in_existing_match_case_does_not_modify_parent(self):
+        before = (
+            "def outer(value):\n    match value:\n        case 1:\n            pass\n"
+            "    return compute()\n"
+        )
+        after = (
+            "def outer(value):\n    match value:\n        case 1:\n"
+            "            def helper():\n                return 1\n"
+            "    return compute()\n"
+        )
+        result = compare_sources(before, after)
+        self.assertEqual(result["functions_added"], 1)
+        self.assertEqual(result["functions_modified"], 0)
+
     def test_async_inside_conditional_and_test_paths_are_covered(self):
         before = "if True:\n    pass\n"
         after = "if True:\n    async def fetch():\n        return 1\n"

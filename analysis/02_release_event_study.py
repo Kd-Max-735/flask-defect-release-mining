@@ -52,6 +52,7 @@ from analysis.rq2_event_study import (  # noqa: E402
     bootstrap_release_metrics,
     bootstrap_weekly_profile,
     build_event_windows,
+    coverage_start_for_lookback,
     eligible_release_tags,
     release_level_metrics,
     release_weekly_counts,
@@ -309,7 +310,7 @@ def run_analysis() -> dict[str, object]:
         # 它等价于要求 C_start <= anchor - lookback 周（13 周更宽，52 周更严）。
         diagnostics_l = diagnose_release_windows(
             windows_l,
-            coverage_start=coverage_start + (BASELINE_WEEKS - lookback) * week,
+            coverage_start=coverage_start_for_lookback(coverage_start, lookback),
             coverage_end=coverage_end,
         )
         tags_l = eligible_release_tags(windows_l, diagnostics_l)

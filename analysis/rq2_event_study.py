@@ -457,6 +457,19 @@ def eligible_release_tags(windows: pd.DataFrame, diagnostics: pd.DataFrame) -> s
     return {str(tag) for tag in unique_tags if bool(eligible.loc[tag])}
 
 
+def coverage_start_for_lookback(
+    coverage_start: pd.Timestamp | str, lookback_weeks: int
+) -> pd.Timestamp:
+    """把 L 周基线所需的覆盖起点换算成诊断器固定 26 周口径下的等价输入。"""
+
+    if lookback_weeks <= 0:
+        raise EventStudyInputError("lookback_weeks 必须为正整数")
+    start = pd.Timestamp(coverage_start)
+    if start.tzinfo is None:
+        raise EventStudyInputError("coverage_start 必须带时区")
+    return start + pd.Timedelta(weeks=int(lookback_weeks) - BASELINE_WEEKS)
+
+
 def score_interval(delta: float, low: float, high: float) -> str:
     """给出区间相对 0 的位置；字符串仅作描述，不代表显著性判定。"""
 
@@ -480,6 +493,7 @@ __all__ = [
     "bootstrap_release_metrics",
     "bootstrap_weekly_profile",
     "build_event_windows",
+    "coverage_start_for_lookback",
     "eligible_release_tags",
     "release_level_metrics",
     "release_weekly_counts",

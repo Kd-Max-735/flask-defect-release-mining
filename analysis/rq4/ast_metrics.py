@@ -109,6 +109,13 @@ class _StripNestedDefinitions(ast.NodeTransformer):
                 handler.body = [ast.Pass()]
         return node
 
+    def visit_Match(self, node: ast.Match):
+        self.generic_visit(node)
+        for case in node.cases:
+            if not case.body:
+                case.body = [ast.Pass()]
+        return node
+
 
 def structure(source: str) -> tuple[dict[str, str], set[str], set[str]]:
     tree = ast.parse(source)
