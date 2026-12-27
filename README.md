@@ -50,7 +50,7 @@
 ├── docs/                            # 方法、字段、局限与 RQ2/RQ3/RQ4 说明
 ├── scripts/                         # 采集、建表、共享发布清单、RQ3 构建器、校验与 run_all
 ├── analysis/
-│   ├── 01_overview.py               # RQ1 入口；仅依赖 tracked issues + MANIFEST
+│   ├── 01_overview.py               # RQ1 入口；依赖 tracked issues、共享发布清单与 MANIFEST
 │   ├── 02_release_event_study.py    # RQ2 总体事件研究
 │   ├── rq2_event_study.py           # RQ2 纯函数（窗口/指标/bootstrap）
 │   ├── rq2_defect_audit.py          # 规则 vs 标签诊断

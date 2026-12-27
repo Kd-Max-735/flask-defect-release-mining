@@ -474,10 +474,10 @@
     ],
     "reports": [
       {
-        "bytes": 10154,
+        "bytes": 10173,
         "path": "README.md",
         "rows": null,
-        "sha256": "35e05952f907eda5edad28198bdc69bd6ee998138e7e9ef6904bc3665a3998bb",
+        "sha256": "9e605e7bdc846e69165016acdaa608968ca2380c35f9b8aa41a866d667daa77d",
         "tracked": true
       },
       {
@@ -516,10 +516,10 @@
         "tracked": true
       },
       {
-        "bytes": 25641,
+        "bytes": 25640,
         "path": "report/main.md",
         "rows": null,
-        "sha256": "1601c488948751026b98843b47481cef20c0886e4440679e907ecc71e055caf9",
+        "sha256": "7e16a3c672c01f19c69fc0d7c1419ac8818c9aabd6213d424d08d1bbab2521d6",
         "tracked": true
       },
       {
