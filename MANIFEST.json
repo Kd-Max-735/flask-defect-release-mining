@@ -381,13 +381,6 @@
         "tracked": true
       },
       {
-        "bytes": 242,
-        "path": "data/processed/rq4/evidence_logrank.json",
-        "rows": null,
-        "sha256": "49a0c7e236336b85fb5588453e503ab533a77fe3d116c5f265c6bde62571df3e",
-        "tracked": true
-      },
-      {
         "bytes": 459,
         "path": "data/processed/rq4/evidence_survival.csv",
         "rows": 3,
@@ -470,13 +463,6 @@
         "rows": 10,
         "sha256": "e508219b1240b33f9f3d9bc106fe0161a831b7cbc1329d003b0e949c6338bc3f",
         "tracked": true
-      },
-      {
-        "bytes": 2879,
-        "path": "data/processed/rq4/survival_summary.json",
-        "rows": null,
-        "sha256": "d28d6aff814df5a9befe55f51a34ed7b2e26fde595b459918fa59c74c01eb6c0",
-        "tracked": true
       }
     ],
     "reports": [
@@ -552,6 +538,10 @@
     "C_start/C_end 是原始数据快照的观察覆盖元数据；排序与哈希统一按工作区字节和 LF 计算。"
   ],
   "provenance": {
+    "environment_sensitive_files": [
+      "data/processed/rq4/evidence_logrank.json",
+      "data/processed/rq4/survival_summary.json"
+    ],
     "kind": "frozen_derived_deliverables",
     "raw_snapshot_included": false,
     "raw_snapshot_note": "原始 API/Git 快照未随仓库分发；本清单只证明入库交付物之间的字节一致性，不能替代对原始采集的复核。本地 raw 是否对应同一快照，须另用采集清单与 quality 检查确认。",

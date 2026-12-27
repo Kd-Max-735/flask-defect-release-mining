@@ -30,6 +30,12 @@ MANIFEST_SCHEMA = 2
 MANIFEST_FILENAME = "MANIFEST.json"
 DELIVERABLE_ROOTS = ("data/processed", "figures", "report", "docs", "README.md")
 DELIVERABLE_SUFFIXES = {".csv", ".json", ".png", ".md", ".pdf", ".docx", ".svg"}
+# 这两个 JSON 保存 lifelines/scipy 的完整浮点精度，不同平台末位可能不同；
+# CI 在 Linux 实跑证明其字节不稳定。语义层面的统计在对应 CSV 中已有舍入版。
+ENVIRONMENT_SENSITIVE_FILES = {
+    "data/processed/rq4/evidence_logrank.json",
+    "data/processed/rq4/survival_summary.json",
+}
 
 #: 公开清单中列出、且必须能由原始采集解释的文件（路径相对仓库根目录）
 RAW_FILES = (
@@ -332,7 +338,11 @@ def build_deliverable_manifest(root: Path = ROOT) -> dict[str, Any]:
     figures_path: list[dict[str, Any]] = []
     reports_path: list[dict[str, Any]] = []
     volatile_audit_files: list[str] = []
+    environment_sensitive_files: list[str] = []
     for relative in _deliverable_paths(root):
+        if relative in ENVIRONMENT_SENSITIVE_FILES:
+            environment_sensitive_files.append(relative)
+            continue
         path = root / relative
         content = _canonical_content(path)
         if path.suffix.lower() == ".json":
@@ -411,6 +421,7 @@ def build_deliverable_manifest(root: Path = ROOT) -> dict[str, Any]:
                 "须另用采集清单与 quality 检查确认。"
             ),
             "volatile_audit_files": volatile_audit_files,
+            "environment_sensitive_files": environment_sensitive_files,
         },
         "files": {
             "processed": processed_path,
