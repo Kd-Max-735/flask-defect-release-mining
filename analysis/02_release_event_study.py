@@ -10,6 +10,7 @@ ratio 与 release 级 ``Pre/Post/Delta``。RQ3 的 major/minor/patch 对比是�
 研究问题，不在本脚本重复。
 
 输出（入库）：
+  data/processed/rq2_data_flow.csv
   data/processed/rq2_event_windows.csv
   data/processed/rq2_release_metrics.csv
   data/processed/rq2_weekly_profile.csv
@@ -38,6 +39,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from analysis.common import PALETTE, footnote, save, setup  # noqa: E402
+from analysis.rq2_data_audit import build_rq2_data_flow  # noqa: E402
 from analysis.release_windows import (  # noqa: E402
     BASELINE_WEEKS,
     EXPECTED_OFFSETS,
@@ -252,6 +254,9 @@ def run_analysis() -> dict[str, object]:
         primary, coverage_start=coverage_start, coverage_end=coverage_end
     )
     eligible_tags = eligible_release_tags(primary, diagnostics_all)
+    flow_frame = build_rq2_data_flow(
+        issues, inventory, diagnostics_all, analysis_start=ANALYSIS_START
+    )
     eligible = primary.loc[primary["tag"].astype(str).isin(eligible_tags)].copy()
     diagnostics = diagnostics_all.loc[
         diagnostics_all["tag"].astype(str).isin(eligible_tags)
@@ -398,6 +403,7 @@ def run_analysis() -> dict[str, object]:
     primary_metrics = base_metrics.copy()
     primary_metrics["input_snapshot_sha256"] = _sha256(issues_path)
 
+    _write_csv(flow_frame, PROCESSED / "rq2_data_flow.csv", "%.10f")
     _write_csv(primary, PROCESSED / "rq2_event_windows.csv")
     _write_csv(primary_metrics, PROCESSED / "rq2_release_metrics.csv", "%.10f")
     _write_csv(profile, PROCESSED / "rq2_weekly_profile.csv", "%.10f")
