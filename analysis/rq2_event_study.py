@@ -85,8 +85,10 @@ def _prepare_issues(issues: pd.DataFrame) -> np.ndarray:
         issues["kind"].astype(str).eq("issue") & _is_true(issues["is_bug"])
     ].copy()
     created = pd.to_datetime(bugs["created_at"], utc=True, errors="raise")
+    # 统一到纳秒精度，避免 pandas 3 的微秒 datetime 在 int64 比较时被放大 1000 倍。
+    created_ns = created.astype("datetime64[ns, UTC]")
     # 排序后的 int64 纳秒时间允许用 searchsorted 对每个半开区间精确计数。
-    return np.sort(created.astype("int64").to_numpy())
+    return np.sort(created_ns.astype("int64").to_numpy())
 
 
 def _prepare_releases(releases: pd.DataFrame) -> pd.DataFrame:
