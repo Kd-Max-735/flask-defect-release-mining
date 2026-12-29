@@ -9,6 +9,7 @@ from analysis.rq2_defect_audit import (
     DefectAuditInputError,
     binary_metrics,
     cohen_kappa,
+    defect_definition_masks,
     diagnose_flask_rule,
 )
 
@@ -62,9 +63,23 @@ class DefectAuditTableTests(unittest.TestCase):
         self.assertEqual((comparison["tp"], comparison["fp"], comparison["fn"], comparison["tn"]), (1, 1, 0, 0))
         self.assertAlmostEqual(comparison["kappa"], 0.0)
 
+    def test_definition_masks_cover_union_intersection_and_shared_rule(self):
+        masks = defect_definition_masks(self._issues())
+        self.assertEqual(
+            list(masks),
+            ["shared_rule", "keyword_only", "label_only", "label_or_keyword", "label_and_keyword"],
+        )
+        self.assertEqual(masks["shared_rule"].tolist(), [True, False, True, True])
+        self.assertEqual(masks["keyword_only"].tolist(), [True, True, True, True])
+        self.assertEqual(masks["label_only"].tolist(), [True, False, False, True])
+        self.assertEqual(masks["label_or_keyword"].tolist(), [True, True, True, True])
+        self.assertEqual(masks["label_and_keyword"].tolist(), [True, False, False, True])
+
     def test_missing_columns_are_rejected(self):
         with self.assertRaises(DefectAuditInputError):
             diagnose_flask_rule(pd.DataFrame({"kind": ["issue"]}))
+        with self.assertRaises(DefectAuditInputError):
+            defect_definition_masks(pd.DataFrame({"is_bug": [True]}))
 
 
 if __name__ == "__main__":

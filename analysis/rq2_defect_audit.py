@@ -102,6 +102,58 @@ def cohen_kappa(first: Sequence[int], second: Sequence[int]) -> dict[str, float 
     }
 
 
+DEFECT_DEFINITIONS: Final[tuple[tuple[str, str, str], ...]] = (
+    (
+        "shared_rule",
+        "主口径：有标签用标签，无标签退回标题关键词",
+        "is_bug（共享规则）",
+    ),
+    (
+        "keyword_only",
+        "仅标题关键词",
+        "is_bug_keyword",
+    ),
+    (
+        "label_only",
+        "仅仓库缺陷标签（无标签视为非缺陷）",
+        "is_bug_label",
+    ),
+    (
+        "label_or_keyword",
+        "标签或标题关键词（并集）",
+        "is_bug_label OR is_bug_keyword",
+    ),
+    (
+        "label_and_keyword",
+        "标签且标题关键词（交集）",
+        "is_bug_label AND is_bug_keyword",
+    ),
+)
+
+
+def defect_definition_masks(issues: pd.DataFrame) -> dict[str, pd.Series]:
+    """返回 RQ2 缺陷口径敏感性分析使用的互斥命名布尔序列。
+
+    这里故意保留五种口径而不只重算主口径：标签覆盖率低、标签可能漏标，
+    标题关键词又可能把提问误判为缺陷，敏感性表用于展示规则选择对结果的影响。
+    """
+
+    required = ("is_bug_label", "is_bug_keyword", "is_bug")
+    missing = [column for column in required if column not in issues.columns]
+    if missing:
+        raise DefectAuditInputError(f"issues 缺少列：{missing}")
+    label = _as_bool(issues["is_bug_label"], name="is_bug_label").astype(bool)
+    keyword = _as_bool(issues["is_bug_keyword"], name="is_bug_keyword").astype(bool)
+    shared = _as_bool(issues["is_bug"], name="is_bug").astype(bool)
+    return {
+        "shared_rule": shared,
+        "keyword_only": keyword,
+        "label_only": label,
+        "label_or_keyword": label | keyword,
+        "label_and_keyword": label & keyword,
+    }
+
+
 def diagnose_flask_rule(issues: pd.DataFrame) -> dict[str, object]:
     """只用 Flask issue 表计算标签/关键词规则的一致性诊断。"""
 
@@ -160,9 +212,11 @@ def diagnose_flask_rule(issues: pd.DataFrame) -> dict[str, object]:
 
 
 __all__ = [
+    "DEFECT_DEFINITIONS",
     "REQUIRED_COLUMNS",
     "DefectAuditInputError",
     "binary_metrics",
     "cohen_kappa",
+    "defect_definition_masks",
     "diagnose_flask_rule",
 ]
