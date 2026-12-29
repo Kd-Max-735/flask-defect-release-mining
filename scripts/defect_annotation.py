@@ -27,6 +27,19 @@ from scripts.build_dataset import BUG_LABELS, has_bug_keyword  # noqa: E402
 
 SAMPLE_FIELDS = ["sample_id", "title", "body", "url", "label", "reason", "notes"]
 KEY_FIELDS = ["sample_id", "issue_number", "title", "url", "rule_is_bug"]
+ADJUDICATION_FIELDS = [
+    "sample_id",
+    "title",
+    "body",
+    "url",
+    "label_a",
+    "reason_a",
+    "label_b",
+    "reason_b",
+    "consensus_label",
+    "consensus_reason",
+    "arbitrator",
+]
 
 
 def load_issue_candidates(path: Path) -> list[dict[str, object]]:
@@ -102,21 +115,73 @@ def prepare(input_jsonl: Path, output_dir: Path, size: int, seed: int) -> None:
     print(f"已生成 {size} 条盲标样本：{output_dir}（key.csv 含规则预测，不可交给标注者）")
 
 
-def read_annotations(path: Path) -> dict[str, tuple[int, str]]:
+def read_annotations(
+    path: Path, *, label_field: str = "label", reason_field: str = "reason"
+) -> dict[str, tuple[int, str]]:
     result: dict[str, tuple[int, str]] = {}
     with path.open(encoding="utf-8-sig", newline="") as handle:
         for line_number, row in enumerate(csv.DictReader(handle), 2):
             sample_id = str(row.get("sample_id") or "").strip()
-            raw_label = str(row.get("label") or "").strip()
+            raw_label = str(row.get(label_field) or "").strip()
             if not sample_id or raw_label not in {"0", "1"}:
                 raise ValueError(f"{path}:{line_number} 的 sample_id/label 非法；label 只填 0 或 1")
             if sample_id in result:
                 raise ValueError(f"{path}:{line_number} sample_id 重复：{sample_id}")
-            result[sample_id] = (int(raw_label), str(row.get("reason") or "").strip())
+            result[sample_id] = (int(raw_label), str(row.get(reason_field) or "").strip())
     return result
 
 
-def score(a_path: Path, b_path: Path, key_path: Path | None = None) -> dict[str, object]:
+def adjudicate(a_path: Path, b_path: Path, key_path: Path, output_path: Path) -> dict[str, object]:
+    """为双人标注生成仲裁表；仅分歧样本留空共识标签。"""
+
+    first, second = read_annotations(a_path), read_annotations(b_path)
+    if set(first) != set(second):
+        raise ValueError("两份标注的 sample_id 集合不一致")
+    ids = sorted(first)
+    if not ids:
+        raise ValueError("标注表为空")
+    with key_path.open(encoding="utf-8-sig", newline="") as handle:
+        keys = {row["sample_id"]: row for row in csv.DictReader(handle)}
+    if set(keys) != set(ids):
+        raise ValueError("key.csv 与标注表的 sample_id 集合不一致")
+    with a_path.open(encoding="utf-8-sig", newline="") as handle:
+        a_rows = {row["sample_id"]: row for row in csv.DictReader(handle)}
+    rows: list[dict[str, object]] = []
+    dispute_ids: list[str] = []
+    for sample_id in ids:
+        label_a, reason_a = first[sample_id]
+        label_b, reason_b = second[sample_id]
+        agreed = label_a == label_b
+        if not agreed:
+            dispute_ids.append(sample_id)
+        rows.append(
+            {
+                "sample_id": sample_id,
+                "title": keys[sample_id].get("title", ""),
+                "body": a_rows[sample_id].get("body", ""),
+                "url": keys[sample_id].get("url", ""),
+                "label_a": label_a,
+                "reason_a": reason_a,
+                "label_b": label_b,
+                "reason_b": reason_b,
+                "consensus_label": label_a if agreed else "",
+                "consensus_reason": "",
+                "arbitrator": "",
+            }
+        )
+    if output_path.exists():
+        raise FileExistsError(f"仲裁表已存在，拒绝覆盖：{output_path}")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    write_csv(output_path, ADJUDICATION_FIELDS, rows)
+    return {"n": len(ids), "agreements": len(ids) - len(dispute_ids), "disputes": len(dispute_ids), "output": str(output_path)}
+
+
+def score(
+    a_path: Path,
+    b_path: Path,
+    key_path: Path | None = None,
+    consensus_path: Path | None = None,
+) -> dict[str, object]:
     first, second = read_annotations(a_path), read_annotations(b_path)
     if set(first) != set(second):
         raise ValueError("两份标注的 sample_id 集合不一致")
@@ -139,8 +204,25 @@ def score(a_path: Path, b_path: Path, key_path: Path | None = None) -> dict[str,
         "kappa_ci_seed": interval["ci_seed"],
         "kappa_ci_n_bootstrap": interval["ci_n_bootstrap"],
         "kappa_ci_status": interval["ci_status"],
+        "missing_reason_a": [sample_id for sample_id in ids if not first[sample_id][1]],
+        "missing_reason_b": [sample_id for sample_id in ids if not second[sample_id][1]],
         "disagreements": [sample_id for sample_id, x, y in zip(ids, a, b, strict=True) if x != y],
     }
+    if consensus_path is not None:
+        consensus = read_annotations(
+            consensus_path, label_field="consensus_label", reason_field="consensus_reason"
+        )
+        if set(consensus) != set(ids):
+            raise ValueError("仲裁表的 sample_id 集合与独立标注不一致")
+        consensus_labels = [consensus[sample_id][0] for sample_id in ids]
+        for sample_id, x, y, z in zip(ids, a, b, consensus_labels, strict=True):
+            if x == y and z != x:
+                raise ValueError(f"一致样本的共识不得改写：{sample_id}")
+        result["adjudication"] = {
+            "n_disagreements": sum(x != y for x, y in zip(a, b)),
+            "n_preserved_agreements": sum(x == y for x, y in zip(a, b)),
+            "consensus_labels": {sample_id: label for sample_id, label in zip(ids, consensus_labels)},
+        }
     if key_path is not None:
         with key_path.open(encoding="utf-8-sig", newline="") as handle:
             keys = {row["sample_id"]: int(row["rule_is_bug"]) for row in csv.DictReader(handle)}
@@ -149,6 +231,8 @@ def score(a_path: Path, b_path: Path, key_path: Path | None = None) -> dict[str,
         prediction = [keys[sample_id] for sample_id in ids]
         result["rule_vs_a"] = binary_metrics(a, prediction)
         result["rule_vs_b"] = binary_metrics(b, prediction)
+        if consensus_path is not None:
+            result["rule_vs_consensus"] = binary_metrics(consensus_labels, prediction)
     return result
 
 
@@ -164,12 +248,26 @@ def main() -> int:
     scored.add_argument("--a", type=Path, required=True)
     scored.add_argument("--b", type=Path, required=True)
     scored.add_argument("--key", type=Path)
+    scored.add_argument("--consensus", type=Path, help="可选：完成后的仲裁表")
+    scored.add_argument("--output", type=Path, help="可选：将评分 JSON 写入文件")
+    dispute = commands.add_parser("adjudicate", help="仅对分歧生成第三人仲裁表")
+    dispute.add_argument("--a", type=Path, required=True)
+    dispute.add_argument("--b", type=Path, required=True)
+    dispute.add_argument("--key", type=Path, required=True)
+    dispute.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
         if args.command == "prepare":
             prepare(args.issues_jsonl, args.output_dir, args.size, args.seed)
+        elif args.command == "adjudicate":
+            print(json.dumps(adjudicate(args.a, args.b, args.key, args.output), ensure_ascii=False, indent=2))
         else:
-            print(json.dumps(score(args.a, args.b, args.key), ensure_ascii=False, indent=2))
+            result = score(args.a, args.b, args.key, args.consensus)
+            text = json.dumps(result, ensure_ascii=False, indent=2)
+            if args.output is not None:
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.write_text(text + "\n", encoding="utf-8", newline="\n")
+            print(text)
     except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
         parser.exit(1, f"{args.command}：{exc}\n")
     return 0
