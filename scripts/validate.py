@@ -34,6 +34,8 @@ REQUIRED_DOCS = [
     "docs/data-dictionary.md",
     "docs/threats-to-validity.md",
     "docs/rq2-runbook.md",
+    "docs/rq2-defect-codebook.md",
+    "docs/annotation-guide.md",
     "report/main.md",
     "report/p4_rq4.md",
 ]
@@ -64,6 +66,17 @@ REQUIRED_COLUMNS: dict[str, list[str]] = {
         "scenario", "role", "n_releases", "estimator", "pre", "post", "delta",
         "pre_ci_low", "pre_ci_high", "post_ci_low", "post_ci_high",
         "delta_ci_low", "delta_ci_high", "ci_status",
+    ],
+    "rq2_data_flow.csv": ["stage", "step", "count", "denominator", "fraction", "notes"],
+    "rq2_definition_sensitivity.csv": [
+        "definition", "bug_issues", "eligible_releases", "pre", "post", "delta",
+        "delta_ci_low", "delta_ci_high", "ci_status",
+    ],
+    "rq2_release_week_decomposition.csv": [
+        "n_releases", "pre_mean_ratio", "release_week_mean_ratio",
+        "other_post_mean_ratio", "post_mean_ratio", "delta",
+        "release_week_contribution", "other_post_contribution",
+        "release_week_share_of_delta",
     ],
     "rq3_release_windows.csv": [
         "tag", "release_date", "kind", "week_offset", "bug_count",
@@ -304,8 +317,43 @@ def check_cross_outputs(report: Report) -> None:
     summary = pd.read_csv(summary_path, encoding="utf-8-sig")
     rule = _load_json(rule_path)
     screening = pd.read_csv(screening_path, encoding="utf-8-sig")
-
     primary = effect.loc[effect["scenario"].eq("main")]
+    flow_path = PROCESSED / "rq2_data_flow.csv"
+    sensitivity_path = PROCESSED / "rq2_definition_sensitivity.csv"
+    decomposition_path = PROCESSED / "rq2_release_week_decomposition.csv"
+    if flow_path.exists() and sensitivity_path.exists() and decomposition_path.exists():
+        flow = pd.read_csv(flow_path, encoding="utf-8-sig").set_index("step")
+        sensitivity = pd.read_csv(sensitivity_path, encoding="utf-8-sig").set_index("definition")
+        decomposition = pd.read_csv(decomposition_path, encoding="utf-8-sig").iloc[0]
+        report.check(
+            "RQ2 样本流保留 issue 数与规则诊断一致",
+            int(flow.loc["issue_rows_retained", "count"]) == rule["overall"]["issue_count"],
+        )
+        report.check(
+            "RQ2 样本流候选 release 数与主口径一致",
+            int(flow.loc["candidate_releases_since_2015", "count"]) == len(metrics),
+        )
+        shared = sensitivity.loc["shared_rule"]
+        report.check(
+            "RQ2 定义敏感性主口径与主结果一致",
+            int(shared["eligible_releases"]) == len(metrics)
+            and len(primary) == 1
+            and abs(float(shared["delta"]) - float(primary.iloc[0]["delta"])) < 1e-8,
+        )
+        report.check(
+            "RQ2 发布当周分解闭合且 delta 与主口径一致",
+            len(primary) == 1
+            and abs(float(decomposition["delta"]) - float(primary.iloc[0]["delta"])) < 1e-8
+            and abs(
+                float(decomposition["release_week_contribution"])
+                + float(decomposition["other_post_contribution"])
+                - float(decomposition["delta"])
+            )
+            < 1e-8,
+        )
+    else:
+        report.warn("RQ2 新增审计表缺失，跳过样本流/敏感性/当周分解核对")
+
     report.check("RQ2 总体效应恰有一行主口径", len(primary) == 1)
     if len(primary) == 1:
         row = primary.iloc[0]

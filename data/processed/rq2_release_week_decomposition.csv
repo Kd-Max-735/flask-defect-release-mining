@@ -1,0 +1,2 @@
+n_releases,pre_mean_ratio,release_week_mean_ratio,other_post_mean_ratio,post_mean_ratio,delta,release_week_contribution,other_post_contribution,release_week_share_of_delta,release_week_mean_bug_count,other_post_mean_bug_count
+44,1.6681460703,4.3572096205,1.7196501849,2.0493451143,0.3811990440,0.3361329438,0.0450661003,0.8817780344,2.2954545455,1.1915584416

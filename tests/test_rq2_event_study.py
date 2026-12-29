@@ -14,6 +14,7 @@ from analysis.rq2_event_study import (
     coverage_start_for_lookback,
     eligible_release_tags,
     release_level_metrics,
+    release_week_decomposition,
     release_weekly_counts,
     scenario_masks,
     score_interval,
@@ -61,6 +62,15 @@ class EventWindowConstructionTests(unittest.TestCase):
         self.assertEqual(windows.loc[windows["week_offset"] == -8, "ratio"].iloc[0], 9.0)
         self.assertEqual(windows["kind"].unique().tolist(), ["major"])
         self.assertTrue(windows["release_date"].dt.tz is not None)
+
+    def test_microsecond_datetime_input_keeps_nanosecond_window_counts(self):
+        issues = pd.DataFrame([_issue(ANCHOR)])
+        issues["created_at"] = pd.to_datetime(issues["created_at"], utc=True).astype(
+            "datetime64[us, UTC]"
+        )
+        releases = pd.DataFrame({"tag": ["2.0.0"], "release_date": [ANCHOR]})
+        windows = build_event_windows(issues, releases)
+        self.assertEqual(int(windows.loc[windows["week_offset"] == 0, "bug_count"].iloc[0]), 1)
 
     def test_zero_baseline_is_undefined_ratio_not_an_error_or_zero(self):
         issues = pd.DataFrame([_issue(ANCHOR)])
@@ -143,6 +153,37 @@ class ReleaseMetricTests(unittest.TestCase):
         self.assertAlmostEqual(result.iloc[0].pre, 0.0)
         self.assertAlmostEqual(result.iloc[0].post, 8.0)
         self.assertAlmostEqual(result.iloc[0].delta, 8.0)
+
+
+class ReleaseWeekDecompositionTests(unittest.TestCase):
+    def test_release_week_decomposition_closes_exactly(self):
+        rows = []
+        for tag, week_zero, other_post in (("1.0.0", 16, 1), ("2.0.0", 8, 2)):
+            for offset in range(-8, 8):
+                count = 1 if offset < 0 else week_zero if offset == 0 else other_post
+                rows.append(
+                    {
+                        "tag": tag,
+                        "release_date": ANCHOR,
+                        "kind": "major",
+                        "week_offset": offset,
+                        "bug_count": count,
+                        "baseline_weekly_bugs": 1.0,
+                    }
+                )
+        result = release_week_decomposition(pd.DataFrame(rows))
+        self.assertEqual(result["n_releases"], 2)
+        self.assertAlmostEqual(result["pre_mean_ratio"], 1.0)
+        self.assertAlmostEqual(result["release_week_mean_ratio"], 12.0)
+        self.assertAlmostEqual(result["other_post_mean_ratio"], 1.5)
+        self.assertAlmostEqual(result["delta"], 1.8125)
+        self.assertAlmostEqual(result["release_week_contribution"], 1.375)
+        self.assertAlmostEqual(result["other_post_contribution"], 0.4375)
+        self.assertAlmostEqual(
+            result["release_week_contribution"] + result["other_post_contribution"],
+            result["delta"],
+        )
+        self.assertAlmostEqual(result["release_week_share_of_delta"], 1.375 / 1.8125)
 
 
 class BootstrapAndScenarioTests(unittest.TestCase):
@@ -254,6 +295,22 @@ class CommittedRq2BundleTests(unittest.TestCase):
         self.assertEqual(int((effects["role"] == "primary").sum()), 1)
         self.assertTrue((ROOT / "figures" / "rq2_event_window.png").is_file())
         self.assertTrue((ROOT / "figures" / "rq2_robustness.png").is_file())
+
+        flow = pd.read_csv(processed / "rq2_data_flow.csv").set_index("step")
+        self.assertEqual(int(flow.loc["issue_rows_retained", "count"]), 2784)
+        self.assertEqual(int(flow.loc["candidate_releases_since_2015", "count"]), 44)
+        sensitivity = pd.read_csv(processed / "rq2_definition_sensitivity.csv").set_index("definition")
+        self.assertEqual(
+            set(sensitivity.index),
+            {"shared_rule", "keyword_only", "label_only", "label_or_keyword", "label_and_keyword"},
+        )
+        self.assertAlmostEqual(sensitivity.loc["shared_rule", "delta"], main["delta"])
+        decomposition = pd.read_csv(processed / "rq2_release_week_decomposition.csv").iloc[0]
+        self.assertAlmostEqual(decomposition["delta"], main["delta"])
+        self.assertAlmostEqual(
+            decomposition["release_week_contribution"] + decomposition["other_post_contribution"],
+            decomposition["delta"],
+        )
 
 
 if __name__ == "__main__":

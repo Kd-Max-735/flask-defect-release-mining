@@ -1,12 +1,12 @@
 {
   "table": "rq2_event_study",
-  "generated_at": "2026-12-27T08:07:28+00:00",
+  "generated_at": "2026-12-29T14:42:58+00:00",
   "generator": "python -m analysis.02_release_event_study",
   "analysis_start": "2015-01-01T00:00:00Z",
   "data_snapshot": {
     "file": "MANIFEST.json",
     "snapshot_id": "2026-12-27T07:46:47Z",
-    "sha256": "5a57242cd29b512250bb110c379df196759212bef8c3a652fd18b6388f1639c0",
+    "sha256": "4126f62b8d930de0c227183b8dd22c84cec5f8020c6a05ddebb041dc6a29d8b7",
     "coverage": {
       "C_end": "2026-12-27T07:46:47Z",
       "C_start": "2010-04-13T03:31:11Z",
@@ -124,6 +124,56 @@
       "role": "placebo",
       "n_releases": 44,
       "estimator": "mean"
+    }
+  },
+  "release_week_decomposition": {
+    "n_releases": 44,
+    "pre_mean_ratio": 1.6681460702996136,
+    "release_week_mean_ratio": 4.357209620548914,
+    "other_post_mean_ratio": 1.719650184888094,
+    "post_mean_ratio": 2.0493451143456967,
+    "delta": 0.38119904404608307,
+    "release_week_contribution": 0.33613294378116254,
+    "other_post_contribution": 0.04506610026492042,
+    "release_week_share_of_delta": 0.88177803441849,
+    "release_week_mean_bug_count": 2.2954545454545454,
+    "other_post_mean_bug_count": 1.1915584415584415
+  },
+  "defect_definition_sensitivity": {
+    "shared_rule": {
+      "label": "主口径：有标签用标签，无标签退回标题关键词",
+      "rule_expression": "is_bug（共享规则）",
+      "bug_issues": 637,
+      "eligible_releases": 44,
+      "ci_status": "estimable"
+    },
+    "keyword_only": {
+      "label": "仅标题关键词",
+      "rule_expression": "is_bug_keyword",
+      "bug_issues": 683,
+      "eligible_releases": 44,
+      "ci_status": "estimable"
+    },
+    "label_only": {
+      "label": "仅仓库缺陷标签（无标签视为非缺陷）",
+      "rule_expression": "is_bug_label",
+      "bug_issues": 36,
+      "eligible_releases": 13,
+      "ci_status": "estimable"
+    },
+    "label_or_keyword": {
+      "label": "标签或标题关键词（并集）",
+      "rule_expression": "is_bug_label OR is_bug_keyword",
+      "bug_issues": 699,
+      "eligible_releases": 44,
+      "ci_status": "estimable"
+    },
+    "label_and_keyword": {
+      "label": "标签且标题关键词（交集）",
+      "rule_expression": "is_bug_label AND is_bug_keyword",
+      "bug_issues": 20,
+      "eligible_releases": 13,
+      "ci_status": "estimable"
     }
   },
   "interpretation_limits": [

@@ -212,14 +212,19 @@ major 发布日期和解释边界。主候选只来自主口径 `bugs` 的默认
 
 | 文件 | 字段/内容 |
 |---|---|
+| `rq2_data_flow.csv` | 采集、缺陷规则与发布筛选长表：`stage, step, count, denominator, fraction, notes`；逐项记录 5,659→2,784 issue、637 规则缺陷、60→44 release 及重叠/低基线/非重叠计数 |
+| `rq2_definition_sensitivity.csv` | 五种预先命名缺陷定义的 `definition, definition_label, rule_expression, bug_issues, eligible_releases, pre, post, delta, *_ci_*, delta_interval_position, ci_status, ci_level, ci_method, ci_seed, ci_n_bootstrap, note` |
+| `rq2_release_week_decomposition.csv` | 单行发布周分解：`n_releases, pre_mean_ratio, release_week_mean_ratio, other_post_mean_ratio, post_mean_ratio, delta, release_week_contribution, other_post_contribution, release_week_share_of_delta, release_week_mean_bug_count, other_post_mean_bug_count` |
 | `rq2_release_metrics.csv` | 每个 release 的 `tag, release_date, kind, baseline_weekly_bugs, pre, post, delta, input_snapshot_sha256`；`delta=post-pre` |
 | `rq2_weekly_profile.csv` | 每个周偏移 `week_offset` 的 `n_releases, mean_ratio, ci_low, ci_high, mean_bug_count`；区间为 release 级 bootstrap |
 | `rq2_overall_effect.csv` | `scenario, scenario_label, role, n_releases, estimator, pre, post, delta, pre_ci_*, post_ci_*, delta_ci_*, delta_interval_position, ci_status, ci_level, ci_method, ci_seed, ci_n_bootstrap`；含主口径、R1–R5 与 P1 安慰剂；未归一化计数单独在 `rq2_unnormalized_summary.csv` |
 | `rq2_unnormalized_summary.csv` | 未归一化每周缺陷计数（bugs/week）的 Pre/Post/Δ 与 bootstrap 区间，仅作量级对照 |
 | `rq2_scenario_members.csv` | 每个情景 × release 的纳入标记（`included`）和审计字段 |
 | `rq2_placebo_windows.csv` | 伪锚点前移 26 周的窗口计数；`release_date` 是伪锚点，不是真实发布日期 |
-| `rq2_event_study_meta.json` | 输入哈希、窗口、bootstrap/情景定义与限制 |
+| `rq2_event_study_meta.json` | 输入哈希、窗口、bootstrap/情景定义、发布周分解、五定义敏感性与限制 |
 | `rq2_rule_diagnostic.csv/.json` | 有标签子集上标签 vs 标题关键词的混淆矩阵/指标/κ 及覆盖说明（非人工金标准） |
+
+人工标注工具的本地临时产物不纳入 Git：`key.csv` 含 `sample_id, issue_number, title, url, rule_is_bug`（不得交给标注者）；`annotator_a.csv`/`annotator_b.csv` 含 `sample_id, title, body, url, label, reason, notes`；`adjudication.csv` 含 `sample_id, title, body, url, label_a, reason_a, label_b, reason_b, consensus_label, consensus_reason, arbitrator`，不含规则预测。评分 JSON 报告观测一致率、Cohen's κ、配对 bootstrap 95% 区间、缺失理由编号、分歧清单与规则对照指标。
 
 ### `rq3_release_inventory.csv` — RQ3 正式发布清单（D2 R3）
 

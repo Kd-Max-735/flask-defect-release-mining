@@ -1,6 +1,6 @@
 """RQ2：Flask 正式发布前后的总体缺陷上报事件研究。
 
-数据：统一使用 ``data/processed/issues.csv`` 的 2026-12-22 冻结快照，以及
+数据：统一使用 ``data/processed/issues.csv`` 的 2026-12-27 冻结快照，以及
 ``data/processed/rq3_release_inventory.csv`` 的共享正式发布清单。这里的
 ``rq3_`` 只是历史文件名，发布清单/分类器本身是四个 RQ 的共享输入。
 
@@ -10,6 +10,9 @@ ratio 与 release 级 ``Pre/Post/Delta``。RQ3 的 major/minor/patch 对比是�
 研究问题，不在本脚本重复。
 
 输出（入库）：
+  data/processed/rq2_data_flow.csv
+  data/processed/rq2_definition_sensitivity.csv
+  data/processed/rq2_release_week_decomposition.csv
   data/processed/rq2_event_windows.csv
   data/processed/rq2_release_metrics.csv
   data/processed/rq2_weekly_profile.csv
@@ -38,6 +41,11 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from analysis.common import PALETTE, footnote, save, setup  # noqa: E402
+from analysis.rq2_data_audit import build_rq2_data_flow  # noqa: E402
+from analysis.rq2_defect_audit import (  # noqa: E402
+    DEFECT_DEFINITIONS,
+    defect_definition_masks,
+)
 from analysis.release_windows import (  # noqa: E402
     BASELINE_WEEKS,
     EXPECTED_OFFSETS,
@@ -55,6 +63,7 @@ from analysis.rq2_event_study import (  # noqa: E402
     coverage_start_for_lookback,
     eligible_release_tags,
     release_level_metrics,
+    release_week_decomposition,
     release_weekly_counts,
     scenario_masks,
     score_interval,
@@ -139,6 +148,82 @@ def _member_rows(
     ]
 
 
+def _definition_sensitivity_rows(
+    issues: pd.DataFrame,
+    releases: pd.DataFrame,
+    *,
+    coverage_start: pd.Timestamp,
+    coverage_end: pd.Timestamp,
+) -> list[dict[str, object]]:
+    """在相同发布与窗口口径下比较五种缺陷识别定义。"""
+
+    masks = defect_definition_masks(issues)
+    is_issue = issues["kind"].astype(str).eq("issue")
+    rows: list[dict[str, object]] = []
+    for name, label, expression in DEFECT_DEFINITIONS:
+        frame = issues.copy()
+        frame["is_bug"] = masks[name].astype(bool).to_numpy()
+        windows = build_event_windows(frame, releases)
+        diagnostics = diagnose_release_windows(
+            windows, coverage_start=coverage_start, coverage_end=coverage_end
+        )
+        tags = eligible_release_tags(windows, diagnostics)
+        eligible = windows.loc[windows["tag"].astype(str).isin(tags)].copy()
+        row: dict[str, object] = {
+            "definition": name,
+            "definition_label": label,
+            "rule_expression": expression,
+            "bug_issues": int((masks[name].astype(bool) & is_issue).sum()),
+            "eligible_releases": len(tags),
+        }
+        if eligible.empty:
+            for column in (
+                "pre", "post", "delta", "pre_ci_low", "pre_ci_high",
+                "post_ci_low", "post_ci_high", "delta_ci_low", "delta_ci_high",
+            ):
+                row[column] = float("nan")
+            row.update(
+                {
+                    "delta_interval_position": "not_estimable",
+                    "ci_status": "not_estimable",
+                    "ci_level": 0.95,
+                    "ci_method": "percentile",
+                    "ci_seed": SEED,
+                    "ci_n_bootstrap": B,
+                    "note": "没有任何 release 同时满足窗口/覆盖完整且基线为正，不能估计。",
+                }
+            )
+        else:
+            metrics = release_level_metrics(eligible)
+            result = bootstrap_release_metrics(metrics, n_bootstrap=B, seed=SEED)
+            row.update(
+                {
+                    "pre": result["pre"],
+                    "post": result["post"],
+                    "delta": result["delta"],
+                    "pre_ci_low": result["pre_ci_low"],
+                    "pre_ci_high": result["pre_ci_high"],
+                    "post_ci_low": result["post_ci_low"],
+                    "post_ci_high": result["post_ci_high"],
+                    "delta_ci_low": result["delta_ci_low"],
+                    "delta_ci_high": result["delta_ci_high"],
+                    "delta_interval_position": score_interval(
+                        float(result["delta"]),
+                        float(result["delta_ci_low"]),
+                        float(result["delta_ci_high"]),
+                    ),
+                    "ci_status": result["ci_status"],
+                    "ci_level": result["ci_level"],
+                    "ci_method": result["ci_method"],
+                    "ci_seed": result["ci_seed"],
+                    "ci_n_bootstrap": result["ci_n_bootstrap"],
+                    "note": "仅改变缺陷识别定义；窗口、发布清单与 bootstrap 参数保持一致，正基线筛选随定义重算。",
+                }
+            )
+        rows.append(row)
+    return rows
+
+
 def _make_figures(profile: pd.DataFrame, effects: pd.DataFrame) -> None:
     figure, ax = plt.subplots(figsize=(9, 5.2))
     x = profile["week_offset"].astype(int).to_numpy()
@@ -169,7 +254,7 @@ def _make_figures(profile: pd.DataFrame, effects: pd.DataFrame) -> None:
     ax.legend(loc="upper left")
     footnote(
         ax,
-        "数据：2026-12-22 pallets/flask 快照；缺陷口径为共享 is_bug 规则。"
+        "数据：2026-12-27 pallets/flask 快照；缺陷口径为共享 is_bug 规则。"
         "基线 = 发布前 -26…-9 周（18 桶）周均缺陷数；事件窗 = -8…+7 周。"
         "区间来自 release 级有放回 bootstrap（B=10,000，seed=20261216）；周不是独立观测。",
     )
@@ -252,6 +337,9 @@ def run_analysis() -> dict[str, object]:
         primary, coverage_start=coverage_start, coverage_end=coverage_end
     )
     eligible_tags = eligible_release_tags(primary, diagnostics_all)
+    flow_frame = build_rq2_data_flow(
+        issues, inventory, diagnostics_all, analysis_start=ANALYSIS_START
+    )
     eligible = primary.loc[primary["tag"].astype(str).isin(eligible_tags)].copy()
     diagnostics = diagnostics_all.loc[
         diagnostics_all["tag"].astype(str).isin(eligible_tags)
@@ -394,10 +482,26 @@ def run_analysis() -> dict[str, object]:
         ]
     )
     profile = bootstrap_weekly_profile(eligible, n_bootstrap=B, seed=SEED)
+    week_decomposition = release_week_decomposition(eligible)
+    definition_sensitivity = pd.DataFrame.from_records(
+        _definition_sensitivity_rows(
+            issues,
+            releases,
+            coverage_start=coverage_start,
+            coverage_end=coverage_end,
+        )
+    )
     members_frame = pd.DataFrame.from_records(members)
     primary_metrics = base_metrics.copy()
     primary_metrics["input_snapshot_sha256"] = _sha256(issues_path)
 
+    _write_csv(flow_frame, PROCESSED / "rq2_data_flow.csv", "%.10f")
+    _write_csv(definition_sensitivity, PROCESSED / "rq2_definition_sensitivity.csv", "%.10f")
+    _write_csv(
+        pd.DataFrame([week_decomposition]),
+        PROCESSED / "rq2_release_week_decomposition.csv",
+        "%.10f",
+    )
     _write_csv(primary, PROCESSED / "rq2_event_windows.csv")
     _write_csv(primary_metrics, PROCESSED / "rq2_release_metrics.csv", "%.10f")
     _write_csv(profile, PROCESSED / "rq2_weekly_profile.csv", "%.10f")
@@ -470,6 +574,17 @@ def run_analysis() -> dict[str, object]:
                 "estimator": row["estimator"],
             }
             for row in effects
+        },
+        "release_week_decomposition": week_decomposition,
+        "defect_definition_sensitivity": {
+            row["definition"]: {
+                "label": row["definition_label"],
+                "rule_expression": row["rule_expression"],
+                "bug_issues": int(row["bug_issues"]),
+                "eligible_releases": int(row["eligible_releases"]),
+                "ci_status": str(row["ci_status"]),
+            }
+            for row in definition_sensitivity.to_dict(orient="records")
         },
         "interpretation_limits": [
             "release 等权、周不是独立观测；置信区间不修复窗口重叠带来的时间依赖。",

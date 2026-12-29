@@ -16,11 +16,15 @@
 
 from __future__ import annotations
 
+import math
 from collections.abc import Sequence
 from typing import Final
 
+import numpy as np
 import pandas as pd
 
+KAPPA_BOOTSTRAP_N: Final[int] = 10_000
+KAPPA_BOOTSTRAP_SEED: Final[int] = 20261227
 REQUIRED_COLUMNS: Final[tuple[str, ...]] = (
     "kind",
     "label_count",
@@ -102,6 +106,137 @@ def cohen_kappa(first: Sequence[int], second: Sequence[int]) -> dict[str, float 
     }
 
 
+DEFECT_DEFINITIONS: Final[tuple[tuple[str, str, str], ...]] = (
+    (
+        "shared_rule",
+        "主口径：有标签用标签，无标签退回标题关键词",
+        "is_bug（共享规则）",
+    ),
+    (
+        "keyword_only",
+        "仅标题关键词",
+        "is_bug_keyword",
+    ),
+    (
+        "label_only",
+        "仅仓库缺陷标签（无标签视为非缺陷）",
+        "is_bug_label",
+    ),
+    (
+        "label_or_keyword",
+        "标签或标题关键词（并集）",
+        "is_bug_label OR is_bug_keyword",
+    ),
+    (
+        "label_and_keyword",
+        "标签且标题关键词（交集）",
+        "is_bug_label AND is_bug_keyword",
+    ),
+)
+
+
+def bootstrap_kappa_ci(
+    first: Sequence[int],
+    second: Sequence[int],
+    *,
+    n_bootstrap: int = KAPPA_BOOTSTRAP_N,
+    seed: int = KAPPA_BOOTSTRAP_SEED,
+    ci_level: float = 0.95,
+) -> dict[str, float | int | str]:
+    """对配对标注做 release 无关的 percentile bootstrap，给出 κ 的区间。
+
+    κ 在小样本或类别极不均衡时分布偏斜，单一点估计不足以表达不确定性。
+    这里按样本编号配对重采样，保留两名标注者对同一条 issue 的配对结构。
+    """
+
+    if len(first) != len(second) or len(first) == 0:
+        raise DefectAuditInputError("annotation sequences 必须等长且非空")
+    a = np.asarray([int(value) for value in first], dtype=np.int8)
+    b = np.asarray([int(value) for value in second], dtype=np.int8)
+    if np.any((a != 0) & (a != 1)) or np.any((b != 0) & (b != 1)):
+        raise DefectAuditInputError("annotation sequences 必须是 0/1")
+    if n_bootstrap < 1:
+        raise DefectAuditInputError("n_bootstrap 必须为正整数")
+    if not 0 < ci_level < 1:
+        raise DefectAuditInputError("ci_level 必须位于 (0, 1)")
+    point = float(cohen_kappa(a.tolist(), b.tolist())["kappa"])
+    if not math.isfinite(point):
+        return {
+            "ci_low": float("nan"),
+            "ci_high": float("nan"),
+            "ci_level": ci_level,
+            "ci_method": "percentile",
+            "ci_seed": seed,
+            "ci_n_bootstrap": n_bootstrap,
+            "ci_valid_resamples": 0,
+            "ci_status": "not_estimable",
+        }
+    rng = np.random.Generator(np.random.PCG64(seed))
+    n = len(a)
+    values = np.empty(n_bootstrap, dtype=float)
+    chunk = min(5000, n_bootstrap)
+    cursor = 0
+    while cursor < n_bootstrap:
+        size = min(chunk, n_bootstrap - cursor)
+        indices = rng.integers(0, n, size=(size, n))
+        aa = a[indices]
+        bb = b[indices]
+        observed = (aa == bb).mean(axis=1)
+        mean_a = aa.mean(axis=1)
+        mean_b = bb.mean(axis=1)
+        expected = mean_a * mean_b + (1.0 - mean_a) * (1.0 - mean_b)
+        denom = 1.0 - expected
+        valid = denom > 1e-15
+        batch = np.full(size, np.nan, dtype=float)
+        batch[valid] = (observed[valid] - expected[valid]) / denom[valid]
+        values[cursor : cursor + size] = batch
+        cursor += size
+    valid_values = values[np.isfinite(values)]
+    alpha = (1.0 - ci_level) / 2.0
+    if len(valid_values) < max(1, int(0.95 * n_bootstrap)):
+        low = high = float("nan")
+        status = "not_estimable"
+    else:
+        low, high = np.quantile(
+            valid_values, [alpha, 1.0 - alpha], method="linear"
+        )
+        low, high = float(low), float(high)
+        status = "estimable"
+    return {
+        "ci_low": low,
+        "ci_high": high,
+        "ci_level": ci_level,
+        "ci_method": "percentile",
+        "ci_seed": seed,
+        "ci_n_bootstrap": n_bootstrap,
+        "ci_valid_resamples": int(len(valid_values)),
+        "ci_status": status,
+    }
+
+
+def defect_definition_masks(issues: pd.DataFrame) -> dict[str, pd.Series]:
+    """返回 RQ2 缺陷口径敏感性分析使用的互斥命名布尔序列。
+
+    这里故意保留五种口径而不只重算主口径：标签覆盖率低、标签可能漏标，
+    标题关键词又可能把提问误判为缺陷，敏感性表用于展示规则选择对结果的影响。
+    """
+
+    required = ("is_bug_label", "is_bug_keyword", "is_bug")
+    missing = [column for column in required if column not in issues.columns]
+    if missing:
+        raise DefectAuditInputError(f"issues 缺少列：{missing}")
+    label = _as_bool(issues["is_bug_label"], name="is_bug_label").astype(bool)
+    keyword = _as_bool(issues["is_bug_keyword"], name="is_bug_keyword").astype(bool)
+    shared = _as_bool(issues["is_bug"], name="is_bug").astype(bool)
+    return {
+        "shared_rule": shared,
+        "keyword_only": keyword,
+        "label_only": label,
+        "label_or_keyword": label | keyword,
+        "label_and_keyword": label & keyword,
+    }
+
+
 def diagnose_flask_rule(issues: pd.DataFrame) -> dict[str, object]:
     """只用 Flask issue 表计算标签/关键词规则的一致性诊断。"""
 
@@ -160,9 +295,14 @@ def diagnose_flask_rule(issues: pd.DataFrame) -> dict[str, object]:
 
 
 __all__ = [
+    "DEFECT_DEFINITIONS",
+    "KAPPA_BOOTSTRAP_N",
+    "KAPPA_BOOTSTRAP_SEED",
     "REQUIRED_COLUMNS",
     "DefectAuditInputError",
     "binary_metrics",
+    "bootstrap_kappa_ci",
     "cohen_kappa",
+    "defect_definition_masks",
     "diagnose_flask_rule",
 ]

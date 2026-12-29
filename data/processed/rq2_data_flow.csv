@@ -1,0 +1,17 @@
+stage,step,count,denominator,fraction,notes
+collection,api_rows_all,5659,,,GitHub /issues 端点返回的 issue 与 PR 记录总数
+collection,pull_requests_excluded,2875,5659,0.5080402898,存在 pull_request 字段，RQ2 事件计数不使用 PR
+collection,issue_rows_retained,2784,5659,0.4919597102,仅保留 kind == issue
+defect_rule,issues_with_any_label,379,2784,0.1361350575,至少有一个 GitHub 标签，用于规则可用性诊断
+defect_rule,issues_bug_label,36,2784,0.0129310345,标签命中共享缺陷标签词表
+defect_rule,issues_bug_keyword,683,2784,0.2453304598,标题命中共享缺陷关键词模式
+defect_rule,rule_selected_bug_issues,637,2784,0.2288074713,有标签时取标签，无标签时退回标题关键词
+defect_rule,rule_bugs_by_keyword_fallback,601,637,0.9434850863,规则缺陷中无任何标签、仅靠标题关键词入组的数量
+release_filter,formal_releases_all,60,,,共享正式发布清单中的 x.y / x.y.z 标签
+release_filter,releases_before_analysis_start,16,60,0.2666666667,早于 2015-01-01 的正式发布不进入 RQ2
+release_filter,candidate_releases_since_2015,44,60,0.7333333333,2015-01-01 起的正式发布候选集
+release_filter,window_complete_releases,44,44,1.0000000000,16 个周偏移齐全
+release_filter,coverage_complete_releases,44,44,1.0000000000,冻结观察区间覆盖所需基线及事件窗
+diagnostics,releases_overlapping_any,41,44,0.9318181818,事件窗与至少一个其他 release 的事件窗重叠
+diagnostics,low_baseline_releases,30,44,0.6818181818,主基线周均规则缺陷数低于 1
+diagnostics,greedy_nonoverlap_releases,16,44,0.3636363636,按发布日期贪心保留的日历非重叠子集

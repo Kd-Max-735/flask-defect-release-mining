@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.defect_annotation import prepare, score
+from scripts.defect_annotation import adjudicate, prepare, score
 
 
 class AnnotationToolTests(unittest.TestCase):
@@ -50,9 +50,91 @@ class AnnotationToolTests(unittest.TestCase):
             self.assertEqual(result["n"], 3)
             self.assertEqual(result["agreements"], 2)
             self.assertAlmostEqual(result["agreement"], 2 / 3)
+            self.assertIn("kappa_ci_low", result)
+            self.assertIn("kappa_ci_high", result)
+            self.assertEqual(result["kappa_ci_method"], "percentile")
             self.assertEqual(len(result["disagreements"]), 1)
             self.assertIn("rule_vs_a", result)
             self.assertEqual(result["rule_vs_a"]["tp"], 2)
+
+    def test_prepare_can_lock_sample_to_frozen_issue_csv_and_rule_column(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "issues.jsonl"
+            records = [
+                {"number": 1, "title": "Request fails", "body": "details", "labels": [], "html_url": "u1"},
+                {"number": 2, "title": "Useful feature", "body": "details", "labels": [], "html_url": "u2"},
+                {"number": 3, "title": "Crash on start", "body": "trace", "labels": [], "html_url": "u3"},
+            ]
+            source.write_text("".join(json.dumps(row) + "\n" for row in records), encoding="utf-8")
+            frozen = root / "issues.csv"
+            frozen.write_text(
+                "number,kind,is_bug\n1,issue,False\n2,issue,True\n3,pr,True\n",
+                encoding="utf-8",
+            )
+            output = root / "sample"
+            prepare(source, output, size=2, seed=3, eligible_csv=frozen)
+            with (output / "key.csv").open(encoding="utf-8-sig", newline="") as handle:
+                keys = {int(row["issue_number"]): int(row["rule_is_bug"]) for row in csv.DictReader(handle)}
+            self.assertEqual(set(keys), {1, 2})
+            self.assertEqual(keys[1], 0)
+            self.assertEqual(keys[2], 1)
+
+    def test_adjudication_preserves_agreements_and_scores_consensus(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fields = ["sample_id", "title", "body", "url", "label", "reason", "notes"]
+            a_rows = [
+                {"sample_id": "F001", "title": "A", "body": "a", "url": "u1", "label": "0",
+                 "reason": "feature", "notes": ""},
+                {"sample_id": "F002", "title": "B", "body": "b", "url": "u2", "label": "1",
+                 "reason": "crash", "notes": ""},
+            ]
+            b_rows = [dict(row) for row in a_rows]
+            b_rows[1]["label"] = "0"
+            b_rows[1]["reason"] = "question"
+            paths = {"a": root / "a.csv", "b": root / "b.csv"}
+            for key, rows in (("a", a_rows), ("b", b_rows)):
+                with paths[key].open("w", encoding="utf-8-sig", newline="") as handle:
+                    writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
+                    writer.writeheader()
+                    writer.writerows(rows)
+            key_path = root / "key.csv"
+            with key_path.open("w", encoding="utf-8-sig", newline="") as handle:
+                writer = csv.DictWriter(
+                    handle,
+                    fieldnames=["sample_id", "issue_number", "title", "url", "rule_is_bug"],
+                    lineterminator="\n",
+                )
+                writer.writeheader()
+                writer.writerows(
+                    [
+                        {"sample_id": "F001", "issue_number": 1, "title": "A", "url": "u1", "rule_is_bug": 1},
+                        {"sample_id": "F002", "issue_number": 2, "title": "B", "url": "u2", "rule_is_bug": 0},
+                    ]
+                )
+            adjudication_path = root / "adjudication.csv"
+            summary = adjudicate(paths["a"], paths["b"], key_path, adjudication_path)
+            self.assertEqual(summary["disputes"], 1)
+            with adjudication_path.open(encoding="utf-8-sig", newline="") as handle:
+                table = list(csv.DictReader(handle))
+            self.assertNotIn("rule_is_bug", table[0])
+            self.assertEqual(table[0]["consensus_label"], "0")
+            self.assertEqual(table[1]["consensus_label"], "")
+            with self.assertRaises(ValueError):
+                score(paths["a"], paths["b"], key_path, adjudication_path)
+            table[1]["consensus_label"] = "0"
+            table[1]["consensus_reason"] = "maintainer confirms question"
+            table[1]["arbitrator"] = "C"
+            with adjudication_path.open("w", encoding="utf-8-sig", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(table[0]), lineterminator="\n")
+                writer.writeheader()
+                writer.writerows(table)
+            result = score(paths["a"], paths["b"], key_path, adjudication_path)
+            self.assertEqual(result["adjudication"]["n_disagreements"], 1)
+            self.assertIn("rule_vs_consensus", result)
+            self.assertEqual(result["missing_reason_a"], [])
+            self.assertEqual(result["missing_reason_b"], [])
 
 
 if __name__ == "__main__":
