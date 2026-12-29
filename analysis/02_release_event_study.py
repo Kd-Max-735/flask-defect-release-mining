@@ -1,6 +1,6 @@
 """RQ2：Flask 正式发布前后的总体缺陷上报事件研究。
 
-数据：统一使用 ``data/processed/issues.csv`` 的 2026-12-22 冻结快照，以及
+数据：统一使用 ``data/processed/issues.csv`` 的 2026-12-27 冻结快照，以及
 ``data/processed/rq3_release_inventory.csv`` 的共享正式发布清单。这里的
 ``rq3_`` 只是历史文件名，发布清单/分类器本身是四个 RQ 的共享输入。
 
@@ -254,7 +254,7 @@ def _make_figures(profile: pd.DataFrame, effects: pd.DataFrame) -> None:
     ax.legend(loc="upper left")
     footnote(
         ax,
-        "数据：2026-12-22 pallets/flask 快照；缺陷口径为共享 is_bug 规则。"
+        "数据：2026-12-27 pallets/flask 快照；缺陷口径为共享 is_bug 规则。"
         "基线 = 发布前 -26…-9 周（18 桶）周均缺陷数；事件窗 = -8…+7 周。"
         "区间来自 release 级有放回 bootstrap（B=10,000，seed=20261216）；周不是独立观测。",
     )
