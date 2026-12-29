@@ -296,6 +296,22 @@ class CommittedRq2BundleTests(unittest.TestCase):
         self.assertTrue((ROOT / "figures" / "rq2_event_window.png").is_file())
         self.assertTrue((ROOT / "figures" / "rq2_robustness.png").is_file())
 
+        flow = pd.read_csv(processed / "rq2_data_flow.csv").set_index("step")
+        self.assertEqual(int(flow.loc["issue_rows_retained", "count"]), 2784)
+        self.assertEqual(int(flow.loc["candidate_releases_since_2015", "count"]), 44)
+        sensitivity = pd.read_csv(processed / "rq2_definition_sensitivity.csv").set_index("definition")
+        self.assertEqual(
+            set(sensitivity.index),
+            {"shared_rule", "keyword_only", "label_only", "label_or_keyword", "label_and_keyword"},
+        )
+        self.assertAlmostEqual(sensitivity.loc["shared_rule", "delta"], main["delta"])
+        decomposition = pd.read_csv(processed / "rq2_release_week_decomposition.csv").iloc[0]
+        self.assertAlmostEqual(decomposition["delta"], main["delta"])
+        self.assertAlmostEqual(
+            decomposition["release_week_contribution"] + decomposition["other_post_contribution"],
+            decomposition["delta"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
