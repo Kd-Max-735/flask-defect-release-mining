@@ -12,6 +12,7 @@ ratio 与 release 级 ``Pre/Post/Delta``。RQ3 的 major/minor/patch 对比是�
 输出（入库）：
   data/processed/rq2_data_flow.csv
   data/processed/rq2_definition_sensitivity.csv
+  data/processed/rq2_release_week_decomposition.csv
   data/processed/rq2_event_windows.csv
   data/processed/rq2_release_metrics.csv
   data/processed/rq2_weekly_profile.csv
@@ -62,6 +63,7 @@ from analysis.rq2_event_study import (  # noqa: E402
     coverage_start_for_lookback,
     eligible_release_tags,
     release_level_metrics,
+    release_week_decomposition,
     release_weekly_counts,
     scenario_masks,
     score_interval,
@@ -480,6 +482,7 @@ def run_analysis() -> dict[str, object]:
         ]
     )
     profile = bootstrap_weekly_profile(eligible, n_bootstrap=B, seed=SEED)
+    week_decomposition = release_week_decomposition(eligible)
     definition_sensitivity = pd.DataFrame.from_records(
         _definition_sensitivity_rows(
             issues,
@@ -494,6 +497,11 @@ def run_analysis() -> dict[str, object]:
 
     _write_csv(flow_frame, PROCESSED / "rq2_data_flow.csv", "%.10f")
     _write_csv(definition_sensitivity, PROCESSED / "rq2_definition_sensitivity.csv", "%.10f")
+    _write_csv(
+        pd.DataFrame([week_decomposition]),
+        PROCESSED / "rq2_release_week_decomposition.csv",
+        "%.10f",
+    )
     _write_csv(primary, PROCESSED / "rq2_event_windows.csv")
     _write_csv(primary_metrics, PROCESSED / "rq2_release_metrics.csv", "%.10f")
     _write_csv(profile, PROCESSED / "rq2_weekly_profile.csv", "%.10f")
@@ -567,6 +575,7 @@ def run_analysis() -> dict[str, object]:
             }
             for row in effects
         },
+        "release_week_decomposition": week_decomposition,
         "defect_definition_sensitivity": {
             row["definition"]: {
                 "label": row["definition_label"],

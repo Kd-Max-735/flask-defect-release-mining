@@ -14,6 +14,7 @@ from analysis.rq2_event_study import (
     coverage_start_for_lookback,
     eligible_release_tags,
     release_level_metrics,
+    release_week_decomposition,
     release_weekly_counts,
     scenario_masks,
     score_interval,
@@ -143,6 +144,37 @@ class ReleaseMetricTests(unittest.TestCase):
         self.assertAlmostEqual(result.iloc[0].pre, 0.0)
         self.assertAlmostEqual(result.iloc[0].post, 8.0)
         self.assertAlmostEqual(result.iloc[0].delta, 8.0)
+
+
+class ReleaseWeekDecompositionTests(unittest.TestCase):
+    def test_release_week_decomposition_closes_exactly(self):
+        rows = []
+        for tag, week_zero, other_post in (("1.0.0", 16, 1), ("2.0.0", 8, 2)):
+            for offset in range(-8, 8):
+                count = 1 if offset < 0 else week_zero if offset == 0 else other_post
+                rows.append(
+                    {
+                        "tag": tag,
+                        "release_date": ANCHOR,
+                        "kind": "major",
+                        "week_offset": offset,
+                        "bug_count": count,
+                        "baseline_weekly_bugs": 1.0,
+                    }
+                )
+        result = release_week_decomposition(pd.DataFrame(rows))
+        self.assertEqual(result["n_releases"], 2)
+        self.assertAlmostEqual(result["pre_mean_ratio"], 1.0)
+        self.assertAlmostEqual(result["release_week_mean_ratio"], 12.0)
+        self.assertAlmostEqual(result["other_post_mean_ratio"], 1.5)
+        self.assertAlmostEqual(result["delta"], 1.8125)
+        self.assertAlmostEqual(result["release_week_contribution"], 1.375)
+        self.assertAlmostEqual(result["other_post_contribution"], 0.4375)
+        self.assertAlmostEqual(
+            result["release_week_contribution"] + result["other_post_contribution"],
+            result["delta"],
+        )
+        self.assertAlmostEqual(result["release_week_share_of_delta"], 1.375 / 1.8125)
 
 
 class BootstrapAndScenarioTests(unittest.TestCase):

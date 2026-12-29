@@ -354,6 +354,67 @@ def bootstrap_weekly_profile(
     )
 
 
+def release_week_decomposition(windows: pd.DataFrame) -> dict[str, float | int]:
+    """把等权 Post−Pre 差精确分解为发布当周与其余发布后周的贡献。
+
+    先对每个 release 计算周 ratio，再对 release 等权平均，最后按各段周数
+    加权。该分解只描述发布后增量集中在哪一周，不作因果归因。
+    """
+
+    required = {"tag", "week_offset", "bug_count", "baseline_weekly_bugs"}
+    missing = sorted(required - set(windows.columns))
+    if missing:
+        raise EventStudyInputError(f"windows 缺少列：{missing}")
+    frame = windows.copy()
+    frame["tag"] = frame["tag"].astype(str)
+    tags = sorted(frame["tag"].unique())
+    if not tags:
+        raise EventStudyInputError("windows 不能为空")
+    pre_values: list[float] = []
+    release_values: list[float] = []
+    other_values: list[float] = []
+    release_counts: list[float] = []
+    other_counts: list[float] = []
+    for tag in tags:
+        group = frame.loc[frame["tag"] == tag].set_index("week_offset")
+        expected = set(PRE_OFFSETS) | set(POST_OFFSETS)
+        if set(group.index.astype(int)) != expected or len(group) != len(expected):
+            raise EventStudyInputError(f"tag={tag!r} 的周偏移不完整或重复")
+        baseline = pd.to_numeric(group["baseline_weekly_bugs"], errors="coerce")
+        if baseline.isna().any() or (baseline <= 0).any() or baseline.nunique() != 1:
+            raise EventStudyInputError(f"tag={tag!r} 的 baseline_weekly_bugs 必须为恒定正数")
+        counts = pd.to_numeric(group["bug_count"], errors="raise").astype(float)
+        ratios = counts / float(baseline.iloc[0])
+        pre_values.append(float(ratios.loc[list(PRE_OFFSETS)].mean()))
+        release_values.append(float(ratios.loc[0]))
+        other_values.append(float(ratios.loc[list(range(1, WINDOW_WEEKS))].mean()))
+        release_counts.append(float(counts.loc[0]))
+        other_counts.append(float(counts.loc[list(range(1, WINDOW_WEEKS))].mean()))
+    pre_mean = float(np.mean(pre_values))
+    release_mean = float(np.mean(release_values))
+    other_mean = float(np.mean(other_values))
+    post_mean = (release_mean + (WINDOW_WEEKS - 1) * other_mean) / WINDOW_WEEKS
+    delta = post_mean - pre_mean
+    release_contribution = (release_mean - pre_mean) / WINDOW_WEEKS
+    other_contribution = (WINDOW_WEEKS - 1) / WINDOW_WEEKS * (other_mean - pre_mean)
+    if not math.isclose(release_contribution + other_contribution, delta, rel_tol=1e-12, abs_tol=1e-12):
+        raise EventStudyInputError("发布当周分解未能闭合")
+    share = release_contribution / delta if abs(delta) > 1e-15 else math.nan
+    return {
+        "n_releases": len(tags),
+        "pre_mean_ratio": pre_mean,
+        "release_week_mean_ratio": release_mean,
+        "other_post_mean_ratio": other_mean,
+        "post_mean_ratio": post_mean,
+        "delta": delta,
+        "release_week_contribution": release_contribution,
+        "other_post_contribution": other_contribution,
+        "release_week_share_of_delta": share,
+        "release_week_mean_bug_count": float(np.mean(release_counts)),
+        "other_post_mean_bug_count": float(np.mean(other_counts)),
+    }
+
+
 def release_weekly_counts(
     windows: pd.DataFrame,
     *,
@@ -498,6 +559,7 @@ __all__ = [
     "coverage_start_for_lookback",
     "eligible_release_tags",
     "release_level_metrics",
+    "release_week_decomposition",
     "release_weekly_counts",
     "scenario_masks",
     "score_interval",
