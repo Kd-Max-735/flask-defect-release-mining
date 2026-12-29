@@ -33,6 +33,7 @@ python -m analysis.02_release_event_study # 重建 RQ2 样本流、窗口、指�
 |---|---|
 | `data/processed/rq2_data_flow.csv` | 采集、缺陷规则与 release 入组计数审计 |
 | `data/processed/rq2_definition_sensitivity.csv` | 五种缺陷识别定义下的同口径敏感性 |
+| `data/processed/rq2_release_week_decomposition.csv` | 发布当周与其余发布后周对 Δ 的精确贡献分解 |
 | `data/processed/rq2_event_windows.csv` | 44 release × 16 周 = 704 行共享窗口底表 |
 | `data/processed/rq2_release_metrics.csv` | 每个 release 的 Pre/Post/Δ |
 | `data/processed/rq2_weekly_profile.csv` | 周对齐 ratio 均值与 bootstrap 区间 |

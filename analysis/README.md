@@ -5,7 +5,7 @@
 | 入口 | 研究问题 | 主要输出 |
 |---|---|---|
 | `01_overview.py` | RQ1 上报率演化、PELT、漂移与窗口/周粒度诊断 | `figures/rq1_*.png`、`data/processed/rq1_*.csv`、`rq1_changepoints_meta.json` |
-| `02_release_event_study.py` | RQ2 **Flask 总体**发布事件研究（不按 type 分组） | `figures/rq2_event_window.png`、`figures/rq2_robustness.png`、`data/processed/rq2_event_windows.csv`、`rq2_release_metrics.csv`、`rq2_weekly_profile.csv`、`rq2_overall_effect.csv`、`rq2_unnormalized_summary.csv`、`rq2_scenario_members.csv`、`rq2_placebo_windows.csv`、`rq2_event_study_meta.json` |
+| `02_release_event_study.py` | RQ2 **Flask 总体**发布事件研究（不按 type 分组） | `figures/rq2_event_window.png`、`figures/rq2_robustness.png`、`data/processed/rq2_data_flow.csv`、`rq2_definition_sensitivity.csv`、`rq2_release_week_decomposition.csv`、`rq2_event_windows.csv`、`rq2_release_metrics.csv`、`rq2_weekly_profile.csv`、`rq2_overall_effect.csv`、`rq2_unnormalized_summary.csv`、`rq2_scenario_members.csv`、`rq2_placebo_windows.csv`、`rq2_event_study_meta.json` |
 | `evaluate_defect_rule.py`（`scripts/`） | RQ2 缺陷规则 vs 标签一致性诊断（非人工验证） | `data/processed/rq2_rule_diagnostic.csv/.json` |
 | `03_release_type_compare.py` | RQ3 发布类型异质性：三类发布 Pre/Post/Δ 周曲线 + 森林图 | `figures/rq3_release_type_profiles.png`、`figures/rq3_type_contrasts.png`、`data/processed/rq3_release_type_profiles.csv`、`rq3_type_contrasts.csv` 及 `*_meta.json` |
 | `03_rq3_type_robustness.py` | RQ3 R1–R5 方向对照图 | `figures/rq3_type_robustness.png` |
@@ -26,7 +26,7 @@ python -m analysis.02_release_event_study
 python -m scripts.evaluate_defect_rule
 ```
 
-**输入是 Flask，不是 GitLab Runner。** 主口径在 2026-12-27 新快照的 44 个正式发布上等权汇总，基线为 `-26…-9`（18 周）的周均规则缺陷，事件窗 `-8…+7`；release 级百分位 bootstrap 的 seed=20261216、B=10,000；另给中位数、低基线、非重叠子集、剔除发布当周、13/52 周基线、假锚点前移 26 周的安慰剂。详细结果与运行说明见 `docs/rq2-runbook.md`。纯函数在 `analysis/rq2_event_study.py`、`analysis/rq2_defect_audit.py`。
+**输入是 Flask，不是 GitLab Runner。** 主口径在 2026-12-27 新快照的 44 个正式发布上等权汇总，基线为 `-26…-9`（18 周）的周均规则缺陷，事件窗 `-8…+7`；release 级百分位 bootstrap 的 seed=20261216、B=10,000；另给中位数、低基线、非重叠子集、剔除发布当周、13/52 周基线、假锚点前移 26 周的安慰剂。详细结果与运行说明见 `docs/rq2-runbook.md`。纯函数在 `analysis/rq2_event_study.py`、`analysis/rq2_data_audit.py`、`analysis/rq2_defect_audit.py`；人工标注工具在 `scripts/defect_annotation.py`。
 
 **缺陷分类限制**：`is_bug` 仍是规则口径；新快照上的标签/关键词诊断 κ=0.2384（379 条有标签 issue 上），不能写成人工 κ 或人工验证通过。原 P2 的 GitLab 结果已从当前树和重写后的分支历史移除；远端旧对象缓存是否清零由 GitHub 控制。
 
