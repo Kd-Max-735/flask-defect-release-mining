@@ -1,12 +1,12 @@
 {
   "table": "rq2_event_study",
-  "generated_at": "2026-12-29T14:32:11+00:00",
+  "generated_at": "2026-12-29T14:42:58+00:00",
   "generator": "python -m analysis.02_release_event_study",
   "analysis_start": "2015-01-01T00:00:00Z",
   "data_snapshot": {
     "file": "MANIFEST.json",
     "snapshot_id": "2026-12-27T07:46:47Z",
-    "sha256": "e406f95f8dc1928b8ce09960f60fb8012d4d50409137515660c2c1b25562d04d",
+    "sha256": "4126f62b8d930de0c227183b8dd22c84cec5f8020c6a05ddebb041dc6a29d8b7",
     "coverage": {
       "C_end": "2026-12-27T07:46:47Z",
       "C_start": "2010-04-13T03:31:11Z",
