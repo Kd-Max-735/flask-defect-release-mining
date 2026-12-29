@@ -74,6 +74,36 @@ def load_issue_candidates(path: Path) -> list[dict[str, object]]:
     return rows
 
 
+def load_frozen_rule_map(path: Path) -> dict[int, int]:
+    """从冻结 issues.csv 读取 Issue 编号到 is_bug 的精确映射。"""
+
+    truthy = {"true", "1", "1.0", "yes"}
+    falsy = {"false", "0", "0.0", "no", ""}
+    result: dict[int, int] = {}
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        required = {"number", "kind", "is_bug"}
+        missing = sorted(required - set(reader.fieldnames or []))
+        if missing:
+            raise ValueError(f"{path} 缺少列：{missing}")
+        for line_number, row in enumerate(reader, 2):
+            if str(row.get("kind") or "").strip() != "issue":
+                continue
+            try:
+                number = int(str(row.get("number") or "").strip())
+            except ValueError as exc:
+                raise ValueError(f"{path}:{line_number} 非法 Issue 编号") from exc
+            raw = str(row.get("is_bug") or "").strip().lower()
+            if raw not in truthy | falsy:
+                raise ValueError(f"{path}:{line_number} 非法 is_bug 值：{raw!r}")
+            if number in result:
+                raise ValueError(f"{path}:{line_number} Issue 编号重复：{number}")
+            result[number] = int(raw in truthy)
+    if not result:
+        raise ValueError(f"{path} 没有 kind=issue 记录")
+    return result
+
+
 def write_csv(path: Path, fields: list[str], rows: list[dict[str, object]]) -> None:
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
@@ -81,8 +111,25 @@ def write_csv(path: Path, fields: list[str], rows: list[dict[str, object]]) -> N
         writer.writerows(rows)
 
 
-def prepare(input_jsonl: Path, output_dir: Path, size: int, seed: int) -> None:
+def prepare(
+    input_jsonl: Path,
+    output_dir: Path,
+    size: int,
+    seed: int,
+    eligible_csv: Path | None = None,
+) -> None:
     rows = load_issue_candidates(input_jsonl)
+    if eligible_csv is not None:
+        frozen_rules = load_frozen_rule_map(eligible_csv)
+        available = {int(row["number"]) for row in rows}
+        missing = sorted(set(frozen_rules) - available)
+        if missing:
+            raise ValueError(f"原始快照缺少冻结分析中的 Issue 编号：{missing[:10]}")
+        rows = [
+            {**row, "rule_is_bug": frozen_rules[int(row["number"])]}
+            for row in rows
+            if int(row["number"]) in frozen_rules
+        ]
     if size <= 0 or size > len(rows):
         raise ValueError(f"抽样数必须位于 1..{len(rows)}")
     rng = random.Random(seed)
@@ -244,6 +291,11 @@ def main() -> int:
     sample.add_argument("--output-dir", type=Path, required=True)
     sample.add_argument("--size", type=int, default=250)
     sample.add_argument("--seed", type=int, default=20261227)
+    sample.add_argument(
+        "--eligible-csv",
+        type=Path,
+        help="可选：冻结 issues.csv；仅从同一 Issue 集合抽样并采用其中 is_bug",
+    )
     scored = commands.add_parser("score", help="检查两份独立标注的一致性")
     scored.add_argument("--a", type=Path, required=True)
     scored.add_argument("--b", type=Path, required=True)
@@ -258,7 +310,13 @@ def main() -> int:
     args = parser.parse_args()
     try:
         if args.command == "prepare":
-            prepare(args.issues_jsonl, args.output_dir, args.size, args.seed)
+            prepare(
+                args.issues_jsonl,
+                args.output_dir,
+                args.size,
+                args.seed,
+                eligible_csv=args.eligible_csv,
+            )
         elif args.command == "adjudicate":
             print(json.dumps(adjudicate(args.a, args.b, args.key, args.output), ensure_ascii=False, indent=2))
         else:

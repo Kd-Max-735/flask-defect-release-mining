@@ -57,6 +57,29 @@ class AnnotationToolTests(unittest.TestCase):
             self.assertIn("rule_vs_a", result)
             self.assertEqual(result["rule_vs_a"]["tp"], 2)
 
+    def test_prepare_can_lock_sample_to_frozen_issue_csv_and_rule_column(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "issues.jsonl"
+            records = [
+                {"number": 1, "title": "Request fails", "body": "details", "labels": [], "html_url": "u1"},
+                {"number": 2, "title": "Useful feature", "body": "details", "labels": [], "html_url": "u2"},
+                {"number": 3, "title": "Crash on start", "body": "trace", "labels": [], "html_url": "u3"},
+            ]
+            source.write_text("".join(json.dumps(row) + "\n" for row in records), encoding="utf-8")
+            frozen = root / "issues.csv"
+            frozen.write_text(
+                "number,kind,is_bug\n1,issue,False\n2,issue,True\n3,pr,True\n",
+                encoding="utf-8",
+            )
+            output = root / "sample"
+            prepare(source, output, size=2, seed=3, eligible_csv=frozen)
+            with (output / "key.csv").open(encoding="utf-8-sig", newline="") as handle:
+                keys = {int(row["issue_number"]): int(row["rule_is_bug"]) for row in csv.DictReader(handle)}
+            self.assertEqual(set(keys), {1, 2})
+            self.assertEqual(keys[1], 0)
+            self.assertEqual(keys[2], 1)
+
     def test_adjudication_preserves_agreements_and_scores_consensus(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
