@@ -8,6 +8,7 @@ import pandas as pd
 from analysis.rq2_defect_audit import (
     DefectAuditInputError,
     binary_metrics,
+    bootstrap_kappa_ci,
     cohen_kappa,
     defect_definition_masks,
     diagnose_flask_rule,
@@ -37,6 +38,22 @@ class DefectAuditMetricTests(unittest.TestCase):
             cohen_kappa([1], [1, 0])
         with self.assertRaises(DefectAuditInputError):
             binary_metrics([1, 2], [1, 0])
+        with self.assertRaises(DefectAuditInputError):
+            bootstrap_kappa_ci([1], [1, 0])
+
+    def test_kappa_bootstrap_interval_is_seeded_and_brackets_point(self):
+        first = [1, 1, 0, 0, 1, 0, 1, 0, 1, 0]
+        second = [1, 0, 0, 0, 1, 1, 1, 0, 1, 0]
+        point = cohen_kappa(first, second)["kappa"]
+        first_run = bootstrap_kappa_ci(first, second, n_bootstrap=500, seed=7)
+        second_run = bootstrap_kappa_ci(first, second, n_bootstrap=500, seed=7)
+        self.assertEqual(first_run, second_run)
+        self.assertEqual(first_run["ci_status"], "estimable")
+        self.assertLessEqual(first_run["ci_low"], point)
+        self.assertGreaterEqual(first_run["ci_high"], point)
+        constant = bootstrap_kappa_ci([1, 1], [1, 1], n_bootstrap=50)
+        self.assertEqual(constant["ci_status"], "not_estimable")
+        self.assertTrue(math.isnan(constant["ci_low"]))
 
 
 class DefectAuditTableTests(unittest.TestCase):

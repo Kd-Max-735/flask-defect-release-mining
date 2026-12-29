@@ -16,7 +16,13 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from analysis.rq2_defect_audit import binary_metrics, cohen_kappa  # noqa: E402
+from analysis.rq2_defect_audit import (  # noqa: E402
+    KAPPA_BOOTSTRAP_N,
+    KAPPA_BOOTSTRAP_SEED,
+    binary_metrics,
+    bootstrap_kappa_ci,
+    cohen_kappa,
+)
 from scripts.build_dataset import BUG_LABELS, has_bug_keyword  # noqa: E402
 
 SAMPLE_FIELDS = ["sample_id", "title", "body", "url", "label", "reason", "notes"]
@@ -120,11 +126,19 @@ def score(a_path: Path, b_path: Path, key_path: Path | None = None) -> dict[str,
     a = [first[sample_id][0] for sample_id in ids]
     b = [second[sample_id][0] for sample_id in ids]
     kappa = cohen_kappa(a, b)
+    interval = bootstrap_kappa_ci(a, b, n_bootstrap=KAPPA_BOOTSTRAP_N, seed=KAPPA_BOOTSTRAP_SEED)
     result: dict[str, object] = {
         "n": len(ids),
         "agreements": sum(x == y for x, y in zip(a, b)),
         "agreement": kappa["observed_agreement"],
         "kappa": None if math.isnan(float(kappa["kappa"])) else float(kappa["kappa"]),
+        "kappa_ci_low": None if math.isnan(float(interval["ci_low"])) else float(interval["ci_low"]),
+        "kappa_ci_high": None if math.isnan(float(interval["ci_high"])) else float(interval["ci_high"]),
+        "kappa_ci_level": interval["ci_level"],
+        "kappa_ci_method": interval["ci_method"],
+        "kappa_ci_seed": interval["ci_seed"],
+        "kappa_ci_n_bootstrap": interval["ci_n_bootstrap"],
+        "kappa_ci_status": interval["ci_status"],
         "disagreements": [sample_id for sample_id, x, y in zip(ids, a, b, strict=True) if x != y],
     }
     if key_path is not None:
