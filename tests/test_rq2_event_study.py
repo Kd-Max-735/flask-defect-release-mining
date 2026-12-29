@@ -63,6 +63,15 @@ class EventWindowConstructionTests(unittest.TestCase):
         self.assertEqual(windows["kind"].unique().tolist(), ["major"])
         self.assertTrue(windows["release_date"].dt.tz is not None)
 
+    def test_microsecond_datetime_input_keeps_nanosecond_window_counts(self):
+        issues = pd.DataFrame([_issue(ANCHOR)])
+        issues["created_at"] = pd.to_datetime(issues["created_at"], utc=True).astype(
+            "datetime64[us, UTC]"
+        )
+        releases = pd.DataFrame({"tag": ["2.0.0"], "release_date": [ANCHOR]})
+        windows = build_event_windows(issues, releases)
+        self.assertEqual(int(windows.loc[windows["week_offset"] == 0, "bug_count"].iloc[0]), 1)
+
     def test_zero_baseline_is_undefined_ratio_not_an_error_or_zero(self):
         issues = pd.DataFrame([_issue(ANCHOR)])
         releases = pd.DataFrame({"tag": ["1.0"], "release_date": [ANCHOR]})
