@@ -14,7 +14,7 @@
 | 编号 | 研究问题 | 方法 | 现行交付 |
 |---|---|---|---|
 | **RQ1** | 缺陷上报量随时间如何变化？是否有结构拐点？ | 月度计数、周粒度诊断、PELT 惩罚敏感性、2018 起窗口复核 | `analysis/01_overview.py`、`report/main.md` §5.1 |
-| **RQ2** | 正式发布前后总体缺陷上报是否变化？ | release 级局部基线事件研究、bootstrap、稳健性、负向时间安慰剂 | `analysis/02_release_event_study.py`、`docs/rq2-runbook.md` |
+| **RQ2** | 正式发布前后总体缺陷上报是否变化？ | 样本流审计、规则诊断与定义敏感性、release 级局部基线事件研究、发布当周分解、bootstrap/稳健性/安慰剂 | `analysis/02_release_event_study.py`、`docs/rq2-runbook.md`、`docs/rq2-defect-codebook.md` |
 | **RQ3** | patch/minor/major 三类发布的发布前后变化是否不同？ | 同一窗口底表、三组 Pre/Post/Δ、分层 bootstrap、R1–R5 | `analysis/03_release_type_compare.py`、`report/main.md` §5.3 |
 | **RQ4** | 缺陷从上报到进入首个正式版本要多久？受何影响？ | 修复证据核验、Git 可达性、KM/Cox、AST、覆盖率与案例 | `analysis/04_lifecycle_survival.py`、`report/p4_rq4.md` |
 
@@ -52,8 +52,9 @@
 ├── analysis/
 │   ├── 01_overview.py               # RQ1 入口；依赖 tracked issues、共享发布清单与 MANIFEST
 │   ├── 02_release_event_study.py    # RQ2 总体事件研究
-│   ├── rq2_event_study.py           # RQ2 纯函数（窗口/指标/bootstrap）
-│   ├── rq2_defect_audit.py          # 规则 vs 标签诊断
+│   ├── rq2_event_study.py           # RQ2 纯函数（窗口/指标/bootstrap/当周分解）
+│   ├── rq2_data_audit.py            # RQ2 采集筛选与样本流入组审计
+│   ├── rq2_defect_audit.py          # 规则 vs 标签诊断、五定义敏感性、κ 区间
 │   ├── 03_release_type_compare.py   # RQ3 主图
 │   ├── 03_rq3_type_robustness.py    # RQ3 稳健性图
 │   ├── 04_lifecycle_survival.py     # RQ4 KM 入口
@@ -118,12 +119,12 @@ python -m scripts.validate --strict
 
 2026-12-27 实跑：全量测试通过；`ruff check scripts analysis tests` 通过；`scripts/run_all.py` 全链退出 0；严格自检 0 失败、0 警告。CI 运行 lint、编译、pytest、根清单校验、`run_all.py`、数值表回放差异检查与严格自检。当前测试数量以 `pytest --collect-only` 为准，不在文档中硬编码。
 
-人工缺陷验证已准备独立的盲标与一致性工具，见 [`docs/annotation-guide.md`](docs/annotation-guide.md)：`python -m scripts.defect_annotation prepare` 生成不泄露规则预测的双人标注表，`score` 计算标注者间 Cohen's κ 与规则参考指标。工具不会生成人工标签；在真实双人独立标注完成前，仍不得引用人工 κ。
+缺陷判定与人工标注的完整编码边界见 [`docs/rq2-defect-codebook.md`](docs/rq2-defect-codebook.md)，执行步骤见 [`docs/annotation-guide.md`](docs/annotation-guide.md)。工具支持把 250 条盲标样本锁定到冻结 Issue 集合、输出不含规则预测的双人标注表、生成分歧仲裁表，并用配对 percentile bootstrap 计算标注者间 Cohen's κ 区间及仲裁后共识相对规则的指标。工具不会生成人工标签；当前未完成真实双人独立标注，仍不得引用人工 κ。
 
 ## 5. 现行结果边界（简述，详见各报告节）
 
 - **RQ1**：2015-01–2026-11 的 143 个完整月中，主口径 `is_bug` 在 `pen=5/10` 下候选变点为 2022-07，但 `pen=20` 未检出；2018 起窗口主口径为 2024-09，不能称稳健结构断点。
-- **RQ2**：44 个正式发布等权，Pre=1.668146、Post=2.049345、Δ=+0.381199（95% release bootstrap CI [+0.019428, +0.706430]）；剔除发布当周后 Δ=+0.051504，CI 跨 0；负向安慰剂 Δ=+0.115452，CI 跨 0。结论是探索性关联，不是“发布导致缺陷”。
+- **RQ2**：44 个正式发布等权，Pre=1.668146、Post=2.049345、Δ=+0.381199（95% release bootstrap CI [+0.019428, +0.706430]）；发布当周贡献 +0.336133，占正向增量 88.18%，剔除当周后 Δ=+0.051504，CI 跨 0；仅关键词、标签并集等替代缺陷定义的区间也跨 0，负向安慰剂 Δ=+0.115452，CI 跨 0。结论是规则与发布周依赖的探索性关联，不是“发布导致缺陷”。
 - **RQ3**：三类 n=3/7/34；minor−patch 主对比 +0.733850（[+0.299911, +1.197694]），在 R3（排除低基线）和 R4（贪心非重叠）的 CI 跨 0；major 相关区间宽或不可估计。当前样本不足以可靠区分类型差异。
 - **RQ4**：64/637 条规则缺陷入组（10.05%），KM 中位 97.3 天；520 条因关联证据缺失未入组。结果只适用于有可核对修复证据的子群，选择偏差显著；上报年份/修复规模未发现稳健影响。
 
