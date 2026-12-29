@@ -50,10 +50,10 @@
         "tracked": true
       },
       {
-        "bytes": 198569,
+        "bytes": 226082,
         "path": "figures/rq2_event_window.png",
         "rows": null,
-        "sha256": "8ee76519dd2f4ad3967ace29a8b620d43bce6c6b9e1c091230c733a07f2e8f36",
+        "sha256": "1a778778d9d649778505c0d5e8a9db43a21d67ef73008b1d140e8ca3b9650fb8",
         "tracked": true
       },
       {
@@ -171,6 +171,20 @@
         "tracked": true
       },
       {
+        "bytes": 1683,
+        "path": "data/processed/rq2_data_flow.csv",
+        "rows": 16,
+        "sha256": "c973fa0b61ed80ef5f980e88ae95ba8b268ff67436056a4534ac185e3cc8bc61",
+        "tracked": true
+      },
+      {
+        "bytes": 2220,
+        "path": "data/processed/rq2_definition_sensitivity.csv",
+        "rows": 5,
+        "sha256": "e25599eb2edb70a37e52129ec7372fb404970c7942780a39473bfd80d407dc4f",
+        "tracked": true
+      },
+      {
         "bytes": 37574,
         "path": "data/processed/rq2_event_windows.csv",
         "rows": 704,
@@ -196,6 +210,13 @@
         "path": "data/processed/rq2_release_metrics.csv",
         "rows": 44,
         "sha256": "4299eb89ee87f56a871a9c68a76702ec5d58e08b5d395b5a1c23c6610c0dc714",
+        "tracked": true
+      },
+      {
+        "bytes": 359,
+        "path": "data/processed/rq2_release_week_decomposition.csv",
+        "rows": 1,
+        "sha256": "b4b8b2ee1165b45f37ce8b8e040d33ffe301b0f0070dd06be9e58134ab9e4c80",
         "tracked": true
       },
       {
@@ -467,24 +488,24 @@
     ],
     "reports": [
       {
-        "bytes": 10979,
+        "bytes": 11504,
         "path": "README.md",
         "rows": null,
-        "sha256": "eb7d8a1508ae0c12cb8e92e6e7175ce63cf96fbaca72dfb2c9344cd0b681663e",
+        "sha256": "7fbdffe1694ff348c1d12d9e578908e94ca52f07841b680bb7216425ba8e33c9",
         "tracked": true
       },
       {
-        "bytes": 1731,
+        "bytes": 3394,
         "path": "docs/annotation-guide.md",
         "rows": null,
-        "sha256": "5923db21d2e113f86d8026cfdfcaed90e28fee3f8d5de836076e68f268a74a34",
+        "sha256": "8dfb361b40a59eac87046316fa687a065def2a7f194b5d3a7fd491287247171b",
         "tracked": true
       },
       {
-        "bytes": 44389,
+        "bytes": 45771,
         "path": "docs/data-dictionary.md",
         "rows": null,
-        "sha256": "45e8201a77594a4757960564b9251bf01a066e295d59974441bb5229eb02609c",
+        "sha256": "c76c462884cc80f00eb85ce24f78577b5cc9469e000dc8f3ea07c7c22a524d3e",
         "tracked": true
       },
       {
@@ -495,31 +516,38 @@
         "tracked": true
       },
       {
-        "bytes": 30874,
+        "bytes": 32310,
         "path": "docs/methodology.md",
         "rows": null,
-        "sha256": "415c8bddb0f0e64a5d1c43b2a4330527f9bd5f77c3d138508331abaab1c9a7bf",
+        "sha256": "6569ee326469d187d1c847ce2bf0738e60dd2e4d6fe4ece2038c98ac769f2849",
         "tracked": true
       },
       {
-        "bytes": 3243,
+        "bytes": 6664,
+        "path": "docs/rq2-defect-codebook.md",
+        "rows": null,
+        "sha256": "c0874a4896b12fed3fd17bf3268cd020091379a3033d01c9487a4f6dd4aa5ef0",
+        "tracked": true
+      },
+      {
+        "bytes": 4731,
         "path": "docs/rq2-runbook.md",
         "rows": null,
-        "sha256": "a357593d6f13ef5bc8c7455f8e7a6e3c1762f09fa219afce54db91e1b6fd8da9",
+        "sha256": "5faa3f05a77c27450b0676a6949bacfa6455d2ffee00e8b2bbf15dfb92dd09be",
         "tracked": true
       },
       {
-        "bytes": 17221,
+        "bytes": 17806,
         "path": "docs/threats-to-validity.md",
         "rows": null,
-        "sha256": "d54ccc23ac02b35374e1cf6e144e09c673ef6f0ed8999445f42bcf78ec4e5d0b",
+        "sha256": "c48db88f9c04cedca6e82ce702c23cc11df4dafdf0f3c626c2170b1bf2427d5d",
         "tracked": true
       },
       {
-        "bytes": 25789,
+        "bytes": 27589,
         "path": "report/main.md",
         "rows": null,
-        "sha256": "1bdae66c01d3c6e2f524ef2731e52abe0fee405c40e93f3324e8cf8a84d2491c",
+        "sha256": "3051cdfc08aefffc1629b7bbd5886c0b1e4fcc626f5fd0af761bc2a9f515dbb9",
         "tracked": true
       },
       {
